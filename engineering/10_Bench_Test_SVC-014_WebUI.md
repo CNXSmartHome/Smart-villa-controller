@@ -89,6 +89,30 @@ curl -s $A $C -X POST http://$IP/api/config \
 - [ ] `svc_config_sanitize` clamps are visible: e.g. write `presence_1_modbus_addr=0`
       (invalid) → after save the sensor is disabled/clamped, not stored raw.
 
+## 6b. MQTT config (SVC-015 Phase 0 — config only, no broker traffic yet)
+
+MQTT is disabled by default; there is NO publisher/subscriber in Phase 0. NOTE:
+the Phase 0 `GET /api/config` intentionally emits **no** MQTT fields (there is no
+MQTT UI yet), so the accepted/persisted values are confirmed here via the **boot
+serial log** (config load + sanitize). On-board readback of non-secret MQTT fields
+arrives with the Phase 1 `config/public` telemetry topic (which excludes
+`mqtt_pass`). These checks validate the config write/sanitize/persist path.
+
+- [ ] Save MQTT settings:
+      `curl $A $C -X POST http://$IP/api/config --data 'mqtt_enabled=1&mqtt_host=broker.lan&mqtt_port=8883&mqtt_tls=1&mqtt_user=villa&mqtt_pass=s3cr3t&mqtt_topic_prefix=svc/villa12'`
+      → **200** `{"ok":true,"applied":7,...}`.
+- [ ] `GET /api/config` still returns **no** `mqtt_pass` (and no MQTT block at all
+      in Phase 0) — grep the response: `mqtt_pass` must be absent.
+- [ ] Power-cycle. Serial boot log shows the config loaded + sanitized and the
+      device still provisioned (MQTT settings survived NVS; the write was accepted).
+- [ ] **Port clamp:** save `--data 'mqtt_port=70000'` → **200**; on reboot the
+      effective port is **1883** (out-of-range must NOT wrap to 4464). Confirm via
+      serial/debug or, later, the Phase 1 `config/public` topic.
+- [ ] **Topic-prefix scrub:** save `--data 'mqtt_topic_prefix=svc/villa/%23%2B x'`
+      (`#`,`+`,space) → stored prefix has those replaced with `_` (no MQTT wildcards).
+- [ ] **Remote control stays off:** without an explicit `mqtt_allow_remote_control=1`
+      it remains `0`; no subscriber exists to act on it in Phase 0 regardless.
+
 ## 7. Config v5 migration on real flash (the unverified item)
 
 Pre-load NVS with older-schema blobs (flash a saved v2/v3/v4 dump, or a build

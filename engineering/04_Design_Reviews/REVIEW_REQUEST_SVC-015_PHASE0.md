@@ -20,8 +20,8 @@
 - Offline `gcc -std=c11 -D_GNU_SOURCE -fsyntax-only -Wall -Wextra` against the real
   project headers (ESP-IDF stubs): `storage.c` and `webui.c` exit 0.
   `svc_config.c` + `webui_settings.c` are host-compiled in the test build.
-- Not done here: full `idf.py build` (idf.py absent in sandbox) — please build on
-  the Mac to confirm link + .bin.
+- `idf.py build` (esp32s3) on the Mac: **PASS** — `svc-100.bin` built (~461 KB,
+  app partition 85% free). Codex **FINAL APPROVE**. Pushed as `e160fa5`.
 
 ## Changes
 
