@@ -31,6 +31,7 @@
 #include "kincony_profiles.h"       /* KinCony profiles + PCF8574 io map */
 #include "presence_fusion.h"        /* real 2-sensor presence fusion */
 #include "webui_settings.h"         /* real settings-write whitelist/apply */
+#include "mqtt_payloads.h"          /* real MQTT telemetry JSON builders (P1) */
 
 static int g_fail = 0;
 #define CHECK(cond, msg) do { \
@@ -808,6 +809,60 @@ static void test_mqtt_config(void)
     CHECK(cfg.mqtt_host[sizeof(cfg.mqtt_host) - 1] == '\0', "sanitize: mqtt_host NUL-terminated");
 }
 
+/* ===================== SVC-015 Phase 1: MQTT telemetry payloads ============ */
+static void test_mqtt_payloads(void)
+{
+    printf("[mqtt telemetry payloads (SVC-015 phase 1)]\n");
+    char buf[1024];
+
+    int n = mqtt_payload_status(buf, sizeof(buf), "svc100_reva", "Villa 12",
+                                "0.1.0", 12345, 1, "ok", false, true);
+    CHECK(n > 0 && strstr(buf, "\"schema\":1") && strstr(buf, "\"board_id\":\"svc100_reva\"") &&
+          strstr(buf, "\"presence\":1") && strstr(buf, "\"provisioned\":true"),
+          "status payload well-formed");
+
+    const char *rl[4] = { "Light", "Fan", "Pump", "Spare" };
+    const char *il[2] = { "Door", "Keycard" };
+    n = mqtt_payload_io(buf, sizeof(buf), 4, 2, 0x5, 0x2, rl, il);
+    CHECK(n > 0 && strstr(buf, "\"relays\":5") && strstr(buf, "\"relay_labels\":[\"Light\",\"Fan\",\"Pump\",\"Spare\"]") &&
+          strstr(buf, "\"input_labels\":[\"Door\",\"Keycard\"]"), "io payload well-formed");
+
+    mqtt_payload_presence(buf, sizeof(buf), 0);
+    CHECK(strstr(buf, "\"state\":\"empty\"") != NULL, "presence empty");
+    mqtt_payload_presence(buf, sizeof(buf), 1);
+    CHECK(strstr(buf, "\"state\":\"occupied\"") != NULL, "presence occupied");
+    mqtt_payload_presence(buf, sizeof(buf), 2);
+    CHECK(strstr(buf, "\"state\":\"unknown\"") != NULL, "presence unknown");
+
+    n = mqtt_payload_health(buf, sizeof(buf), "ok", false, 3);
+    CHECK(n > 0 && strstr(buf, "\"events_dropped\":3"), "health payload well-formed");
+
+    /* config/public MUST NOT leak any secret. */
+    svc_config_t cfg; svc_config_defaults(&cfg);
+    strncpy(cfg.mqtt_host, "broker.lan", sizeof(cfg.mqtt_host) - 1);
+    cfg.mqtt_port = 8883; cfg.mqtt_enabled = 1; cfg.mqtt_tls = 1;
+    strncpy(cfg.mqtt_pass, "SUPERSECRET", sizeof(cfg.mqtt_pass) - 1);
+    strncpy(cfg.wifi_pass, "WIFISECRET", sizeof(cfg.wifi_pass) - 1);
+    strncpy(cfg.setup_password, "ADMINPW", sizeof(cfg.setup_password) - 1);
+    svc_config_sanitize(&cfg);
+    n = mqtt_payload_config_public(buf, sizeof(buf), &cfg);
+    CHECK(n > 0 && strstr(buf, "\"mqtt_host\":\"broker.lan\"") && strstr(buf, "\"mqtt_port\":8883"),
+          "config/public has non-secret MQTT fields");
+    CHECK(strstr(buf, "SUPERSECRET") == NULL && strstr(buf, "WIFISECRET") == NULL &&
+          strstr(buf, "ADMINPW") == NULL && strstr(buf, "mqtt_pass") == NULL &&
+          strstr(buf, "wifi_pass") == NULL && strstr(buf, "setup_password") == NULL,
+          "config/public leaks NO secret (pass fields absent)");
+
+    /* Bounded: a tiny buffer returns -1, never truncated JSON. */
+    char tiny[16];
+    CHECK(mqtt_payload_status(tiny, sizeof(tiny), "b", "d", "f", 1, 1, "ok", false, true) == -1,
+          "status returns -1 on truncation (no partial JSON)");
+
+    /* Strings are JSON-escaped (a quote can't break the document). */
+    n = mqtt_payload_status(buf, sizeof(buf), "b", "a\"b", "f", 1, 0, "ok", false, false);
+    CHECK(n > 0 && strstr(buf, "a\\\"b") != NULL, "device_name quote escaped");
+}
+
 int main(void)
 {
     printf("=== SVC-100 host tests ===\n");
@@ -833,6 +888,7 @@ int main(void)
     test_schema_sizes();
     test_webui_settings();
     test_mqtt_config();
+    test_mqtt_payloads();
     printf("=== %s ===\n", g_fail == 0 ? "ALL PASS" : "FAILURES PRESENT");
     return g_fail == 0 ? 0 : 1;
 }

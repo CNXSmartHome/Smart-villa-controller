@@ -24,6 +24,7 @@
 #include "control.h"
 #include "netmgr.h"
 #include "webui.h"
+#include "mqtt_bridge.h"
 #include "health.h"
 
 #include "freertos/FreeRTOS.h"
@@ -134,6 +135,14 @@ static void bringup_optional(void)
     rc = webui_start(&s_config);
     if (rc != SVC_OK) {
         ESP_LOGW(TAG, "webui_start: 0x%x (continuing standalone)", (int)rc);
+    }
+
+    /* Optional MQTT telemetry (SVC-015 Phase 1). Publish-only; inert unless
+       mqtt_enabled. A missing/unreachable broker is not fatal — local control
+       keeps running. No command subscriber / no remote relay control here. */
+    rc = mqtt_bridge_start(&s_config);
+    if (rc != SVC_OK) {
+        ESP_LOGW(TAG, "mqtt_bridge_start: 0x%x (continuing standalone)", (int)rc);
     }
 }
 

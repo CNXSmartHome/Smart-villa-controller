@@ -36,6 +36,7 @@ SOURCES=(
     "$root/components/svc_hal/hal_board.c"
     "$root/components/hal_kincony/kincony_io_map.c"
     "$root/components/presence_fusion/presence_fusion.c"
+    "$root/components/mqtt_bridge/mqtt_payloads.c"
 )
 INCLUDES=(
     -I "$here/shims"
@@ -50,6 +51,7 @@ INCLUDES=(
     -I "$root/components/svc_hal/include"
     -I "$root/components/hal_kincony/include"
     -I "$root/components/presence_fusion/include"
+    -I "$root/components/mqtt_bridge/include"
 )
 
 build() {
