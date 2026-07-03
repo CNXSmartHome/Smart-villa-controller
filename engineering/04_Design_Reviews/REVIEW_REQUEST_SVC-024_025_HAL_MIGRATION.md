@@ -5,7 +5,8 @@
 - **Reviewer:** Codex
 - **Commits (oldest→newest):** `b94b1b8` relay · `b314eb6` dinput · `ce25b75` rs485 ·
   `8857c73` button+indicator · `c70fb88` (SVC-015 p2 + control/webui board.h drop) ·
-  `0c50680` app_main neutral + esp32 CI leg · `0304e0e` board.c gate fix.
+  `0c50680` app_main neutral + esp32 CI leg · `0304e0e` board.c gate fix ·
+  `7ef0c5b` KinCony review fixes (see Round 2 below).
   (SVC-015 Phase 2 in `c70fb88` was already reviewed separately — see
   `REVIEW_REQUEST_SVC-015_PHASE2.md`; this request is the HAL migration.)
 
@@ -53,6 +54,22 @@ behavior change intended for SVC-100.**
   (`0304e0e`); the esp32 build is **not verified locally** (no esp32 toolchain here) —
   the experimental leg on GitHub Actions is the check; a further error (e.g. `hal_kincony.c`
   or a managed dep) would surface there and be iterated from the log.
+
+## Round 2 — Codex KinCony fixes (`7ef0c5b`), all applied
+- **P2a (din contract):** `kincony_unpack_inputs()` now returns RAW level bits per
+  the `hal_din_read_mask()` contract (SVC-100 returns raw too). Active-low is applied
+  ONCE in the dinput service (was double-applied on KinCony). Host test + header doc
+  updated; `input_active_low` map field is now documentation-only.
+- **P2c (presence):** `app_main` starts RS485 + `presence_start()` ONLY when the HAL
+  profile advertises `has_presence_modbus` (SVC-100 yes; KinCony no → no forced stale
+  failsafe on a board without mmWave).
+- **P3 (buzzer cap):** removed `HAL_CAP_BUZZER` from both KinCony profiles (buzzer_set
+  slot is NULL); SVC-100 keeps it.
+- **P2b (compile-only):** `hal_kincony.c` header banner marks it COMPILE-ONLY /
+  NOT-HARDWARE-READY — I2C bring-up is a stub, so a real KinCony fail-closes (reboot
+  loop = safe) until RG-K1/SVC-022. The esp32 CI leg only proves it compiles.
+
+Verify: host tests ALL PASS (KinCony raw-unpack test updated); app_main offline exit 0.
 
 ## Please focus on
 - Relay **safe-off parity**: `relay_apply_safe()` → `hal_board_apply_safe_state()`

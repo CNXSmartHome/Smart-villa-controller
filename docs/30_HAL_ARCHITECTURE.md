@@ -112,8 +112,10 @@ rewrite now). Requested interface → implemented symbol:
 
 Plus, for expander efficiency / failsafe, `hal_board.h` implements today:
 `hal_relay_set_mask()`, `hal_relay_get_mask()`, `hal_din_read_mask()`, and
-`hal_board_init()`. (Button/LED/buzzer/I2C-bus primitives are future additions to
-the same contract, not yet in `hal_board.h`.) Summary:
+`hal_board_init()`. **(SVC-024) The HMI primitives are now in the vtable too** —
+`hal_led_set()`, `hal_buzzer_set()`, `hal_button_read_mask()` (optional driver fns;
+the dispatcher no-ops / returns NOT_IMPLEMENTED when a target leaves them NULL). An
+explicit shared-I2C-bus accessor remains a future addition. Summary:
 - `hal_init()`, `hal_board()` → `hal_board_info_t` (board_id, relay/din/rs485/
   button/led counts, `caps` bits incl. `HAL_CAP_IO_EXPANDER`, `HAL_CAP_RGB_LED`).
 - Relays: `hal_relay_write(ch,on)`, `hal_relay_write_mask(mask)`,

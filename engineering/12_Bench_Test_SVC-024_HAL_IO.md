@@ -25,10 +25,22 @@ SVC-100 Rev A board flashed with the post-migration image. Subordinate to
       all relays off via `hal_board_apply_safe_state()`; `relay_state_mask()==0`.
 
 ## 2. Relay control through the HAL (polarity parity)
-- [ ] Web UI / `POST /api/io?relay=N&on=1` energizes relay N; `on=0` de-energizes.
-      Verify the PHYSICAL output matches logical ON (SVC-100 = active-high) for all
-      4 relays — i.e. polarity is unchanged after moving it into the HAL profile.
-- [ ] `GET /api/io` `relays` mask reflects the commanded state (shadow mask parity).
+
+`POST /api/io` is a protected mutating route — it REQUIRES auth + CSRF (never
+unauthenticated relay control). Use the logged-in Web UI, or curl with the headers
+(fetch a per-boot CSRF token first):
+
+```bash
+IP=192.168.x.x; PW='<setup-password>'; A="-H X-Auth-Token:$PW"
+CSRF=$(curl -s $A http://$IP/api/csrf | sed 's/.*"csrf":"\([^"]*\)".*/\1/'); C="-H X-SVC-CSRF:$CSRF"
+```
+
+- [ ] `curl $A $C -X POST "http://$IP/api/io?relay=N&on=1"` energizes relay N;
+      `on=0` de-energizes. (No auth/CSRF → 401/403, no actuation.) Verify the
+      PHYSICAL output matches logical ON (SVC-100 = active-high) for all 4 relays —
+      polarity unchanged after moving it into the HAL profile.
+- [ ] `GET /api/io` (with `$A`) `relays` mask reflects the commanded state (shadow
+      mask parity). NOTE: `GET /api/io` is also auth-gated.
 - [ ] Relay labels/counts in `/api/io` unchanged (4 relays).
 
 ## 3. Digital inputs through the HAL (debounce + edge parity)
