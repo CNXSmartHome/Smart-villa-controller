@@ -23,5 +23,5 @@ CONFIG_SPIRAM=n
 # --- Console over UART0 (classic ESP32 has no USB-Serial-JTAG) ---
 CONFIG_ESP_CONSOLE_UART_DEFAULT=y
 
-# --- 4 MB partition table (create partitions_kincony.csv, then enable) ---
-# CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_kincony.csv"
+# --- 4 MB partition table (overrides the 16 MB partitions.csv from common) ---
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_kincony.csv"

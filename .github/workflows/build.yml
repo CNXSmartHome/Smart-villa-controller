@@ -39,14 +39,13 @@ jobs:
           - name: SVC-100 (esp32s3)
             idf_target: esp32s3
             experimental: false
-          # --- SVC-026 phase 2: KinCony KC868-A8 (classic esp32) ---
-          # Enable once app_main/services are wired through the HAL (SVC-024/025)
-          # and a 4 MB partition table exists. sdkconfig.defaults.esp32 is already
-          # in place. Uncomment to add the leg (experimental keeps CI green while
-          # it is being brought up):
-          # - name: KinCony KC868-A8 (esp32)
-          #   idf_target: esp32
-          #   experimental: true
+          # SVC-026 phase 2: KinCony KC868-A8 (classic esp32). Enabled after
+          # SVC-024/025 wired app_main + services through the HAL and a 4 MB
+          # partition table (partitions_kincony.csv) was added. Kept experimental
+          # (continue-on-error) during bring-up so a failure does not block CI.
+          - name: KinCony KC868-A8 (esp32)
+            idf_target: esp32
+            experimental: true
     continue-on-error: ${{ matrix.experimental }}
     steps:
       - uses: actions/checkout@v4

@@ -10,7 +10,6 @@
  */
 #include "svc_common.h"
 #include "svc_version.h"
-#include "board.h"
 #include "hal_board.h"
 #include "eventbus.h"
 #include "storage.h"
@@ -63,10 +62,15 @@ static svc_err_t bringup_core(void)
        + profile (SVC-100 = native GPIO); hal_board_init() then runs that driver's
        init (== board_init()) and applies the de-energized safe state. Behavior is
        unchanged for SVC-100. SVC-024 complete: all IO services (relay, dinput,
-       rs485, button, indicator) now go through the HAL. Remaining board.h coupling
-       lives in app_main/control/webui glue (re-home tracked under SVC-025). */
+       rs485, button, indicator) plus app_main itself now go through the HAL —
+       app_main no longer includes board.h. The only SVC-100-specific components
+       left are `board` + `hal_svc100` (compiled only for the SVC-100 target). */
     SVC_RETURN_ON_ERR(hal_install());
     SVC_RETURN_ON_ERR(hal_board_init());
+    /* Sample the config button now that the HAL has configured it (bit 0 = config
+       button; active-low handled inside the HAL). Decides the provisioning path
+       before the Web UI starts. A board without buttons reads 0 (no button boot). */
+    s_boot_button_held = (hal_button_read_mask() & 0x1u) != 0;
     SVC_RETURN_ON_ERR(eventbus_init(24));
     SVC_RETURN_ON_ERR(storage_init());
 
@@ -79,7 +83,7 @@ static svc_err_t bringup_core(void)
 
     /* Relays: apply polarity + safe state from config. */
     relay_cfg_t rcfg = {0};
-    for (int i = 0; i < BOARD_RELAY_COUNT; ++i) {
+    for (int i = 0; i < hal_relay_count(); ++i) {
         rcfg.channel[i].active_high = s_config.relay_active_high[i];
         rcfg.channel[i].safe_on     = s_config.relay_safe_on[i];
     }
@@ -210,10 +214,8 @@ void app_main(void)
     log_banner();
     health_init();
 
-    /* Sample the config button as early as possible (before any driver
-       reconfigures the pin) to decide the provisioning path. */
-    s_boot_button_held = board_config_button_held();
-
+    /* s_boot_button_held is sampled inside bringup_core once the HAL has
+       configured the button (see hal_button_read_mask there). */
     svc_err_t rc = bringup_core();
     if (rc != SVC_OK) {
         /* Core failed: latch a fault, signal it, and reboot rather than run
