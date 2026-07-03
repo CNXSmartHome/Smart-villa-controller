@@ -3,6 +3,7 @@
  * @brief Half-duplex RS485 transport implementation (see rs485.h).
  */
 #include "rs485.h"
+#include "hal_board.h"
 #include "driver/uart.h"
 #include "driver/gpio.h"
 #include "freertos/FreeRTOS.h"
@@ -26,20 +27,8 @@ struct rs485_bus {
     bool             open;
 };
 
-/* Two static instances — no post-boot allocation of bus objects. */
-static struct rs485_bus s_buses[BOARD_RS485_COUNT];
-
-static void resolve_pins(board_rs485_id_t id, uart_port_t *port,
-                         gpio_num_t *tx, gpio_num_t *rx, gpio_num_t *de)
-{
-    if (id == BOARD_RS485_A) {
-        *port = BOARD_RS485A_UART; *tx = BOARD_GPIO_RS485A_TX;
-        *rx = BOARD_GPIO_RS485A_RX; *de = BOARD_GPIO_RS485A_DE;
-    } else {
-        *port = BOARD_RS485B_UART; *tx = BOARD_GPIO_RS485B_TX;
-        *rx = BOARD_GPIO_RS485B_RX; *de = BOARD_GPIO_RS485B_DE;
-    }
-}
+/* Static instances (sized to the HAL max) — no post-boot allocation. */
+static struct rs485_bus s_buses[HAL_MAX_RS485];
 
 static uart_parity_t to_parity(char p)
 {
@@ -53,7 +42,9 @@ static uart_parity_t to_parity(char p)
 svc_err_t rs485_open(const rs485_cfg_t *cfg, rs485_handle_t *out)
 {
     SVC_CHECK_ARG(cfg != NULL && out != NULL);
-    SVC_CHECK_ARG(cfg->id < BOARD_RS485_COUNT);
+    const board_profile_t *bp = hal_board_get_info();
+    SVC_CHECK_ARG(bp != NULL && cfg->id < bp->rs485_count &&
+                  cfg->id < HAL_MAX_RS485);
 
     struct rs485_bus *b = &s_buses[cfg->id];
     if (b->open) {
@@ -61,8 +52,13 @@ svc_err_t rs485_open(const rs485_cfg_t *cfg, rs485_handle_t *out)
         return SVC_OK;
     }
 
-    uart_port_t port; gpio_num_t tx, rx, de;
-    resolve_pins(cfg->id, &port, &tx, &rx, &de);
+    /* Pins/UART for this bus come from the active HAL profile (SVC-024). Runtime
+       framing (baud/parity/data/stop) stays service-owned via rs485_cfg_t. */
+    hal_rs485_config_t hc;
+    SVC_RETURN_ON_ERR(hal_rs485_get_config(cfg->id, &hc));
+    uart_port_t port = (uart_port_t)hc.uart_port;
+    gpio_num_t tx = (gpio_num_t)hc.tx_gpio, rx = (gpio_num_t)hc.rx_gpio,
+               de = (gpio_num_t)hc.de_gpio;
 
     const uart_config_t uc = {
         .baud_rate = (int)cfg->baud,

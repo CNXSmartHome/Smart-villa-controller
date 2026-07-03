@@ -12,7 +12,6 @@
 #define RS485_H
 
 #include "svc_common.h"
-#include "board.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,7 +22,7 @@ typedef struct rs485_bus *rs485_handle_t;
 
 /** @brief Bus configuration. */
 typedef struct {
-    board_rs485_id_t id;        /**< Selects pins/UART via the board map.       */
+    uint8_t          id;        /**< Bus index (0..rs485_count-1); pins from HAL. */
     uint32_t         baud;      /**< e.g. 9600 / 19200 / 115200.                */
     uint8_t          data_bits; /**< 7 or 8.                                    */
     uint8_t          stop_bits; /**< 1 or 2.                                    */

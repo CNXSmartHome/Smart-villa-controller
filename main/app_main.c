@@ -63,8 +63,8 @@ static svc_err_t bringup_core(void)
        + profile (SVC-100 = native GPIO); hal_board_init() then runs that driver's
        init (== board_init()) and applies the de-energized safe state. Behavior is
        unchanged for SVC-100. IO services are being moved onto hal_* per SVC-024:
-       relay + dinput now read/drive through the HAL; rs485/button/indicator still
-       use BOARD_* directly (pending). */
+       relay + dinput + rs485 now go through the HAL; button/indicator still use
+       BOARD_* directly (pending). */
     SVC_RETURN_ON_ERR(hal_install());
     SVC_RETURN_ON_ERR(hal_board_init());
     SVC_RETURN_ON_ERR(eventbus_init(24));
@@ -96,7 +96,7 @@ static svc_err_t bringup_core(void)
     SVC_RETURN_ON_ERR(button_start(NULL));
 
     /* RS485 bus A + Modbus master + presence sensor. */
-    rs485_cfg_t bus = { .id = BOARD_RS485_A, .baud = 9600,
+    rs485_cfg_t bus = { .id = 0 /* bus A */, .baud = 9600,
                         .data_bits = 8, .stop_bits = 1, .parity = 'N' };
     SVC_RETURN_ON_ERR(rs485_open(&bus, &s_rs485a));
     SVC_RETURN_ON_ERR(mb_master_init(&s_mb_a, s_rs485a, 200, 2));
