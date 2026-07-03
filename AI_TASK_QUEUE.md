@@ -86,8 +86,8 @@ This file is the shared task queue for ChatGPT, Claude, Codex, Gemini, and futur
 |---|---|---|
 | Real mmWave sensor not yet received | Owner | Continue docs, firmware review, bench prep |
 | ESP-IDF local build | Owner | RESOLVED 2026-07-02: `idf.py build` PASSES on the Mac (target esp32s3, xtensa-esp-elf 13.2.0, 1022/1022 steps, no errors). `svc-100.bin` ~458 KB, app partition 85% free. Host unit tests (`tests/host/run.sh`) also PASS. (CI sandbox still lacks idf.py — builds run on the workstation.) |
-| Missing docs: 00_PROJECT_BIBLE, 10_SECURITY_STANDARD, 19_CODING_STANDARD | Owner/ChatGPT | `make doctor` flags these; create to satisfy mandatory reading order |
-| GitHub Actions status not verified | ChatGPT | Check after `.github` commit |
+| Missing docs: 00_PROJECT_BIBLE, 10_SECURITY_STANDARD, 19_CODING_STANDARD | Owner/ChatGPT | RESOLVED: all three exist under `docs/` (the mandatory reading order per CLAUDE.md). |
+| GitHub Actions status | ChatGPT | CI matrix live (`build.yml`): host-tests gate → `esp32s3/SVC-100` (required, GREEN) + `esp32/KinCony` (experimental/continue-on-error). esp32 leg first failed on `board.c` S3 GPIOs → fixed by gating board.c to SVC-100 (`0304e0e`) + KinCony review fixes (`7ef0c5b`). Re-check the esp32 experimental leg after the latest push; bring the log if a new error appears. |
 
 ---
 
