@@ -10,6 +10,7 @@
  * No blocking calls, no allocation after start.
  */
 #include "control.h"
+#include "board.h"        /* BOARD_RELAY_COUNT/BOARD_DINPUT_COUNT (was transitive via dinput.h) */
 #include "eventbus.h"
 #include "relay.h"
 #include "indicator.h"
@@ -47,6 +48,10 @@ static uint32_t s_off_deadline[BOARD_RELAY_COUNT];
 #endif
 /* Last-known presence/critical-source health. */
 static bool s_presence_ok = true;
+/* True while the engine is asserting a blanket failsafe safe-off (presence lost,
+   no fallback). Read by control_remote_output_allowed() to gate remote commands.
+   volatile: written by the control task, read from the MQTT task. */
+static volatile bool s_output_safe_locked = false;
 
 /**
  * @brief Copy the shared config into @p snap under the lock (bounded wait).
@@ -218,8 +223,18 @@ static void update_health_indicator(void)
     }
 }
 
+/**
+ * @brief Enter (or maintain) the blanket failsafe.
+ *
+ * ORDER MATTERS (gate #10 race): the remote-output lock is published BEFORE
+ * any output is dropped, so once the safe-off begins the MQTT task can no
+ * longer observe "outputs allowed". The lock is cleared in exactly one place —
+ * the end of the control loop — and only after presence has recovered (or a
+ * dry-contact fallback is substituting) and rules were re-evaluated.
+ */
 static void ensure_relays_safe(void)
 {
+    s_output_safe_locked = true;          /* lock BEFORE dropping outputs */
     if (relay_state_mask() != 0) {
         relay_apply_safe();
     }
@@ -274,11 +289,13 @@ static void control_task(void *arg)
                     evaluate_all_rules(&snap);
                 } else {
                     ESP_LOGW(TAG, "presence stale, no fallback -> failsafe");
+                    s_output_safe_locked = true;  /* lock BEFORE safe-off (gate #10) */
                     relay_apply_safe();
                 }
 #else
                 /* Critical source lost: failsafe + fault indication. */
                 ESP_LOGW(TAG, "presence stale -> failsafe");
+                s_output_safe_locked = true;      /* lock BEFORE safe-off (gate #10) */
                 relay_apply_safe();
 #endif
                 break;
@@ -331,7 +348,28 @@ static void control_task(void *arg)
         }
 
         update_health_indicator();
+
+        /* CLEAR-ONLY publish of the failsafe lock. Setting happens eagerly in
+           the stale/failsafe paths above, strictly BEFORE outputs drop; here we
+           only release it, and only once presence is healthy again (or, on the
+           logic-engine build, a dry-contact fallback substitutes) AND rules were
+           re-evaluated this iteration — so a remote command can never slip in
+           between a safe-off and its lock, nor before outputs are re-driven. */
+#if CONFIG_SVC_USE_LOGIC_ENGINE
+        if (s_presence_ok || snap.fallback_din_enabled) {
+            s_output_safe_locked = false;
+        }
+#else
+        if (s_presence_ok) {
+            s_output_safe_locked = false;
+        }
+#endif
     }
+}
+
+bool control_remote_output_allowed(void)
+{
+    return !s_output_safe_locked;
 }
 
 svc_err_t control_start(const svc_config_t *cfg)

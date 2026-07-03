@@ -62,9 +62,9 @@ static svc_err_t bringup_core(void)
        board_init() directly. hal_install() registers the linked target's driver
        + profile (SVC-100 = native GPIO); hal_board_init() then runs that driver's
        init (== board_init()) and applies the de-energized safe state. Behavior is
-       unchanged for SVC-100 — relay_init() below still sets polarity/safe state.
-       The IO services (relay/dinput/rs485/…) are moved onto hal_* separately in
-       SVC-024 phase 2; they still use BOARD_* directly here. */
+       unchanged for SVC-100. IO services are being moved onto hal_* per SVC-024:
+       relay + dinput now read/drive through the HAL; rs485/button/indicator still
+       use BOARD_* directly (pending). */
     SVC_RETURN_ON_ERR(hal_install());
     SVC_RETURN_ON_ERR(hal_board_init());
     SVC_RETURN_ON_ERR(eventbus_init(24));

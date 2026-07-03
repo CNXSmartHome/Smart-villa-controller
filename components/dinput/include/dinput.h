@@ -11,7 +11,7 @@
 #define DINPUT_H
 
 #include "svc_common.h"
-#include "board.h"
+#include "hal_board.h"   /* target-neutral; see dinput.c for the HAL read path */
 
 #ifdef __cplusplus
 extern "C" {

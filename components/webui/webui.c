@@ -27,6 +27,7 @@
 #include "esp_http_server.h"
 #include "esp_app_desc.h"
 #include "esp_random.h"
+#include "board.h"       /* BOARD_RELAY_COUNT/BOARD_DINPUT_COUNT fallback (was transitive via dinput.h) */
 #include "relay.h"
 #include "dinput.h"
 #include "presence.h"
