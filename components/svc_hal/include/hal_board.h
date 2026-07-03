@@ -97,6 +97,11 @@ typedef struct {
     uint32_t  (*din_read_mask)(void);
     svc_err_t (*apply_safe_state)(void);
     svc_err_t (*rs485_get_config)(uint8_t port, hal_rs485_config_t *out);
+    /* Optional HMI primitives (may be NULL — the dispatcher no-ops / reports
+       NOT_IMPLEMENTED). Services keep their own animation/debounce policy. */
+    svc_err_t (*led_set)(uint8_t idx, uint8_t r, uint8_t g, uint8_t b);
+    svc_err_t (*buzzer_set)(bool on, uint16_t freq_hz);
+    uint32_t  (*button_read_mask)(void);
 } hal_driver_t;
 
 /* ----- target installation (called once by the linked hal_<target>) ----- */
@@ -136,6 +141,18 @@ svc_err_t hal_din_read(uint8_t index, bool *state);
 uint32_t  hal_din_read_mask(void);
 
 svc_err_t hal_rs485_get_config(uint8_t port, hal_rs485_config_t *config);
+
+/* ----- optional HMI (LED / buzzer / buttons) ----- */
+
+/** @brief Set status LED @p idx to an RGB color. NOT_IMPLEMENTED if no LED. */
+svc_err_t hal_led_set(uint8_t idx, uint8_t r, uint8_t g, uint8_t b);
+
+/** @brief Buzzer tone (on/off + frequency). No-op (SVC_OK) if the board has none. */
+svc_err_t hal_buzzer_set(bool on, uint16_t freq_hz);
+
+/** @brief Bitmask of currently-pressed on-board buttons (bit i = button i, where
+ *  the mapping is the board's; SVC-100: bit0=config, bit1=reset). 0 if none. */
+uint32_t hal_button_read_mask(void);
 
 /**
  * @brief Profile-driven OTA/boot health gate (pure; host-tested).

@@ -12,15 +12,91 @@
 #include "svc100_profile.h"
 #include "board.h"
 #include "driver/gpio.h"
+#include "driver/ledc.h"
+#include "led_strip.h"
 #include <string.h>
 
 static const char *TAG = "hal_svc100";
 
 static uint8_t s_relay_shadow;   /* energized bits, 4 relays */
 
+/* HMI hardware owned by the HAL (SVC-024): RGB status LED (RMT led_strip) +
+   buzzer (LEDC) + config/reset buttons (native GPIO, active-low, pull-up). The
+   indicator/button SERVICES keep animation/debounce policy and call the
+   hal_led_set/hal_buzzer_set/hal_button_read_mask primitives below. */
+#define BUZZER_LEDC_TIMER  LEDC_TIMER_0
+#define BUZZER_LEDC_CH     LEDC_CHANNEL_0
+#define BUZZER_LEDC_MODE   LEDC_LOW_SPEED_MODE
+
+static led_strip_handle_t s_led;
+
+static svc_err_t hmi_init(void)
+{
+    const led_strip_config_t sc = {
+        .strip_gpio_num = BOARD_GPIO_LED_STRIP,
+        .max_leds = 1,
+        .led_pixel_format = LED_PIXEL_FORMAT_GRB,
+    };
+    const led_strip_rmt_config_t rc = {
+        .clk_src = RMT_CLK_SRC_DEFAULT,
+        .resolution_hz = 10 * 1000 * 1000,
+    };
+    SVC_RETURN_ON_ERR(led_strip_new_rmt_device(&sc, &rc, &s_led));
+    SVC_RETURN_ON_ERR(led_strip_clear(s_led));
+
+    const ledc_timer_config_t tc = {
+        .speed_mode = BUZZER_LEDC_MODE, .timer_num = BUZZER_LEDC_TIMER,
+        .duty_resolution = LEDC_TIMER_10_BIT, .freq_hz = 2000, .clk_cfg = LEDC_AUTO_CLK,
+    };
+    SVC_RETURN_ON_ERR(ledc_timer_config(&tc));
+    const ledc_channel_config_t cc = {
+        .gpio_num = BOARD_GPIO_BUZZER, .speed_mode = BUZZER_LEDC_MODE,
+        .channel = BUZZER_LEDC_CH, .timer_sel = BUZZER_LEDC_TIMER, .duty = 0, .hpoint = 0,
+    };
+    SVC_RETURN_ON_ERR(ledc_channel_config(&cc));
+
+    const gpio_config_t gc = {
+        .pin_bit_mask = (1ULL << BOARD_GPIO_BTN_CONFIG) | (1ULL << BOARD_GPIO_BTN_RESET),
+        .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE,
+    };
+    return gpio_config(&gc);
+}
+
 static svc_err_t s_init(void)
 {
-    return board_init();   /* existing bring-up: relays low, inputs pull-up, I2C */
+    SVC_RETURN_ON_ERR(board_init());   /* relays low, inputs pull-up, I2C */
+    return hmi_init();                 /* LED + buzzer + button GPIO */
+}
+
+static svc_err_t s_led_set(uint8_t idx, uint8_t r, uint8_t g, uint8_t b)
+{
+    (void)idx;                         /* single status LED */
+    if (s_led == NULL) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    SVC_RETURN_ON_ERR(led_strip_set_pixel(s_led, 0, r, g, b));
+    return led_strip_refresh(s_led);
+}
+
+static svc_err_t s_buzzer_set(bool on, uint16_t freq_hz)
+{
+    if (on) {
+        SVC_RETURN_ON_ERR(ledc_set_freq(BUZZER_LEDC_MODE, BUZZER_LEDC_TIMER,
+                                        freq_hz ? freq_hz : 2000));
+        SVC_RETURN_ON_ERR(ledc_set_duty(BUZZER_LEDC_MODE, BUZZER_LEDC_CH, 512));
+    } else {
+        SVC_RETURN_ON_ERR(ledc_set_duty(BUZZER_LEDC_MODE, BUZZER_LEDC_CH, 0));
+    }
+    return ledc_update_duty(BUZZER_LEDC_MODE, BUZZER_LEDC_CH);
+}
+
+static uint32_t s_button_read_mask(void)
+{
+    uint32_t m = 0;                    /* active-low: pressed == level 0 */
+    if (gpio_get_level(BOARD_GPIO_BTN_CONFIG) == 0) m |= (1u << 0); /* config */
+    if (gpio_get_level(BOARD_GPIO_BTN_RESET)  == 0) m |= (1u << 1); /* reset  */
+    return m;
 }
 
 static svc_err_t s_relay_write(uint8_t idx, bool on)
@@ -93,6 +169,9 @@ static const hal_driver_t s_svc100_driver = {
     .din_read_mask = s_din_read_mask,
     .apply_safe_state = s_apply_safe_state,
     .rs485_get_config = s_rs485_get_config,
+    .led_set = s_led_set,
+    .buzzer_set = s_buzzer_set,
+    .button_read_mask = s_button_read_mask,
 };
 
 svc_err_t hal_install(void)

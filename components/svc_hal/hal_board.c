@@ -169,6 +169,30 @@ svc_err_t hal_rs485_get_config(uint8_t port, hal_rs485_config_t *config)
     return s_drv->rs485_get_config(port, config);
 }
 
+svc_err_t hal_led_set(uint8_t idx, uint8_t r, uint8_t g, uint8_t b)
+{
+    if (s_drv == NULL || s_drv->led_set == NULL) {
+        return SVC_ERR_NOT_IMPLEMENTED;     /* no LED on this board */
+    }
+    return s_drv->led_set(idx, r, g, b);
+}
+
+svc_err_t hal_buzzer_set(bool on, uint16_t freq_hz)
+{
+    if (s_drv == NULL || s_drv->buzzer_set == NULL) {
+        return SVC_OK;                      /* no buzzer: silent no-op */
+    }
+    return s_drv->buzzer_set(on, freq_hz);
+}
+
+uint32_t hal_button_read_mask(void)
+{
+    if (s_drv == NULL || s_drv->button_read_mask == NULL) {
+        return 0u;                          /* no buttons */
+    }
+    return s_drv->button_read_mask();
+}
+
 bool board_health_ota_ok(const board_health_policy_t *policy,
                          bool control_alive, bool presence_ran,
                          bool relay_safe_applied, bool net_settled,

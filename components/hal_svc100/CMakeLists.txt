@@ -7,5 +7,5 @@ idf_component_register(
     SRCS ${srcs}
     INCLUDE_DIRS "include"
     REQUIRES svc_common svc_hal board
-    PRIV_REQUIRES driver
+    PRIV_REQUIRES driver led_strip
 )

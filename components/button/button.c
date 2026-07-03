@@ -3,9 +3,8 @@
  * @brief Config/Reset button handler implementation (see button.h).
  */
 #include "button.h"
-#include "board.h"
+#include "hal_board.h"
 #include "eventbus.h"
-#include "driver/gpio.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -14,7 +13,6 @@ static const char *TAG = "button";
 #define BTN_TICK_MS 10
 
 typedef struct {
-    gpio_num_t gpio;
     bool       pressed;        /* debounced state            */
     uint16_t   stable_ticks;   /* consecutive matching reads */
     uint32_t   press_ms;       /* time when press began      */
@@ -42,9 +40,10 @@ static void button_task(void *arg)
     TickType_t wake = xTaskGetTickCount();
 
     for (;;) {
+        uint32_t bm = hal_button_read_mask();   /* bit i = button i pressed */
         for (int i = 0; i < BUTTON_COUNT; ++i) {
             btn_state_t *b = &s_btn[i];
-            bool raw_pressed = (gpio_get_level(b->gpio) == 0); /* active-low */
+            bool raw_pressed = (bm >> i) & 0x1u;
 
             if (raw_pressed == b->pressed) {
                 b->stable_ticks = 0;
@@ -78,19 +77,8 @@ svc_err_t button_start(const button_cfg_t *cfg)
     if (s_cfg.debounce_ms == 0)   s_cfg.debounce_ms = 30;
     if (s_cfg.long_press_ms == 0) s_cfg.long_press_ms = 3000;
 
-    s_btn[BUTTON_CONFIG].gpio = BOARD_GPIO_BTN_CONFIG;
-    s_btn[BUTTON_RESET].gpio  = BOARD_GPIO_BTN_RESET;
-
-    const gpio_config_t gc = {
-        .pin_bit_mask = (1ULL << BOARD_GPIO_BTN_CONFIG) |
-                        (1ULL << BOARD_GPIO_BTN_RESET),
-        .mode = GPIO_MODE_INPUT,
-        .pull_up_en = GPIO_PULLUP_ENABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type = GPIO_INTR_DISABLE,   /* polled, not interrupt-driven */
-    };
-    SVC_RETURN_ON_ERR(gpio_config(&gc));
-
+    /* Button GPIO is configured by the HAL (hal_board_init). This service polls
+       hal_button_read_mask() and applies debounce + short/long classification. */
     if (xTaskCreatePinnedToCore(button_task, "button", 2560, NULL, 4,
                                 &s_task, 0) != pdPASS) {
         return ESP_ERR_NO_MEM;

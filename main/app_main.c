@@ -62,9 +62,9 @@ static svc_err_t bringup_core(void)
        board_init() directly. hal_install() registers the linked target's driver
        + profile (SVC-100 = native GPIO); hal_board_init() then runs that driver's
        init (== board_init()) and applies the de-energized safe state. Behavior is
-       unchanged for SVC-100. IO services are being moved onto hal_* per SVC-024:
-       relay + dinput + rs485 now go through the HAL; button/indicator still use
-       BOARD_* directly (pending). */
+       unchanged for SVC-100. SVC-024 complete: all IO services (relay, dinput,
+       rs485, button, indicator) now go through the HAL. Remaining board.h coupling
+       lives in app_main/control/webui glue (re-home tracked under SVC-025). */
     SVC_RETURN_ON_ERR(hal_install());
     SVC_RETURN_ON_ERR(hal_board_init());
     SVC_RETURN_ON_ERR(eventbus_init(24));
