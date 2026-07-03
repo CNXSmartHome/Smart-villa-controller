@@ -1,30 +1,34 @@
 /**
  * @file relay.h
- * @brief 4-channel dry-contact relay output driver.
+ * @brief Dry-contact relay output driver (policy layer over the HAL).
  *
- * Tracks logical channel state, applies a per-channel active-high/active-low
- * polarity, and provides an atomic safe-state application used at boot and on
- * failsafe. No blocking, no allocation after init.
+ * Tracks logical channel state, serializes writes, and provides an atomic
+ * safe-state application used at boot and on failsafe. Since SVC-024 the physical
+ * write + polarity live in the HAL (board profile) — this layer commands LOGICAL
+ * on/off and keeps the lock-free shadow mask. No blocking, no allocation after init.
  */
 #ifndef RELAY_H
 #define RELAY_H
 
 #include "svc_common.h"
-#include "board.h"
+#include "hal_board.h"   /* HAL_MAX_RELAY, hal_relay_set/get, apply_safe_state */
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-/** @brief Per-channel configuration. */
+/** @brief Per-channel configuration.
+ *  @note Since SVC-024 polarity is owned by the HAL (board profile); @ref
+ *  active_high is retained for API compatibility but no longer drives the write.
+ *  @ref safe_on is normalized to de-energized by svc_config_sanitize. */
 typedef struct {
-    bool active_high;   /**< true: logic-1 energizes; false: inverted output.  */
-    bool safe_on;       /**< Desired energized/de-energized state on failsafe. */
+    bool active_high;   /**< retained for compat; polarity now from board profile */
+    bool safe_on;       /**< sanitized to 0 (de-energized) — safe state.          */
 } relay_channel_cfg_t;
 
-/** @brief Driver configuration (one entry per physical relay). */
+/** @brief Driver configuration (sized to the HAL maximum across targets). */
 typedef struct {
-    relay_channel_cfg_t channel[BOARD_RELAY_COUNT];
+    relay_channel_cfg_t channel[HAL_MAX_RELAY];
 } relay_cfg_t;
 
 /**

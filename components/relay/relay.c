@@ -9,7 +9,7 @@
  * path applies the safe state best-effort even if the lock cannot be taken.
  */
 #include "relay.h"
-#include "driver/gpio.h"
+#include "hal_board.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include <inttypes.h>
@@ -20,16 +20,10 @@ static const char *TAG = "relay";
 /* Max time any caller will wait for the relay mutex before failing explicitly. */
 #define RELAY_LOCK_TIMEOUT_MS 200
 
-static relay_cfg_t       s_cfg;
+static relay_cfg_t       s_cfg;          /* retained for API compat (see relay.h) */
 static atomic_uint       s_state_mask;   /* bit i = logical state of channel i */
 static SemaphoreHandle_t s_lock;
 static bool              s_initialized;
-
-/** Translate logical on/off to the physical GPIO level for a channel. */
-static inline uint32_t phys_level(uint8_t ch, bool on)
-{
-    return (s_cfg.channel[ch].active_high ? on : !on) ? 1U : 0U;
-}
 
 static inline void mask_set_bit(uint8_t ch, bool on)
 {
@@ -47,7 +41,8 @@ static inline bool mask_get_bit(uint8_t ch)
 
 static svc_err_t drive(uint8_t ch, bool on)
 {
-    SVC_RETURN_ON_ERR(gpio_set_level(board_relay_gpio(ch), phys_level(ch, on)));
+    /* Command LOGICAL state; the HAL applies the board's polarity. */
+    SVC_RETURN_ON_ERR(hal_relay_set(ch, on));
     mask_set_bit(ch, on);
     return SVC_OK;
 }
@@ -77,13 +72,13 @@ svc_err_t relay_init(const relay_cfg_t *cfg)
         s_initialized = false;
         return rc;
     }
-    ESP_LOGI(TAG, "relay driver ready (%d channels)", BOARD_RELAY_COUNT);
+    ESP_LOGI(TAG, "relay driver ready (%u channels)", hal_relay_count());
     return SVC_OK;
 }
 
 svc_err_t relay_set(uint8_t channel, bool on)
 {
-    SVC_CHECK_ARG(channel < BOARD_RELAY_COUNT);
+    SVC_CHECK_ARG(channel < hal_relay_count());
     if (!s_initialized) {
         return ESP_ERR_INVALID_STATE;
     }
@@ -101,7 +96,7 @@ svc_err_t relay_set(uint8_t channel, bool on)
 
 svc_err_t relay_get(uint8_t channel, bool *out_on)
 {
-    SVC_CHECK_ARG(channel < BOARD_RELAY_COUNT && out_on != NULL);
+    SVC_CHECK_ARG(channel < hal_relay_count() && out_on != NULL);
     *out_on = mask_get_bit(channel);     /* lock-free atomic read */
     return SVC_OK;
 }
@@ -119,16 +114,11 @@ svc_err_t relay_apply_safe(void)
             ESP_LOGW(TAG, "safe-state: lock busy, forcing outputs anyway");
         }
     }
-    svc_err_t rc = SVC_OK;
-    for (uint8_t ch = 0; ch < BOARD_RELAY_COUNT; ++ch) {
-        bool safe_on = s_cfg.channel[ch].safe_on;
-        svc_err_t one = gpio_set_level(board_relay_gpio(ch),
-                                       phys_level(ch, safe_on));
-        mask_set_bit(ch, safe_on);
-        if (one != SVC_OK) {
-            rc = one;
-        }
-    }
+    /* Safe state is de-energized (svc_config_sanitize forces safe_on = 0). The
+       HAL drives every relay off in a single atomic operation (expander-atomic on
+       KinCony); reflect the intent in the shadow mask regardless of the result. */
+    svc_err_t rc = hal_board_apply_safe_state();
+    atomic_store(&s_state_mask, 0u);
     if (locked) {
         xSemaphoreGive(s_lock);
     }
