@@ -586,9 +586,10 @@ static void test_kincony_pcf8574(void)
     kincony_pack_relays(a16, (1u<<8), o2);
     CHECK(o2[0]==0xFF && o2[1]==0xFE, "A16 relay8 energizes chip1 only");
 
-    /* active-low input: closed contact reads 0 -> asserted. */
+    /* HAL contract: unpack returns RAW level bits (active-low applied by the
+       dinput service, not here). chip0 = 0xFE -> raw bit0 low, others high. */
     uint8_t in[KINCONY_MAX_CHIPS]={0xFE,0};   /* chip0 bit0 low */
-    CHECK(kincony_unpack_inputs(a8,in)==0x01, "active-low input bit0 asserted");
+    CHECK(kincony_unpack_inputs(a8,in)==0xFE, "unpack returns RAW input levels (no active-low)");
 }
 
 /* ===================== 2-sensor presence fusion ===================== */

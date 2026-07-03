@@ -2,6 +2,13 @@
  * @file hal_kincony.c
  * @brief KinCony KC868 HAL target — PCF8574 I2C expander IO (SKELETON).
  *
+ * !!! COMPILE-ONLY / CI-EXPERIMENTAL — NOT HARDWARE-READY. The I2C bus/device
+ * handles are NOT created yet (k_init is a stub), so on a REAL KinCony board
+ * hal_board_init() -> hal_board_apply_safe_state() -> pcf_write(NULL) fails and
+ * app_main fail-closes (reboot loop) — which is the SAFE outcome for an unwired
+ * board. The esp32 CI leg only proves this compiles; do NOT flash to real
+ * KinCony hardware until the I2C bring-up (RG-K1 / SVC-022 pinout) is done.
+ *
  * Implements hal_driver_t for KinCony boards. The bit/byte mapping is in the
  * pure, host-tested kincony_io_map.c; this file is the ESP-IDF I2C transport +
  * registration. Relay/input IO is over I2C, so EVERY transaction is bounded and

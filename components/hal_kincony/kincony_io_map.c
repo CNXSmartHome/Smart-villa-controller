@@ -16,12 +16,14 @@ void kincony_pack_relays(const kincony_io_map_t *m, uint32_t mask, uint8_t *out)
 
 uint32_t kincony_unpack_inputs(const kincony_io_map_t *m, const uint8_t *in)
 {
-    uint32_t asserted = 0;
+    /* Return RAW PCF8574 level bits, matching the hal_din_read_mask() contract
+       (SVC-100 returns raw GPIO levels too). Active-low is applied ONCE, in the
+       dinput service (from din_active_low), so it must NOT be applied here —
+       otherwise a KinCony input would be inverted twice. m->input_active_low is
+       retained for documentation only and is intentionally not used. */
+    uint32_t raw = 0;
     for (uint8_t c = 0; c < m->input_chips; ++c) {
-        uint8_t raw = in[c];
-        /* Active-low input: a closed contact reads 0 -> asserted. */
-        uint8_t a = m->input_active_low ? (uint8_t)~raw : raw;
-        asserted |= ((uint32_t)a) << (c * 8u);
+        raw |= ((uint32_t)in[c]) << (c * 8u);
     }
-    return asserted;
+    return raw;
 }

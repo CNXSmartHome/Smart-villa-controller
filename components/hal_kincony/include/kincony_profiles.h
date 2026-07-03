@@ -33,7 +33,8 @@ static const board_profile_t KINCONY_KC868_A8 = {
     .safe_state = SAFE_STATE_DEENERGIZED,
     .health = { .require_presence_modbus = false, .allow_presence_degraded = true,
                 .require_relay_safe = true, .boot_window_ms = 30000 },
-    .caps = HAL_CAP_IO_EXPANDER | HAL_CAP_BUZZER,
+    /* No HAL_CAP_BUZZER until buzzer_set is wired (HMI vtable slot is NULL). */
+    .caps = HAL_CAP_IO_EXPANDER,
 };
 
 /* PCF8574 addresses are DESIGN ASSUMPTIONS (RG-K1: verify on real board). */
@@ -55,7 +56,8 @@ static const board_profile_t KINCONY_KC868_A16 = {
     .safe_state = SAFE_STATE_DEENERGIZED,
     .health = { .require_presence_modbus = false, .allow_presence_degraded = true,
                 .require_relay_safe = true, .boot_window_ms = 30000 },
-    .caps = HAL_CAP_IO_EXPANDER | HAL_CAP_BUZZER,
+    /* No HAL_CAP_BUZZER until buzzer_set is wired (HMI vtable slot is NULL). */
+    .caps = HAL_CAP_IO_EXPANDER,
 };
 
 static const kincony_io_map_t KINCONY_KC868_A16_IO = {

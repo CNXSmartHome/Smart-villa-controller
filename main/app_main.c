@@ -99,23 +99,31 @@ static svc_err_t bringup_core(void)
     /* Buttons. */
     SVC_RETURN_ON_ERR(button_start(NULL));
 
-    /* RS485 bus A + Modbus master + presence sensor. */
-    rs485_cfg_t bus = { .id = 0 /* bus A */, .baud = 9600,
-                        .data_bits = 8, .stop_bits = 1, .parity = 'N' };
-    SVC_RETURN_ON_ERR(rs485_open(&bus, &s_rs485a));
-    SVC_RETURN_ON_ERR(mb_master_init(&s_mb_a, s_rs485a, 200, 2));
+    /* RS485 bus A + Modbus master + presence sensor — only on boards whose HAL
+       profile advertises Modbus presence (SVC-100). A board without mmWave
+       (KinCony: has_presence_modbus=false) skips this so it never forces a stale-
+       presence failsafe; its health policy allows degraded/absent presence. */
+    const board_profile_t *bp = hal_board_get_info();
+    if (bp != NULL && bp->has_presence_modbus) {
+        rs485_cfg_t bus = { .id = 0 /* bus A */, .baud = 9600,
+                            .data_bits = 8, .stop_bits = 1, .parity = 'N' };
+        SVC_RETURN_ON_ERR(rs485_open(&bus, &s_rs485a));
+        SVC_RETURN_ON_ERR(mb_master_init(&s_mb_a, s_rs485a, 200, 2));
 
-    presence_cfg_t pcfg = {
-        .master = &s_mb_a,
-        .slave_addr = s_config.presence_slave,
-        .reg_presence = s_config.presence_reg,
-        .present_min = s_config.presence_present_min,
-        .use_input_reg = 1,
-        .poll_ms = s_config.presence_poll_ms,
-        .stale_ms = 5000,
-        .sensor_id = 0,
-    };
-    SVC_RETURN_ON_ERR(presence_start(&pcfg));
+        presence_cfg_t pcfg = {
+            .master = &s_mb_a,
+            .slave_addr = s_config.presence_slave,
+            .reg_presence = s_config.presence_reg,
+            .present_min = s_config.presence_present_min,
+            .use_input_reg = 1,
+            .poll_ms = s_config.presence_poll_ms,
+            .stale_ms = 5000,
+            .sensor_id = 0,
+        };
+        SVC_RETURN_ON_ERR(presence_start(&pcfg));
+    } else {
+        ESP_LOGW(TAG, "board has no Modbus presence; RS485/presence not started");
+    }
 
     /* The brain. */
     SVC_RETURN_ON_ERR(control_start(&s_config));
