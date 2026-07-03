@@ -32,6 +32,18 @@ svc_err_t control_start(const svc_config_t *cfg);
 /** @brief Re-read configuration (e.g. after a Web UI change). */
 svc_err_t control_reload_config(const svc_config_t *cfg);
 
+/**
+ * @brief Whether external (MQTT/remote) output commands are currently permitted.
+ *
+ * Returns false while the control engine is asserting a blanket failsafe safe-off
+ * (critical presence source lost with no dry-contact fallback). This is the
+ * "local failsafe wins" gate (SVC-015 §7 #10): a remote relay_set must consult
+ * this and be rejected when the device is in a safety-driven safe-off, so MQTT can
+ * never energize a relay against an active local safe-off decision. Local Web UI
+ * control and the control loop itself are unaffected.
+ */
+bool control_remote_output_allowed(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -37,6 +37,7 @@ SOURCES=(
     "$root/components/hal_kincony/kincony_io_map.c"
     "$root/components/presence_fusion/presence_fusion.c"
     "$root/components/mqtt_bridge/mqtt_payloads.c"
+    "$root/components/mqtt_bridge/mqtt_command.c"
 )
 INCLUDES=(
     -I "$here/shims"

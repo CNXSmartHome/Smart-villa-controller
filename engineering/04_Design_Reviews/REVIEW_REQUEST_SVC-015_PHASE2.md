@@ -49,6 +49,70 @@
   `mqtt_bridge.c` → exit 0.
 - `idf.py build` (esp32s3) on the Mac: **PASS** (confirm esp-mqtt subscribe API).
 
+## Round 2 — Codex findings, all fixed
+
+- **P1 (gate #10 not enforced):** added `control_remote_output_allowed()` to
+  `control` — false while the engine asserts a blanket failsafe safe-off (presence
+  lost, no fallback). New gate ctx field `control_allows_output`; `relay_set` now
+  returns `MQTT_GATE_REJ_FAILSAFE` when a local safe-off is active, so MQTT can no
+  longer energize against it. (Per-rule OFF-interlock arbitration remains a bench
+  item; the blanket-failsafe case — the safety-critical one — is now enforced.)
+- **P2 (retained/chunked):** `MQTT_EVENT_DATA` now rejects `e->retain != 0` and
+  requires a single complete event (`current_data_offset == 0 && data_len ==
+  total_data_len`) before `handle_cmd()`.
+- **P2 (integer overflow):** `read_long`/`read_u64` guard `n*10+d` against overflow
+  and reject; a huge `relay` is ignored (stays -1 → range-rejected).
+- **P2 (future timestamp):** stale gate is now symmetric — `|now - ts| > timeout`
+  rejects far-future timestamps too.
+- **P3 (full-document parse):** payload must be a single `{...}` object; keys are
+  only matched at an object boundary (preceded by `{`/`,`); scalar values must be
+  followed by a `,`/`}` delimiter (trailing garbage like `2x` rejected).
+
+New/changed: `control.{h,c}` (arbitration hook), `mqtt_command.{h,c}` (hardened
+parser + failsafe/symmetric-stale gate), `mqtt_bridge.c` (retained/chunked reject +
+gate wiring), `CMakeLists.txt` (REQUIRES += control). Host tests now +26
+(added: failsafe, future-ts, overflow, trailing-garbage, non-object). ALL PASS;
+offline strict compile of `mqtt_command.c` + `mqtt_bridge.c` → exit 0.
+
+## Round 3 — Codex findings, both fixed
+
+- **P1 (gate #10 race window):** the failsafe lock was published only at the END
+  of the control loop, after `relay_apply_safe()` — an MQTT `relay_set on=true`
+  arriving between safe-off and the flag set passed the gate and could stay ON
+  until the next tick. Fixed with lock-before-drop ordering in `control.c`:
+  - `s_output_safe_locked = true` is now set immediately BEFORE
+    `relay_apply_safe()` in the `EVT_PRESENCE_STALE` failsafe paths (both
+    builds), and inside `ensure_relays_safe()` (which covers the
+    timeout/din-edge re-assert paths, incl. a config reload that disables
+    fallback while stale).
+  - The end-of-loop publish is now CLEAR-ONLY: the lock is released solely
+    after presence has recovered (or, logic-engine build, dry-contact fallback
+    substitutes) AND rules were re-evaluated in that same iteration. Side
+    effect: the legacy build no longer clears the lock just because
+    `fallback_din_enabled` is set (legacy ignores fallback and forces failsafe;
+    the old computed publish had that hole).
+  - Belt-and-braces in `mqtt_bridge.c`: after a gated `relay_set(on=true)`, the
+    bridge re-checks `control_remote_output_allowed()` and undoes the energize
+    (ACK `MQTT_GATE_REJ_FAILSAFE`) if the failsafe raced in between its gate
+    check and the write. Because the lock is set before outputs drop, a command
+    that lands after a safe-off is guaranteed to see the lock here — closing
+    the remaining TOCTOU instead of waiting a control tick.
+- **P2 (nested-object key match):** `find_value()`'s boundary check (`{`/`,`
+  before the key) also matched keys inside nested objects, so
+  `{"id":..,"type":..,"source":..,"meta":{"relay":0,"on":true}}` could be read
+  as a relay command. `mqtt_cmd_parse()` now enforces the spec's FLAT-object
+  shape up front: `payload_is_flat()` rejects any `{`, `[`, `}` or `]` outside
+  string literals between the outer braces (escape-aware). This also rejects
+  concatenated objects (`{..}{..}`) that the first/last-brace bounds check
+  alone admitted. Braces inside string VALUES remain accepted.
+
+Host tests +5 (`nested object rejected`, `nested array rejected`,
+`concatenated objects rejected`, `braces inside strings accepted`,
+`escaped-quote edge`): `bash tests/host/run.sh` → **ALL PASS** (ASan/UBSan).
+Offline strict `-fsyntax-only` of `control.c` (both
+`CONFIG_SVC_USE_LOGIC_ENGINE` variants) and `mqtt_bridge.c` → exit 0.
+`idf.py build` to be re-confirmed on the Mac before bench.
+
 ## Security checklist (§12)
 - [x] Command parser bounded; no dynamic/unbounded string ops.
 - [x] Remote control explicit opt-in; default off.

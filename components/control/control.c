@@ -10,7 +10,7 @@
  * No blocking calls, no allocation after start.
  */
 #include "control.h"
-#include "board.h"        /* BOARD_RELAY_COUNT/BOARD_DINPUT_COUNT (was transitive via dinput.h) */
+#include "hal_board.h"    /* hal_relay_count()/hal_din_count() + HAL_MAX_RELAY */
 #include "eventbus.h"
 #include "relay.h"
 #include "indicator.h"
@@ -44,7 +44,7 @@ static volatile bool     s_reload;
 #if !CONFIG_SVC_USE_LOGIC_ENGINE
 /* Per-relay linger deadline (0 = no pending off) — legacy evaluator only.
    The logic engine manages its own dwell/linger internally. */
-static uint32_t s_off_deadline[BOARD_RELAY_COUNT];
+static uint32_t s_off_deadline[HAL_MAX_RELAY];
 #endif
 /* Last-known presence/critical-source health. */
 static bool s_presence_ok = true;
@@ -90,7 +90,7 @@ static bool rule_trigger_active(const svc_rule_t *r)
 /** Apply one rule to its target relay, honoring the off-delay (legacy). */
 static void apply_rule(const svc_rule_t *r)
 {
-    if (!r->enabled || r->target_relay >= BOARD_RELAY_COUNT) {
+    if (!r->enabled || r->target_relay >= hal_relay_count()) {
         return;
     }
     bool active = rule_trigger_active(r);
@@ -124,7 +124,7 @@ static void apply_rule(const svc_rule_t *r)
 static void service_off_delays(void)
 {
     uint32_t now = svc_now_ms();
-    for (uint8_t i = 0; i < BOARD_RELAY_COUNT; ++i) {
+    for (uint8_t i = 0; i < hal_relay_count(); ++i) {
         if (s_off_deadline[i] != 0 && (int32_t)(now - s_off_deadline[i]) >= 0) {
             s_off_deadline[i] = 0;
             relay_set(i, false);
@@ -144,7 +144,7 @@ static bool            s_ruleset_dirty = true;
 /** Rebuild the engine ruleset from the snapshot when the config changed. */
 static void logic_refresh_ruleset(const svc_config_t *snap)
 {
-    logic_ruleset_from_config(snap, BOARD_DINPUT_COUNT, BOARD_RELAY_COUNT,
+    logic_ruleset_from_config(snap, hal_din_count(), hal_relay_count(),
                               &s_ruleset);
     logic_engine_init(&s_engine);
     s_ruleset_dirty = false;
@@ -165,10 +165,10 @@ static void evaluate_all_rules(const svc_config_t *snap)
     logic_input_t in = { .presence = eff, .din_mask = dinput_state_mask() };
     uint32_t want = 0;
     if (logic_engine_eval(&s_engine, &s_ruleset, &in, svc_now_ms(),
-                          BOARD_RELAY_COUNT, &want) != SVC_OK) {
+                          hal_relay_count(), &want) != SVC_OK) {
         return;
     }
-    for (uint8_t r = 0; r < BOARD_RELAY_COUNT; ++r) {
+    for (uint8_t r = 0; r < hal_relay_count(); ++r) {
         bool on = (want >> r) & 0x1u;
         bool cur = false;
         if (relay_get(r, &cur) == SVC_OK && cur != on) {

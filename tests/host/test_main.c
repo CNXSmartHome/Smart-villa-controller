@@ -32,6 +32,7 @@
 #include "presence_fusion.h"        /* real 2-sensor presence fusion */
 #include "webui_settings.h"         /* real settings-write whitelist/apply */
 #include "mqtt_payloads.h"          /* real MQTT telemetry JSON builders (P1) */
+#include "mqtt_command.h"           /* real MQTT command parser + gate (P2) */
 
 static int g_fail = 0;
 #define CHECK(cond, msg) do { \
@@ -467,7 +468,8 @@ static svc_err_t mk_safe(void){
     return SVC_OK;
 }
 static svc_err_t mk_rs485(uint8_t p,hal_rs485_config_t*c){ if(p>=2)return SVC_ERR_OUT_OF_RANGE; c->uart_port=p; return SVC_OK; }
-static const hal_driver_t MOCK_DRV = { mk_init, mk_rw, mk_rwm, mk_rr, NULL, mk_dim, mk_safe, mk_rs485 };
+static const hal_driver_t MOCK_DRV = { mk_init, mk_rw, mk_rwm, mk_rr, NULL, mk_dim, mk_safe, mk_rs485,
+                                       NULL /*led_set*/, NULL /*buzzer_set*/, NULL /*button_read_mask*/ };
 static const board_profile_t MOCK_PROFILE = {
     .board_id="mock16", .board_name="Mock16", .relay_count=16, .din_count=16,
     .rs485_count=2, .has_presence_modbus=false, .has_physical_provision_button=false,
@@ -863,6 +865,135 @@ static void test_mqtt_payloads(void)
     CHECK(n > 0 && strstr(buf, "a\\\"b") != NULL, "device_name quote escaped");
 }
 
+/* ===================== SVC-015 Phase 2: MQTT command parser + gate ========= */
+static mqtt_gate_ctx_t base_ctx(void)
+{
+    mqtt_gate_ctx_t g = { .provisioned = true, .connected = true,
+        .allow_remote_control = true, .fault_latched = false,
+        .control_allows_output = true, .relay_count = 4,
+        .now_ms = 10000, .command_timeout_ms = 5000 };
+    return g;
+}
+
+static void test_mqtt_command(void)
+{
+    printf("[mqtt command parser + gate (SVC-015 phase 2)]\n");
+    mqtt_cmd_t c;
+
+    const char *ok = "{\"id\":\"c1\",\"type\":\"relay_set\",\"relay\":2,\"on\":true,\"source\":\"cnx\",\"ts_ms\":9000}";
+    CHECK(mqtt_cmd_parse(ok, strlen(ok), &c) == SVC_OK && c.type == MQTT_CMD_TYPE_RELAY_SET &&
+          c.relay == 2 && c.on && strcmp(c.id, "c1") == 0 && strcmp(c.source, "cnx") == 0 &&
+          c.has_ts && c.ts_ms == 9000, "parse relay_set");
+
+    const char *png = "{\"id\":\"p\",\"type\":\"ping\",\"source\":\"ha\"}";
+    CHECK(mqtt_cmd_parse(png, strlen(png), &c) == SVC_OK && c.type == MQTT_CMD_TYPE_PING,
+          "parse ping");
+
+    const char *noid = "{\"type\":\"ping\",\"source\":\"ha\"}";
+    CHECK(mqtt_cmd_parse(noid, strlen(noid), &c) == SVC_ERR_OUT_OF_RANGE, "parse rejects missing id");
+    const char *bad = "not json at all";
+    CHECK(mqtt_cmd_parse(bad, strlen(bad), &c) == SVC_ERR_OUT_OF_RANGE, "parse rejects malformed");
+    char big[1100]; memset(big, 'x', sizeof(big));
+    CHECK(mqtt_cmd_parse(big, sizeof(big), &c) == SVC_ERR_OUT_OF_RANGE, "parse rejects oversized");
+    const char *unk = "{\"id\":\"u\",\"type\":\"explode\",\"source\":\"x\"}";
+    CHECK(mqtt_cmd_parse(unk, strlen(unk), &c) == SVC_OK && c.type == MQTT_CMD_TYPE_UNKNOWN,
+          "parse unknown type -> UNKNOWN");
+
+    /* Gate: default (remote control OFF) rejects relay_set. */
+    mqtt_cmd_parse(ok, strlen(ok), &c);
+    mqtt_gate_ctx_t g = base_ctx();
+    g.allow_remote_control = false;
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_REJ_REMOTE_DISABLED, "relay_set denied when remote control off");
+
+    g = base_ctx();
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_OK, "relay_set allowed when all gates pass");
+
+    g = base_ctx(); g.provisioned = false;
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_REJ_UNPROVISIONED, "relay_set denied unprovisioned");
+    g = base_ctx(); g.fault_latched = true;
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_REJ_FAULT, "relay_set denied on latched fault");
+    g = base_ctx(); g.relay_count = 2;   /* relay 2 out of range for 0..1 */
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_REJ_RANGE, "relay_set denied out of range");
+    g = base_ctx(); g.now_ms = 100000;   /* 91 s after ts, timeout 5 s */
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_REJ_STALE, "relay_set denied when stale (past)");
+    /* Gate #10: local failsafe safe-off blocks remote energize. */
+    g = base_ctx(); g.control_allows_output = false;
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_REJ_FAILSAFE, "relay_set denied during local failsafe");
+
+    /* Future timestamp beyond the window is stale too (not just past). */
+    {
+        const char *fut = "{\"id\":\"f\",\"type\":\"relay_set\",\"relay\":0,\"on\":true,\"source\":\"cnx\",\"ts_ms\":900000}";
+        mqtt_cmd_t fc; mqtt_cmd_parse(fut, strlen(fut), &fc);
+        g = base_ctx(); g.now_ms = 10000;   /* ts 890 s in the future, timeout 5 s */
+        CHECK(mqtt_cmd_gate(&fc, &g) == MQTT_GATE_REJ_STALE, "relay_set denied when stale (future ts)");
+    }
+
+    /* Parser hardening: overflow + trailing garbage. */
+    {
+        mqtt_cmd_t oc;
+        const char *big_relay = "{\"id\":\"o\",\"type\":\"relay_set\",\"relay\":99999999999999999999,\"on\":true,\"source\":\"x\"}";
+        CHECK(mqtt_cmd_parse(big_relay, strlen(big_relay), &oc) == SVC_OK && oc.relay == -1,
+              "huge relay overflow -> ignored (relay stays -1, range-rejected)");
+        const char *trail = "{\"id\":\"t\",\"type\":\"ping\",\"relay\":2x,\"source\":\"x\"}";
+        CHECK(mqtt_cmd_parse(trail, strlen(trail), &oc) == SVC_OK && oc.relay == -1,
+              "trailing garbage after number rejected (relay unset)");
+        const char *noobj = "\"id\":\"x\",\"type\":\"ping\",\"source\":\"x\"";
+        CHECK(mqtt_cmd_parse(noobj, strlen(noobj), &oc) == SVC_ERR_OUT_OF_RANGE,
+              "non-object payload rejected");
+    }
+
+    /* Flat-object enforcement: nested containers must be rejected outright so a
+       key inside a sub-object can never be read as a top-level command field. */
+    {
+        mqtt_cmd_t nc;
+        const char *nest_obj =
+            "{\"id\":\"x\",\"type\":\"relay_set\",\"source\":\"cnx\","
+            "\"meta\":{\"relay\":0,\"on\":true}}";
+        CHECK(mqtt_cmd_parse(nest_obj, strlen(nest_obj), &nc) == SVC_ERR_OUT_OF_RANGE,
+              "nested object payload rejected (top-level-only)");
+        const char *nest_arr =
+            "{\"id\":\"x\",\"type\":\"ping\",\"source\":\"cnx\",\"tags\":[1,2]}";
+        CHECK(mqtt_cmd_parse(nest_arr, strlen(nest_arr), &nc) == SVC_ERR_OUT_OF_RANGE,
+              "nested array payload rejected");
+        const char *concat =
+            "{\"id\":\"x\",\"type\":\"ping\",\"source\":\"a\"}"
+            "{\"id\":\"y\",\"type\":\"relay_set\",\"source\":\"b\"}";
+        CHECK(mqtt_cmd_parse(concat, strlen(concat), &nc) == SVC_ERR_OUT_OF_RANGE,
+              "concatenated objects rejected");
+        const char *brace_in_str =
+            "{\"id\":\"a{b\",\"type\":\"ping\",\"source\":\"c}d\"}";
+        CHECK(mqtt_cmd_parse(brace_in_str, strlen(brace_in_str), &nc) == SVC_OK &&
+              nc.type == MQTT_CMD_TYPE_PING && strcmp(nc.id, "a{b") == 0,
+              "braces inside string values still accepted (flat)");
+        const char *esc_quote =
+            "{\"id\":\"a\\\"{\",\"type\":\"ping\",\"source\":\"s\"}";
+        CHECK(mqtt_cmd_parse(esc_quote, strlen(esc_quote), &nc) == SVC_OK &&
+              nc.type == MQTT_CMD_TYPE_PING,
+              "escaped quote before brace inside string still accepted");
+    }
+
+    /* ping/config_reload need only a connection; scene is unsupported. */
+    mqtt_cmd_parse(png, strlen(png), &c);
+    g = base_ctx();
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_OK, "ping allowed when connected");
+    g = base_ctx(); g.connected = false;
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_REJ_DISCONNECTED, "ping denied when disconnected");
+    const char *scn = "{\"id\":\"s\",\"type\":\"scene\",\"source\":\"cnx\"}";
+    mqtt_cmd_parse(scn, strlen(scn), &c);
+    g = base_ctx();
+    CHECK(mqtt_cmd_gate(&c, &g) == MQTT_GATE_UNSUPPORTED, "scene -> unsupported");
+
+    /* ACK builder: bounded + escaped. */
+    char ack[256];
+    int n = mqtt_cmd_build_ack(ack, sizeof(ack), "c1", true, "", 0x5);
+    CHECK(n > 0 && strstr(ack, "\"id\":\"c1\"") && strstr(ack, "\"ok\":true") &&
+          strstr(ack, "\"relay_state\":5"), "ack ok well-formed");
+    n = mqtt_cmd_build_ack(ack, sizeof(ack), "a\"b", false, "remote control disabled", 0);
+    CHECK(n > 0 && strstr(ack, "a\\\"b") && strstr(ack, "remote control disabled"), "ack error escaped");
+    char tiny[8];
+    CHECK(mqtt_cmd_build_ack(tiny, sizeof(tiny), "id", true, "", 0) == -1, "ack -1 on truncation");
+}
+
 int main(void)
 {
     printf("=== SVC-100 host tests ===\n");
@@ -889,6 +1020,7 @@ int main(void)
     test_webui_settings();
     test_mqtt_config();
     test_mqtt_payloads();
+    test_mqtt_command();
     printf("=== %s ===\n", g_fail == 0 ? "ALL PASS" : "FAILURES PRESENT");
     return g_fail == 0 ? 0 : 1;
 }

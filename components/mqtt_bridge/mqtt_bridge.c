@@ -9,12 +9,14 @@
  */
 #include "mqtt_bridge.h"
 #include "mqtt_payloads.h"
+#include "mqtt_command.h"
 #include "hal_board.h"
 #include "relay.h"
 #include "dinput.h"
 #include "presence.h"
 #include "health.h"
 #include "eventbus.h"
+#include "control.h"
 #include "svc_version.h"
 
 #include "mqtt_client.h"
@@ -34,6 +36,7 @@ static esp_mqtt_client_handle_t s_client;
 static esp_timer_handle_t       s_timer;
 static svc_config_t             s_cfg;      /* snapshot (no secrets published) */
 static char                     s_base[SVC_MQTT_PREFIX_MAX];
+static char                     s_cmd_topic[SVC_MQTT_PREFIX_MAX + 24];
 
 static void topic(char *out, size_t cap, const char *leaf)
 {
@@ -93,6 +96,90 @@ static void timer_cb(void *arg)
     publish_state();
 }
 
+/* Publish an ACK (never retained — commands and their acks are ephemeral). */
+static void pub_ack(const char *data, int len)
+{
+    if (s_client == NULL || len < 0) {
+        return;
+    }
+    char t[TOPIC_MAX];
+    topic(t, sizeof(t), "cmd_ack");
+    esp_mqtt_client_publish(s_client, t, data, len, /*qos*/ 0, /*retain*/ 0);
+}
+
+/**
+ * @brief Handle one inbound command payload from <base>/cmd.
+ *
+ * Parse (bounded) -> gate (mqtt_cmd_gate: all output gates for relay_set) ->
+ * only if OK act via the SAME service path the Web UI uses (relay_set). Always
+ * publishes a bounded ACK. Never drives GPIO/HAL directly; never partly applies.
+ */
+static void handle_cmd(const char *data, int data_len)
+{
+    char ack[256];
+    mqtt_cmd_t cmd;
+
+    if (data_len <= 0 ||
+        mqtt_cmd_parse(data, (size_t)data_len, &cmd) != SVC_OK) {
+        int n = mqtt_cmd_build_ack(ack, sizeof(ack), "", false, "bad json",
+                                   relay_state_mask());
+        pub_ack(ack, n);
+        return;
+    }
+
+    const board_profile_t *bp = hal_board_get_info();
+    health_report_t hr;
+    health_get(&hr);
+    mqtt_gate_ctx_t g = {
+        .provisioned           = s_cfg.provisioned,
+        .connected             = true,      /* only called from MQTT_EVENT_DATA */
+        .allow_remote_control  = s_cfg.mqtt_allow_remote_control,
+        .fault_latched         = hr.fault_latched,
+        .control_allows_output = control_remote_output_allowed(),  /* gate #10 */
+        .relay_count           = bp ? bp->relay_count : 0,
+        .now_ms                = (uint64_t)svc_now_ms(),
+        .command_timeout_ms    = s_cfg.mqtt_command_timeout_ms,
+    };
+
+    mqtt_gate_result_t r = mqtt_cmd_gate(&cmd, &g);
+    bool ok = false;
+    if (r == MQTT_GATE_OK) {
+        switch (cmd.type) {
+        case MQTT_CMD_TYPE_RELAY_SET:
+            ok = (relay_set((uint8_t)cmd.relay, cmd.on) == SVC_OK);
+            /* Gate #10 TOCTOU close-out: the control task publishes its
+               failsafe lock BEFORE dropping outputs, so if it entered failsafe
+               between our gate check above and the write we just made, the
+               lock is guaranteed visible here. Re-check and undo an energize
+               immediately instead of leaving the relay ON until the next
+               control tick. */
+            if (ok && cmd.on && !control_remote_output_allowed()) {
+                (void)relay_set((uint8_t)cmd.relay, false);
+                ok = false;
+                r  = MQTT_GATE_REJ_FAILSAFE;
+                ESP_LOGW(TAG, "remote relay %d energize undone: failsafe raced in",
+                         cmd.relay);
+                break;
+            }
+            ESP_LOGW(TAG, "remote relay %d -> %d (id=%s src=%s)",
+                     cmd.relay, cmd.on, cmd.id, cmd.source);
+            break;
+        case MQTT_CMD_TYPE_CONFIG_RELOAD:
+            publish_state();
+            ok = true;
+            break;
+        case MQTT_CMD_TYPE_PING:
+            ok = true;
+            break;
+        default:
+            break;
+        }
+    }
+    const char *err = ok ? "" : mqtt_gate_result_str(r);
+    int n = mqtt_cmd_build_ack(ack, sizeof(ack), cmd.id, ok, err, relay_state_mask());
+    pub_ack(ack, n);
+}
+
 static void mqtt_event_handler(void *args, esp_event_base_t base,
                                int32_t event_id, void *event_data)
 {
@@ -102,12 +189,28 @@ static void mqtt_event_handler(void *args, esp_event_base_t base,
         ESP_LOGI(TAG, "connected; publishing retained state");
         pub_retained("availability", MQTT_AVAIL_ONLINE, (int)strlen(MQTT_AVAIL_ONLINE));
         publish_state();
+        /* Subscribe to the command topic ONLY (no wildcards). Commands are gated
+           in handle_cmd; remote control stays off unless explicitly enabled. */
+        esp_mqtt_client_subscribe(s_client, s_cmd_topic, /*qos*/ 0);
         break;
     case MQTT_EVENT_DISCONNECTED:
         ESP_LOGW(TAG, "disconnected; local control unaffected");
         break;
+    case MQTT_EVENT_DATA: {
+        esp_mqtt_event_handle_t e = (esp_mqtt_event_handle_t)event_data;
+        /* Reject retained commands (a broker must not replay a stored command) and
+           accept ONLY a single complete, non-chunked event (offset 0 and the whole
+           payload in this event). Then require our exact command topic. */
+        if (e->retain != 0) break;
+        if (e->current_data_offset != 0 || e->data_len != e->total_data_len) break;
+        if (e->topic && e->topic_len == (int)strlen(s_cmd_topic) &&
+            strncmp(e->topic, s_cmd_topic, (size_t)e->topic_len) == 0) {
+            handle_cmd(e->data, e->data_len);
+        }
+        break;
+    }
     default:
-        break;   /* no MQTT_EVENT_DATA handling: we never subscribe */
+        break;
     }
 }
 
@@ -133,6 +236,7 @@ svc_err_t mqtt_bridge_start(const svc_config_t *cfg)
     s_cfg = *cfg;
     strncpy(s_base, cfg->mqtt_topic_prefix, sizeof(s_base) - 1);
     s_base[sizeof(s_base) - 1] = '\0';
+    topic(s_cmd_topic, sizeof(s_cmd_topic), "cmd");
 
     char uri[URI_MAX];
     snprintf(uri, sizeof(uri), "%s://%s:%u",

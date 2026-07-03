@@ -27,7 +27,6 @@
 #include "esp_http_server.h"
 #include "esp_app_desc.h"
 #include "esp_random.h"
-#include "board.h"       /* BOARD_RELAY_COUNT/BOARD_DINPUT_COUNT fallback (was transitive via dinput.h) */
 #include "relay.h"
 #include "dinput.h"
 #include "presence.h"
@@ -325,22 +324,17 @@ static esp_err_t h_status(httpd_req_t *req)
     return send_json(req, buf);
 }
 
-/* Effective I/O bounds: prefer the installed HAL profile, but fall back to
- * the legacy compile-time board limits while app_main still boots the pre-HAL
- * path (until SVC-024/025 wire hal_install()/hal_board_init()). Without the
- * fallback hal_relay_count() returns 0 and every authenticated relay POST
- * would be rejected as out of range. The fallback cannot widen access: the
- * relay/dinput drivers still fail closed at BOARD_*_COUNT internally. */
+/* Effective I/O bounds from the active HAL profile. app_main installs the HAL
+ * (hal_install()/hal_board_init()) before the Web UI starts, so these are the
+ * real per-board counts; a relay/dinput index is still validated fail-closed. */
 static uint8_t effective_relay_count(void)
 {
-    uint8_t n = hal_relay_count();
-    return n ? n : BOARD_RELAY_COUNT;
+    return hal_relay_count();
 }
 
 static uint8_t effective_din_count(void)
 {
-    uint8_t n = hal_din_count();
-    return n ? n : BOARD_DINPUT_COUNT;
+    return hal_din_count();
 }
 
 static esp_err_t h_io_get(httpd_req_t *req)
