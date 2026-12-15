@@ -1,0 +1,23 @@
+validation single 0.35 mm Er4.4: Z0 = 53.7 ohm
+Er 4.4 W 0.15 S 0.15  Zodd 61.0  Zdiff 122.0
+Er 4.4 W 0.18 S 0.15  Zodd 57.1  Zdiff 114.1
+Er 4.4 W 0.20 S 0.15  Zodd 54.8  Zdiff 109.6
+Er 4.4 W 0.20 S 0.20  Zodd 58.4  Zdiff 116.8
+Er 4.4 W 0.22 S 0.20  Zodd 56.1  Zdiff 112.2
+Er 4.4 W 0.25 S 0.20  Zodd 53.1  Zdiff 106.2
+Er 4.6 W 0.15 S 0.15  Zodd 60.0  Zdiff 119.9
+Er 4.6 W 0.18 S 0.15  Zodd 56.1  Zdiff 112.2
+Er 4.6 W 0.20 S 0.15  Zodd 53.9  Zdiff 107.7
+Er 4.6 W 0.20 S 0.20  Zodd 57.4  Zdiff 114.8
+Er 4.6 W 0.22 S 0.20  Zodd 55.1  Zdiff 110.3
+Er 4.6 W 0.25 S 0.20  Zodd 52.2  Zdiff 104.3
+Er 4.4 W 0.300 S 0.150  Zdiff 92.4
+Er 4.4 W 0.330 S 0.130  Zdiff 85.8
+Er 4.4 W 0.350 S 0.150  Zdiff 85.9
+Er 4.4 W 0.380 S 0.150  Zdiff 83.4
+Er 4.4 W 0.350 S 0.127  Zdiff 83.9
+Er 4.6 W 0.300 S 0.150  Zdiff 90.7
+Er 4.6 W 0.330 S 0.130  Zdiff 84.3
+Er 4.6 W 0.350 S 0.150  Zdiff 84.4
+Er 4.6 W 0.380 S 0.150  Zdiff 82.0
+Er 4.6 W 0.350 S 0.127  Zdiff 82.5

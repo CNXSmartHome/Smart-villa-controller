@@ -1,0 +1,294 @@
+{
+ "bottom": [
+  "BT1",
+  "U11",
+  "U12",
+  "U13",
+  "U14"
+ ],
+ "interference": [],
+ "gaps": [
+  [
+   "RV1 (TMOV max height) to cover",
+   1.8999999999999986
+  ],
+  [
+   "PS1 to cover",
+   2.3999999999999986
+  ],
+  [
+   "J1 to cover",
+   0.6999999999999886
+  ],
+  [
+   "C1 to cover",
+   15.378027038705415
+  ],
+  [
+   "HMI harness to K4 (relay body)",
+   1.6427493230747692
+  ],
+  [
+   "HMI harness to LAN bracket",
+   1.3000000000000007
+  ],
+  [
+   "HMI harness to LAN adapter",
+   1.3000000000000007
+  ],
+  [
+   "HMI harness to LAN adapter J1",
+   3.954759747124509
+  ],
+  [
+   "RV1 to J1",
+   2.0500000000000007
+  ],
+  [
+   "RV1 to F1",
+   2.049999999999997
+  ],
+  [
+   "RV1 barrier to PS1",
+   1.9499999999999993
+  ],
+  [
+   "LAN RJ45 to cover (side wall)",
+   0.6324555320336713
+  ],
+  [
+   "LAN module to HMI",
+   1.1900000000000048
+  ],
+  [
+   "LAN adapter to HMI",
+   1.2000000000000028
+  ],
+  [
+   "LAN bracket to HMI",
+   2.200000000000003
+  ],
+  [
+   "LAN RJ45 plug to cover",
+   0.7999999999999972
+  ],
+  [
+   "LAN bracket to K4",
+   12.219999999999999
+  ],
+  [
+   "LAN adapter J1 to K4",
+   1.3199999999999967
+  ],
+  [
+   "J1 IDC socket to K4",
+   2.0182372009999314
+  ],
+  [
+   "J1 IDC socket to HMI",
+   18.28
+  ],
+  [
+   "LAN ribbon to HMI harness",
+   3.299999999999997
+  ],
+  [
+   "LAN ribbon to K4",
+   9.231471126781239
+  ],
+  [
+   "LAN keying bar to module (correct orientation)",
+   1.3999999999999986
+  ],
+  [
+   "LAN adapter to F2 (mains)",
+   13.427606823257817
+  ],
+  [
+   "J9 IDC socket to cover",
+   1.25
+  ],
+  [
+   "screw3 (new H3) to J9",
+   3.6199999999999974
+  ],
+  [
+   "screw3 to J5",
+   16.71431425232904
+  ],
+  [
+   "LAN module to screw1",
+   32.05423520938238
+  ]
+ ],
+ "metal": [
+  [
+   "screw1 M3x14",
+   "F2",
+   9.78
+  ],
+  [
+   "screw2 M3x14",
+   "RV1",
+   55.1
+  ],
+  [
+   "screw3 M3x14",
+   "F2",
+   60.07
+  ],
+  [
+   "LAN WIZ850io",
+   "F2",
+   23.1
+  ],
+  [
+   "LAN adapter",
+   "F2",
+   13.43
+  ],
+  [
+   "LAN bracket",
+   "F2",
+   18.31
+  ],
+  [
+   "LAN ribbon",
+   "RV1",
+   26.29
+  ],
+  [
+   "J9",
+   "F2",
+   29.12
+  ],
+  [
+   "SMA bulkhead",
+   "RV1",
+   52.45
+  ],
+  [
+   "antenna coax 1.37",
+   "F2",
+   32.96
+  ],
+  [
+   "HMI harness",
+   "RV1",
+   17.89
+  ],
+  [
+   "J5",
+   "F2",
+   59.42
+  ],
+  [
+   "J6",
+   "F2",
+   28.77
+  ],
+  [
+   "BT1",
+   "RV1",
+   20.51
+  ],
+  [
+   "hmi",
+   "RV1",
+   24.46
+  ]
+ ],
+ "source": {
+  "J1": "STEP",
+  "F1": "DIM",
+  "F2": "DIM",
+  "RV1": "DIM",
+  "PS1": "DIM",
+  "K1": "STEP",
+  "K2": "STEP",
+  "K3": "STEP",
+  "K4": "STEP",
+  "J2": "STEP",
+  "J3": "STEP",
+  "J5": "STEP",
+  "J6": "STEP",
+  "U2": "DIM",
+  "U3": "STEP",
+  "U4": "STEP",
+  "U8": "STEP",
+  "U11": "STEP",
+  "U12": "STEP",
+  "U13": "STEP",
+  "U14": "STEP",
+  "C1": "STEP",
+  "C8": "STEP",
+  "BT1": "STEP",
+  "J9": "DIM"
+ },
+ "accessories": [
+  "LAN WIZ850io",
+  "LAN adapter",
+  "LAN adapter J1",
+  "LAN bracket",
+  "LAN RJ45 plug",
+  "J9 IDC socket",
+  "J1 IDC socket",
+  "LAN ribbon",
+  "screw1 M3x14",
+  "screw2 M3x14",
+  "screw3 M3x14",
+  "antenna coax 1.37",
+  "SMA bulkhead",
+  "HMI harness",
+  "J7 header on HMI",
+  "plug USB-C overmold",
+  "wire J1.9 2.5mm2",
+  "wire J1.7 2.5mm2",
+  "wire J1.5 2.5mm2",
+  "wire J1.4 2.5mm2",
+  "wire J1.3 2.5mm2",
+  "wire J1.2 2.5mm2",
+  "wire J1.1 2.5mm2",
+  "wire SELV 1 1mm2",
+  "wire SELV 2 1mm2",
+  "wire SELV 3 1mm2",
+  "wire SELV 4 1mm2",
+  "wire SELV 5 1mm2",
+  "wire SELV 6 1mm2",
+  "wire SELV 7 1mm2",
+  "wire SELV 8 1mm2",
+  "wire SELV 9 1mm2",
+  "wire SELV 10 1mm2",
+  "wire SELV 11 1mm2",
+  "screwdriver J1",
+  "screwdriver J3",
+  "RV1 barrier Formex 0.43"
+ ],
+ "lan": {
+  "RJ45_x": [
+   35.89,
+   49.5
+  ],
+  "module_pcb_x": [
+   34.29,
+   35.89
+  ],
+  "adapter_x": [
+   21.65,
+   23.25
+  ],
+  "adapter_z": [
+   25.399999999999995,
+   53.199999999999996
+  ],
+  "opening": [
+   35.29,
+   50.1,
+   -8.65,
+   8.65
+  ],
+  "hmi_right": 33.1,
+  "key_z": 31.85,
+  "ribbon_len": 65.58305334092636
+ }
+}

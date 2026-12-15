@@ -1,0 +1,66 @@
+{
+  "board": "/Users/taweesakaon/Documents/Claude/Projects/svc-100/hardware/kicad/svc100_lan_adapter/svc100_lan_adapter.kicad_pcb",
+  "timestamp": "2026-12-16T01:28:08",
+  "total_violations": 5,
+  "violation_counts": {
+    "silk_edge_clearance": 4,
+    "lib_footprint_mismatch": 1
+  },
+  "severity_counts": {
+    "error": 0,
+    "warning": 5,
+    "info": 0
+  },
+  "violations": [
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.0,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.0,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 132.0,
+        "y": 127.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 132.0,
+        "y": 127.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'IDC-Header_2x08_P2.54mm_Vertical' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 124.88,
+        "y": 123.8,
+        "unit": "mm"
+      }
+    }
+  ]
+}

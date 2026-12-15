@@ -1,0 +1,96 @@
+{
+  "board": "/Users/taweesakaon/Documents/Claude/Projects/svc-100/hardware/kicad/svc100_din_hmi_evt/svc100_din_hmi_evt.kicad_pcb",
+  "timestamp": "2026-12-16T01:19:59",
+  "total_violations": 8,
+  "violation_counts": {
+    "lib_footprint_mismatch": 5,
+    "nonmirrored_text_on_back_layer": 3
+  },
+  "severity_counts": {
+    "error": 0,
+    "warning": 8,
+    "info": 0
+  },
+  "violations": [
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 132.5,
+        "y": 91.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 132.5,
+        "y": 73.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 59.5,
+        "y": 73.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 59.5,
+        "y": 91.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 91.0,
+        "y": 76.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "nonmirrored_text_on_back_layer",
+      "severity": "warning",
+      "message": "Non-Mirrored text on back layer",
+      "location": {
+        "x": 100.0,
+        "y": 73.1,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "nonmirrored_text_on_back_layer",
+      "severity": "warning",
+      "message": "Non-Mirrored text on back layer",
+      "location": {
+        "x": 100.0,
+        "y": 80.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "nonmirrored_text_on_back_layer",
+      "severity": "warning",
+      "message": "Non-Mirrored text on back layer",
+      "location": {
+        "x": 100.0,
+        "y": 77.5,
+        "unit": "mm"
+      }
+    }
+  ]
+}

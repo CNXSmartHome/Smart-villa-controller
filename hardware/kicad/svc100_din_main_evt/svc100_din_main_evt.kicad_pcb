@@ -13343,7 +13343,7 @@
 	(footprint "svc_din:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "acdfcf44-d8da-4577-b8dd-c871d3f4e749")
-		(at 145.5 84.5)
+		(at 146 121)
 		(property "Reference" "H3"
 			(at 0 -3.5 0)
 			(layer "F.SilkS")
@@ -17038,7 +17038,7 @@
 	(footprint "svc_din:IDC-Header_2x08_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "e2b605f0-76dd-4b8c-83de-f82457f01355")
-		(at 141 95.5)
+		(at 141 93)
 		(descr "Through hole IDC box header, 2x08, 2.54mm pitch, DIN 41651 / IEC 60603-13, double rows, https://docs.google.com/spreadsheets/d/16SsEcesNF15N3Lb4niX7dcUr-NY5_MFPQhobNuNppn4/edit#gid=0")
 		(tags "Through hole vertical IDC box header THT 2x08 2.54mm double row")
 		(property "Reference" "J9"
