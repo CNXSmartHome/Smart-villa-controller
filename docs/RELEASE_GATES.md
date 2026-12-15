@@ -22,3 +22,17 @@ One gate does not imply another. ERC, netlist assertions, calculations and simul
 | RG-D-MAINS Mains safety approval | **OPEN (no 230 V)** | RG-D-LAY and RG-D-EVT; SD-1 to SD-9 including SD-2 product standard; EVT-10 to EVT-14; signed by a qualified expert or lab | 230 V and site installation | - |
 
 EVT-10 to EVT-14 only in a lab approved in writing by the safety reviewer.
+
+## SVC-100 DIN R1.3a — reviewer status RD-07 (2026-12-15)
+
+Branch `hardware/svc100-din-r1.3a`, no release tag. Details: `docs/svc100_din_r1_3a/REVIEWER-DECISIONS.md`.
+
+| Item | Status | Open items |
+|---|---|---|
+| Architecture | GO | - |
+| Preliminary placement | GO | U16 TSSOP-8 3x3 and D61-D65 SOD-323F are slightly larger than R1.3 parts |
+| Git review baseline | GO | commit 3ad9f6b |
+| Schematic freeze (RG-D-SCH) | CONDITIONAL | accept U16 footprint strategy (DP vs VSSOP common); accept RD-05 resistor change (330R / 4.7k); pinout level C (U5, U11-U14, J5, Q8, Q5, Q6, U15) |
+| Final PCB routing (RG-D-LAY) | NO-GO | RG-D-SCH; land patterns; DRC with proposed rules |
+| Production | NO-GO | all gates, EVT, sourcing of U16 / D61-D65 |
+| 230 VAC (RG-D-MAINS) | NO-GO | SD-1 corrected coordination evidence + lab test, SD-2, SD-6 (coil VA, inrush, temperature EVT-15) |

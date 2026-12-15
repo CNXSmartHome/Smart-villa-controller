@@ -1,0 +1,36 @@
+# Clamp candidates: simulation results (models fitted to datasheet max VF at 25 C)
+
+| Candidate | VR max | Reverse V at TVS clamp 45.4 V (SMF28CA, 4.4 A) | Unpowered, all 5 inputs at -28 V: +5V rail | clamp node | clamp current | Powered 5.125 V, -28 V: LED | Powered 4.18 V, contact closed: LED |
+|---|---|---|---|---|---|---|---|
+| BAT54WS (R1.3) | 30 V | **exceeds VR** | -0.227 V | -0.408 V | 12.5 mA | 5.30 mA | 0.79 mA |
+| PMEG4010BEA | 40 V | **exceeds VR** | -0.173 V | -0.276 V | 12.6 mA | 5.12 mA | 0.79 mA |
+| PMEG4010CEA | 40 V | **exceeds VR** | -0.219 V | -0.389 V | 12.6 mA | 5.26 mA | 0.79 mA |
+| PMEG6010CEJ | 60 V | margin 14.6 V | -0.190 V | -0.316 V | 12.6 mA | 5.17 mA | 0.79 mA |
+| 1N4148W (reference) | 100 V | margin 54.6 V | -0.365 V | -0.868 V | 12.3 mA | 5.92 mA | 0.79 mA |
+
+| Candidate | Reverse leakage data read |
+|---|---|
+| BAT54WS (R1.3) | 2 uA at 25 V (temp. not stated) (Diodes product page; 10 mA point not read, 0.40 V assumed) |
+| PMEG4010BEA | max 20 uA at 10 V, 100 uA at 40 V, 25 C (Nexperia datasheet) |
+| PMEG4010CEA | max 5 uA at 30 V, 8 uA at 40 V (25 C); typ 1 mA / max 8 mA at 40 V, 125 C (Nexperia datasheet) |
+| PMEG6010CEJ | typ 0.8 uA at 5 V, max 50 uA at 60 V, 25 C; hot values graph only (Nexperia datasheet) |
+| 1N4148W (reference) | nA class (25 C) (Diodes 1N4148W-7-F: VRRM 100 V; VF points assumed from family) |
+
+## Leakage that causes a false "closed" reading (contact open, powered, CTR at rank-B max 260 %)
+| LED shunt | clamp reverse voltage | IL -> GPIO below VIH (ambiguous) | IL -> GPIO below VIL (false closed) |
+|---|---|---|---|
+| 22.0k | about 3.9 V | 44 uA | 59 uA |
+| 10.0k | about 3.9 V | 89 uA | 106 uA |
+| 6.8k | about 3.9 V | 127 uA | 147 uA |
+| 4.7k | about 3.9 V | 181 uA | 203 uA |
+
+Rail sensitivity, unpowered, all five inputs at -28 V, rail load 1 Mohm / 100 kohm:
+- BAT54WS (R1.3): -0.219 V / -0.166 V
+- PMEG4010BEA: -0.153 V / -0.083 V
+- PMEG4010CEA: -0.210 V / -0.153 V
+- PMEG6010CEJ: -0.174 V / -0.106 V
+- 1N4148W (reference): -0.365 V / -0.360 V
+
+## Selected stage R1.3a: PMEG6010CEJ clamp, feed 330R, LED shunt 4.7k (R1.3: 680R / 22k)
+- feed 680R / shunt 22.0k: LED closed contact 0.79..1.09 mA; -28 V powered LED 5.17 mA, series R 319 mW; unpowered all five at -28 V: rail -0.190 V (open) / -0.174 V (1 Mohm); false-trigger leakage threshold 44 uA (VIH) / 59 uA (VIL)
+- feed 330R / shunt 4.7k: LED closed contact 0.73..1.08 mA; -28 V powered LED 10.21 mA, series R 320 mW; unpowered all five at -28 V: rail -0.190 V (open) / -0.175 V (1 Mohm); false-trigger leakage threshold 181 uA (VIH) / 203 uA (VIL)

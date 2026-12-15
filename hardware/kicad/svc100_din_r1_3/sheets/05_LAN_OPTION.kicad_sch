@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "8c8dd6c3-a2a3-50e0-b84d-c933c0f00326") (paper "A3")
-(title_block (title "SVC-100 DIN R1.3 - 05_LAN_OPTION") (date "2026-12-15") (rev "R1.3-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "W5500 Ethernet - whole sheet DNP on WiFi SKU"))
+(title_block (title "SVC-100 DIN R1.3a - 05_LAN_OPTION") (date "2026-12-15") (rev "R1.3a-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "W5500 Ethernet - whole sheet DNP on WiFi SKU"))
 (lib_symbols
 (symbol "svc_din:C" (pin_numbers hide) (pin_names (offset 0) hide) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "C" (at 0 0 0) (effects (font (size 1.27 1.27))))

@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "b801edc2-468d-549f-8f8a-42ee213ab7bd") (paper "A3")
-(title_block (title "SVC-100 DIN R1.3 - 01_POWER") (date "2026-12-15") (rev "R1.3-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "AC input, isolated 5V, 3V3"))
+(title_block (title "SVC-100 DIN R1.3a - 01_POWER") (date "2026-12-15") (rev "R1.3a-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "AC input, isolated 5V, 3V3"))
 (lib_symbols
 (symbol "svc_din:ACDC" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "PS" (at 0 0 0) (effects (font (size 1.27 1.27))))

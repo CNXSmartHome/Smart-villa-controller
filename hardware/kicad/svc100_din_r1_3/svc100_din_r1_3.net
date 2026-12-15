@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>/Users/taweesakaon/Documents/Claude/Projects/svc-100/hardware/kicad/svc100_din_r1_3/svc100_din_r1_3.kicad_sch</source>
-    <date>2026-12-15T15:53:46</date>
+    <date>2026-12-15T16:47:34</date>
     <tool>Eeschema 10.0.4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title>SVC-100 DIN R1.3</title>
+        <title>SVC-100 DIN R1.3a</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3-draft</rev>
+        <rev>R1.3a-draft</rev>
         <date>2026-12-15</date>
         <source>svc100_din_r1_3.kicad_sch</source>
         <comment number="1" value=""/>
@@ -24,9 +24,9 @@
     </sheet>
     <sheet number="2" name="/01_POWER/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/">
       <title_block>
-        <title>SVC-100 DIN R1.3 - 01_POWER</title>
+        <title>SVC-100 DIN R1.3a - 01_POWER</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3-draft</rev>
+        <rev>R1.3a-draft</rev>
         <date>2026-12-15</date>
         <source>01_POWER.kicad_sch</source>
         <comment number="1" value="AC input, isolated 5V, 3V3"/>
@@ -42,9 +42,9 @@
     </sheet>
     <sheet number="3" name="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/">
       <title_block>
-        <title>SVC-100 DIN R1.3 - 02_RELAYS</title>
+        <title>SVC-100 DIN R1.3a - 02_RELAYS</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3-draft</rev>
+        <rev>R1.3a-draft</rev>
         <date>2026-12-15</date>
         <source>02_RELAYS.kicad_sch</source>
         <comment number="1" value="4x relay, contactor-coil duty, hardware master inhibit"/>
@@ -60,9 +60,9 @@
     </sheet>
     <sheet number="4" name="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/">
       <title_block>
-        <title>SVC-100 DIN R1.3 - 03_MCU_USB</title>
+        <title>SVC-100 DIN R1.3a - 03_MCU_USB</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3-draft</rev>
+        <rev>R1.3a-draft</rev>
         <date>2026-12-15</date>
         <source>03_MCU_USB.kicad_sch</source>
         <comment number="1" value="ESP32-WROOM-32UE, USB programming, HMI link"/>
@@ -78,9 +78,9 @@
     </sheet>
     <sheet number="5" name="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/">
       <title_block>
-        <title>SVC-100 DIN R1.3 - 04_FIELD_IO</title>
+        <title>SVC-100 DIN R1.3a - 04_FIELD_IO</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3-draft</rev>
+        <rev>R1.3a-draft</rev>
         <date>2026-12-15</date>
         <source>04_FIELD_IO.kicad_sch</source>
         <comment number="1" value="RS485 meter bus, DI, pulse"/>
@@ -96,9 +96,9 @@
     </sheet>
     <sheet number="6" name="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/">
       <title_block>
-        <title>SVC-100 DIN R1.3 - 05_LAN_OPTION</title>
+        <title>SVC-100 DIN R1.3a - 05_LAN_OPTION</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3-draft</rev>
+        <rev>R1.3a-draft</rev>
         <date>2026-12-15</date>
         <source>05_LAN_OPTION.kicad_sch</source>
         <comment number="1" value="W5500 Ethernet - whole sheet DNP on WiFi SKU"/>
@@ -114,9 +114,9 @@
     </sheet>
     <sheet number="7" name="/06_HMI_BOARD/" tstamps="/61e8cbbe-d3a6-5023-8013-677ba0a2dc56/">
       <title_block>
-        <title>SVC-100 DIN R1.3 - 06_HMI_BOARD</title>
+        <title>SVC-100 DIN R1.3a - 06_HMI_BOARD</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3-draft</rev>
+        <rev>R1.3a-draft</rev>
         <date>2026-12-15</date>
         <source>06_HMI_BOARD.kicad_sch</source>
         <comment number="1" value="Front panel LED / button - separate small PCB"/>
@@ -1852,16 +1852,16 @@
       </units>
     </comp>
     <comp ref="U16">
-      <value>SN74LVC1G123DCTR</value>
-      <footprint>svc_din:SSOP-8_2.95x2.8mm_P0.65mm</footprint>
+      <value>74LVC1G123DP</value>
+      <footprint>svc_din:TSSOP-8_3x3mm_P0.65mm</footprint>
       <fields>
-        <field name="MPN">TI SN74LVC1G123DCTR</field>
-        <field name="Footprint">svc_din:SSOP-8_2.95x2.8mm_P0.65mm</field>
+        <field name="MPN">Nexperia 74LVC1G123DP,125</field>
+        <field name="Footprint">svc_din:TSSOP-8_3x3mm_P0.65mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="MONO" description=""/>
-      <property name="MPN" value="TI SN74LVC1G123DCTR"/>
+      <property name="MPN" value="Nexperia 74LVC1G123DP,125"/>
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
@@ -3711,16 +3711,16 @@
       </units>
     </comp>
     <comp ref="D61">
-      <value>BAT54WS</value>
-      <footprint>svc_din:D_SOD-323</footprint>
+      <value>PMEG6010CEJ</value>
+      <footprint>svc_din:D_SOD-323F</footprint>
       <fields>
-        <field name="MPN">Diodes BAT54WS-7-F</field>
-        <field name="Footprint">svc_din:D_SOD-323</field>
+        <field name="MPN">Nexperia PMEG6010CEJ,115</field>
+        <field name="Footprint">svc_din:D_SOD-323F</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="D" description=""/>
-      <property name="MPN" value="Diodes BAT54WS-7-F"/>
+      <property name="MPN" value="Nexperia PMEG6010CEJ,115"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -3735,16 +3735,16 @@
       </units>
     </comp>
     <comp ref="D62">
-      <value>BAT54WS</value>
-      <footprint>svc_din:D_SOD-323</footprint>
+      <value>PMEG6010CEJ</value>
+      <footprint>svc_din:D_SOD-323F</footprint>
       <fields>
-        <field name="MPN">Diodes BAT54WS-7-F</field>
-        <field name="Footprint">svc_din:D_SOD-323</field>
+        <field name="MPN">Nexperia PMEG6010CEJ,115</field>
+        <field name="Footprint">svc_din:D_SOD-323F</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="D" description=""/>
-      <property name="MPN" value="Diodes BAT54WS-7-F"/>
+      <property name="MPN" value="Nexperia PMEG6010CEJ,115"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -3759,16 +3759,16 @@
       </units>
     </comp>
     <comp ref="D63">
-      <value>BAT54WS</value>
-      <footprint>svc_din:D_SOD-323</footprint>
+      <value>PMEG6010CEJ</value>
+      <footprint>svc_din:D_SOD-323F</footprint>
       <fields>
-        <field name="MPN">Diodes BAT54WS-7-F</field>
-        <field name="Footprint">svc_din:D_SOD-323</field>
+        <field name="MPN">Nexperia PMEG6010CEJ,115</field>
+        <field name="Footprint">svc_din:D_SOD-323F</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="D" description=""/>
-      <property name="MPN" value="Diodes BAT54WS-7-F"/>
+      <property name="MPN" value="Nexperia PMEG6010CEJ,115"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -3783,16 +3783,16 @@
       </units>
     </comp>
     <comp ref="D64">
-      <value>BAT54WS</value>
-      <footprint>svc_din:D_SOD-323</footprint>
+      <value>PMEG6010CEJ</value>
+      <footprint>svc_din:D_SOD-323F</footprint>
       <fields>
-        <field name="MPN">Diodes BAT54WS-7-F</field>
-        <field name="Footprint">svc_din:D_SOD-323</field>
+        <field name="MPN">Nexperia PMEG6010CEJ,115</field>
+        <field name="Footprint">svc_din:D_SOD-323F</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="D" description=""/>
-      <property name="MPN" value="Diodes BAT54WS-7-F"/>
+      <property name="MPN" value="Nexperia PMEG6010CEJ,115"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -3807,16 +3807,16 @@
       </units>
     </comp>
     <comp ref="D65">
-      <value>BAT54WS</value>
-      <footprint>svc_din:D_SOD-323</footprint>
+      <value>PMEG6010CEJ</value>
+      <footprint>svc_din:D_SOD-323F</footprint>
       <fields>
-        <field name="MPN">Diodes BAT54WS-7-F</field>
-        <field name="Footprint">svc_din:D_SOD-323</field>
+        <field name="MPN">Nexperia PMEG6010CEJ,115</field>
+        <field name="Footprint">svc_din:D_SOD-323F</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="D" description=""/>
-      <property name="MPN" value="Diodes BAT54WS-7-F"/>
+      <property name="MPN" value="Nexperia PMEG6010CEJ,115"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4078,16 +4078,16 @@
       </units>
     </comp>
     <comp ref="R70">
-      <value>680R</value>
+      <value>330R</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-07680RL</field>
+        <field name="MPN">Yageo RC0603FR-07330RL</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-07680RL"/>
+      <property name="MPN" value="Yageo RC0603FR-07330RL"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4126,16 +4126,16 @@
       </units>
     </comp>
     <comp ref="R72">
-      <value>22k</value>
+      <value>4.7k</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-0722KL</field>
+        <field name="MPN">Yageo RC0603FR-074K7L</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-0722KL"/>
+      <property name="MPN" value="Yageo RC0603FR-074K7L"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4174,16 +4174,16 @@
       </units>
     </comp>
     <comp ref="R80">
-      <value>680R</value>
+      <value>330R</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-07680RL</field>
+        <field name="MPN">Yageo RC0603FR-07330RL</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-07680RL"/>
+      <property name="MPN" value="Yageo RC0603FR-07330RL"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4222,16 +4222,16 @@
       </units>
     </comp>
     <comp ref="R82">
-      <value>22k</value>
+      <value>4.7k</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-0722KL</field>
+        <field name="MPN">Yageo RC0603FR-074K7L</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-0722KL"/>
+      <property name="MPN" value="Yageo RC0603FR-074K7L"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4270,16 +4270,16 @@
       </units>
     </comp>
     <comp ref="R90">
-      <value>680R</value>
+      <value>330R</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-07680RL</field>
+        <field name="MPN">Yageo RC0603FR-07330RL</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-07680RL"/>
+      <property name="MPN" value="Yageo RC0603FR-07330RL"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4318,16 +4318,16 @@
       </units>
     </comp>
     <comp ref="R92">
-      <value>22k</value>
+      <value>4.7k</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-0722KL</field>
+        <field name="MPN">Yageo RC0603FR-074K7L</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-0722KL"/>
+      <property name="MPN" value="Yageo RC0603FR-074K7L"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4366,16 +4366,16 @@
       </units>
     </comp>
     <comp ref="R100">
-      <value>680R</value>
+      <value>330R</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-07680RL</field>
+        <field name="MPN">Yageo RC0603FR-07330RL</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-07680RL"/>
+      <property name="MPN" value="Yageo RC0603FR-07330RL"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4414,16 +4414,16 @@
       </units>
     </comp>
     <comp ref="R102">
-      <value>22k</value>
+      <value>4.7k</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-0722KL</field>
+        <field name="MPN">Yageo RC0603FR-074K7L</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-0722KL"/>
+      <property name="MPN" value="Yageo RC0603FR-074K7L"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4486,16 +4486,16 @@
       </units>
     </comp>
     <comp ref="R111">
-      <value>680R</value>
+      <value>330R</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-07680RL</field>
+        <field name="MPN">Yageo RC0603FR-07330RL</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-07680RL"/>
+      <property name="MPN" value="Yageo RC0603FR-07330RL"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
@@ -4534,16 +4534,16 @@
       </units>
     </comp>
     <comp ref="R113">
-      <value>22k</value>
+      <value>4.7k</value>
       <footprint>svc_din:R_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">Yageo RC0603FR-0722KL</field>
+        <field name="MPN">Yageo RC0603FR-074K7L</field>
         <field name="Footprint">svc_din:R_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="svc_din" part="R" description=""/>
-      <property name="MPN" value="Yageo RC0603FR-0722KL"/>
+      <property name="MPN" value="Yageo RC0603FR-074K7L"/>
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pin-to-pad audit: KiCad netlist x real footprint pads x datasheet pin function. Writes docs/svc100_din_r1_3/PINOUT-AUDIT.md"""
+"""Pin-to-pad audit: KiCad netlist x real footprint pads x datasheet pin function. Writes docs/svc100_din_r1_3a/PINOUT-AUDIT.md"""
 import json,sys,xml.etree.ElementTree as ET
 root=ET.parse('svc100_din_r1_3.net'); fpd=json.load(open('footprint_data.json')); at={}; fp={c.get('ref'):c.findtext('footprint') for c in root.iter('comp')}; val={c.get('ref'):c.findtext('value') for c in root.iter('comp')}
 for n in root.iter('net'):
@@ -39,9 +39,9 @@ for q in '1234': add('Q'+q,'B',AO,[('1','G','GATE'+q),('2','S','GND'),('3','D','
 add('Q7','B',AO,[('1','G','EN'),('2','S','RLY_INH_A'),('3','D','RLY_INH')]); add('Q9','B',AO,[('1','G','PSU_OK'),('2','S','GND'),('3','D','USB_EN')]); add('Q10','B',AO,[('1','G','ARM_Q'),('2','S','GND'),('3','D','RLY_INH_A')])
 add('Q8','C','AO3401A SOT-23 (1=G 2=S 3=D): aggregator listing only',[('1','G','RLY_INH'),('2','S','+5V_PSU'),('3','D','RLY_5V')])
 add('Q5','C','MMBT3904 SOT-23 (1=B 2=E 3=C) KiCad library',[('1','B','Q5B'),('2','E','RTS'),('3','C','EN')]); add('Q6','C','MMBT3904 SOT-23 (1=B 2=E 3=C) KiCad library',[('1','B','Q6B'),('2','E','DTR'),('3','C','IO0')])
-add('U16','B','TI SN74LVC1G123 datasheet Table 4-1 (1=A 2=B 3=CLR 4=GND 5=Q 6=Cext 7=Rext/Cext 8=VCC), read 2026-12-15',[('1','A','GND'),('2','B','ARM_B'),('3','CLR','EN'),('4','GND','GND'),('5','Q','ARM_Q'),('6','Cext','ARM_CX'),('7','Rext/Cext','ARM_RC'),('8','VCC','+3V3')],'DCT/DCU land-pattern drawing not read')
-for i in '1234': add('D6'+i,'C','BAT54WS SOD-323, pad 1 = cathode (KiCad D_SOD-323); cathode band not checked on the drawing',[('1','K','DI%s_C'%i),('2','A','GND')])
-add('D65','C','BAT54WS SOD-323, pad 1 = cathode (KiCad D_SOD-323)',[('1','K','PLS_C'),('2','A','GND')])
+add('U16','B','Nexperia 74LVC1G123 datasheet, TSSOP8 (DP): 1=A 2=B 3=CLR 4=GND 5=Q 6=CEXT 7=REXT/CEXT 8=VCC; identical to TI DCT/DCU pin table',[('1','A','GND'),('2','B','ARM_B'),('3','CLR','EN'),('4','GND','GND'),('5','Q','ARM_Q'),('6','Cext','ARM_CX'),('7','Rext/Cext','ARM_RC'),('8','VCC','+3V3')],'SOT505-2 land pattern from KiCad TSSOP-8_3x3mm (NXP reflow pattern); Nexperia drawing not re-read')
+for i in '1234': add('D6'+i,'B','Nexperia PMEG6010CEJ datasheet: pin 1 = K, pin 2 = A, marking bar = cathode; KiCad D_SOD-323F pad 1 = K',[('1','K','DI%s_C'%i),('2','A','GND')])
+add('D65','B','Nexperia PMEG6010CEJ datasheet: pin 1 = K, pin 2 = A; KiCad D_SOD-323F pad 1 = K',[('1','K','PLS_C'),('2','A','GND')])
 add('U15','C','Lite-On LTV-817S: CTR rank and ICEO read from datasheet; pin diagram not read',[('1','Anode','PLS_A'),('2','Cathode','PLS_C'),('3','Emitter','GND'),('4','Collector','PLS_N')])
 out=[]; W=out.append; bad=0; rows=[]
 W('# SVC-100 DIN R1.3 - PINOUT-AUDIT\n\nสร้างโดย `pinout_audit.py` จาก netlist ที่ KiCad 10 export และ pad จากไฟล์ `.kicad_mod` ที่ติดตั้งในเครื่อง\n')
@@ -74,4 +74,4 @@ q=pd('RJ45_Hanrun_HR911105A_Horizontal'); G('J4','pitch ขาในแถว / 
 np_=[p for p in by['RJ45_Hanrun_HR911105A_Horizontal']['pads'] if p[1]=='np_thru_hole']; W('| J4 | ระยะรูยึดพลาสติก / ระยะ shield | [%.2f, %.2f] | ยังไม่ได้เทียบ | **OPEN** | ค่าจาก footprint เท่านั้น |'%(np_[1][3][0]-np_[0][3][0],15.49))
 W('\nJ1: pad ติดกันห่าง %.2f mm (nominal) เผื่อความคลาดเคลื่อน PCB +-0.14 mm [A: ลายทองแดง +-0.10, ตำแหน่งรู +-0.10 แบบ RSS] เหลือ %.2f mm เทียบเป้า functional 3.0 mm วงแหวนทองแดงแนวแกน X เหลือ 0.25 mm'%(5.08-1.8,5.08-1.8-.28))
 W('\n**ยังไม่ได้เทียบ recommended land pattern ของผู้ผลิต (OPEN-FP):** ชิ้นส่วน SMD ทั้งหมดที่ใช้ footprint IPC มาตรฐานจาก KiCad library (0603/0805/1206/2512, SOT-23, SOT-23-6, TSOT-23-6, SOIC, LQFP-48, SOD-123/123F, SMA, SMDIP-4, CP_Elec, 3225 crystal, IFSC-1515AH, B3U, Keystone 3000, USB4105, JST PH) ต้องเทียบก่อนสั่ง PCB')
-open('../../../docs/svc100_din_r1_3/PINOUT-AUDIT.md','w').write('\n'.join(out)+'\n'); print('audited',len(DS),'parts',len(det),'pads, mismatches',bad,'| level C:',C); [print(x) for x in rows if 'missing' in x or 'want' in x or 'not covered' in x]; sys.exit(bool(bad))
+open('../../../docs/svc100_din_r1_3a/PINOUT-AUDIT.md','w').write('\n'.join(out)+'\n'); print('audited',len(DS),'parts',len(det),'pads, mismatches',bad,'| level C:',C); [print(x) for x in rows if 'missing' in x or 'want' in x or 'not covered' in x]; sys.exit(bool(bad))

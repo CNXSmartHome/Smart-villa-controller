@@ -124,7 +124,7 @@ PASS D65 clamp anode GND
 PASS net PLS_S      D55.2 R111.2
 PASS D55 blocks terminal -> +5V (K=PLS_A, A=PLS_S)
 PASS K1 is NOT flagged dnp (self-test of the dnp check)
-PASS R111 fed from +5V
+PASS R111 330R fed from +5V, R113 4.7k shunt, D65 PMEG6010CEJ
 PASS R114 2512 series to terminal
 PASS U15 emitter GND
 PASS D37 removed
@@ -140,24 +140,32 @@ PASS net DI1_C      D61.1 R72.2 R73.1 U11.2
 PASS D61 clamp anode GND
 PASS R73 2.2k series
 PASS R71 47k pull-up
+PASS R72 4.7k LED shunt, R70 330R feed (R1.3a)
+PASS D61 PMEG6010CEJ SOD-323F
 PASS DI2 blocking diode
 PASS net DI2_T      D32.1 J3.2 R83.2
 PASS net DI2_C      D62.1 R82.2 R83.1 U12.2
 PASS D62 clamp anode GND
 PASS R83 2.2k series
 PASS R81 47k pull-up
+PASS R82 4.7k LED shunt, R80 330R feed (R1.3a)
+PASS D62 PMEG6010CEJ SOD-323F
 PASS DI3 blocking diode
 PASS net DI3_T      D33.1 J3.3 R93.2
 PASS net DI3_C      D63.1 R92.2 R93.1 U13.2
 PASS D63 clamp anode GND
 PASS R93 2.2k series
 PASS R91 47k pull-up
+PASS R92 4.7k LED shunt, R90 330R feed (R1.3a)
+PASS D63 PMEG6010CEJ SOD-323F
 PASS DI4 blocking diode
 PASS net DI4_T      D34.1 J3.4 R103.2
 PASS net DI4_C      D64.1 R102.2 R103.1 U14.2
 PASS D64 clamp anode GND
 PASS R103 2.2k series
 PASS R101 47k pull-up
+PASS R102 4.7k LED shunt, R100 330R feed (R1.3a)
+PASS D64 PMEG6010CEJ SOD-323F
 PASS PLS_C: no direct rail connection (only opto LED, shunt, series R, clamp)
 PASS DI1_C: no direct rail connection (only opto LED, shunt, series R, clamp)
 PASS DI2_C: no direct rail connection (only opto LED, shunt, series R, clamp)
