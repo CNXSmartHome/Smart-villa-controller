@@ -1,0 +1,1 @@
+A 103 B 103 only A 0 only B 0 RESULT IDENTICAL

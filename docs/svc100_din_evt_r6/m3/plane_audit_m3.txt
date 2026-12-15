@@ -1,0 +1,11 @@
+== zone fills (net, layer): islands, area mm2, islands without any same-net via/pad
+ +3V3   In2.Cu islands  1 area   4466.9  dangling 0 []
+ GND    B.Cu   islands  1 area   3639.7  dangling 0 []
+ GND    F.Cu   islands  4 area   3693.3  dangling 0 []
+ GND    In1.Cu islands  1 area   4465.3  dangling 0 []
+
+== In2 +3V3 plane: fill area 4466.9 mm2, +3V3 vias 40, foreign through-holes/vias (antipads) 139
+  plane bottleneck (local via spokes excluded, 1.2 mm disks) L1.2 -> U2.2 ESP32       : path survives erosion up to r=2.60 mm  => min neck ~5.20 mm
+  plane bottleneck (local via spokes excluded, 1.2 mm disks) L1.2 -> U3.16 CH340C     : path survives erosion up to r=3.10 mm  => min neck ~6.20 mm
+  plane bottleneck (local via spokes excluded, 1.2 mm disks) L1.2 -> C60.1 LAN area   : path survives erosion up to r=2.15 mm  => min neck ~4.30 mm
+  plane bottleneck (local via spokes excluded, 1.2 mm disks) L1.2 -> U17.1            : path survives erosion up to r=2.15 mm  => min neck ~4.30 mm
