@@ -1,0 +1,64 @@
+# SVC-100 DIN R1.3c - input stage, three pull-up options
+
+Classes: D datasheet table, G datasheet graph (typical), A assumption, C calculation. No measured (M) limits exist yet.
+
+## 1. Closed contact: LED and wetting current over all corners (S/C)
+Corners: +5V 4.18/5.125 V; 330R, 4.7k, 2.2k each +/-1 %; external cable + contact 0.1/200 ohm; T (-10, 25, 70, 85) C.
+- -10 C: LED 0.586-1.026 mA, contact (wetting) 0.827-1.268 mA
+-  25 C: LED 0.649-1.092 mA, contact (wetting) 0.877-1.321 mA
+-  70 C: LED 0.732-1.178 mA, contact (wetting) 0.939-1.388 mA
+-  85 C: LED 0.759-1.208 mA, contact (wetting) 0.960-1.410 mA
+LED current and wetting current are different quantities: wetting = LED + 4.7k shunt current (+ clamp leakage).
+
+## 2. Open contact: LED current driven by clamp + TVS leakage (S)
+- -10 C typ (G)      leakage    1.1 uA -> clamp reverse V 3.75 V, LED 1.67e-09 uA
+- -10 C max-est (A)  leakage    1.5 uA -> clamp reverse V 4.68 V, LED 2.25e-09 uA
+-  25 C typ (G)      leakage    2.0 uA -> clamp reverse V 3.83 V, LED 2.07e-07 uA
+-  25 C max-est (A)  leakage    5.5 uA -> clamp reverse V 3.75 V, LED 6.67e-07 uA
+-  70 C typ (G)      leakage   35.0 uA -> clamp reverse V 3.60 V, LED 0.00111 uA
+-  70 C max-est (A)  leakage  141.4 uA -> clamp reverse V 2.99 V, LED 3.92 uA
+-  85 C typ (G)      leakage   75.0 uA -> clamp reverse V 4.32 V, LED 0.0763 uA
+-  85 C max-est (A)  leakage  305.5 uA -> clamp reverse V 2.74 V, LED 132 uA
+
+## 3. ON and OFF margins per option (C)
+ON: Ic(min) = IF(min) x CTR(rank-B min 130 % x N.CTR(IF) x N.CTR(T) x spread 0.7 x ageing) / required = (VDDmax - VIL)/Rpu(min) + IGPIO.
+OFF: allowed = (VDDmin - VIH)/Rpu(max) - IGPIO; used = ICEO + IF(leak) x CTR(rank-B max 260 % x N.CTR x spread 1.5).
+Margin < 1.0 = fails under that set of assumptions. Typical curves are not guaranteed values: the result is an EVT target, not a proof.
+
+| Option | T C | ON margin, no ageing | ON margin, ageing x0.5 | OFF margin, leak typ + ICEO typ | OFF margin, leak typ + ICEO max-est | OFF margin, leak max-est + ICEO typ |
+|---|---|---|---|---|---|---|
+| A 47k/100nF | -10 | 1.62 | 0.81 FAIL | >100 | >100 | >100 |
+| A 47k/100nF | 25 | 2.02 | 1.01 | >100 | >100 | >100 |
+| A 47k/100nF | 70 | 1.96 | 0.98 FAIL | >100 | 2.18 | 36.73 |
+| A 47k/100nF | 85 | 1.75 | 0.88 FAIL | 38.56 | 0.51 FAIL | 1.22 |
+| B 68k/68nF | -10 | 2.34 | 1.17 | >100 | >100 | >100 |
+| B 68k/68nF | 25 | 2.92 | 1.46 | >100 | >100 | >100 |
+| B 68k/68nF | 70 | 2.84 | 1.42 | >100 | 1.51 | 25.35 |
+| B 68k/68nF | 85 | 2.53 | 1.27 | 26.61 | 0.35 FAIL | 0.85 FAIL |
+| C 100k/47nF | -10 | 3.43 | 1.72 | >100 | 78.71 | >100 |
+| C 100k/47nF | 25 | 4.29 | 2.14 | >100 | 78.71 | >100 |
+| C 100k/47nF | 70 | 4.17 | 2.08 | 78.63 | 1.02 | 17.20 |
+| C 100k/47nF | 85 | 3.72 | 1.86 | 18.06 | 0.24 FAIL | 0.57 FAIL |
+
+## 4. Effective capacitance and edge timing (C)
+Ceff = C x (0.85..1.10) + 15 pF (GPIO 2 pF + opto + track, A). Pulse input adds R112 1k in series with C35 (included).
+Rise (contact opens): pull-up charges Ceff toward VDD - Ioff x Rpu. Fall (contact closes): opto sinks Ic(min); node settles at VDD - Ic x Rpu.
+Requirement (A, from EVT-06a 25 Hz 15/25 ms pulses): edge detected within 7.5 ms (half the 15 ms minimum pulse); DI inputs are debounced in firmware.
+
+| Option | tau typ ms | rise ms, 85 C, leak typ + ICEO typ | rise ms, 85 C, ICEO max-est | fall ms, 85 C, ageing x0.5 | fall ms, 85 C, no ageing |
+|---|---|---|---|---|---|
+| A 47k/100nF | 4.70 | 7.2 | never | never | 4.3 |
+| B 68k/68nF | 4.62 | 7.1 | never | 7.6 | 2.5 |
+| C 100k/47nF | 4.70 | 7.2 | never | 3.9 | 1.6 |
+Fall is modelled with the opto as a current source Ic(min) (conservative: a saturated opto discharges faster).
+
+## 5. Fault cases with 2.2k +/-1 % and cable 0/200 ohm (S/C)
+- -28 V on the terminal, powered, clamp intact: worst 330R dissipation 36.8 mW (feed 10.6 mA, LED 10.4 mA) at 85 C, 2.2k=2178, cable 0.1 ohm
+- -28 V, powered, clamp failed open: worst 330R dissipation 51.5 mW (rating 100 mW at 70 C, about 82 mW at 85 C: A, Yageo linear derating to 155 C)
+- +28 V: 1N4148W D5x reverse-biased (about 23 V, VRRM 100 V, D); no current in the feed resistor (C).
+
+## 6. Unpowered board, all five inputs at -28 V (S, rail model A)
+- rail load open: +5V = -0.273 V (AP63203 VIN and TPS2553 OUT absolute minimum -0.3 V, D)
+- rail load 1000k: +5V = -0.206 V (AP63203 VIN and TPS2553 OUT absolute minimum -0.3 V, D)
+- rail load 100k: +5V = -0.110 V (AP63203 VIN and TPS2553 OUT absolute minimum -0.3 V, D)
+- +28 V: no forward path into +5V/+3V3/RLY_5V through the input stage (C).

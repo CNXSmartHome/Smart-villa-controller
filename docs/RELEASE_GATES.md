@@ -49,3 +49,18 @@ Branch `hardware/svc100-din-r1.3b`, no release tag. Details: `docs/svc100_din_r1
 | Final PCB routing (RG-D-LAY) | NO-GO | RG-D-SCH; DRC with proposed rules |
 | Production | NO-GO | all gates; vendor data (VENDOR-DATA-REQUESTS.md) |
 | 230 VAC (RG-D-MAINS) | NO-GO | SD-1 (FR10GG50V2 coordination evidence, coil inrush), SD-2, SD-6 (CHINT data or lab EVT-14), EVT-10..15 in an approved laboratory |
+
+## SVC-100 DIN — release stages from R1.3c (RD-19, 2026-12-15) — supersedes the DIN gate tables above
+
+The earlier tables made schematic approval depend on EVT results that need a prototype, which needs an approved schematic (circular). From R1.3c each stage has its own entry criteria. No stage authorizes the next one; each needs its own review. Branch `hardware/svc100-din-r1.3c`, no release tag.
+
+| # | Stage | Entry criteria (all required) | Status 2026-12-15 | Authorizes |
+|---|---|---|---|---|
+| 1 | **Prototype schematic release** (EVT candidate) | ERC 0; netlist assertions pass and independently re-run; all pinouts at level B or better; open questions recorded as EVT items, not as blockers; BOM with assembly alternatives | **READY FOR REVIEWER DECISION** (R1.3c: ERC 0/0, 168/168, 0 level-C parts; options A/B/C in BOM-ALTERNATES) | layout work on the prototype |
+| 2 | **PCB layout + independent safety design review** | stage 1; placement + routing to `pcb_rules_proposed.kicad_dru`; DRC clean; creepage/clearance audit on real copper; assembler confirms land patterns (RD-18) and double-sided assembly; independent safety reviewer signs the layout | **NOT STARTED** - only a preliminary placement exists (placement_r13c); final routing NO-GO | ordering low-voltage prototype PCBs |
+| 3 | **Low-voltage prototype fabrication** | stage 2 signed; U16 and other long-lead parts received (RD-14); fab/assembly package checked | NOT STARTED | building EVT boards; **no mains parts energized** (PS1 may be fitted but not connected to 230 V) |
+| 4 | **Low-voltage EVT** | stage 3 boards; EVT-01..09, 01c, 03b, 04/04b/04c, 06/06c/06d/06g on bench 5 V / USB | NOT STARTED | choice of production pull-up option; firmware work on hardware |
+| 5 | **Mains safety validation** by an approved, qualified laboratory | stage 4 passed; SD-1 (coordination evidence), SD-2 (product standard), SD-6 (coil data) closed or covered by lab tests; EVT-10..15, 13a | NOT STARTED - SD-1, SD-2, SD-6 **OPEN** | 230 VAC operation of prototypes inside the lab only |
+| 6 | **Production design freeze** | stages 1-5 closed; production BOM option fixed; vendor data on file; DFM/DFT | NOT STARTED | production |
+
+Current summary: Architecture GO; Preliminary placement GO; Prototype schematic release (stage 1) READY FOR DECISION; Final PCB routing NO-GO; Production NO-GO; 230 VAC NO-GO.

@@ -39,12 +39,14 @@ def powered(cl,Vrail,Vt):
         return [(vr-s)/RF-D(s-a,*SIG), D(s-a,*SIG)-D(a-c,*LED)-(a-c)/RS, D(a-c,*LED)+(a-c)/RS+D(-c,*cl)-(c-vt)/2300]
     path=[(v,0) for v in np.linspace(0,Vrail,300)]+[(Vrail,v) for v in np.linspace(0,Vt,300)]
     x=solve(f,[0,0,0],path); s,a,c=x; return D(a-c,*LED),D(-c,*cl),(c-Vt)**2/2200*(2200/2300)**2
-def false_trigger(shunt=22000,Vrail=5.125,ctr=2.6):
+def false_trigger(shunt=22000,Vrail=5.125,ctr=2.6,rpu=47000.0,vdd=3.3):
+    # R1.3c (RD-15): pull-up and VDD are parameters (were hard-coded 47k / 3.3 V). SUPERSEDED for decisions by input_stage_r13c.py
+    # (this function keeps CTR flat and ignores ICEO and GPIO leakage).
     """contact open, board powered: clamp reverse leakage IL pulls current through D55/LED/shunt.
     Returns IL at which GPIO falls below VIH (2.475 V) and below VIL (0.825 V). CTR = rank-B MAX 260 % (worst for false ON)."""
     out={}
     for name,vth in (('VIH',2.475),('VIL',.825)):
-        need=(3.3-vth)/47000/ctr; va=1.4*VT*np.log(need/1e-15+1)   # LED voltage at that LED current
+        need=(vdd-vth)/rpu/ctr; va=1.4*VT*np.log(need/1e-15+1)   # LED voltage at that LED current
         out[name]=need+va/shunt
     # node C voltage = clamp reverse voltage in this state (rail - D55 - LED at ~uA)
     vc=Vrail-0.45-0.80
