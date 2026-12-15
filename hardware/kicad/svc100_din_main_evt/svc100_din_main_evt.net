@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>/Users/taweesakaon/Documents/Claude/Projects/svc-100/hardware/kicad/svc100_din_main_evt/svc100_din_main_evt.kicad_sch</source>
-    <date>2026-12-15T21:07:15</date>
+    <date>2026-12-15T21:49:35</date>
     <tool>Eeschema 10.0.4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>SVC-100 DIN R1.3b</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>EVT-R2</rev>
+        <rev>EVT-R3</rev>
         <date>2026-12-15</date>
         <source>svc100_din_main_evt.kicad_sch</source>
         <comment number="1" value=""/>
@@ -24,9 +24,9 @@
     </sheet>
     <sheet number="2" name="/01_POWER/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/">
       <title_block>
-        <title>SVC-100 DIN EVT-R2 - 01_POWER</title>
+        <title>SVC-100 DIN EVT-R3 - 01_POWER</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>EVT-R2</rev>
+        <rev>EVT-R3</rev>
         <date>2026-12-15</date>
         <source>01_POWER.kicad_sch</source>
         <comment number="1" value="AC input, isolated 5V, 3V3"/>
@@ -42,9 +42,9 @@
     </sheet>
     <sheet number="3" name="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/">
       <title_block>
-        <title>SVC-100 DIN EVT-R2 - 02_RELAYS</title>
+        <title>SVC-100 DIN EVT-R3 - 02_RELAYS</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>EVT-R2</rev>
+        <rev>EVT-R3</rev>
         <date>2026-12-15</date>
         <source>02_RELAYS.kicad_sch</source>
         <comment number="1" value="4x relay, contactor-coil duty, hardware master inhibit"/>
@@ -60,9 +60,9 @@
     </sheet>
     <sheet number="4" name="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/">
       <title_block>
-        <title>SVC-100 DIN EVT-R2 - 03_MCU_USB</title>
+        <title>SVC-100 DIN EVT-R3 - 03_MCU_USB</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>EVT-R2</rev>
+        <rev>EVT-R3</rev>
         <date>2026-12-15</date>
         <source>03_MCU_USB.kicad_sch</source>
         <comment number="1" value="ESP32-WROOM-32UE, USB programming, HMI link"/>
@@ -78,9 +78,9 @@
     </sheet>
     <sheet number="5" name="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/">
       <title_block>
-        <title>SVC-100 DIN EVT-R2 - 04_FIELD_IO</title>
+        <title>SVC-100 DIN EVT-R3 - 04_FIELD_IO</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>EVT-R2</rev>
+        <rev>EVT-R3</rev>
         <date>2026-12-15</date>
         <source>04_FIELD_IO.kicad_sch</source>
         <comment number="1" value="RS485 meter bus, DI, pulse"/>
@@ -96,9 +96,9 @@
     </sheet>
     <sheet number="6" name="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/">
       <title_block>
-        <title>SVC-100 DIN EVT-R2 - 05_LAN_OPTION</title>
+        <title>SVC-100 DIN EVT-R3 - 05_LAN_OPTION</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>EVT-R2</rev>
+        <rev>EVT-R3</rev>
         <date>2026-12-15</date>
         <source>05_LAN_OPTION.kicad_sch</source>
         <comment number="1" value="W5500 Ethernet - whole sheet DNP on WiFi SKU"/>
@@ -1084,7 +1084,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>86678469-bc3f-5d6f-83b3-3187aaae9941</tstamps>
+      <tstamps>3111e7b3-fd9c-58a8-9512-2e220e55c516</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1108,7 +1108,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>73467e78-6818-58cf-9e97-748020292c8b</tstamps>
+      <tstamps>713aedb6-9931-5fb6-b2ca-5fbaf677bd3b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1132,7 +1132,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>c738fdf0-e325-5c06-936f-98f96c971bdf</tstamps>
+      <tstamps>6d14fd4e-637e-5750-9936-58ffae65cddf</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1182,7 +1182,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>a755e9cc-249c-5de9-b9bd-f2f5eca09f04</tstamps>
+      <tstamps>7f7dea05-f521-5e55-a055-1b59d751cf74</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1208,7 +1208,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>63c07502-64cd-56c2-a5d9-3904a0e4b51e</tstamps>
+      <tstamps>7c483e1a-11e3-5820-92bd-920a10397539</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1234,7 +1234,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>d5a6555e-8d9d-57bc-b462-a993afb4a58b</tstamps>
+      <tstamps>6cde88f3-f9cb-587e-9605-8b500aa9b65b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1285,7 +1285,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>39e7dfdb-d1b9-5df3-ac6a-3b241848605d</tstamps>
+      <tstamps>c37f2451-b7b2-5ca9-8dee-973a84da8b77</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1310,7 +1310,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>95d3dc8b-1b74-5c39-8de8-e17dcc91ee7e</tstamps>
+      <tstamps>828b7652-8a52-50ab-a83a-a9b4ffc68203</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1335,7 +1335,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>f25bb217-39ee-51a8-805c-5f77bda837eb</tstamps>
+      <tstamps>25b84323-5b70-58cd-abd0-de1bdb84b23e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1603,7 +1603,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>9998c820-3285-5697-9245-a4d0b9d66f10</tstamps>
+      <tstamps>86678469-bc3f-5d6f-83b3-3187aaae9941</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1627,7 +1627,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>bdbda2b8-5eaf-5420-9dd9-b35c9c32da02</tstamps>
+      <tstamps>9998c820-3285-5697-9245-a4d0b9d66f10</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1651,7 +1651,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>888f76c5-4085-5b9f-9e39-b861d2f012ab</tstamps>
+      <tstamps>b39033d1-496f-5b11-b9f6-a5d4af854a55</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1675,7 +1675,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>5c7bfe65-1c12-5a1e-aca9-4c4344769c04</tstamps>
+      <tstamps>73467e78-6818-58cf-9e97-748020292c8b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1699,7 +1699,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>f8b6cd4c-4680-57d2-978a-aae18627d3e2</tstamps>
+      <tstamps>897cb4b7-8b8c-56a5-8df1-a51ebb030b7c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1723,107 +1723,7 @@
       <property name="Sheetname" value="02_RELAYS"/>
       <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
       <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>e91f9fcf-a687-52b1-855b-1d3dd465047b</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="RV2">
-      <value>S07K300 300VAC</value>
-      <footprint>svc_din:RV_Disc_D9mm_W4.5mm_P5mm</footprint>
-      <fields>
-        <field name="MPN">TDK B72207S0301K101</field>
-        <field name="Footprint">svc_din:RV_Disc_D9mm_W4.5mm_P5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="svc_din" part="MOV" description=""/>
-      <property name="MPN" value="TDK B72207S0301K101"/>
-      <property name="Sheetname" value="02_RELAYS"/>
-      <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
-      <property name="dnp"/>
-      <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>c898cdbe-ff3e-5012-a7b2-07c551e12a5a</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="RV3">
-      <value>S07K300 300VAC</value>
-      <footprint>svc_din:RV_Disc_D9mm_W4.5mm_P5mm</footprint>
-      <fields>
-        <field name="MPN">TDK B72207S0301K101</field>
-        <field name="Footprint">svc_din:RV_Disc_D9mm_W4.5mm_P5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="svc_din" part="MOV" description=""/>
-      <property name="MPN" value="TDK B72207S0301K101"/>
-      <property name="Sheetname" value="02_RELAYS"/>
-      <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
-      <property name="dnp"/>
-      <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>408b9351-2e92-5704-9bc4-cc678bcb74e7</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="RV4">
-      <value>S07K300 300VAC</value>
-      <footprint>svc_din:RV_Disc_D9mm_W4.5mm_P5mm</footprint>
-      <fields>
-        <field name="MPN">TDK B72207S0301K101</field>
-        <field name="Footprint">svc_din:RV_Disc_D9mm_W4.5mm_P5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="svc_din" part="MOV" description=""/>
-      <property name="MPN" value="TDK B72207S0301K101"/>
-      <property name="Sheetname" value="02_RELAYS"/>
-      <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
-      <property name="dnp"/>
-      <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>d66dfb7e-8e88-5e2d-96bb-3d106e82a3a8</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="RV5">
-      <value>S07K300 300VAC</value>
-      <footprint>svc_din:RV_Disc_D9mm_W4.5mm_P5mm</footprint>
-      <fields>
-        <field name="MPN">TDK B72207S0301K101</field>
-        <field name="Footprint">svc_din:RV_Disc_D9mm_W4.5mm_P5mm</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="svc_din" part="MOV" description=""/>
-      <property name="MPN" value="TDK B72207S0301K101"/>
-      <property name="Sheetname" value="02_RELAYS"/>
-      <property name="Sheetfile" value="sheets/02_RELAYS.kicad_sch"/>
-      <property name="dnp"/>
-      <sheetpath names="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/"/>
-      <tstamps>ca9f0bcd-e9cd-57f4-8427-85ba89e989da</tstamps>
+      <tstamps>23e66d6b-4cca-5596-b40a-26e678948d1d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1903,7 +1803,7 @@
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>1900fc27-a71c-57c8-852d-1299e08cf68b</tstamps>
+      <tstamps>f93cd2dd-0681-52d7-a094-8562fe910e77</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1927,7 +1827,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>aab427d4-04af-5034-91ce-6523653cff4c</tstamps>
+      <tstamps>21da1492-50a6-5f7e-b475-df73ab68c8de</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1951,7 +1851,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>9a4fdf46-a3bc-59ae-b956-57af8b3d78ca</tstamps>
+      <tstamps>5e2bfecf-c105-591d-b211-1504344d9fe6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1975,7 +1875,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>7d38bc5e-6251-5dc2-a2db-e757ccdec618</tstamps>
+      <tstamps>57dac6ad-8df2-5a69-a8c9-3a4cbdfda3c5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1999,7 +1899,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>133af1ae-532b-58b0-a6f4-877cc9cf7544</tstamps>
+      <tstamps>7d38bc5e-6251-5dc2-a2db-e757ccdec618</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2023,7 +1923,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>4c5d547c-fd02-54ad-9ce5-8171c2e7585c</tstamps>
+      <tstamps>9c167c82-f4c8-5089-b4d4-3a964a8f5dec</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2048,7 +1948,7 @@
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>58f2de55-5c5f-5db0-ae50-9bc9d1b6ba74</tstamps>
+      <tstamps>b976c0ad-6381-595a-8d3d-59308624b4cf</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2072,7 +1972,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>adec52b0-0a02-5fb8-ad8c-1d4536390cd5</tstamps>
+      <tstamps>df0c9c44-963f-5c38-826f-aa40729738d5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2100,7 +2000,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>050fa744-bf1b-5752-b5a6-c6ad22ad45fc</tstamps>
+      <tstamps>133af1ae-532b-58b0-a6f4-877cc9cf7544</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2139,7 +2039,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>822b2de6-b522-5793-9028-d5cd18b5b513</tstamps>
+      <tstamps>a1b70224-fb64-58d4-ac4f-dcbbc296710b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2171,7 +2071,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>d1345470-80ae-5062-892c-f72acea32d28</tstamps>
+      <tstamps>2d4af35f-86a8-505f-9392-bef32df0a9fc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2196,7 +2096,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>27ed1109-a48b-5f4d-95c9-ed49f50a86fb</tstamps>
+      <tstamps>6a98a8b5-8e94-53dd-bedc-637af97279fe</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2221,7 +2121,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>0e8c0b68-852d-5d56-aa11-184c6364f1e1</tstamps>
+      <tstamps>9a6442dc-24d6-5180-b986-fc66ca297693</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2245,7 +2145,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>ca9be3fc-07fe-535e-a05b-ab20b27c319a</tstamps>
+      <tstamps>aab427d4-04af-5034-91ce-6523653cff4c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2269,7 +2169,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>b11875da-6694-5210-bbad-f4d84bc82325</tstamps>
+      <tstamps>0e8c0b68-852d-5d56-aa11-184c6364f1e1</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2293,7 +2193,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>6a635d5a-0213-56f9-b844-ca8de7a0825d</tstamps>
+      <tstamps>ca9be3fc-07fe-535e-a05b-ab20b27c319a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2317,7 +2217,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>fd9002a1-2adc-58fb-a2fd-3e2e6691a095</tstamps>
+      <tstamps>f53a69e5-d0c0-5619-97c2-20c9a7e2bc88</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2341,7 +2241,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>699e16f0-d40a-5499-a500-360cad8cea21</tstamps>
+      <tstamps>f88882ab-21e7-59f0-86da-89aad0099039</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2365,7 +2265,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>d3040741-47bf-5eb4-bfdc-dd79af68fe5a</tstamps>
+      <tstamps>5dcde6aa-94db-5c59-9949-c35f2937885b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2389,7 +2289,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>3fb02999-3f95-5017-bc61-3c48e4a1e965</tstamps>
+      <tstamps>7423eb23-4ff6-597e-bf5b-ca2aab764f0f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2413,7 +2313,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>fdfd4ff1-1e4d-5306-9358-8bd7320bbe97</tstamps>
+      <tstamps>e4fb93b2-b242-551c-8447-dbab4317c1dc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2437,7 +2337,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>2cc94727-330c-5226-ba7b-743e7ee4bbc5</tstamps>
+      <tstamps>25e944e7-92c4-589e-8b78-d1107ed3902f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2461,7 +2361,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>a99b87f0-1adc-5a6b-a028-efe914caad7a</tstamps>
+      <tstamps>14739737-1169-5864-bd8f-32180af9acc9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2485,7 +2385,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>f53a69e5-d0c0-5619-97c2-20c9a7e2bc88</tstamps>
+      <tstamps>9a4fdf46-a3bc-59ae-b956-57af8b3d78ca</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2509,7 +2409,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>ce74e52c-4677-5ac2-8a39-0fdf8be2e844</tstamps>
+      <tstamps>b11875da-6694-5210-bbad-f4d84bc82325</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2532,7 +2432,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>3dbddc57-5edf-5e57-815c-c9cba5125f58</tstamps>
+      <tstamps>a3acfa52-9e60-546f-ab51-c831101f1133</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2555,7 +2455,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>a1daf0cd-e3e0-5a91-8e36-ec2c9305202b</tstamps>
+      <tstamps>8937fc3e-9db0-5fe1-adae-ab491b0621e6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2578,7 +2478,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>442c0b8f-6c2c-5bc5-828e-a85127f8b693</tstamps>
+      <tstamps>23f304f2-755b-5291-834a-69bf24b93305</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2601,7 +2501,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>4f51e860-5faf-5cdf-a5d6-5516baae7a0f</tstamps>
+      <tstamps>a7011f1f-cf11-57f7-8945-f75f1a9a07a4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2624,7 +2524,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>322421b1-9033-50d3-bf56-ff1ce1c96819</tstamps>
+      <tstamps>47161fdb-ff44-5455-ad6f-f751e106cbb0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2647,7 +2547,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>6754053f-cd67-575b-ad83-fe554c73d2ec</tstamps>
+      <tstamps>763305ae-fd2b-59b4-b0a9-3f0346c31c3b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2670,7 +2570,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>63db0a4d-a270-5394-aa7c-b316158a89a5</tstamps>
+      <tstamps>076fa8c6-d778-5d0e-ab21-274bdee40dcd</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2693,7 +2593,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>5cf95455-5230-5f35-bfa0-eb1835507aae</tstamps>
+      <tstamps>0073fabe-7eea-5a57-95e0-81c539f4b029</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2716,7 +2616,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>4849bdb4-6623-5823-b142-19bb1a4d44ea</tstamps>
+      <tstamps>45454cd5-26bb-5a5f-a7c8-8f52dcbb345e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2739,7 +2639,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>bdae3c72-d8fe-5401-8be5-f6ff69d54aaa</tstamps>
+      <tstamps>e399f54f-c477-5774-af37-af7ca423c832</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2762,7 +2662,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>368addf4-1d05-51fc-afc4-9fced33a14aa</tstamps>
+      <tstamps>3a4d8e49-c8dd-5eee-a4a5-cfb62d4c3e04</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2785,7 +2685,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>f3084868-2421-5d59-91cd-fede1a7dae9d</tstamps>
+      <tstamps>67b54cbb-efdc-54ca-8347-9eaee5531c32</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2808,7 +2708,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>7dc21a7e-4d75-503f-ac15-f60ae0433a95</tstamps>
+      <tstamps>e06abdeb-9e11-5fa8-8a45-236b1bdb0962</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2831,7 +2731,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>fca2edf9-8b9e-5fa3-91c0-613d30e383ca</tstamps>
+      <tstamps>ef4d4ee8-8690-5a6d-b34a-2a2fe509b912</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2854,7 +2754,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>b53f4f99-06cd-528a-8c2a-4bf2dcf0b7bd</tstamps>
+      <tstamps>e9b213a1-d99d-53af-a60f-5a2d789cd6fc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2877,7 +2777,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>70e775d6-a33e-51ba-b387-a721cd9740c4</tstamps>
+      <tstamps>4746fa1d-2d06-5e78-8a2a-802cfc57d016</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2900,7 +2800,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>1e168fb5-10d1-5015-bb4d-bf1d4b7f7a1f</tstamps>
+      <tstamps>df0950c4-c4db-5847-af11-ad40b953dc67</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2923,7 +2823,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>81a6ff03-207e-56d1-b998-7be1d76118a3</tstamps>
+      <tstamps>b742824b-24c3-5344-929e-38017b8f1055</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2946,7 +2846,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>670f57b4-56a0-5f80-92ab-780b2f7ecf0e</tstamps>
+      <tstamps>97151535-7148-50f0-ae13-475f91da1b56</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2969,7 +2869,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>64f5d700-ad32-55e2-8ba2-9dfd5569ff57</tstamps>
+      <tstamps>cad306ad-87e9-5c19-9f55-fa042e711dd9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2992,7 +2892,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>fefc82e5-281b-5a73-9dae-5ea440536329</tstamps>
+      <tstamps>53ab953c-5052-5cf1-adea-3e152f0e51a7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3015,7 +2915,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>ab76672b-ab69-59e9-99d3-4339ee4519b1</tstamps>
+      <tstamps>1231127a-cb06-529f-81c7-37a918be12f9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3038,7 +2938,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>14831930-2bec-5b3d-9681-ff5a30bd3b49</tstamps>
+      <tstamps>31aedd4d-8bd1-5e48-97aa-906ed5ef0b30</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3061,7 +2961,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>75804b22-cd63-5e0d-92fb-74b1a40a234b</tstamps>
+      <tstamps>690f8cc0-689b-5b88-8c37-5356e26213f3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3084,7 +2984,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>a88aec5b-95f1-59cb-adce-896849847f6b</tstamps>
+      <tstamps>167720ad-923c-5a32-9766-124a188491ce</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3107,7 +3007,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>be485095-a901-5931-9301-88ea0895ffce</tstamps>
+      <tstamps>8762adaa-dcc7-538d-81bc-5ed154014bb7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3130,7 +3030,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>ff66fb6f-8784-5908-8813-823c84a80793</tstamps>
+      <tstamps>7ef86484-f1d6-55f5-a251-5f2133f40759</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3153,7 +3053,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>b5333a39-6b7f-5796-87a4-4ad80af12253</tstamps>
+      <tstamps>cf1694eb-f793-56f4-b435-07aac29abc69</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3176,7 +3076,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>717ad69d-0196-5b4f-aab8-d738f20dc556</tstamps>
+      <tstamps>e4880771-8f98-5019-b62f-55d363af0497</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3199,7 +3099,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>39e21da0-affe-5400-a89e-3a7b852a01c2</tstamps>
+      <tstamps>d4c737ae-a904-5bd9-8ff0-08e7477c453a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3253,7 +3153,7 @@
       <property name="Sheetname" value="03_MCU_USB"/>
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>8ea0adf5-e355-5f7c-9402-800d1afb08f4</tstamps>
+      <tstamps>320ab567-5264-57a9-b6c8-edab8efa981f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3292,7 +3192,7 @@
       <property name="Sheetfile" value="sheets/03_MCU_USB.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/"/>
-      <tstamps>03e20da2-e090-59fa-a897-b32a0219034a</tstamps>
+      <tstamps>1c22a122-d70d-53da-8972-d250421d41da</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3322,7 +3222,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>8411167d-8bf2-5664-b425-b149d4ec7bfe</tstamps>
+      <tstamps>f17134d4-9546-50a5-90df-f547305c9245</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3346,7 +3246,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>d5737fe1-0ee4-5d62-a69f-2c57a2f78c11</tstamps>
+      <tstamps>252318ae-14c4-578e-9f24-a6825414af73</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3370,7 +3270,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>371685cf-6fca-5605-8e0e-48180320d84a</tstamps>
+      <tstamps>0dbd0d61-1043-5ced-9932-8cc112b25e49</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3394,7 +3294,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>b226fcb6-c27e-5720-a7b2-d2caea076c1f</tstamps>
+      <tstamps>e6d0f16d-64db-5d91-ba40-5ecbda2b1972</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3418,7 +3318,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>613e9e0a-9715-5b19-974c-090a63c9d07d</tstamps>
+      <tstamps>a31ff45e-63d7-57b0-93b9-19713f41ae17</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3442,7 +3342,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>0c78dac8-0dfb-5f72-8743-bf733499e11d</tstamps>
+      <tstamps>d1e35f2e-4c27-575a-8f75-9b14e46e79cd</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3466,7 +3366,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>f7c5b0a0-5aff-5940-a844-ce5de3188c98</tstamps>
+      <tstamps>2400845b-0757-5834-a07b-ac2f4b85278f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3491,7 +3391,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>f8f2d3db-3209-5824-9a5a-94999d1b9543</tstamps>
+      <tstamps>5d74a8a8-5f5d-5656-8a4e-5f99a79c7b5d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3515,7 +3415,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>07abfb0a-3f0f-5d33-aeb6-f1b658b939e0</tstamps>
+      <tstamps>d1151fc6-b1a5-50ae-a9c6-95a329eaf15c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3539,7 +3439,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>ce98b01d-e1e2-5459-9a66-b27fe8a1ab6f</tstamps>
+      <tstamps>d4944750-2b47-5f98-b016-556aaacc494d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3563,7 +3463,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>3ed9bb27-93d0-5b79-afa1-922e6cb9a065</tstamps>
+      <tstamps>05589b5c-9ded-5893-9351-3e592d4ad711</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3587,7 +3487,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>551df920-7adf-57ae-bd3b-3fc84f2ffa01</tstamps>
+      <tstamps>15aa980f-54a3-558f-9f97-3b69c5a47175</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3611,7 +3511,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>cc5e09a9-af8e-5e08-86e6-c6decbbe5714</tstamps>
+      <tstamps>708d21a0-fc02-5db4-a318-ef4b6936e673</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3635,7 +3535,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>daedb307-6d89-55cd-99dd-b841f268f22a</tstamps>
+      <tstamps>ebc38c8e-f3e3-5647-8729-613294227071</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3659,7 +3559,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>3a715b2c-3191-5e35-8325-5d00ead451ef</tstamps>
+      <tstamps>6524857e-9cd2-529c-bc97-674a23cca097</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3683,7 +3583,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>395851ba-caf9-570c-8b50-2aadc5dc6182</tstamps>
+      <tstamps>df8ea50e-c201-5e4d-a34f-08069b9f0f2c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3707,7 +3607,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>72dd1ccc-a261-5c55-bc6d-c36d0dd07aba</tstamps>
+      <tstamps>6b4287c4-6348-5d82-8a9b-4d20d6d81287</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3731,7 +3631,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>2a9b2391-9e73-521d-99a7-28933f96b8ba</tstamps>
+      <tstamps>9d091546-cb7f-503d-ab2f-1927a6b612d4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3755,7 +3655,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>ed941d4c-4b5a-505f-bbf6-c1669d9aa2f8</tstamps>
+      <tstamps>ac96ee7f-5958-5252-b2a8-f3ee53969a08</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3779,7 +3679,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>2a1f9723-dc08-5adb-bb4d-ba76377a7894</tstamps>
+      <tstamps>c0929684-ccdb-5a6b-bd6b-ff90473b17df</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3803,7 +3703,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>8d73bfa4-a99a-5f00-9359-561f89d438aa</tstamps>
+      <tstamps>9783eb57-604c-5393-a99e-2188529d2e02</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3827,7 +3727,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>ef54fd8d-e895-5946-906f-7fd93018022f</tstamps>
+      <tstamps>48631c88-700f-585b-8ce0-32d71970c595</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3851,7 +3751,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>312e2884-e84b-522b-bf8b-4f03b3be1642</tstamps>
+      <tstamps>3a6c66a0-94f5-57ae-95dd-fa0fe97843aa</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3875,7 +3775,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>f034f0dd-1a24-5111-b155-ea774388a76f</tstamps>
+      <tstamps>76b4a443-a4ef-5bd4-890f-664fa1e5b9ad</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3899,7 +3799,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>9d31e6cc-ec66-50d1-9c30-2e5860128676</tstamps>
+      <tstamps>ef54fd8d-e895-5946-906f-7fd93018022f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3923,7 +3823,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>18aae8e9-9ab4-512f-84ae-f96d0dc19885</tstamps>
+      <tstamps>312e2884-e84b-522b-bf8b-4f03b3be1642</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3948,7 +3848,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>0c5a7053-4a69-5476-a032-49bfc10c007b</tstamps>
+      <tstamps>7a217861-89ac-5e56-8c78-3ec470ffa257</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3978,7 +3878,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>cfa7bb1d-9f82-5094-9bd4-f8e73cad973e</tstamps>
+      <tstamps>a9e04458-8d93-5332-b767-049c72eb2f1a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4002,7 +3902,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>2400845b-0757-5834-a07b-ac2f4b85278f</tstamps>
+      <tstamps>316ba66c-5c71-5c35-bcdc-bcec4d4521cb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4026,7 +3926,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>2a26698b-70cd-5524-8833-f3415390d0bb</tstamps>
+      <tstamps>6e350a75-7bfb-54ea-8bc5-fbb054cceb49</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4050,7 +3950,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>f6c6fe78-73f0-59b4-8e26-b0d04d9f97e2</tstamps>
+      <tstamps>54336a0b-d456-51dc-9543-b8ed3a61fd86</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4074,7 +3974,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>3d7775ae-c1f8-5e2a-9150-7f72f9b80c98</tstamps>
+      <tstamps>01db3d11-2b44-5d77-8997-8e99ebdade5a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4098,7 +3998,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>98d23de5-932e-5a51-8108-c6162627f7fc</tstamps>
+      <tstamps>58fb0525-5edd-553f-b3c7-1efab7aec1a6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4122,7 +4022,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>0d9cf6c0-7962-5567-95de-bc32b890f4fe</tstamps>
+      <tstamps>e00a6d7f-8579-5e03-a872-7576f95f603b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4146,7 +4046,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>252318ae-14c4-578e-9f24-a6825414af73</tstamps>
+      <tstamps>b32be167-75d1-5b03-8824-eb95e3c76cdd</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4170,7 +4070,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>5d74a8a8-5f5d-5656-8a4e-5f99a79c7b5d</tstamps>
+      <tstamps>ee3dfea3-9235-5c87-9cb4-b81b067b091a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4194,7 +4094,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>29e0a46b-d8aa-559c-87f7-dde3a0d6a21c</tstamps>
+      <tstamps>7524fdf4-8f40-50d9-b9f8-dd08b4816a72</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4218,7 +4118,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>5d66ea59-6ab0-5542-807e-997b19281697</tstamps>
+      <tstamps>042a1f72-3921-5db3-82b5-9f249b024794</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4242,7 +4142,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>0dbd0d61-1043-5ced-9932-8cc112b25e49</tstamps>
+      <tstamps>920a4c20-ee54-5ec7-829d-f19844a0adf2</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4266,7 +4166,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>d1151fc6-b1a5-50ae-a9c6-95a329eaf15c</tstamps>
+      <tstamps>8300ebe2-8275-5c17-9d80-e1221b66b671</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4290,7 +4190,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>68346602-76cb-55a4-bf60-7fabe3146b6b</tstamps>
+      <tstamps>d74d25d2-100c-588b-a36e-37f6dded6d65</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4314,7 +4214,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>869a6316-0c33-5075-811c-f506192a6cf6</tstamps>
+      <tstamps>ce669733-bb23-57a9-9c9d-4a0a6deb453f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4338,7 +4238,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>e6d0f16d-64db-5d91-ba40-5ecbda2b1972</tstamps>
+      <tstamps>9fc52923-3cac-520e-bc5d-ac228083c9f0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4362,7 +4262,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>d4944750-2b47-5f98-b016-556aaacc494d</tstamps>
+      <tstamps>6dc772c4-2153-5e6c-b894-f467ae3b550f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4386,7 +4286,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>f6631a37-04fb-5034-915f-f674d1cfbe06</tstamps>
+      <tstamps>b88703a0-a1c5-56be-859c-20b0f0643f44</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4410,7 +4310,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>8bcfcfa0-2b69-5918-bcf1-d6ccf3655a07</tstamps>
+      <tstamps>9b213b47-55a0-5e4b-bf0f-865cccec3580</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4434,7 +4334,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>a31ff45e-63d7-57b0-93b9-19713f41ae17</tstamps>
+      <tstamps>4c24a9f7-8a0c-55c5-bc46-389837a2defe</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4458,7 +4358,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>05589b5c-9ded-5893-9351-3e592d4ad711</tstamps>
+      <tstamps>6a32e747-0c3f-5b82-8a18-7d857aa611ac</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4482,7 +4382,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>7a217861-89ac-5e56-8c78-3ec470ffa257</tstamps>
+      <tstamps>e1f44346-4947-5be2-b943-908c773dfa6f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4506,7 +4406,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>2f66f988-c3dd-59b3-8adf-37c82bc5ee22</tstamps>
+      <tstamps>35281c3a-f56c-5c9a-93e0-02dd3f411608</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4530,7 +4430,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>cbb8acbc-de9b-56a8-89f4-af3d0f7a2477</tstamps>
+      <tstamps>1643574b-0d9f-54f4-9964-9e2b52843c2d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4554,7 +4454,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>1643574b-0d9f-54f4-9964-9e2b52843c2d</tstamps>
+      <tstamps>866c9f0b-9ff7-545d-9dfe-c9759724fe6c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4578,7 +4478,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>d1e35f2e-4c27-575a-8f75-9b14e46e79cd</tstamps>
+      <tstamps>226eacf1-e688-5676-b25d-cb4a1b934d06</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4602,7 +4502,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>db4f8007-b162-568f-a051-a3ec870b4ec9</tstamps>
+      <tstamps>75804b22-cd63-5e0d-92fb-74b1a40a234b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4632,7 +4532,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>2f7e1a8e-596c-5c95-bb18-1a7ab5e1a1d1</tstamps>
+      <tstamps>99670363-c52c-5f7b-a3f2-c655dd320ed8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4658,7 +4558,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>cabb11bb-891d-5ede-bf15-d596f599f583</tstamps>
+      <tstamps>a20a791a-556e-5691-87c0-1d57d96d8eb4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4684,7 +4584,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>7510e822-f11e-58a3-a843-3d6e745b24fb</tstamps>
+      <tstamps>ca90f145-2a34-515e-a0d1-de25a8dc1297</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4710,7 +4610,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>81ddce96-8929-508e-a492-42b6f3d6b598</tstamps>
+      <tstamps>ad932794-dca8-5c3b-b7b7-97e0daafbe0f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4736,7 +4636,7 @@
       <property name="Sheetname" value="04_FIELD_IO"/>
       <property name="Sheetfile" value="sheets/04_FIELD_IO.kicad_sch"/>
       <sheetpath names="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/"/>
-      <tstamps>bbd1da05-94ae-5259-8419-8d6575a84ae1</tstamps>
+      <tstamps>4d3a8de7-2d8b-5e48-bb6c-af1758eb46bb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4763,7 +4663,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>b7e37aee-4493-5391-8a2e-4607f715454f</tstamps>
+      <tstamps>ad9d4bcd-d617-5b4a-a5ab-3d90fedbfc2a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4788,7 +4688,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>970ec058-1a4b-5540-a776-40c9bec7d0ec</tstamps>
+      <tstamps>748b2c92-4eeb-5318-b947-dc454e1caf57</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4813,7 +4713,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>0fc169bb-5b4e-5565-a651-844c12d9a25c</tstamps>
+      <tstamps>c3ab9091-aff0-5c97-acf8-74b19fe54b10</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4838,7 +4738,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>66490d01-1bfe-5d50-8115-967d3f5b7aa3</tstamps>
+      <tstamps>931d4912-dd12-5d2a-816d-6795c11b9552</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4863,7 +4763,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>25d2e17c-b660-57e8-99de-518a39e689ce</tstamps>
+      <tstamps>b7e37aee-4493-5391-8a2e-4607f715454f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4888,7 +4788,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>8f2ae2d2-f27d-51e2-a84e-d0f5835df200</tstamps>
+      <tstamps>0fc169bb-5b4e-5565-a651-844c12d9a25c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4913,7 +4813,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>d17652fb-16e9-5e68-8c29-5d3de55bccdb</tstamps>
+      <tstamps>66490d01-1bfe-5d50-8115-967d3f5b7aa3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4938,7 +4838,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>f0c830d8-91ab-55d9-99be-c7af86e71127</tstamps>
+      <tstamps>79724905-0f8b-500d-8311-b7dd65b8e536</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4963,7 +4863,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>32859b2e-bcf7-5e4f-ae49-0f12d2b83ef0</tstamps>
+      <tstamps>a871faef-1f95-57b1-9eb9-0feef4653deb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4988,7 +4888,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>03109fd1-bb9c-5acb-ad7e-2e25c1455151</tstamps>
+      <tstamps>e8092db8-30f4-5c5f-91a3-ab653c3382c5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5013,7 +4913,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>f58047fe-4140-5f84-b066-01085d76cfb0</tstamps>
+      <tstamps>f962c259-c3c7-55be-807c-f5b00417edd6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5038,7 +4938,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>efb2e7d0-21d9-5393-892c-fd80d4e53a4f</tstamps>
+      <tstamps>5d730eb8-8aa6-532b-8ba3-1b718a6458e6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5063,7 +4963,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>ae9f6b6e-461c-589a-994c-c40c55810a6a</tstamps>
+      <tstamps>f58047fe-4140-5f84-b066-01085d76cfb0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5088,7 +4988,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>d2926ee6-ab25-5d02-978c-1800c6e8e24b</tstamps>
+      <tstamps>efb2e7d0-21d9-5393-892c-fd80d4e53a4f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5113,7 +5013,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>22c183e8-270b-5c63-aab1-b38474802e97</tstamps>
+      <tstamps>9af69dda-3fe0-5278-808e-40c47c7acc90</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5138,7 +5038,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>8ebf453a-0d99-5e95-a808-37c28aeb9874</tstamps>
+      <tstamps>0709e83c-289d-5743-a579-70b10fcb4e75</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5163,7 +5063,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>59b431c9-702a-56a4-ac51-5fe710f1c616</tstamps>
+      <tstamps>f0c830d8-91ab-55d9-99be-c7af86e71127</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5188,7 +5088,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>c50974a5-247d-54db-982c-1a0fedd6b953</tstamps>
+      <tstamps>32859b2e-bcf7-5e4f-ae49-0f12d2b83ef0</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5213,7 +5113,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>c8e71107-dace-5825-bb2a-52e4fed2f817</tstamps>
+      <tstamps>ba7f0a6c-ed4b-570d-b5ee-d42f4a986ddc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5238,7 +5138,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>1e164b63-efae-5fda-b17b-36a3816d02c4</tstamps>
+      <tstamps>6c7dab99-d74b-5f28-8945-d6b597d21538</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5274,7 +5174,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>046a30b6-ea36-5912-a721-32c041f2606e</tstamps>
+      <tstamps>970ec058-1a4b-5540-a776-40c9bec7d0ec</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5299,7 +5199,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>43a8f1f8-397e-5972-a0f5-4ba876f6f3db</tstamps>
+      <tstamps>25d2e17c-b660-57e8-99de-518a39e689ce</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5324,7 +5224,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>e83cfeab-7ec3-523e-8c43-16b8ff4a6a49</tstamps>
+      <tstamps>046a30b6-ea36-5912-a721-32c041f2606e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5349,7 +5249,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>7a701deb-fd7f-5201-9349-d3cf54ebc83b</tstamps>
+      <tstamps>8f2ae2d2-f27d-51e2-a84e-d0f5835df200</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5374,7 +5274,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>9af69dda-3fe0-5278-808e-40c47c7acc90</tstamps>
+      <tstamps>7c0c7482-7ec4-5525-9c3a-290f177a487a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5399,7 +5299,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>f962c259-c3c7-55be-807c-f5b00417edd6</tstamps>
+      <tstamps>ac09c80e-fe75-5ecc-8db8-c67d738bb1cf</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5424,7 +5324,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>5d730eb8-8aa6-532b-8ba3-1b718a6458e6</tstamps>
+      <tstamps>d73adf9a-4607-507b-ac8a-6ef13b6821e3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5449,7 +5349,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>5c1d9ff9-e62d-5126-b7e3-c3ff3301e3ef</tstamps>
+      <tstamps>ba5309be-968b-5bec-9975-b4aee3f70e9e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5474,7 +5374,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>1fc82c4a-1281-59bb-8fe0-01b994be3955</tstamps>
+      <tstamps>5c1d9ff9-e62d-5126-b7e3-c3ff3301e3ef</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5499,7 +5399,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>f9dfb5f9-b385-5081-aa17-b237bcbd0726</tstamps>
+      <tstamps>03109fd1-bb9c-5acb-ad7e-2e25c1455151</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5524,7 +5424,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>0709e83c-289d-5743-a579-70b10fcb4e75</tstamps>
+      <tstamps>44a0f50f-5078-586c-84e9-bd61de6aa568</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5549,7 +5449,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>513d2f31-0729-541b-932b-6005fc2deef3</tstamps>
+      <tstamps>4e66c688-8b0e-5456-abaf-f418fb582065</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -5615,7 +5515,7 @@
       <property name="Sheetfile" value="sheets/05_LAN_OPTION.kicad_sch"/>
       <property name="dnp"/>
       <sheetpath names="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/"/>
-      <tstamps>7fa4e39c-07d8-5074-9f8c-c8bf90a0ce61</tstamps>
+      <tstamps>d17652fb-16e9-5e68-8c29-5d3de55bccdb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -6384,10 +6284,6 @@
       <node ref="J1" pin="7" pinfunction="7_7" pintype="passive"/>
       <node ref="PS1" pin="1" pinfunction="AC/N_1" pintype="power_in"/>
       <node ref="RV1" pin="2" pintype="passive"/>
-      <node ref="RV2" pin="2" pintype="passive"/>
-      <node ref="RV3" pin="2" pintype="passive"/>
-      <node ref="RV4" pin="2" pintype="passive"/>
-      <node ref="RV5" pin="2" pintype="passive"/>
     </net>
     <net code="11" name="ARM_B" class="Default">
       <node ref="R7" pin="2" pintype="passive"/>
@@ -6790,22 +6686,18 @@
     <net code="66" name="OUT1" class="MAINS_SW">
       <node ref="J1" pin="4" pinfunction="4_4" pintype="passive"/>
       <node ref="K1" pin="14" pinfunction="NO_14" pintype="passive"/>
-      <node ref="RV2" pin="1" pintype="passive"/>
     </net>
     <net code="67" name="OUT2" class="MAINS_SW">
       <node ref="J1" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="K2" pin="14" pinfunction="NO_14" pintype="passive"/>
-      <node ref="RV3" pin="1" pintype="passive"/>
     </net>
     <net code="68" name="OUT3" class="MAINS_SW">
       <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="K3" pin="14" pinfunction="NO_14" pintype="passive"/>
-      <node ref="RV4" pin="1" pintype="passive"/>
     </net>
     <net code="69" name="OUT4" class="MAINS_SW">
       <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="K4" pin="14" pinfunction="NO_14" pintype="passive"/>
-      <node ref="RV5" pin="1" pintype="passive"/>
     </net>
     <net code="70" name="PLS_A" class="Default">
       <node ref="D55" pin="1" pinfunction="K_1" pintype="passive"/>

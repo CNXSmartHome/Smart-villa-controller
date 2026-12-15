@@ -26,7 +26,7 @@ exact('ARM_RC','U16.7 R16.2 C13.1'); exact('ARM_CX','U16.6 C13.2'); ck('R16 to +
 ck('Q10 source GND',at[('Q10','2')]=='GND'); ck('charge pump removed (C14, D38 absent)',not {'C14','D38'}&set(val)); ck('no DC path GPIO12 -> Q10 gate except through U16 logic',{r for r,_ in nets['ARM_B']}=={'R7','U16'})
 ck('RLY_INH reaches GND only through Q7 then Q10',at[('Q7','2')]=='RLY_INH_A' and not any(n=='GND' for (r,p),n in at.items() if r=='Q7'))
 exact('RLY_5V','Q8.3 K1.A1 K2.A1 K3.A1 K4.A1 D11.1 D12.1 D13.1 D14.1')
-for i in '1234': exact('GATE'+i,'Q%s.1 R%s0.2 R%s1.1'%(i,i,i)); ck('R%s1 4.7k to GND'%i,val['R%s1'%i]=='4.7k' and at[('R%s1'%i,'2')]=='GND'); ck('MOV%s OUT-N'%i,{at[('RV%d'%(int(i)+1),'1')],at[('RV%d'%(int(i)+1),'2')]}=={'OUT'+i,'AC_N'})
+for i in '1234': exact('GATE'+i,'Q%s.1 R%s0.2 R%s1.1'%(i,i,i)); ck('R%s1 4.7k to GND'%i,val['R%s1'%i]=='4.7k' and at[('R%s1'%i,'2')]=='GND'); ck('EVT-R3: no on-board MOV on OUT%s (external coil suppression)'%i,not any(r.startswith('RV') for r,_ in nets['OUT'+i]))
 hm=[at[('J6',str(i))] for i in range(1,11)]; ck('HMI order',hm[5]=='GND' and all(x.startswith('RLY') for x in hm[6:]),hm)
 ck('HMI J6/J7 same pinout',[x.replace('LED_STAT','STAT').replace('BTN_SET','BTN').replace('RLY','R').replace('_CTRL','').replace('+','') for x in hm]==[at[('J7',str(i))][2:] for i in range(1,11)])
 print('--- 5V / USB'); exact('USB_EN','U8.3 R4.2 Q9.3'); exact('PSU_OK','U9.2 R5.2 Q9.1 R12.1'); exact('PSU_SENSE','U2.5 R12.2 R13.1 C15.1'); exact('VBUS_SN','R15.2 C16.1'); exact('ILIM','U8.5 R3.1')
@@ -50,7 +50,7 @@ def reach(start,stop):   # conductive walk through 2-pin passives/diodes only; o
 w=reach('PLS_T',{'GND'}); ck('J3.5 has no R/D/L/F path to +3V3',('+3V3' not in w),sorted(w))
 for i in '1234':
     w=reach('DI%s_T'%i,{'GND'}); ck('J3.%s has no R/D/L/F path to +3V3'%i,'+3V3' not in w)
-ck('RV2-RV5 not fitted (SD-5)',all(c.findtext('property[@name="dnp"]') is not None or any(p.get('name','').lower()=='dnp' for p in c.iter('property')) for c in root.iter('comp') if c.get('ref') in('RV2','RV3','RV4','RV5')))
+ck('EVT-R3: RV2-RV5 removed, only RV1 (TMOV) remains on the mains',sorted(r for r in val if r.startswith('RV'))==['RV1'])
 for i in '1234':
     ck('DI%s blocking diode'%i,at[('D5'+i,'1')]=='DI%s_A'%i and at[('D5'+i,'2')]=='DI%s_S'%i); b=int(i)*10+60
     exact('DI%s_T'%i,'J3.%s D3%s.1 R%d.2'%(i,i,b+3)); exact('DI%s_C'%i,'U1%s.2 R%d.2 R%d.1 D6%s.1'%(i,b+2,b+3,i)); ck('D6%s clamp anode GND'%i,at[('D6'+i,'2')]=='GND'); ck('R%d 2.2k series'%(b+3),val['R%d'%(b+3)].startswith('2.2k')); ck('R%d 47k pull-up'%(b+1),val['R%d'%(b+1)]=='47k'); ck('R%d 4.7k LED shunt, R%d 330R feed (R1.3a)'%(b+2,b),val['R%d'%(b+2)]=='4.7k' and val['R%d'%b]=='330R'); ck('D6%s PMEG6010CEJ SOD-323F'%i,val['D6'+i]=='PMEG6010CEJ')

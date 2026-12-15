@@ -120,7 +120,8 @@ for i in range(1,5):
     a('K%d'%i,'RELAY','G5NB-1A4-EL-HA DC5','Relay_THT:Relay_SPST_Omron_G5NB','RLY_5V','COIL%d'%i,'COM_F','OUT%d'%i,mpn='Omron G5NB-1A4-EL-HA DC5')
     a('Q%d'%i,'NMOS','AO3400A',S23,'GATE%d'%i,'COIL%d'%i,'GND',mpn='AOS AO3400A'); a('D%d'%(10+i),'D','1N4148W','Diode_SMD:D_SOD-123','RLY_5V','COIL%d'%i,mpn='Diodes 1N4148W-7-F')
     R('R%d'%b,'100R','RLY%d_CTRL'%i,'GATE%d'%i); R('R%d'%(b+1),'4.7k','GATE%d'%i,'GND')
-    a('RV%d'%(i+1),'MOV','S07K300 300VAC','Varistor:RV_Disc_D9mm_W4.5mm_P5mm','OUT%d'%i,'AC_N',mpn='TDK B72207S0301K101',dnp=True,var='SUPP')
+    pass   # EVT-R3: optional on-board MOVs RV2-RV5 (DNP option SUPP) removed - contactor coil suppression is EXTERNAL
+           # (RC or varistor module on each contactor coil A1-A2, mandatory per installation instructions; SD-6 / SD-5).
 
 # ============ 3 MCU
 sheet('03_MCU_USB','ESP32-WROOM-32UE, USB programming, HMI link')
@@ -277,11 +278,11 @@ for si,s in enumerate(sheets):
                 key=(c['val'],c['fp'],c['dnp'],c['mpn']); bom.setdefault(key,[]).append(c['ref'])
         gx+=gw+7.62; rowh=max(rowh,gh)
     s['bottom']=gy+rowh
-    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "%s")\n(title_block (title "SVC-100 DIN EVT-R2 - %s") (date "2026-12-15") (rev "EVT-R2") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],'A2' if s['bottom']>280 else 'A3',s['name'],s['title'])
+    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "%s")\n(title_block (title "SVC-100 DIN EVT-R3 - %s") (date "2026-12-15") (rev "EVT-R3") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],'A2' if s['bottom']>280 else 'A3',s['name'],s['title'])
     for n in sorted(set(used)): out+=symdef(n,'svc_din:')
     out+=')\n'+body+')\n'
     open(os.path.join(HERE,'sheets',s['name']+'.kicad_sch'),'w').write(out)
-r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1.3b") (date "2026-12-15") (rev "EVT-R2") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
+r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1.3b") (date "2026-12-15") (rev "EVT-R3") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
 for i,s in enumerate(sheets):
     x,y=25.4+(i%3)*83.82,45.72+(i//3)*50.8
     r+='(sheet (at %s %s) (size 63.5 25.4) (fields_autoplaced yes) (stroke (width 0.2) (type solid)) (fill (color 0 0 0 0)) (uuid "%s") (property "Sheetname" "%s" (at %s %s 0) (effects (font (size 2 2)) (justify left bottom))) (property "Sheetfile" "sheets/%s.kicad_sch" (at %s %s 0) (effects (font (size 1.2 1.2)) (justify left top))) (instances (project "%s" (path "/%s" (page "%d")))))\n'%(f(x),f(y),s['uuid'],s['name'],f(x),f(y-1),s['name'],f(x),f(y+26.5),PROJ,root,i+2)
@@ -305,7 +306,7 @@ DS_={'Schurter 3403.0279.11','Littelfuse TMOV14RP300E','Littelfuse 1206L010/60WR
 'Diodes B340A-13-F','Panasonic EEE-FK1C101P','TI TLV803MDBZR','TI TLV803SDBZR','AOS AO3400A','Lite-On LTV-817S-TA1-B','Nexperia PMEG6010CEJ,115','Nexperia 74LVC1G123DP,125','Coilcraft XAL4030-472MEC','Abracon ABM8G-25.000MHZ-18-D2Y-T','Littelfuse SMF28CA','Littelfuse SMAJ5.0A','TDK B72207S0301K101','Espressif ESP32-WROOM-32UE-N4','TI TPS2553DBVR','Phoenix Contact MKDS 1,5/ 9-5,08','TI THVD1406DR'}
 OP_={'Johanson 202R18W102KV4E':'LISTED (legacy P/N; current catalogue P/N VPDD202W102K1GV001E)','AOS AO3401A':'LISTED (aggregator only)'}
 EV=lambda m:'DATASHEET' if m in DS_ else OP_[m] if m in OP_ else 'LISTED (series ordering rule)' if m.startswith('Yageo RC0603FR') else 'LISTED'
-# option SUPP (RV2-RV5) is in no variant: not fitted, see SD-5
+# option SUPP (RV2-RV5) removed in EVT-R3 (external coil suppression, SD-5/SD-6)
 FITS={'WIFI':{'BASE'},'LAN':{'BASE','LAN'},'WIFI-RTC':{'BASE','RTC'},'LAN-RTC':{'BASE','LAN','RTC'}}
 with open(os.path.join(HERE,PROJ+'_bom.csv'),'w',newline='',encoding='utf-8-sig') as h:
     w=csv.writer(h); w.writerow(['Qty','References','Value','Manufacturer MPN','Footprint','PCB','Option','MPN evidence']+list(FITS))
