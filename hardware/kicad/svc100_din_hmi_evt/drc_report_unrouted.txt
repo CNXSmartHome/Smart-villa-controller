@@ -1,0 +1,130 @@
+** Drc report for svc100_din_hmi_evt.kicad_pcb **
+** Created on 2026-12-15T19:48:38 **
+** Report includes: Errors, Warnings **
+
+** Found 8 DRC violations **
+[lib_footprint_mismatch]: Footprint 'JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical' does not match copy in library 'svc_din'
+    Local override; warning
+    @(91.0000 mm, 76.0000 mm): Footprint J7
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'
+    Local override; warning
+    @(59.5000 mm, 73.5000 mm): Footprint H1
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'
+    Local override; warning
+    @(140.5000 mm, 73.5000 mm): Footprint H2
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'
+    Local override; warning
+    @(59.5000 mm, 91.5000 mm): Footprint H3
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'
+    Local override; warning
+    @(140.5000 mm, 91.5000 mm): Footprint H4
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(100.0000 mm, 73.1000 mm): Reference field of J7
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(100.0000 mm, 80.0000 mm): Value field of J7 (HMI cable)
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(100.0000 mm, 77.5000 mm): Footprint text of J7 (J7)
+
+** Found 22 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(85.0000 mm, 76.0000 mm): PTH pad 4 [H_BTN] of J7
+    @(132.8000 mm, 82.5000 mm): Pad 1 [H_BTN] of SW2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(66.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D40 on F.Cu
+    @(78.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D41 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(78.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D41 on F.Cu
+    @(81.0000 mm, 76.0000 mm): PTH pad 6 [H_GND] of J7
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(81.0000 mm, 76.0000 mm): PTH pad 6 [H_GND] of J7
+    @(96.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D42 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D42 on F.Cu
+    @(104.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D43 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D43 on F.Cu
+    @(112.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D44 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D44 on F.Cu
+    @(120.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D45 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(120.5625 mm, 82.5000 mm): Pad 1 [H_GND] of D45 on F.Cu
+    @(136.2000 mm, 82.5000 mm): Pad 2 [H_GND] of SW2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(66.6750 mm, 86.5000 mm): Pad 1 [H_3V3] of R140 on F.Cu
+    @(91.0000 mm, 76.0000 mm): PTH pad 1 [H_3V3] of J7
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(68.3250 mm, 86.5000 mm): Pad 2 [H_LED0] of R140 on F.Cu
+    @(68.4375 mm, 82.5000 mm): Pad 2 [H_LED0] of D40 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(80.3250 mm, 86.5000 mm): Pad 2 [H_LED1] of R141 on F.Cu
+    @(80.4375 mm, 82.5000 mm): Pad 2 [H_LED1] of D41 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.3250 mm, 86.5000 mm): Pad 2 [H_LED3] of R143 on F.Cu
+    @(106.4375 mm, 82.5000 mm): Pad 2 [H_LED3] of D43 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(89.0000 mm, 76.0000 mm): PTH pad 2 [H_SDA] of J7
+    @(89.5000 mm, 89.5000 mm): PTH pad 1 [H_SDA] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(87.0000 mm, 76.0000 mm): PTH pad 3 [H_SCL] of J7
+    @(92.0400 mm, 89.5000 mm): PTH pad 2 [H_SCL] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0000 mm, 76.0000 mm): PTH pad 9 [H_R3] of J7
+    @(112.6750 mm, 86.5000 mm): Pad 1 [H_R3] of R144 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(114.3250 mm, 86.5000 mm): Pad 2 [H_LED4] of R144 on F.Cu
+    @(114.4375 mm, 82.5000 mm): Pad 2 [H_LED4] of D44 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(77.0000 mm, 76.0000 mm): PTH pad 8 [H_R2] of J7
+    @(104.6750 mm, 86.5000 mm): Pad 1 [H_R2] of R143 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(98.3250 mm, 86.5000 mm): Pad 2 [H_LED2] of R142 on F.Cu
+    @(98.4375 mm, 82.5000 mm): Pad 2 [H_LED2] of D42 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(79.0000 mm, 76.0000 mm): PTH pad 7 [H_R1] of J7
+    @(96.6750 mm, 86.5000 mm): Pad 1 [H_R1] of R142 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(122.3250 mm, 86.5000 mm): Pad 2 [H_LED5] of R145 on F.Cu
+    @(122.4375 mm, 82.5000 mm): Pad 2 [H_LED5] of D45 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(78.6750 mm, 86.5000 mm): Pad 1 [H_STAT] of R141 on F.Cu
+    @(83.0000 mm, 76.0000 mm): PTH pad 5 [H_STAT] of J7
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(73.0000 mm, 76.0000 mm): PTH pad 10 [H_R4] of J7
+    @(120.6750 mm, 86.5000 mm): Pad 1 [H_R4] of R145 on F.Cu
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

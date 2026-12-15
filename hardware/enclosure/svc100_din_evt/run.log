@@ -1,0 +1,47 @@
+base solids 1 valid True vol cm3 33.5
+cover solids 1 valid True vol cm3 53.3
+foot solids 1 valid True vol cm3 2.1
+button solids 1 valid True vol cm3 0.1
+BOTTOM parts modelled: ['BT1', 'U11', 'U12', 'U13', 'U14']
+INTERFERENCE: none
+mains bodies to metal/SELV accessories: [('screw1 M3x14', 'F2', 9.14), ('screw2 M3x14', 'RV1', 56.01), ('screw3 M3x14', 'F2', 25.15), ('SMA bulkhead', 'RV1', 53.55), ('antenna coax 1.37', 'RV5', 28.75), ('HMI harness', 'RV1', 16.77), ('J5', 'RV5', 56.33), ('BT1', 'RV1', 21.41), ('hmi', 'RV1', 24.82)]
+  gap RV1 (TMOV max height) to cover   1.90 mm
+  gap PS1 to cover                     2.40 mm
+  gap J1 to cover                      0.70 mm
+  gap C1 to cover                      15.21 mm
+  gap coax to cover                    7.75 mm
+  gap coax to HMI harness              2.22 mm
+  gap RJ45 boot to cover               1.90 mm
+  gap coax to PS1                      1.50 mm
+  gap harness to cover                 4.52 mm
+  gap harness to K2                    11.34 mm
+  gap RV1 to J1                        0.95 mm
+  gap RV1 to F1                        1.50 mm
+  gap RV1 to PS1                       1.60 mm
+  gap F2 to screw1                     9.14 mm
+  gap F2 to RV5                        4.05 mm
+  gap PS1 pins to base floor           1.94 mm
+  gap J4 to cover window               0.63 mm
+  gap USB plug to cover                0.77 mm
+  gap USB plug to base                 0.75 mm
+  gap RV1 to J1 (after move)           0.95 mm
+  gap RV1 to F1                        1.50 mm
+  gap RV1 barrier to PS1               1.05 mm
+  gap RV1 barrier to J1                0.40 mm
+  gap RV1 barrier to F1                0.95 mm
+  gap RV1 barrier to cover             0.97 mm
+  gap blanking plug to cover (window fit) 0.10 mm
+  gap blanking plug to USB plug        1.12 mm
+  gap blanking plug to J5              3.33 mm
+  gap USB overmold to RJ45 boot        1.78 mm
+  gap J4 to USB overmold               0.51 mm
+  gap coax to PS1                      1.50 mm
+  gap SMA to PS1                       6.25 mm
+  gap RV1 to K1                        0.70 mm
+  gap J3 to J5                         2.43 mm
+  gap J2 to SMA                        5.16 mm
+  gap J2 to PS1                        7.70 mm
+  gap U4 to J2                         4.00 mm
+base bbox 105.0 x 90.0 x 14.2 z -5.1..9.1
+cover bbox 105.0 x 90.0 x 52.9 z 9.1..62.0
+exit 0

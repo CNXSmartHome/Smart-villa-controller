@@ -1,0 +1,35 @@
+(version 1)
+# SVC-100 DIN EVT layout - custom design rules (RD-22 item 7, RD-24). Supersedes pcb_rules_proposed.kicad_dru (R1.3).
+# Net classes: MAINS_L = AC_L, AC_LF | MAINS_N = AC_N | MAINS_SW = COM, COM_F, OUT1-OUT4
+# R  reinforced MAINS to everything else, ALL copper layers: requirement 5.5 mm clearance / 6.4 mm creepage (6 kV impulse, OVC III,
+#    PD2 - pending SD-2A). Layout rule 8.5 mm = 8.0 mm design value + 0.5 mm manufacturing margin (etch +/-0.1, pad/mask
+#    registration, solder spread). The 8.01 mm R1.3c placement result is NOT accepted as margin.
+# F2 functional between different MAINS classes: 3.2 mm. F1 functional inside MAINS_SW: 3.0 mm (EVT-13 short-circuit test).
+# Validated on svc100_drc_testboard (docs/svc100_din_evt_layout/DRC-TESTBOARD-REPORT.md).
+(rule "R: MAINS to non-MAINS, all layers"
+  (condition "(A.NetClass == 'MAINS_L' || A.NetClass == 'MAINS_N' || A.NetClass == 'MAINS_SW') && !(B.NetClass == 'MAINS_L' || B.NetClass == 'MAINS_N' || B.NetClass == 'MAINS_SW') && !B.memberOfFootprint('J1') && !B.memberOfFootprint('H*') && !(B.Type == 'Zone' && B.NetName == '')")
+  (constraint clearance (min 8.5mm)))
+(rule "R creepage: MAINS to SELV nets (no-net items excluded: J1 spacers, rule areas, NPTH)"
+  (condition "(A.NetClass == 'MAINS_L' || A.NetClass == 'MAINS_N' || A.NetClass == 'MAINS_SW') && !(B.NetClass == 'MAINS_L' || B.NetClass == 'MAINS_N' || B.NetClass == 'MAINS_SW') && B.NetName != ''")
+  (constraint creepage (min 8.5mm)))
+(rule "F2: different MAINS nets"
+  (condition "(A.NetClass == 'MAINS_L' || A.NetClass == 'MAINS_N' || A.NetClass == 'MAINS_SW') && (B.NetClass == 'MAINS_L' || B.NetClass == 'MAINS_N' || B.NetClass == 'MAINS_SW') && A.Net != B.Net && !(A.NetClass == 'MAINS_SW' && B.NetClass == 'MAINS_SW')")
+  (constraint clearance (min 3.2mm))
+  (constraint creepage (min 3.2mm)))
+(rule "F1: inside MAINS_SW"
+  (condition "A.NetClass == 'MAINS_SW' && B.NetClass == 'MAINS_SW' && A.Net != B.Net")
+  (constraint clearance (min 3.0mm))
+  (constraint creepage (min 3.0mm)))
+(rule "MAINS to board edge"
+  (condition "A.NetClass == 'MAINS_L' || A.NetClass == 'MAINS_N' || A.NetClass == 'MAINS_SW'")
+  (constraint edge_clearance (min 1.0mm)))
+(rule "MAINS to mounting holes (screw heads are accessible metal)"
+  (condition "(A.NetClass == 'MAINS_L' || A.NetClass == 'MAINS_N' || A.NetClass == 'MAINS_SW') && B.memberOfFootprint('H*')")
+  (constraint hole_clearance (min 6.4mm)))
+(rule "J1 unused pads 6 and 8 are MAINS spacers"
+  (condition "A.memberOfFootprint('J1') && A.NetName == ''")
+  (constraint clearance (min 3.2mm))
+  (constraint creepage (min 3.2mm)))
+(rule "No SELV tracks or vias inside the MAINS isolation map"
+  (condition "A.intersectsArea('MAINS_ISO') && (A.Type == 'Track' || A.Type == 'Via') && !(A.NetClass == 'MAINS_L' || A.NetClass == 'MAINS_N' || A.NetClass == 'MAINS_SW')")
+  (constraint disallow track via))

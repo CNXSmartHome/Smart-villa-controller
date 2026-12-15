@@ -1,0 +1,239 @@
+EVT placement v3: 220 parts, 24 anchors, 81 top, 139 bottom
+same-side courtyard overlaps: 0 []
+closest connected non-MAINS pad to MAINS pad: 8.70 mm TP3.1 +5V_PSU, 8.77 mm TP21.1 COIL1, 8.77 mm D54.2 DI4_S, 8.83 mm R100.1 +5V, 8.84 mm TP18.1 GATE2
+
+Functional distances (part centre to centre, mm):
+  DI1: J3 pin -> R73 6.7, D31 4.1, D61 14.9, U11 18.1
+  DI2: J3 pin -> R83 18.6, D32 10.0, D62 20.4, U12 21.2
+  DI3: J3 pin -> R93 19.9, D33 7.4, D63 26.9, U13 30.1
+  DI4: J3 pin -> R103 18.2, D34 18.5, D64 24.0, U14 31.0
+  PULSE: J3 pin -> R114 6.4, D35 13.7, D65 16.5, U15 17.7
+  Buck U1 -> C3 3.5, C4 5.7, L1 5.4, C5 7.3, C6 7.9, C7 10.7
+  Relay 1: K1 -> Q1 3.7, D11 3.2
+  Relay 2: K2 -> Q2 3.7, D12 16.8
+  Relay 3: K3 -> Q3 13.2, D13 12.4
+  Relay 4: K4 -> Q4 7.8, D14 7.5
+  W5500 U6 -> Y1 8.3, J4 15.0, C40 3.3, C41 4.7, C42 0.9, C43 7.0
+  ESP32 U2 -> C20 11.3, C21 11.5; USB J5 -> U3 14.8, D20 8.9
+
+ref	x(board, mm)	y	rot	side	group
+BT1	-37.30	-9.50	90	B	HMI cable / RTC option
+C1	-14.60	-9.50	0	T	5V: PSU rail (relays + bulk) and OR-ed l
+C10	20.58	-32.73	90	T	USB SERVICE MODE (not a UPS): 0.45A limi
+C11	24.30	-28.60	0	B	USB SERVICE MODE (not a UPS): 0.45A limi
+C12	-2.00	-6.00	0	B	Master inhibit: coil supply ON only if E
+C13	13.39	-3.07	90	B	RELAY_ARM: GPIO12 rising edge every <= 2
+C15	16.74	-15.39	90	B	USB SERVICE MODE (not a UPS): 0.45A limi
+C16	22.38	-39.33	0	B	USB SERVICE MODE (not a UPS): 0.45A limi
+C17	2.00	-6.00	0	B	RELAY_ARM: GPIO12 rising edge every <= 2
+C2	-27.52	-20.85	90	B	5V: PSU rail (relays + bulk) and OR-ed l
+C20	1.25	-9.66	0	B	ESP32 - external antenna via U.FL to SMA
+C21	-0.51	-12.16	0	B	ESP32 - external antenna via U.FL to SMA
+C22	2.25	-12.93	90	B	ESP32 - external antenna via U.FL to SMA
+C23	1.78	-27.42	0	B	ESP32 - external antenna via U.FL to SMA
+C24	24.40	-22.58	0	B	USB-C service port (flash / log)
+C25	-9.00	-27.70	90	B	HMI cable / RTC option
+C3	-2.55	-9.64	90	T	3V3 buck 2A
+C30	-14.53	-26.09	0	B	RS485 auto-direction (no DE GPIO) - SDM1
+C31	-2.16	-27.25	0	B	DI1 dry contact to GND - GPIO14 active l
+C32	-19.11	-14.89	90	B	DI2 dry contact to GND - GPIO27 active l
+C33	8.98	-27.37	0	B	DI3 dry contact to GND - GPIO26 active l
+C34	-18.72	-1.33	90	B	DI4 dry contact to GND - GPIO25 active l
+C35	-13.67	-32.89	90	B	Water pulse - GPIO34 via optocoupler, sa
+C4	-2.55	-13.58	0	T	3V3 buck 2A
+C40	34.21	-14.37	0	B	W5500
+C41	31.85	-11.87	0	B	W5500
+C42	35.63	-12.06	0	B	W5500
+C43	31.38	-16.84	0	B	W5500
+C44	43.14	-13.25	90	T	W5500
+C45	37.25	-16.16	90	B	W5500
+C46	39.25	-16.66	90	B	W5500
+C47	42.34	-10.55	0	B	W5500
+C48	42.81	-8.15	0	B	W5500
+C5	-9.38	-2.57	0	T	3V3 buck 2A
+C50	35.77	-22.02	0	B	RJ45 with magnetics
+C51	37.82	-20.75	0	T	RJ45 with magnetics
+C52	37.72	-19.72	0	B	RJ45 with magnetics
+C53	41.60	-20.03	0	B	RJ45 with magnetics
+C55	38.18	-29.60	0	B	RJ45 with magnetics
+C56	29.66	-9.64	90	T	W5500
+C57	29.75	-13.30	90	T	W5500
+C58	29.92	-16.82	90	T	W5500
+C59	40.66	-13.25	0	B	W5500
+C6	0.13	-4.07	90	T	3V3 buck 2A
+C7	2.88	-3.06	90	T	3V3 buck 2A
+C8	-36.05	-31.15	0	T	5V: PSU rail (relays + bulk) and OR-ed l
+C9	22.95	-35.23	0	B	USB SERVICE MODE (not a UPS): 0.45A limi
+D1	-25.28	-15.88	0	B	5V: PSU rail (relays + bulk) and OR-ed l
+D11	-14.70	-2.72	0	T	RELAY 1 - GPIO23, active high, OFF at re
+D12	-14.20	-13.22	0	B	RELAY 2 - GPIO19, active high, OFF at re
+D13	17.64	-2.72	0	T	RELAY 3 - GPIO18, active high, OFF at re
+D14	21.95	-3.57	90	B	RELAY 4 - GPIO4, active high, OFF at res
+D20	17.44	-32.71	90	B	USB-C service port (flash / log)
+D21	-15.01	-29.12	0	B	RS485 auto-direction (no DE GPIO) - SDM1
+D3	-18.80	-9.00	90	B	5V: PSU rail (relays + bulk) and OR-ed l
+D31	-11.04	-33.47	90	B	DI1 dry contact to GND - GPIO14 active l
+D32	-11.20	-28.53	90	T	DI2 dry contact to GND - GPIO27 active l
+D33	2.07	-32.32	0	B	DI3 dry contact to GND - GPIO26 active l
+D34	-8.18	-21.04	0	B	DI4 dry contact to GND - GPIO25 active l
+D35	15.21	-29.93	90	T	Water pulse - GPIO34 via optocoupler, sa
+D36	-31.02	-23.52	90	B	5V: PSU rail (relays + bulk) and OR-ed l
+D51	24.02	-8.36	90	T	DI1 dry contact to GND - GPIO14 active l
+D52	-17.48	-17.09	90	T	DI2 dry contact to GND - GPIO27 active l
+D53	25.02	0.68	0	T	DI3 dry contact to GND - GPIO26 active l
+D54	-17.98	3.45	90	T	DI4 dry contact to GND - GPIO25 active l
+D55	26.98	-7.23	90	T	Water pulse - GPIO34 via optocoupler, sa
+D61	-2.19	-24.92	0	T	DI1 dry contact to GND - GPIO14 active l
+D62	-6.03	-17.10	90	T	DI2 dry contact to GND - GPIO27 active l
+D63	12.20	-15.54	90	B	DI3 dry contact to GND - GPIO26 active l
+D64	-9.55	-15.55	0	T	DI4 dry contact to GND - GPIO25 active l
+D65	18.06	-29.30	90	T	Water pulse - GPIO34 via optocoupler, sa
+F1	-39.30	27.20	0	T	MAINS ZONE 230VAC - J1 pins 6,8 unused: 
+F2	31.80	27.20	0	T	MAINS ZONE 230VAC - J1 pins 6,8 unused: 
+F3	-18.53	-32.94	0	B	RS485 auto-direction (no DE GPIO) - SDM1
+F4	-19.02	-24.70	0	B	RS485 auto-direction (no DE GPIO) - SDM1
+F5	28.25	-23.50	90	B	Water pulse - GPIO34 via optocoupler, sa
+FB1	32.77	-18.50	0	T	W5500
+J1	-2.96	37.70	180	T	MAINS ZONE 230VAC - J1 pins 6,8 unused: 
+J2	-22.50	-37.50	0	T	RS485 auto-direction (no DE GPIO) - SDM1
+J3	-10.25	-37.50	0	T	Water pulse - GPIO34 via optocoupler, sa
+J4	33.76	-26.74	0	T	RJ45 with magnetics
+J5	22.90	-39.80	0	T	USB-C service port (flash / log)
+J6	-7.00	-29.70	0	T	HMI cable / RTC option
+JP1	-11.03	-23.86	90	T	RS485 auto-direction (no DE GPIO) - SDM1
+K1	-14.35	0.45	90	T	RELAY 1 - GPIO23, active high, OFF at re
+K2	-4.35	0.45	90	T	RELAY 2 - GPIO19, active high, OFF at re
+K3	5.65	0.45	90	T	RELAY 3 - GPIO18, active high, OFF at re
+K4	15.65	0.45	90	T	RELAY 4 - GPIO4, active high, OFF at res
+L1	-4.00	-4.00	0	T	3V3 buck 2A
+PS1	-32.80	15.35	270	T	MAINS ZONE 230VAC - J1 pins 6,8 unused: 
+Q1	-13.15	-3.05	0	B	RELAY 1 - GPIO23, active high, OFF at re
+Q10	10.52	-4.37	90	T	RELAY_ARM: GPIO12 rising edge every <= 2
+Q2	-3.15	-3.05	0	B	RELAY 2 - GPIO19, active high, OFF at re
+Q3	18.35	-3.05	0	B	RELAY 3 - GPIO18, active high, OFF at re
+Q4	22.35	-3.55	90	T	RELAY 4 - GPIO4, active high, OFF at res
+Q5	22.77	-11.30	0	B	Auto reset
+Q6	26.59	-15.14	90	T	Auto reset
+Q7	5.94	-5.41	0	B	Master inhibit: coil supply ON only if E
+Q8	1.50	-2.91	0	B	Master inhibit: coil supply ON only if E
+Q9	21.59	-31.55	0	B	USB SERVICE MODE (not a UPS): 0.45A limi
+R1	-6.03	-12.46	0	T	3V3 buck 2A
+R10	-2.65	-8.82	90	B	RELAY 1 - GPIO23, active high, OFF at re
+R100	-18.48	5.10	90	B	DI4 dry contact to GND - GPIO25 active l
+R101	-18.38	-1.94	90	T	DI4 dry contact to GND - GPIO25 active l
+R102	-16.44	-2.58	90	B	DI4 dry contact to GND - GPIO25 active l
+R103	-2.62	-19.54	90	T	DI4 dry contact to GND - GPIO25 active l
+R11	-8.93	-3.87	0	B	RELAY 1 - GPIO23, active high, OFF at re
+R110	13.98	-32.27	90	B	Water pulse - GPIO34 via optocoupler, sa
+R111	26.98	-5.58	0	B	Water pulse - GPIO34 via optocoupler, sa
+R112	1.24	-35.03	0	B	Water pulse - GPIO34 via optocoupler, sa
+R113	26.43	-12.72	90	B	Water pulse - GPIO34 via optocoupler, sa
+R114	8.63	-33.37	0	B	Water pulse - GPIO34 via optocoupler, sa
+R12	20.06	-22.20	0	B	USB SERVICE MODE (not a UPS): 0.45A limi
+R120	30.34	-14.25	0	B	W5500
+R121	36.63	-18.52	0	T	W5500
+R122	34.59	-17.64	90	B	W5500
+R123	27.35	-16.49	90	B	W5500
+R124	45.36	-13.10	90	T	W5500
+R125	30.55	-20.75	0	T	RJ45 with magnetics
+R126	31.36	-19.06	0	B	RJ45 with magnetics
+R127	34.16	-20.84	0	T	RJ45 with magnetics
+R128	40.59	-18.75	0	T	RJ45 with magnetics
+R129	39.38	-22.12	0	B	RJ45 with magnetics
+R13	14.74	-15.83	90	B	USB SERVICE MODE (not a UPS): 0.45A limi
+R131	45.23	-10.96	90	B	W5500
+R15	22.70	-37.33	0	B	USB SERVICE MODE (not a UPS): 0.45A limi
+R16	13.79	-3.26	90	T	RELAY_ARM: GPIO12 rising edge every <= 2
+R2	-21.96	-10.29	90	B	5V: PSU rail (relays + bulk) and OR-ed l
+R20	16.85	-5.36	0	T	RELAY 2 - GPIO19, active high, OFF at re
+R21	12.73	0.77	90	B	RELAY 2 - GPIO19, active high, OFF at re
+R3	24.94	-32.10	90	B	USB SERVICE MODE (not a UPS): 0.45A limi
+R30	19.18	-13.28	90	B	RELAY 3 - GPIO18, active high, OFF at re
+R31	19.23	-8.10	0	B	RELAY 3 - GPIO18, active high, OFF at re
+R4	18.54	-32.94	90	T	USB SERVICE MODE (not a UPS): 0.45A limi
+R40	19.55	-16.77	90	B	RELAY 4 - GPIO4, active high, OFF at res
+R41	21.47	-10.04	90	T	RELAY 4 - GPIO4, active high, OFF at res
+R5	25.44	-25.34	90	B	USB SERVICE MODE (not a UPS): 0.45A limi
+R50	-2.19	0.72	90	B	ESP32 - external antenna via U.FL to SMA
+R51	18.62	-10.29	0	B	ESP32 - external antenna via U.FL to SMA
+R52	-5.42	-25.44	90	T	ESP32 - external antenna via U.FL to SMA
+R53	-8.27	-1.87	0	B	ESP32 - external antenna via U.FL to SMA
+R54	-7.29	0.89	90	B	ESP32 - external antenna via U.FL to SMA
+R55	27.15	-30.62	90	B	USB-C service port (flash / log)
+R56	27.65	-33.62	0	B	USB-C service port (flash / log)
+R57	21.34	-16.71	90	T	USB-C service port (flash / log)
+R58	23.34	-14.71	90	T	USB-C service port (flash / log)
+R59	24.54	-18.47	0	T	Auto reset
+R6	5.79	-1.74	0	B	Master inhibit: coil supply ON only if E
+R60	23.91	-15.68	0	B	Auto reset
+R61	-18.31	-28.05	90	B	RS485 auto-direction (no DE GPIO) - SDM1
+R62	-10.96	-27.07	90	B	RS485 auto-direction (no DE GPIO) - SDM1
+R63	-14.21	-24.11	0	B	RS485 auto-direction (no DE GPIO) - SDM1
+R64	-18.19	-23.40	0	T	RS485 auto-direction (no DE GPIO) - SDM1
+R7	4.56	-15.49	90	B	RELAY_ARM: GPIO12 rising edge every <= 2
+R70	23.52	-7.21	0	B	DI1 dry contact to GND - GPIO14 active l
+R71	-5.88	-27.25	0	B	DI1 dry contact to GND - GPIO14 active l
+R72	5.47	-27.43	0	B	DI1 dry contact to GND - GPIO14 active l
+R73	-4.87	-33.45	0	B	DI1 dry contact to GND - GPIO14 active l
+R8	2.90	-18.78	0	B	RELAY_ARM: GPIO12 rising edge every <= 2
+R80	-19.98	-16.44	90	T	DI2 dry contact to GND - GPIO27 active l
+R81	-17.88	-20.72	0	T	DI2 dry contact to GND - GPIO27 active l
+R82	-13.31	-15.34	0	T	DI2 dry contact to GND - GPIO27 active l
+R83	-11.62	-19.56	0	T	DI2 dry contact to GND - GPIO27 active l
+R9	14.37	-5.85	0	B	RELAY_ARM: GPIO12 rising edge every <= 2
+R90	26.67	0.68	0	B	DI3 dry contact to GND - GPIO26 active l
+R91	-13.63	-32.21	0	T	DI3 dry contact to GND - GPIO26 active l
+R92	25.50	-2.83	90	T	DI3 dry contact to GND - GPIO26 active l
+R93	9.38	-22.18	90	B	DI3 dry contact to GND - GPIO26 active l
+RV1	-25.35	29.40	0	T	MAINS ZONE 230VAC - J1 pins 6,8 unused: 
+RV2	-10.45	22.45	90	T	RELAY 1 - GPIO23, active high, OFF at re
+RV3	-4.05	22.45	90	T	RELAY 2 - GPIO19, active high, OFF at re
+RV4	6.95	22.45	90	T	RELAY 3 - GPIO18, active high, OFF at re
+RV5	16.75	22.45	90	T	RELAY 4 - GPIO4, active high, OFF at res
+SW1	23.25	-18.90	0	B	ESP32 - external antenna via U.FL to SMA
+TP1	24.99	-2.82	0	B	ESP32 - external antenna via U.FL to SMA
+TP10	30.54	-7.68	0	B	Factory test points (SELV only, none on 
+TP11	-21.25	-28.03	0	B	Factory test points (SELV only, none on 
+TP12	-22.40	-6.95	0	B	Factory test points (SELV only, none on 
+TP13	-22.85	-31.29	0	B	Factory test points (SELV only, none on 
+TP14	-22.68	-19.50	0	B	Factory test points (SELV only, none on 
+TP15	-21.50	1.50	0	B	Factory test points (SELV only, none on 
+TP16	27.64	3.46	0	B	Factory test points (SELV only, none on 
+TP17	-21.66	-1.71	0	B	Factory test points (SELV only, none on 
+TP18	30.40	7.55	0	B	Factory test points (SELV only, none on 
+TP19	30.01	-0.10	0	B	Factory test points (SELV only, none on 
+TP2	-19.50	-18.50	0	B	Factory test points (SELV only, none on 
+TP20	33.31	1.52	0	B	Factory test points (SELV only, none on 
+TP21	-23.26	8.23	0	B	Factory test points (SELV only, none on 
+TP22	-24.03	-22.77	0	B	Factory test points (SELV only, none on 
+TP23	31.18	13.73	0	B	Factory test points (SELV only, none on 
+TP24	33.55	9.54	0	B	Factory test points (SELV only, none on 
+TP25	33.96	-29.38	0	B	Factory test points (SELV only, none on 
+TP26	36.29	-32.90	0	B	Factory test points (SELV only, none on 
+TP27	-24.50	-10.29	0	B	Factory test points (SELV only, none on 
+TP28	-25.00	5.00	0	B	Factory test points (SELV only, none on 
+TP29	-22.82	-34.45	0	B	Factory test points (SELV only, none on 
+TP3	-20.00	12.00	0	B	Factory test points (SELV only, none on 
+TP30	33.98	6.15	0	B	Factory test points (SELV only, none on 
+TP4	-20.00	8.50	0	B	Factory test points (SELV only, none on 
+TP5	-21.50	5.00	0	B	Factory test points (SELV only, none on 
+TP6	31.36	-23.98	0	B	Factory test points (SELV only, none on 
+TP7	23.05	1.40	0	B	Factory test points (SELV only, none on 
+TP8	27.02	-9.07	0	B	Factory test points (SELV only, none on 
+TP9	30.54	-4.37	0	B	Factory test points (SELV only, none on 
+U1	-6.00	-9.00	90	T	3V3 buck 2A
+U11	0.75	-23.13	0	B	DI1 dry contact to GND - GPIO14 active l
+U12	-5.25	-16.36	0	B	DI2 dry contact to GND - GPIO27 active l
+U13	10.25	-10.59	0	B	DI3 dry contact to GND - GPIO26 active l
+U14	-10.25	-8.32	0	B	DI4 dry contact to GND - GPIO25 active l
+U15	15.25	-24.00	90	B	Water pulse - GPIO34 via optocoupler, sa
+U16	10.19	-4.24	90	B	RELAY_ARM: GPIO12 rising edge every <= 2
+U2	10.00	-16.80	0	T	ESP32 - external antenna via U.FL to SMA
+U3	24.40	-25.12	0	T	USB-C service port (flash / log)
+U4	-17.00	-28.00	0	T	RS485 auto-direction (no DE GPIO) - SDM1
+U5	-14.75	-18.75	90	B	HMI cable / RTC option
+U6	36.50	-12.00	0	T	W5500
+U7	6.26	-4.19	0	T	Master inhibit: coil supply ON only if E
+U8	24.30	-32.60	0	T	USB SERVICE MODE (not a UPS): 0.45A limi
+U9	22.08	-25.60	0	B	USB SERVICE MODE (not a UPS): 0.45A limi
+Y1	44.16	-8.75	90	T	W5500

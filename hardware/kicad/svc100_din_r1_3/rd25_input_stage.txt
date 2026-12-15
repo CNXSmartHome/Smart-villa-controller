@@ -1,0 +1,113 @@
+# SVC-100 DIN EVT - RD-25 input-stage additions
+
+Baseline: schematic R1.3c unchanged; option A 47k/100nF baseline, B 68k/68nF and C 100k/47nF EVT assembly alternatives (RD-21).
+All inputs come from input_stage_r13c.py. G = typical graph values, A = assumptions. Results are model outputs (C), not limits; EVT-06/06c/06g measurements decide.
+
+## 1. Combined pessimistic OFF case (ICEO max-est + clamp leakage max-est together)
+| Option | T C | leakage uA | LED uA | ICEO nA | OFF margin |
+|---|---|---|---|---|---|
+| A | -10 | 1.5 | 2.25e-09 | 100 | 168.03 |
+| A | 25 | 5.5 | 6.67e-07 | 100 | 168.03 |
+| A | 70 | 141.4 | 3.92 | 7.69e+03 | 2.09 |
+| A | 85 | 305.5 | 132 | 3.31e+04 | 0.36 FAIL |
+| B | -10 | 1.5 | 2.25e-09 | 100 | 115.98 |
+| B | 25 | 5.5 | 6.67e-07 | 100 | 115.98 |
+| B | 70 | 141.4 | 3.92 | 7.69e+03 | 1.44 |
+| B | 85 | 305.5 | 132 | 3.31e+04 | 0.25 FAIL |
+| C | -10 | 1.5 | 2.25e-09 | 100 | 78.71 |
+| C | 25 | 5.5 | 6.67e-07 | 100 | 78.71 |
+| C | 70 | 141.4 | 3.92 | 7.69e+03 | 0.98 FAIL |
+| C | 85 | 305.5 | 132 | 3.31e+04 | 0.17 FAIL |
+
+## 2. Edge timing, all temperature corners (worst assumptions per edge)
+Rise = contact opens (pull-up charges Ceff max against ICEO max-est + leakage-driven LED current, max-est leakage). Fall = contact closes (Ic min, ageing x0.5).
+Criterion (A, EVT-06a): edge detected within 7.5 ms. "never" = the node never crosses the threshold under that assumption set.
+
+| Option | T C | rise ms (leak max + ICEO max) | rise ms (typ) | fall ms (ageing x0.5) | fall ms (no ageing) |
+|---|---|---|---|---|---|
+| A | -10 | 7.08 | 7.06 | never | 4.86 | FAIL
+| A | 25 | 7.08 | 7.06 | 18.46 | 3.47 | FAIL
+| A | 70 | 9.90 | 7.08 | 36.15 | 3.61 | FAIL
+| A | 85 | never | 7.17 | never | 4.28 | FAIL
+| B | -10 | 6.94 | 6.91 | 9.34 | 2.79 | FAIL
+| B | 25 | 6.94 | 6.91 | 5.71 | 2.10 |
+| B | 70 | 12.18 | 6.94 | 6.03 | 2.18 | FAIL
+| B | 85 | never | 7.06 | 7.62 | 2.51 | FAIL
+| C | -10 | 7.05 | 7.00 | 4.40 | 1.75 |
+| C | 25 | 7.05 | 7.00 | 3.18 | 1.35 |
+| C | 70 | never | 7.05 | 3.31 | 1.40 | FAIL
+| C | 85 | never | 7.22 | 3.90 | 1.59 | FAIL
+
+## 3. CTR below 0.1 mA (Fig.5 has no data below IF = 0.1 mA)
+input_stage_r13c.nctr() holds N.CTR at its 0.1 mA value (0.03) for smaller currents (np.interp end clamp).
+For OFF this is used as the upper bound: real phototransistor CTR normally keeps falling at lower IF, so a flat extension over-estimates Ic(off) (conservative).
+The test below replaces the flat value with stronger values to show how much the conclusion depends on it. ON is not affected: IF(min) in the ON state is 0.59 mA (> 0.1 mA, inside the graph).
+
+Where the leakage-driven LED current is already >= 0.1 mA (85 C, max-est leakage) the graph applies and the substitution has no effect.
+| Option | T C | N.CTR used below 0.1 mA | OFF margin (pessimistic leak + ICEO) |
+|---|---|---|---|
+| A | 70 | 0.03 (model) | 2.09 |
+| A | 70 | 0.15 | 1.77 |
+| A | 70 | 1.00 (bound: no fall-off) | 0.86 FAIL |
+| A | 85 | 0.03 (model) | 0.36 FAIL |
+| A | 85 | 0.15 | 0.36 FAIL |
+| A | 85 | 1.00 (bound: no fall-off) | 0.36 FAIL |
+| B | 70 | 0.03 (model) | 1.44 |
+| B | 70 | 0.15 | 1.22 |
+| B | 70 | 1.00 (bound: no fall-off) | 0.59 FAIL |
+| B | 85 | 0.03 (model) | 0.25 FAIL |
+| B | 85 | 0.15 | 0.25 FAIL |
+| B | 85 | 1.00 (bound: no fall-off) | 0.25 FAIL |
+| C | 70 | 0.03 (model) | 0.98 FAIL |
+| C | 70 | 0.15 | 0.83 FAIL |
+| C | 70 | 1.00 (bound: no fall-off) | 0.40 FAIL |
+| C | 85 | 0.03 (model) | 0.17 FAIL |
+| C | 85 | 0.15 | 0.17 FAIL |
+| C | 85 | 1.00 (bound: no fall-off) | 0.17 FAIL |
+
+## 4. Unpowered board, all five inputs at -28 V: rail model across temperature and tolerance
+Criterion (A, EVT test plan UPR): +5V >= -0.25 V. Absolute minimum on +5V parts: AP63203 VIN and TPS2553 OUT -0.3 V (D).
+Rail model (A): D36 SMAJ5.0A forward + buck body diodes, fitted 0.60 V at 1 mA / 0.75 V at 100 mA, tc -2 mV/K. Spread: VF x0.85 (low) .. x1.0 (nominal).
+
+| T C | rail VF | worst +5V V | rail-diode current uA | vs -0.25 V | vs -0.3 V abs max |
+|---|---|---|---|---|---|
+| -10 | nominal | -0.301 | 0.00267 | FAIL | FAIL |
+| -10 | low x0.85 | -0.281 | 0.00487 | FAIL | OK |
+| 25 | nominal | -0.272 | 0.042 | FAIL | OK |
+| 25 | low x0.85 | -0.249 | 0.0795 | OK | OK |
+| 70 | nominal | -0.234 | 0.63 | OK | OK |
+| 70 | low x0.85 | -0.207 | 1.23 | OK | OK |
+| 85 | nominal | -0.221 | 1.33 | OK | OK |
+| 85 | low x0.85 | -0.192 | 2.6 | OK | OK |
+
+Observation (C): the rail-diode current at these points is in the nA-uA range. Almost all of the -28 V fault current flows through the input Schottky clamps to GND;
+the +5V rail only receives what passes the 1N4148W/LED/330R branch. With an OPEN rail (no load) the result is set by the diode low-current extrapolation, which is an assumption.
+Real unpowered rail load (A): AP63203 VIN, TPS2553, LED and divider paths. Sweep of a resistive rail load (25 C and -10 C, nominal rail model, worst resistor tolerance):
+
+| T C | rail load | worst +5V V | vs -0.25 V |
+|---|---|---|---|
+| -10 | open | -0.301 | FAIL |
+| -10 | 10000 k | -0.216 | OK |
+| -10 | 1000 k | -0.126 | OK |
+| -10 | 100 k | -0.051 | OK |
+| 25 | open | -0.272 | FAIL |
+| 25 | 10000 k | -0.262 | FAIL |
+| 25 | 1000 k | -0.204 | OK |
+| 25 | 100 k | -0.110 | OK |
+A measured unpowered rail resistance (EVT-01c) and a measured UPR test decide; the open-rail number is a bound, not a prediction.
+
+## 5. Contingency (DNP in baseline): low-VF Schottky footprint from GND (anode) to +5V (cathode)
+Candidate class (A): 40 V / 3 A SMA Schottky, about 0.30 V at 100 mA, 0.22 V at 10 mA (generic curve; part not selected). Fitted only if EVT-UPR fails.
+
+| T C | rail VF | +5V with DNP fitted V | vs -0.25 V |
+|---|---|---|---|
+| -10 | nominal | -0.016 | OK |
+| -10 | low x0.85 | -0.016 | OK |
+| 25 | nominal | -0.009 | OK |
+| 25 | low x0.85 | -0.009 | OK |
+| 70 | nominal | -0.004 | OK |
+| 70 | low x0.85 | -0.004 | OK |
+| 85 | nominal | -0.003 | OK |
+| 85 | low x0.85 | -0.003 | OK |
+
+Note: the Schottky reverse leakage at +5 V (hot) loads the 5 V rail by up to about 1 mA (A) - acceptable against the buck output, to be confirmed with the chosen part.

@@ -64,3 +64,16 @@ The earlier tables made schematic approval depend on EVT results that need a pro
 | 6 | **Production design freeze** | stages 1-5 closed; production BOM option fixed; vendor data on file; DFM/DFT | NOT STARTED | production |
 
 Current summary: Architecture GO; Preliminary placement GO; Prototype schematic release (stage 1) READY FOR DECISION; Final PCB routing NO-GO; Production NO-GO; 230 VAC NO-GO.
+
+## SVC-100 DIN EVT layout (RD-21..RD-26, 2026-12-15) - branch `hardware/svc100-din-evt-layout`, no tag
+
+| # | Stage | Status 2026-12-15 | Remaining before the stage can be signed |
+|---|---|---|---|
+| 1 | Prototype schematic release | R1.3c kept unchanged (RD-21); option A baseline, B/C EVT alternatives | production input option not selected (needs EVT-06/06c/06g) |
+| 2 | PCB layout + independent safety design review | **IN PROGRESS** - placement done (0 courtyard overlaps), MAINS routed, MAINS_ISO all-layer keep-out, DRC 0 errors on the unrouted board, custom rules validated on the test board (18/18), main/HMI split verified | SELV routing (Freerouting blocked: no Java on the Mac); SD-2A decision (relay coil/contact and PSU OVC can change footprints); assembler DFM + land-pattern evidence (42 footprints PENDING); fiducials, silkscreen; reviewer decisions in LAYOUT-REVIEW-BRIEF.md; independent safety reviewer signature |
+| 3 | Low-voltage prototype fabrication | **NO-GO** | stage 2 signed; U16 received; PCBA quotation/DFM |
+| 4 | Low-voltage EVT | NOT STARTED | stage 3; add RD-25 items (timing at -10/85 C, clamp leakage at 85 C, unpowered rail resistance, UPR at -10 C) |
+| 5 | Mains safety validation | **NO-GO** - SD-1, SD-2A, SD-2B, SD-6 OPEN | approved lab |
+| 6 | Production design freeze | **NO-GO** | all of the above; SD-2B |
+
+Evidence: `docs/svc100_din_evt_layout/` (LAYOUT-REVIEW-BRIEF.md is the index).

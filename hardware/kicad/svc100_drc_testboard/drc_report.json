@@ -1,0 +1,238 @@
+** Drc report for svc100_drc_testboard.kicad_pcb **
+** Created on 2026-12-15T19:24:25 **
+** Report includes: Errors, Warnings **
+
+** Found 35 DRC violations **
+[creepage]: Creepage violation (rule 'R: MAINS to non-MAINS, all layers' creepage 8.5000 mm; actual 8.4000 mm)
+    Rule: R: MAINS to non-MAINS, all layers; error
+    @(29.4000 mm, 20.0000 mm): Pad 2 [GND] of TR_FAIL on F.Cu
+    @(20.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TR_FAIL on F.Cu
+[creepage]: Creepage violation (rule 'R: MAINS to non-MAINS, all layers' creepage 8.5000 mm; actual 8.4000 mm)
+    Rule: R: MAINS to non-MAINS, all layers; error
+    @(105.6500 mm, 74.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+    @(96.0000 mm, 76.0000 mm): PTH pad 1 [AC_L] of TR_INNER_FAIL
+[creepage]: Creepage violation (rule 'F2: different MAINS nets' creepage 3.2000 mm; actual 3.1000 mm)
+    Rule: F2: different MAINS nets; error
+    @(100.1000 mm, 20.0000 mm): Pad 2 [AC_N] of TF2_FAIL on F.Cu
+    @(96.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TF2_FAIL on F.Cu
+[creepage]: Creepage violation (rule 'F2: different MAINS nets' creepage 3.2000 mm; actual 3.1000 mm)
+    Rule: F2: different MAINS nets; error
+    @(100.1000 mm, 48.0000 mm): Pad 2 [COM] of TF2x_FAIL on F.Cu
+    @(96.0000 mm, 48.0000 mm): Pad 1 [AC_L] of TF2x_FAIL on F.Cu
+[creepage]: Creepage violation (rule 'F1: inside MAINS_SW' creepage 3.0000 mm; actual 2.9000 mm)
+    Rule: F1: inside MAINS_SW; error
+    @(23.9000 mm, 48.0000 mm): Pad 2 [OUT1] of TF1_FAIL on F.Cu
+    @(20.0000 mm, 48.0000 mm): Pad 1 [COM] of TF1_FAIL on F.Cu
+[creepage]: Creepage violation (rule 'R: MAINS to non-MAINS, all layers' creepage 8.5000 mm; actual 8.4000 mm)
+    Rule: R: MAINS to non-MAINS, all layers; error
+    @(29.4000 mm, 76.0000 mm): Pad 2 [+3V3] of TRsw_FAIL on F.Cu
+    @(20.0000 mm, 76.0000 mm): Pad 1 [OUT2] of TRsw_FAIL on F.Cu
+[clearance]: Clearance violation (rule 'R: MAINS to non-MAINS, all layers' clearance 8.5000 mm; actual 8.4000 mm)
+    Rule: R: MAINS to non-MAINS, all layers; error
+    @(96.0000 mm, 76.0000 mm): PTH pad 1 [AC_L] of TR_INNER_FAIL
+    @(105.6500 mm, 74.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+[clearance]: Clearance violation (rule 'F1: inside MAINS_SW' clearance 3.0000 mm; actual 2.9000 mm)
+    Rule: F1: inside MAINS_SW; error
+    @(20.0000 mm, 48.0000 mm): Pad 1 [COM] of TF1_FAIL on F.Cu
+    @(23.9000 mm, 48.0000 mm): Pad 2 [OUT1] of TF1_FAIL on F.Cu
+[clearance]: Clearance violation (rule 'F2: different MAINS nets' clearance 3.2000 mm; actual 3.1000 mm)
+    Rule: F2: different MAINS nets; error
+    @(96.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TF2_FAIL on F.Cu
+    @(100.1000 mm, 20.0000 mm): Pad 2 [AC_N] of TF2_FAIL on F.Cu
+[hole_clearance]: Hole clearance violation (rule 'MAINS to mounting holes (screw heads are accessible metal)' clearance 6.4000 mm; actual 6.3000 mm)
+    Rule: MAINS to mounting holes (screw heads are accessible metal); error
+    @(28.4000 mm, 104.0000 mm): Pad 1 [COM] of THOLE_FAIL on F.Cu
+    @(20.0000 mm, 104.0000 mm): NPTH pad of THOLE_FAIL
+[clearance]: Clearance violation (rule 'R: MAINS to non-MAINS, all layers' clearance 8.5000 mm; actual 8.4000 mm)
+    Rule: R: MAINS to non-MAINS, all layers; error
+    @(20.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TR_FAIL on F.Cu
+    @(29.4000 mm, 20.0000 mm): Pad 2 [GND] of TR_FAIL on F.Cu
+[clearance]: Clearance violation (rule 'R: MAINS to non-MAINS, all layers' clearance 8.5000 mm; actual 8.4000 mm)
+    Rule: R: MAINS to non-MAINS, all layers; error
+    @(20.0000 mm, 76.0000 mm): Pad 1 [OUT2] of TRsw_FAIL on F.Cu
+    @(29.4000 mm, 76.0000 mm): Pad 2 [+3V3] of TRsw_FAIL on F.Cu
+[clearance]: Clearance violation (rule 'F2: different MAINS nets' clearance 3.2000 mm; actual 3.1000 mm)
+    Rule: F2: different MAINS nets; error
+    @(96.0000 mm, 48.0000 mm): Pad 1 [AC_L] of TF2x_FAIL on F.Cu
+    @(100.1000 mm, 48.0000 mm): Pad 2 [COM] of TF2x_FAIL on F.Cu
+[clearance]: Clearance violation (netclass 'POWER' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'POWER'; error
+    @(96.0000 mm, 104.0000 mm): Pad 1 [+3V3] of TDEF_FAIL on F.Cu
+    @(97.1500 mm, 104.0000 mm): Pad 2 [GND] of TDEF_FAIL on F.Cu
+[copper_edge_clearance]: Board edge clearance violation (rule 'MAINS to board edge' clearance 1.0000 mm; actual 0.9000 mm)
+    Rule: MAINS to board edge; error
+    @(5.0000 mm, 5.0000 mm): Rectangle on Edge.Cuts
+    @(6.4000 mm, 140.0000 mm): Pad 1 [AC_N] of TEDGE_FAIL on F.Cu
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(105.6500 mm, 74.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(143.8500 mm, 74.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(20.0000 mm, 20.0000 mm): Footprint TR_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(58.0000 mm, 20.0000 mm): Footprint TR_PASS
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(96.0000 mm, 20.0000 mm): Footprint TF2_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(134.0000 mm, 20.0000 mm): Footprint TF2_PASS
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(20.0000 mm, 48.0000 mm): Footprint TF1_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(58.0000 mm, 48.0000 mm): Footprint TF1_PASS
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(96.0000 mm, 48.0000 mm): Footprint TF2x_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(134.0000 mm, 48.0000 mm): Footprint TF2x_PASS
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(20.0000 mm, 76.0000 mm): Footprint TRsw_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(58.0000 mm, 76.0000 mm): Footprint TRsw_PASS
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(96.0000 mm, 76.0000 mm): Footprint TR_INNER_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(134.0000 mm, 76.0000 mm): Footprint TR_INNER_PASS
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(6.4000 mm, 140.0000 mm): Footprint TEDGE_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(6.6000 mm, 152.0000 mm): Footprint TEDGE_PASS
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(20.0000 mm, 104.0000 mm): Footprint THOLE_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(58.0000 mm, 104.0000 mm): Footprint THOLE_PASS
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(96.0000 mm, 104.0000 mm): Footprint TDEF_FAIL
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TEST'
+    Local override; warning
+    @(134.0000 mm, 104.0000 mm): Footprint TDEF_PASS
+
+** Found 25 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(58.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TR_PASS on F.Cu
+    @(20.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TR_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TF2_FAIL on F.Cu
+    @(96.0000 mm, 48.0000 mm): Pad 1 [AC_L] of TF2x_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TF2_FAIL on F.Cu
+    @(58.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TR_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.0000 mm, 48.0000 mm): Pad 1 [AC_L] of TF2x_FAIL on F.Cu
+    @(96.0000 mm, 76.0000 mm): PTH pad 1 [AC_L] of TR_INNER_FAIL
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.0000 mm, 76.0000 mm): PTH pad 1 [AC_L] of TR_INNER_FAIL
+    @(134.0000 mm, 76.0000 mm): PTH pad 1 [AC_L] of TR_INNER_PASS
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.0000 mm, 48.0000 mm): Pad 1 [AC_L] of TF2x_PASS on F.Cu
+    @(134.0000 mm, 20.0000 mm): Pad 1 [AC_L] of TF2_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.0000 mm, 76.0000 mm): PTH pad 1 [AC_L] of TR_INNER_PASS
+    @(134.0000 mm, 48.0000 mm): Pad 1 [AC_L] of TF2x_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(67.6000 mm, 20.0000 mm): Pad 2 [GND] of TR_PASS on F.Cu
+    @(29.4000 mm, 20.0000 mm): Pad 2 [GND] of TR_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(97.1500 mm, 104.0000 mm): Pad 2 [GND] of TDEF_FAIL on F.Cu
+    @(105.6500 mm, 74.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(97.1500 mm, 104.0000 mm): Pad 2 [GND] of TDEF_FAIL on F.Cu
+    @(135.2500 mm, 104.0000 mm): Pad 2 [GND] of TDEF_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.6500 mm, 74.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+    @(67.6000 mm, 20.0000 mm): Pad 2 [GND] of TR_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.2500 mm, 104.0000 mm): Pad 2 [GND] of TDEF_PASS on F.Cu
+    @(143.8500 mm, 74.0000 mm): Track [GND] on In1.Cu, length 4.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(6.4000 mm, 140.0000 mm): Pad 1 [AC_N] of TEDGE_FAIL on F.Cu
+    @(6.6000 mm, 152.0000 mm): Pad 1 [AC_N] of TEDGE_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(100.1000 mm, 20.0000 mm): Pad 2 [AC_N] of TF2_FAIL on F.Cu
+    @(6.4000 mm, 140.0000 mm): Pad 1 [AC_N] of TEDGE_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.3000 mm, 20.0000 mm): Pad 2 [AC_N] of TF2_PASS on F.Cu
+    @(100.1000 mm, 20.0000 mm): Pad 2 [AC_N] of TF2_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.0000 mm, 48.0000 mm): Pad 1 [COM] of TF1_FAIL on F.Cu
+    @(28.4000 mm, 104.0000 mm): Pad 1 [COM] of THOLE_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.4000 mm, 104.0000 mm): Pad 1 [COM] of THOLE_FAIL on F.Cu
+    @(66.6000 mm, 104.0000 mm): Pad 1 [COM] of THOLE_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(58.0000 mm, 48.0000 mm): Pad 1 [COM] of TF1_PASS on F.Cu
+    @(20.0000 mm, 48.0000 mm): Pad 1 [COM] of TF1_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(100.1000 mm, 48.0000 mm): Pad 2 [COM] of TF2x_FAIL on F.Cu
+    @(58.0000 mm, 48.0000 mm): Pad 1 [COM] of TF1_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.3000 mm, 48.0000 mm): Pad 2 [COM] of TF2x_PASS on F.Cu
+    @(100.1000 mm, 48.0000 mm): Pad 2 [COM] of TF2x_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(23.9000 mm, 48.0000 mm): Pad 2 [OUT1] of TF1_FAIL on F.Cu
+    @(62.1000 mm, 48.0000 mm): Pad 2 [OUT1] of TF1_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.0000 mm, 76.0000 mm): Pad 1 [OUT2] of TRsw_FAIL on F.Cu
+    @(58.0000 mm, 76.0000 mm): Pad 1 [OUT2] of TRsw_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(67.6000 mm, 76.0000 mm): Pad 2 [+3V3] of TRsw_PASS on F.Cu
+    @(29.4000 mm, 76.0000 mm): Pad 2 [+3V3] of TRsw_FAIL on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.0000 mm, 104.0000 mm): Pad 1 [+3V3] of TDEF_FAIL on F.Cu
+    @(134.0000 mm, 104.0000 mm): Pad 1 [+3V3] of TDEF_PASS on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.0000 mm, 104.0000 mm): Pad 1 [+3V3] of TDEF_FAIL on F.Cu
+    @(67.6000 mm, 76.0000 mm): Pad 2 [+3V3] of TRsw_PASS on F.Cu
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

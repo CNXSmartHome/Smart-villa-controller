@@ -1,0 +1,272 @@
+{
+ "bottom": [
+  "BT1",
+  "U11",
+  "U12",
+  "U13",
+  "U14"
+ ],
+ "interference": [],
+ "gaps": [
+  [
+   "RV1 (TMOV max height) to cover",
+   1.8999999999999986
+  ],
+  [
+   "PS1 to cover",
+   2.3999999999999986
+  ],
+  [
+   "J1 to cover",
+   0.6999999999999886
+  ],
+  [
+   "C1 to cover",
+   15.212001072628068
+  ],
+  [
+   "coax to cover",
+   7.75
+  ],
+  [
+   "coax to HMI harness",
+   2.2211254108328315
+  ],
+  [
+   "RJ45 boot to cover",
+   1.8999999999999915
+  ],
+  [
+   "coax to PS1",
+   1.4999999999999964
+  ],
+  [
+   "harness to cover",
+   4.517740398476436
+  ],
+  [
+   "harness to K2",
+   11.340176475000264
+  ],
+  [
+   "RV1 to J1",
+   0.9500000000000028
+  ],
+  [
+   "RV1 to F1",
+   1.4999999999999964
+  ],
+  [
+   "RV1 to PS1",
+   1.5999999999999979
+  ],
+  [
+   "F2 to screw1",
+   9.140987971048549
+  ],
+  [
+   "F2 to RV5",
+   4.050000000000001
+  ],
+  [
+   "PS1 pins to base floor",
+   1.9416487838947563
+  ],
+  [
+   "J4 to cover window",
+   0.6299999999999919
+  ],
+  [
+   "USB plug to cover",
+   0.7749999999999986
+  ],
+  [
+   "USB plug to base",
+   0.7499999999999991
+  ],
+  [
+   "RV1 to J1 (after move)",
+   0.9500000000000028
+  ],
+  [
+   "RV1 to F1",
+   1.4999999999999964
+  ],
+  [
+   "RV1 barrier to PS1",
+   1.0499999999999972
+  ],
+  [
+   "RV1 barrier to J1",
+   0.4000000000000057
+  ],
+  [
+   "RV1 barrier to F1",
+   0.9499999999999957
+  ],
+  [
+   "RV1 barrier to cover",
+   0.9699999999999989
+  ],
+  [
+   "blanking plug to cover (window fit)",
+   0.10000000000000142
+  ],
+  [
+   "blanking plug to USB plug",
+   1.125
+  ],
+  [
+   "blanking plug to J5",
+   3.3276566712375617
+  ],
+  [
+   "USB overmold to RJ45 boot",
+   1.7750000000000021
+  ],
+  [
+   "J4 to USB overmold",
+   0.5148057886232431
+  ],
+  [
+   "coax to PS1",
+   1.4999999999999964
+  ],
+  [
+   "SMA to PS1",
+   6.2499999999999964
+  ],
+  [
+   "RV1 to K1",
+   0.6999999999999993
+  ],
+  [
+   "J3 to J5",
+   2.4299999995144965
+  ],
+  [
+   "J2 to SMA",
+   5.1571010696617305
+  ],
+  [
+   "J2 to PS1",
+   7.699999999999996
+  ],
+  [
+   "U4 to J2",
+   4.0000000000000036
+  ]
+ ],
+ "metal": [
+  [
+   "screw1 M3x14",
+   "F2",
+   9.14
+  ],
+  [
+   "screw2 M3x14",
+   "RV1",
+   56.01
+  ],
+  [
+   "screw3 M3x14",
+   "F2",
+   25.15
+  ],
+  [
+   "SMA bulkhead",
+   "RV1",
+   53.55
+  ],
+  [
+   "antenna coax 1.37",
+   "RV5",
+   28.75
+  ],
+  [
+   "HMI harness",
+   "RV1",
+   16.77
+  ],
+  [
+   "J5",
+   "RV5",
+   56.33
+  ],
+  [
+   "BT1",
+   "RV1",
+   21.41
+  ],
+  [
+   "hmi",
+   "RV1",
+   24.82
+  ]
+ ],
+ "source": {
+  "J1": "STEP",
+  "F1": "DIM",
+  "F2": "DIM",
+  "RV1": "DIM",
+  "PS1": "DIM",
+  "K1": "STEP",
+  "K2": "STEP",
+  "K3": "STEP",
+  "K4": "STEP",
+  "RV2": "STEP",
+  "RV3": "STEP",
+  "RV4": "STEP",
+  "RV5": "STEP",
+  "J2": "STEP",
+  "J3": "STEP",
+  "J4": "DIM",
+  "J5": "STEP",
+  "J6": "STEP",
+  "U2": "DIM",
+  "U3": "STEP",
+  "U4": "STEP",
+  "U6": "STEP",
+  "U8": "STEP",
+  "U11": "STEP",
+  "U12": "STEP",
+  "U13": "STEP",
+  "U14": "STEP",
+  "C1": "STEP",
+  "C8": "STEP",
+  "BT1": "STEP"
+ },
+ "accessories": [
+  "screw1 M3x14",
+  "screw2 M3x14",
+  "screw3 M3x14",
+  "antenna coax 1.37",
+  "SMA bulkhead",
+  "HMI harness",
+  "J7 header on HMI",
+  "plug USB-C overmold",
+  "plug RJ45 + boot",
+  "wire J1.9 2.5mm2",
+  "wire J1.7 2.5mm2",
+  "wire J1.5 2.5mm2",
+  "wire J1.4 2.5mm2",
+  "wire J1.3 2.5mm2",
+  "wire J1.2 2.5mm2",
+  "wire J1.1 2.5mm2",
+  "wire SELV 1 1mm2",
+  "wire SELV 2 1mm2",
+  "wire SELV 3 1mm2",
+  "wire SELV 4 1mm2",
+  "wire SELV 5 1mm2",
+  "wire SELV 6 1mm2",
+  "wire SELV 7 1mm2",
+  "wire SELV 8 1mm2",
+  "wire SELV 9 1mm2",
+  "wire SELV 10 1mm2",
+  "wire SELV 11 1mm2",
+  "screwdriver J1",
+  "screwdriver J3",
+  "WiFi blanking plug",
+  "RV1 barrier Formex 0.43"
+ ]
+}

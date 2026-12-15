@@ -1,0 +1,146 @@
+[
+ {
+  "ref": "TR_FAIL",
+  "rule": "R",
+  "a": "AC_L",
+  "b": "GND",
+  "gap": 8.4,
+  "expect_violation": true
+ },
+ {
+  "ref": "TR_PASS",
+  "rule": "R",
+  "a": "AC_L",
+  "b": "GND",
+  "gap": 8.6,
+  "expect_violation": false
+ },
+ {
+  "ref": "TF2_FAIL",
+  "rule": "F2",
+  "a": "AC_L",
+  "b": "AC_N",
+  "gap": 3.1,
+  "expect_violation": true
+ },
+ {
+  "ref": "TF2_PASS",
+  "rule": "F2",
+  "a": "AC_L",
+  "b": "AC_N",
+  "gap": 3.3,
+  "expect_violation": false
+ },
+ {
+  "ref": "TF1_FAIL",
+  "rule": "F1",
+  "a": "COM",
+  "b": "OUT1",
+  "gap": 2.9,
+  "expect_violation": true
+ },
+ {
+  "ref": "TF1_PASS",
+  "rule": "F1",
+  "a": "COM",
+  "b": "OUT1",
+  "gap": 3.1,
+  "expect_violation": false
+ },
+ {
+  "ref": "TF2x_FAIL",
+  "rule": "F2x",
+  "a": "AC_L",
+  "b": "COM",
+  "gap": 3.1,
+  "expect_violation": true
+ },
+ {
+  "ref": "TF2x_PASS",
+  "rule": "F2x",
+  "a": "AC_L",
+  "b": "COM",
+  "gap": 3.3,
+  "expect_violation": false
+ },
+ {
+  "ref": "TRsw_FAIL",
+  "rule": "Rsw",
+  "a": "OUT2",
+  "b": "+3V3",
+  "gap": 8.4,
+  "expect_violation": true
+ },
+ {
+  "ref": "TRsw_PASS",
+  "rule": "Rsw",
+  "a": "OUT2",
+  "b": "+3V3",
+  "gap": 8.6,
+  "expect_violation": false
+ },
+ {
+  "ref": "TR_INNER_FAIL",
+  "rule": "R (inner layer In1.Cu zone)",
+  "a": "AC_L",
+  "b": "GND",
+  "gap": 8.4,
+  "expect_violation": true
+ },
+ {
+  "ref": "TR_INNER_PASS",
+  "rule": "R (inner layer In1.Cu zone)",
+  "a": "AC_L",
+  "b": "GND",
+  "gap": 8.6,
+  "expect_violation": false
+ },
+ {
+  "ref": "TEDGE_FAIL",
+  "rule": "MAINS to board edge",
+  "a": "AC_N",
+  "b": "Edge.Cuts",
+  "gap": 0.9,
+  "expect_violation": true
+ },
+ {
+  "ref": "TEDGE_PASS",
+  "rule": "MAINS to board edge",
+  "a": "AC_N",
+  "b": "Edge.Cuts",
+  "gap": 1.1,
+  "expect_violation": false
+ },
+ {
+  "ref": "HTEST_FAIL",
+  "rule": "MAINS to mounting hole",
+  "a": "COM",
+  "b": "NPTH",
+  "gap": 6.3,
+  "expect_violation": true
+ },
+ {
+  "ref": "HTEST_PASS",
+  "rule": "MAINS to mounting hole",
+  "a": "COM",
+  "b": "NPTH",
+  "gap": 6.5,
+  "expect_violation": false
+ },
+ {
+  "ref": "TDEF_FAIL",
+  "rule": "Default 0.2 mm",
+  "a": "+3V3",
+  "b": "GND",
+  "gap": 0.15,
+  "expect_violation": true
+ },
+ {
+  "ref": "TDEF_PASS",
+  "rule": "Default 0.2 mm",
+  "a": "+3V3",
+  "b": "GND",
+  "gap": 0.25,
+  "expect_violation": false
+ }
+]
