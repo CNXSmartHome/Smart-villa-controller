@@ -176,5 +176,6 @@ PASS USB-only: +5V reaches +5V_PSU only through D1 (anode +5V_PSU)
 PASS no TP on mains
 --- isolation
 PASS only isolators cross mains/SELV ['K1', 'K2', 'K3', 'K4', 'PS1']
+PASS D39 DNP clamp K=+5V A=GND ['+5V', 'GND']
 
 RESULT ALL PASS

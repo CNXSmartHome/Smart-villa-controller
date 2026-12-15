@@ -90,6 +90,7 @@ a('D3','TVS','SMAJ5.0A','Diode_SMD:D_SMA','+5V_PSU','GND',mpn='Littelfuse SMAJ5.
 a('D1','D','B340A','Diode_SMD:D_SMA','+5V','+5V_PSU',mpn='Diodes B340A-13-F'); C('C2','22uF 10V','+5V',fp=C12)
 a('C8','CP','100uF 16V 105C','Capacitor_SMD:CP_Elec_6.3x5.8','+5V','GND')
 a('D36','TVS','SMAJ5.0A','Diode_SMD:D_SMA','+5V','GND',mpn='Littelfuse SMAJ5.0A')
+a('D39','D','DNP rail clamp Schottky (RD-30, part TBD)','Diode_SMD:D_SMA','+5V','GND',dnp=True)   # RD-30: contingency, anode GND / cathode +5V, default DNP
 group('USB SERVICE MODE (not a UPS): 0.45A limit, OFF while PSU is good, PSU_SENSE -> GPIO39 input')
 a('U8','USBSW','TPS2553DBVR','Package_TO_SOT_SMD:SOT-23-6','VBUS','USB_EN','GND','+5V',None,'ILIM',mpn='TI TPS2553DBVR')
 R('R3','59.0k 1%','ILIM','GND'); R('R4','100k','VBUS','USB_EN'); C('C9','1uF 25V','VBUS'); C('C10','100nF','VBUS')
@@ -276,11 +277,11 @@ for si,s in enumerate(sheets):
                 key=(c['val'],c['fp'],c['dnp'],c['mpn']); bom.setdefault(key,[]).append(c['ref'])
         gx+=gw+7.62; rowh=max(rowh,gh)
     s['bottom']=gy+rowh
-    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "%s")\n(title_block (title "SVC-100 DIN R1.3b - %s") (date "2026-12-15") (rev "R1.3b-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],'A2' if s['bottom']>280 else 'A3',s['name'],s['title'])
+    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "%s")\n(title_block (title "SVC-100 DIN EVT-R2 - %s") (date "2026-12-15") (rev "EVT-R2") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],'A2' if s['bottom']>280 else 'A3',s['name'],s['title'])
     for n in sorted(set(used)): out+=symdef(n,'svc_din:')
     out+=')\n'+body+')\n'
     open(os.path.join(HERE,'sheets',s['name']+'.kicad_sch'),'w').write(out)
-r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1.3b") (date "2026-12-15") (rev "R1.3b-draft") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
+r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1.3b") (date "2026-12-15") (rev "EVT-R2") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
 for i,s in enumerate(sheets):
     x,y=25.4+(i%3)*83.82,45.72+(i//3)*50.8
     r+='(sheet (at %s %s) (size 63.5 25.4) (fields_autoplaced yes) (stroke (width 0.2) (type solid)) (fill (color 0 0 0 0)) (uuid "%s") (property "Sheetname" "%s" (at %s %s 0) (effects (font (size 2 2)) (justify left bottom))) (property "Sheetfile" "sheets/%s.kicad_sch" (at %s %s 0) (effects (font (size 1.2 1.2)) (justify left top))) (instances (project "%s" (path "/%s" (page "%d")))))\n'%(f(x),f(y),s['uuid'],s['name'],f(x),f(y-1),s['name'],f(x),f(y+26.5),PROJ,root,i+2)

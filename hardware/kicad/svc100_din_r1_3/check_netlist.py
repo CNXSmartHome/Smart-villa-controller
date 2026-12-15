@@ -60,4 +60,8 @@ ck('F5 field supply from +5V_PSU (off in USB-only mode)',at[('F5','1')]=='+5V_PS
 ck('no TP on mains',not any(r.startswith('TP') for n in ('AC_L','AC_N','AC_LF','COM','COM_F','OUT1','OUT2','OUT3','OUT4') for r,_ in nets[n]))
 print('--- isolation'); M={'AC_L','AC_N','AC_LF','COM','COM_F','OUT1','OUT2','OUT3','OUT4'}; parts={r for n in M for r,_ in nets[n]}
 br=sorted({r for (r,p),n in at.items() if r in parts and n not in M and not n.startswith('unconnected')}); ck('only isolators cross mains/SELV',br==['K1','K2','K3','K4','PS1'],br)
+# RD-30: DNP rail clamp D39 (D37/D38 refs retired earlier), anode GND, cathode +5V (pin 1 = K, pin 2 = A as for D1/B340A)
+d39={n for n,ps in nets.items() for p in ps if p[0]=='D39'}
+ck('D39 DNP clamp K=+5V A=GND', ('D39','1') in nets.get('+5V',set()) and ('D39','2') in nets.get('GND',set()), str(sorted(d39)))
+
 print('\nRESULT','FAIL '+str(bad) if bad else 'ALL PASS'); sys.exit(bool(bad))

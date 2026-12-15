@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""SVC-100 DIN EVT - router for the MAINS nets only (grid Dijkstra, 0.25 mm, F.Cu then B.Cu). Width 1.0 mm.
+"""SVC-100 DIN EVT-R2 - router for the MAINS nets only (grid Dijkstra, 0.25 mm). Width 1.0 mm.
+RD-31: outer layers preferred; inner layers only where the two-layer route fails (cost x4). Run with LAYERS=FB to reproduce the outer-only attempt.
 Clearances: other MAINS nets 3.2 mm (+0.1), non-MAINS copper 8.5 mm (+0.2), board edge 1.0 mm (+0.1),
-mounting-hole edge 6.4 mm (+0.1). Inner layers carry no MAINS tracks. Output: mains_tracks.json"""
+mounting-hole edge 8.5 mm (+0.2, RD-27: screw shank = accessible metal). Output: mains_tracks.json"""
 import json,math,heapq,os,numpy as np
 from scipy import ndimage
 os.chdir(os.path.dirname(os.path.abspath(__file__))); src=open('place_evt.py').read().split('# ---------------- group seeds')[0]; exec(src)
@@ -35,8 +36,9 @@ xs=X0+np.arange(NX)*G; ys=Y0+np.arange(NY)*G
 XX,YY=np.meshgrid(xs,ys,indexing='ij')
 static=np.zeros((NX,NY),bool)
 static|=(XX<X0+1.1+WID/2)|(XX>X0+W-1.1-WID/2)|(YY<Y0+1.1+WID/2)|(YY>Y0+H-1.1-WID/2)
-for hx,hy in holesK: static|=np.hypot(XX-hx,YY-hy)<1.6+6.5+WID/2
-NETS=['OUT2','OUT1','OUT3','OUT4','AC_N','COM','COM_F','AC_L','AC_LF']
+for hx,hy in holesK: static|=np.hypot(XX-hx,YY-hy)<1.6+8.7+WID/2
+import sys
+NETS=sys.argv[1].split(',') if len(sys.argv)>1 else ['OUT2','OUT1','OUT3','OUT4','AC_N','COM','COM_F','AC_L','AC_LF']
 SPACER={'unconnected-(J1-Pad6)','unconnected-(J1-Pad8)'}
 routed=[]; report=[]
 nb=[(1,0,1),(-1,0,1),(0,1,1),(0,-1,1),(1,1,1.4142),(1,-1,1.4142),(-1,1,1.4142),(-1,-1,1.4142)]
@@ -76,7 +78,9 @@ def dijkstra(blocked,src,tgt):
                 if nd<dist[a,b]: dist[a,b]=nd; prev[(a,b)]=(i,j); heapq.heappush(h,(nd,a,b))
     return None,None
 VIAS=[]
-LAY='FB12'
+LAY=os.environ.get('LAYERS','FB12')   # RD-31 result: outer-only routing failed (OUT2/OUT3 cannot pass the MOV row on two layers, see EVT-R2 report); inner layers allowed at 4x cost so they are used only where needed
+# RD-31 two-layer topology: horizontal buses (AC_N to the MOV row, COM to F2) prefer B.Cu, the OUT verticals prefer F.Cu
+LC={'AC_N':{'F':3.0},'COM':{'F':3.0},**{'OUT%d'%i:{'B':3.0} for i in range(1,5)}}
 def route(net):
     allp=[]
     for L in 'FB':
@@ -86,7 +90,7 @@ def route(net):
     comp=[allp[0]]; pending=allp[1:]; n=0
     while pending:
         blk=np.stack([cost_maps(net,L) for L in LAY]); viaok=(blk.sum(0)==0)
-        src=np.zeros((4,NX,NY),bool); tgt=np.zeros((4,NX,NY),int)-1
+        src=np.zeros((len(LAY),NX,NY),bool); tgt=np.zeros((len(LAY),NX,NY),int)-1
         for li,L in enumerate(LAY):
             for q,t,LL in comp:
                 if t or LL==L: i0,i1,j0,j1=cells_rect(q); src[li,i0:i1+1,j0:j1+1]=True
@@ -102,8 +106,8 @@ def route(net):
             d,l,i,j=heapq.heappop(h)
             if d>dist.get((l,i,j),1e18): continue
             if tgt[l,i,j]>=0: hit=(l,i,j); break
-            moves=[(l,i+di,j+dj,c*(1.0 if l<2 else 1.3)) for di,dj,c in nb]
-            if viaok[i,j]: moves+=[(m,i,j,24.0) for m in range(4) if m!=l]
+            moves=[(l,i+di,j+dj,c*LC.get(net,{}).get(LAY[l],1.0)*(4.0 if LAY[l] in '12' else 1.0)) for di,dj,c in nb]
+            if viaok[i,j]: moves+=[(m,i,j,24.0) for m in range(len(LAY)) if m!=l]
             for m,a,b,c in moves:
                 if 0<=a<NX and 0<=b<NY and (not blk[m,a,b] or tgt[m,a,b]>=0 or src[m,a,b]):
                     nd=d+c

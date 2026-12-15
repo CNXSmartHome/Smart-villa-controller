@@ -30,5 +30,5 @@ from matplotlib.lines import Line2D
 ax.legend(handles=[Line2D([],[],color=lc[k],lw=3,label=l) for k,l in (('F','MAINS track F.Cu'),('B','MAINS track B.Cu'),('1','MAINS track In1.Cu'),('2','MAINS track In2.Cu'))]+
  [plt.Rectangle((0,0),1,1,color='#f6c6c6',label='MAINS_ISO: MAINS + 8.5 mm, all layers'),plt.Rectangle((0,0),1,1,color='red',label='MAINS pad (incl. J1 spacer pads)'),plt.Rectangle((0,0),1,1,color='#999999',alpha=.4,label='SELV pad'),Line2D([],[],color='k',ls='--',label='screw + 6.4 mm (MAINS hole rule)')],loc='lower right',fontsize=8)
 ax.set_xlim(CX-W/2-2,CX+W/2+2); ax.set_ylim(CY+H/2+2,CY-H/2-2); ax.set_aspect('equal')
-ax.set_title('SVC-100 DIN EVT main PCB - Mains/SELV insulation map (top view, KiCad coordinates, mm). Boundary crossed only by K1-K4 (coil/contact) and PS1 (AC/DC).')
+ax.set_title('SVC-100 DIN EVT-R2 main PCB - Mains/SELV insulation map (top view, KiCad coordinates, mm). Boundary crossed only by K1-K4 (coil/contact) and PS1 (AC/DC).')
 plt.tight_layout(); plt.savefig('INSULATION-MAP.png',dpi=130); print('ok',round(iso.area,1))

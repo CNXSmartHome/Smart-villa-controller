@@ -10,6 +10,9 @@ for proj,keep in (('svc100_din_main_evt',lambda n:not n.startswith('06')),('svc1
     d=os.path.join(os.path.dirname(SRC),proj); os.makedirs(os.path.join(d,'sheets'),exist_ok=True); os.makedirs(os.path.join(d,'bom'),exist_ok=True)
     c=code.replace(old,"HERE=%r; PROJ=%r"%(d,proj)).replace(anchor,"sheets[:]=[s for s in sheets if KEEP(s['name'])]\n"+anchor)
     g={'__name__':'__main__','__file__':os.path.join(d,'gen.py'),'KEEP':keep}
+    pro=os.path.join(d,proj+'.kicad_pro'); keep_pro=open(pro).read() if os.path.exists(pro) else None   # board design rules live here
     print('==',proj); exec(compile(c,proj,'exec'),g)
-    if os.path.isdir(os.path.join(d,'svc_din.pretty')): shutil.rmtree(os.path.join(d,'svc_din.pretty'))
-    shutil.copytree(os.path.join(SRC,'svc_din.pretty'),os.path.join(d,'svc_din.pretty'))
+    if keep_pro: open(pro,'w').write(keep_pro)                      # generator writes a schematic-only .kicad_pro; keep the board settings
+    lib=os.path.join(d,'svc_din.pretty'); os.makedirs(lib,exist_ok=True)
+    for f in os.listdir(os.path.join(SRC,'svc_din.pretty')):           # update/add master footprints, keep project-only ones (mounting holes)
+        shutil.copy2(os.path.join(SRC,'svc_din.pretty',f),os.path.join(lib,f))

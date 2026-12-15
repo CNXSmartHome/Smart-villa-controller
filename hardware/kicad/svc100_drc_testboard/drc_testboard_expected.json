@@ -5,7 +5,10 @@
   "a": "AC_L",
   "b": "GND",
   "gap": 8.4,
-  "expect_violation": true
+  "expect_violation": true,
+  "expect_rule": "R clearance",
+  "x": 25,
+  "y": 20
  },
  {
   "ref": "TR_PASS",
@@ -13,7 +16,10 @@
   "a": "AC_L",
   "b": "GND",
   "gap": 8.6,
-  "expect_violation": false
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 63,
+  "y": 20
  },
  {
   "ref": "TF2_FAIL",
@@ -21,7 +27,10 @@
   "a": "AC_L",
   "b": "AC_N",
   "gap": 3.1,
-  "expect_violation": true
+  "expect_violation": true,
+  "expect_rule": "F2",
+  "x": 101,
+  "y": 20
  },
  {
   "ref": "TF2_PASS",
@@ -29,7 +38,10 @@
   "a": "AC_L",
   "b": "AC_N",
   "gap": 3.3,
-  "expect_violation": false
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 139,
+  "y": 20
  },
  {
   "ref": "TF1_FAIL",
@@ -37,7 +49,10 @@
   "a": "COM",
   "b": "OUT1",
   "gap": 2.9,
-  "expect_violation": true
+  "expect_violation": true,
+  "expect_rule": "F1",
+  "x": 177,
+  "y": 20
  },
  {
   "ref": "TF1_PASS",
@@ -45,7 +60,10 @@
   "a": "COM",
   "b": "OUT1",
   "gap": 3.1,
-  "expect_violation": false
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 25,
+  "y": 46
  },
  {
   "ref": "TF2x_FAIL",
@@ -53,7 +71,10 @@
   "a": "AC_L",
   "b": "COM",
   "gap": 3.1,
-  "expect_violation": true
+  "expect_violation": true,
+  "expect_rule": "F2",
+  "x": 63,
+  "y": 46
  },
  {
   "ref": "TF2x_PASS",
@@ -61,7 +82,10 @@
   "a": "AC_L",
   "b": "COM",
   "gap": 3.3,
-  "expect_violation": false
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 101,
+  "y": 46
  },
  {
   "ref": "TRsw_FAIL",
@@ -69,7 +93,10 @@
   "a": "OUT2",
   "b": "+3V3",
   "gap": 8.4,
-  "expect_violation": true
+  "expect_violation": true,
+  "expect_rule": "R clearance",
+  "x": 139,
+  "y": 46
  },
  {
   "ref": "TRsw_PASS",
@@ -77,23 +104,285 @@
   "a": "OUT2",
   "b": "+3V3",
   "gap": 8.6,
-  "expect_violation": false
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 177,
+  "y": 46
+ },
+ {
+  "ref": "TCREEP_FAIL",
+  "rule": "R creepage (netted SELV)",
+  "a": "AC_N",
+  "b": "+5V",
+  "gap": 8.4,
+  "expect_violation": true,
+  "expect_rule": "R creepage",
+  "x": 25,
+  "y": 72
+ },
+ {
+  "ref": "TCREEP_PASS",
+  "rule": "R creepage (netted SELV)",
+  "a": "AC_N",
+  "b": "+5V",
+  "gap": 8.6,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 63,
+  "y": 72
+ },
+ {
+  "ref": "TREV_FAIL",
+  "rule": "R, reversed item order",
+  "a": "GND (first)",
+  "b": "AC_L",
+  "gap": 8.4,
+  "expect_violation": true,
+  "expect_rule": "R clearance",
+  "x": 101,
+  "y": 72
+ },
+ {
+  "ref": "TREV_PASS",
+  "rule": "R, reversed item order",
+  "a": "GND (first)",
+  "b": "AC_L",
+  "gap": 8.6,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 139,
+  "y": 72
+ },
+ {
+  "ref": "TFLOAT_FAIL",
+  "rule": "R, floating pad (no net)",
+  "a": "COM",
+  "b": "<no net>",
+  "gap": 8.4,
+  "expect_violation": true,
+  "expect_rule": "R clearance",
+  "x": 177,
+  "y": 72
+ },
+ {
+  "ref": "TFLOAT_PASS",
+  "rule": "R, floating pad (no net)",
+  "a": "COM",
+  "b": "<no net>",
+  "gap": 8.6,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 25,
+  "y": 98
+ },
+ {
+  "ref": "TISLAND_FAIL",
+  "rule": "R, isolated copper island (no-net zone)",
+  "a": "AC_L",
+  "b": "<no net> zone",
+  "gap": 8.4,
+  "expect_violation": true,
+  "expect_rule": "R clearance",
+  "x": 63,
+  "y": 98
+ },
+ {
+  "ref": "TISLAND_PASS",
+  "rule": "R, isolated copper island (no-net zone)",
+  "a": "AC_L",
+  "b": "<no net> zone",
+  "gap": 8.6,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 101,
+  "y": 98
+ },
+ {
+  "ref": "TZONE_F_FAIL",
+  "rule": "R, filled SELV zone F.Cu",
+  "a": "OUT1",
+  "b": "GND zone",
+  "gap": 8.4,
+  "expect_violation": true,
+  "expect_rule": "R clearance",
+  "x": 139,
+  "y": 98
+ },
+ {
+  "ref": "TZONE_F_PASS",
+  "rule": "R, filled SELV zone F.Cu",
+  "a": "OUT1",
+  "b": "GND zone",
+  "gap": 8.6,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 177,
+  "y": 98
+ },
+ {
+  "ref": "TZONE_IN2_FAIL",
+  "rule": "R, filled SELV zone In2.Cu (inner)",
+  "a": "OUT1",
+  "b": "GND zone",
+  "gap": 8.4,
+  "expect_violation": true,
+  "expect_rule": "R clearance",
+  "x": 25,
+  "y": 124
+ },
+ {
+  "ref": "TZONE_IN2_PASS",
+  "rule": "R, filled SELV zone In2.Cu (inner)",
+  "a": "OUT1",
+  "b": "GND zone",
+  "gap": 8.6,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 63,
+  "y": 124
  },
  {
   "ref": "TR_INNER_FAIL",
-  "rule": "R (inner layer In1.Cu zone)",
+  "rule": "R, inner layer In1.Cu track",
   "a": "AC_L",
   "b": "GND",
   "gap": 8.4,
-  "expect_violation": true
+  "expect_violation": true,
+  "expect_rule": "R clearance",
+  "x": 101,
+  "y": 124
  },
  {
   "ref": "TR_INNER_PASS",
-  "rule": "R (inner layer In1.Cu zone)",
+  "rule": "R, inner layer In1.Cu track",
   "a": "AC_L",
   "b": "GND",
   "gap": 8.6,
-  "expect_violation": false
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 139,
+  "y": 124
+ },
+ {
+  "ref": "HTEST_FAIL",
+  "rule": "MAINS to mounting hardware (hole edge)",
+  "a": "COM",
+  "b": "NPTH H*",
+  "gap": 8.4,
+  "expect_violation": true,
+  "expect_rule": "hole",
+  "x": 177,
+  "y": 124
+ },
+ {
+  "ref": "HTEST_PASS",
+  "rule": "MAINS to mounting hardware (hole edge)",
+  "a": "COM",
+  "b": "NPTH H*",
+  "gap": 8.6,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 25,
+  "y": 150
+ },
+ {
+  "ref": "J1SP_M_FAIL",
+  "rule": "J1.6 spacer to MAINS (F2)",
+  "a": "AC_N",
+  "b": "J1 no-net",
+  "gap": 3.1,
+  "expect_violation": true,
+  "expect_rule": "J1.6",
+  "x": 63,
+  "y": 150
+ },
+ {
+  "ref": "J1SP_M_PASS",
+  "rule": "J1.6 spacer to MAINS (F2)",
+  "a": "AC_N",
+  "b": "J1 no-net",
+  "gap": 3.3,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 101,
+  "y": 150
+ },
+ {
+  "ref": "J1SP_S_FAIL",
+  "rule": "J1.6 spacer to SELV (as MAINS)",
+  "a": "J1 no-net",
+  "b": "GND",
+  "gap": 8.4,
+  "expect_violation": true,
+  "expect_rule": "J1.6",
+  "x": 139,
+  "y": 150
+ },
+ {
+  "ref": "J1SP_S_PASS",
+  "rule": "J1.6 spacer to SELV (as MAINS)",
+  "a": "J1 no-net",
+  "b": "GND",
+  "gap": 8.6,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 177,
+  "y": 150
+ },
+ {
+  "ref": "J1SP_SP_PASS",
+  "rule": "J1.6 to J1.8 (both floating spacers)",
+  "a": "J1 no-net",
+  "b": "J1 no-net",
+  "gap": 5.0,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 25,
+  "y": 176
+ },
+ {
+  "ref": "TISO_FAIL",
+  "rule": "SELV track inside MAINS_ISO (keep-out), and rule area itself must not create a false creepage error",
+  "a": "AC_L",
+  "b": "GND track",
+  "gap": 19.5,
+  "expect_violation": true,
+  "expect_rule": "MAINS isolation map",
+  "x": 68,
+  "y": 176
+ },
+ {
+  "ref": "TISO_PASS",
+  "rule": "SELV track inside MAINS_ISO (keep-out), and rule area itself must not create a false creepage error",
+  "a": "AC_L",
+  "b": "GND track",
+  "gap": 31.5,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 106,
+  "y": 176
+ },
+ {
+  "ref": "TDEF_FAIL",
+  "rule": "Default 0.2 mm",
+  "a": "+3V3",
+  "b": "GND",
+  "gap": 0.1,
+  "expect_violation": true,
+  "expect_rule": "clearance",
+  "x": 139,
+  "y": 176
+ },
+ {
+  "ref": "TDEF_PASS",
+  "rule": "Default 0.2 mm",
+  "a": "+3V3",
+  "b": "GND",
+  "gap": 0.3,
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 177,
+  "y": 176
  },
  {
   "ref": "TEDGE_FAIL",
@@ -101,7 +390,10 @@
   "a": "AC_N",
   "b": "Edge.Cuts",
   "gap": 0.9,
-  "expect_violation": true
+  "expect_violation": true,
+  "expect_rule": "edge",
+  "x": 6.4,
+  "y": 200
  },
  {
   "ref": "TEDGE_PASS",
@@ -109,38 +401,9 @@
   "a": "AC_N",
   "b": "Edge.Cuts",
   "gap": 1.1,
-  "expect_violation": false
- },
- {
-  "ref": "HTEST_FAIL",
-  "rule": "MAINS to mounting hole",
-  "a": "COM",
-  "b": "NPTH",
-  "gap": 6.3,
-  "expect_violation": true
- },
- {
-  "ref": "HTEST_PASS",
-  "rule": "MAINS to mounting hole",
-  "a": "COM",
-  "b": "NPTH",
-  "gap": 6.5,
-  "expect_violation": false
- },
- {
-  "ref": "TDEF_FAIL",
-  "rule": "Default 0.2 mm",
-  "a": "+3V3",
-  "b": "GND",
-  "gap": 0.15,
-  "expect_violation": true
- },
- {
-  "ref": "TDEF_PASS",
-  "rule": "Default 0.2 mm",
-  "a": "+3V3",
-  "b": "GND",
-  "gap": 0.25,
-  "expect_violation": false
+  "expect_violation": false,
+  "expect_rule": "",
+  "x": 6.6,
+  "y": 212
  }
 ]

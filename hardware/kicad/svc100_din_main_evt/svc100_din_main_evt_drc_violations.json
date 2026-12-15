@@ -1,1773 +1,20 @@
 {
   "board": "/Users/taweesakaon/Documents/Claude/Projects/svc-100/hardware/kicad/svc100_din_main_evt/svc100_din_main_evt.kicad_pcb",
-  "timestamp": "2026-12-15T20:58:53",
-  "total_violations": 613,
+  "timestamp": "2026-12-15T21:25:00",
+  "total_violations": 438,
   "violation_counts": {
-    "starved_thermal": 32,
-    "via_dangling": 3,
-    "isolated_copper": 140,
     "silk_edge_clearance": 3,
-    "lib_footprint_mismatch": 142,
-    "silk_overlap": 118,
-    "silk_over_copper": 175
+    "lib_footprint_mismatch": 145,
+    "silk_overlap": 129,
+    "silk_over_copper": 161
   },
   "severity_counts": {
-    "error": 32,
-    "warning": 581,
+    "error": 0,
+    "warning": 438,
     "info": 0
   },
   "violations": [
     {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "starved_thermal",
-      "severity": "error",
-      "message": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "via_dangling",
-      "severity": "warning",
-      "message": "Via is not connected or connected on only one layer",
-      "location": {
-        "x": 104.9345,
-        "y": 96.0301,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "via_dangling",
-      "severity": "warning",
-      "message": "Via is not connected or connected on only one layer",
-      "location": {
-        "x": 130.6662,
-        "y": 85.042,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "via_dangling",
-      "severity": "warning",
-      "message": "Via is not connected or connected on only one layer",
-      "location": {
-        "x": 95.1962,
-        "y": 97.2383,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "isolated_copper",
-      "severity": "warning",
-      "message": "Isolated copper fill",
-      "location": {
-        "x": 149.5,
-        "y": 40.5,
-        "unit": "mm"
-      }
-    },
-    {
       "type": "silk_edge_clearance",
       "severity": "warning",
       "message": "Silkscreen clipped by board edge",
@@ -1794,36 +41,6 @@
       "location": {
         "x": 50.0,
         "y": 40.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 146.0,
-        "y": 44.2,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 145.5,
-        "y": 84.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 55.0,
-        "y": 118.5,
         "unit": "mm"
       }
     },
@@ -1832,8 +49,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 130.008,
-        "y": 82.604,
+        "x": 130.983,
+        "y": 74.129,
         "unit": "mm"
       }
     },
@@ -1842,8 +59,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 98.0,
-        "y": 88.5,
+        "x": 99.0,
+        "y": 88.0,
         "unit": "mm"
       }
     },
@@ -1860,20 +77,10 @@
     {
       "type": "lib_footprint_mismatch",
       "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 126.665,
-        "y": 81.82,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 133.55,
-        "y": 72.961,
+        "x": 133.137,
+        "y": 88.967,
         "unit": "mm"
       }
     },
@@ -1882,8 +89,18 @@
       "severity": "warning",
       "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
       "location": {
-        "x": 118.35,
-        "y": 85.55,
+        "x": 106.85,
+        "y": 88.3,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SOD-123F' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 100.25,
+        "y": 110.0,
         "unit": "mm"
       }
     },
@@ -1892,18 +109,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 120.056,
-        "y": 104.696,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 108.635,
-        "y": 115.868,
+        "x": 118.217,
+        "y": 92.672,
         "unit": "mm"
       }
     },
@@ -1912,18 +119,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 75.972,
-        "y": 105.272,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 97.346,
-        "y": 91.32,
+        "x": 71.683,
+        "y": 79.821,
         "unit": "mm"
       }
     },
@@ -1933,7 +130,7 @@
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
         "x": 142.812,
-        "y": 90.65,
+        "y": 90.4,
         "unit": "mm"
       }
     },
@@ -1942,8 +139,8 @@
       "severity": "warning",
       "message": "Footprint 'Fuse_1206_3216Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 80.979,
-        "y": 107.2,
+        "x": 77.466,
+        "y": 105.77,
         "unit": "mm"
       }
     },
@@ -1952,18 +149,8 @@
       "severity": "warning",
       "message": "Footprint 'SW_SPST_B3U-1000P' does not match copy in library 'svc_din'",
       "location": {
-        "x": 123.25,
-        "y": 101.4,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'D_SOD-123F' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 102.066,
-        "y": 114.821,
+        "x": 127.25,
+        "y": 98.9,
         "unit": "mm"
       }
     },
@@ -1972,8 +159,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 136.285,
-        "y": 115.405,
+        "x": 135.959,
+        "y": 115.305,
         "unit": "mm"
       }
     },
@@ -1982,8 +169,8 @@
       "severity": "warning",
       "message": "Footprint 'D_SMA' does not match copy in library 'svc_din'",
       "location": {
-        "x": 81.2,
-        "y": 91.5,
+        "x": 81.7,
+        "y": 92.0,
         "unit": "mm"
       }
     },
@@ -1992,8 +179,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 75.498,
-        "y": 92.794,
+        "x": 135.758,
+        "y": 80.64,
         "unit": "mm"
       }
     },
@@ -2003,7 +190,7 @@
       "message": "Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'",
       "location": {
         "x": 94.75,
-        "y": 98.86,
+        "y": 99.766,
         "unit": "mm"
       }
     },
@@ -2012,8 +199,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 124.4,
-        "y": 105.08,
+        "x": 94.4,
+        "y": 104.08,
         "unit": "mm"
       }
     },
@@ -2022,8 +209,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 116.741,
-        "y": 97.891,
+        "x": 106.544,
+        "y": 102.142,
         "unit": "mm"
       }
     },
@@ -2034,16 +221,6 @@
       "location": {
         "x": 139.25,
         "y": 99.162,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'D_SOD-123' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 121.95,
-        "y": 86.071,
         "unit": "mm"
       }
     },
@@ -2062,8 +239,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 130.396,
-        "y": 74.955,
+        "x": 130.558,
+        "y": 70.009,
         "unit": "mm"
       }
     },
@@ -2072,8 +249,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 119.233,
-        "y": 90.604,
+        "x": 117.817,
+        "y": 87.571,
         "unit": "mm"
       }
     },
@@ -2082,8 +259,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 139.384,
-        "y": 104.615,
+        "x": 122.727,
+        "y": 120.127,
         "unit": "mm"
       }
     },
@@ -2092,8 +269,8 @@
       "severity": "warning",
       "message": "Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 110.25,
-        "y": 93.09,
+        "x": 112.938,
+        "y": 109.53,
         "unit": "mm"
       }
     },
@@ -2102,18 +279,18 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 101.778,
-        "y": 109.925,
+        "x": 114.778,
+        "y": 102.075,
         "unit": "mm"
       }
     },
     {
       "type": "lib_footprint_mismatch",
       "severity": "warning",
-      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
+      "message": "Footprint 'D_SOD-323F' does not match copy in library 'svc_din'",
       "location": {
-        "x": 86.331,
-        "y": 115.386,
+        "x": 89.25,
+        "y": 111.5,
         "unit": "mm"
       }
     },
@@ -2122,18 +299,8 @@
       "severity": "warning",
       "message": "Footprint 'C_1206_3216Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 72.483,
-        "y": 103.35,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 135.771,
-        "y": 104.518,
+        "x": 74.733,
+        "y": 111.267,
         "unit": "mm"
       }
     },
@@ -2142,8 +309,8 @@
       "severity": "warning",
       "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
       "location": {
-        "x": 101.503,
-        "y": 85.41,
+        "x": 94.865,
+        "y": 94.286,
         "unit": "mm"
       }
     },
@@ -2152,8 +319,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 75.0,
-        "y": 77.5,
+        "x": 69.0,
+        "y": 113.5,
         "unit": "mm"
       }
     },
@@ -2162,8 +329,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 142.337,
-        "y": 93.05,
+        "x": 142.837,
+        "y": 93.425,
         "unit": "mm"
       }
     },
@@ -2172,8 +339,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 123.051,
-        "y": 81.098,
+        "x": 78.921,
+        "y": 83.088,
         "unit": "mm"
       }
     },
@@ -2190,10 +357,20 @@
     {
       "type": "lib_footprint_mismatch",
       "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 111.459,
+        "y": 116.943,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
       "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
       "location": {
-        "x": 84.988,
-        "y": 111.622,
+        "x": 81.475,
+        "y": 109.442,
         "unit": "mm"
       }
     },
@@ -2202,8 +379,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 94.118,
-        "y": 109.745,
+        "x": 82.625,
+        "y": 115.886,
         "unit": "mm"
       }
     },
@@ -2222,8 +399,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 81.284,
-        "y": 83.827,
+        "x": 88.709,
+        "y": 91.121,
         "unit": "mm"
       }
     },
@@ -2232,8 +409,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 102.25,
-        "y": 95.43,
+        "x": 99.75,
+        "y": 94.93,
         "unit": "mm"
       }
     },
@@ -2242,8 +419,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 108.976,
-        "y": 109.872,
+        "x": 115.35,
+        "y": 117.109,
         "unit": "mm"
       }
     },
@@ -2252,8 +429,18 @@
       "severity": "warning",
       "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
       "location": {
-        "x": 122.075,
-        "y": 108.1,
+        "x": 124.525,
+        "y": 110.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 90.509,
+        "y": 95.323,
         "unit": "mm"
       }
     },
@@ -2272,8 +459,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 131.36,
-        "y": 101.565,
+        "x": 134.194,
+        "y": 103.065,
         "unit": "mm"
       }
     },
@@ -2282,8 +469,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 85.789,
-        "y": 106.609,
+        "x": 89.628,
+        "y": 109.212,
         "unit": "mm"
       }
     },
@@ -2292,8 +479,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 137.719,
-        "y": 102.225,
+        "x": 141.219,
+        "y": 98.725,
         "unit": "mm"
       }
     },
@@ -2302,8 +489,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 78.039,
-        "y": 92.794,
+        "x": 79.206,
+        "y": 95.128,
         "unit": "mm"
       }
     },
@@ -2312,8 +499,18 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 123.515,
-        "y": 89.71,
+        "x": 74.501,
+        "y": 92.262,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 92.875,
+        "y": 84.346,
         "unit": "mm"
       }
     },
@@ -2330,10 +527,20 @@
     {
       "type": "lib_footprint_mismatch",
       "severity": "warning",
+      "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 125.691,
+        "y": 86.299,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 133.98,
-        "y": 76.35,
+        "x": 134.436,
+        "y": 72.784,
         "unit": "mm"
       }
     },
@@ -2342,8 +549,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 97.843,
-        "y": 109.745,
+        "x": 85.517,
+        "y": 110.719,
         "unit": "mm"
       }
     },
@@ -2352,8 +559,8 @@
       "severity": "warning",
       "message": "Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 95.132,
-        "y": 115.95,
+        "x": 89.75,
+        "y": 115.0,
         "unit": "mm"
       }
     },
@@ -2362,8 +569,8 @@
       "severity": "warning",
       "message": "Footprint 'Fuse_1206_3216Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 81.467,
-        "y": 115.436,
+        "x": 81.796,
+        "y": 113.209,
         "unit": "mm"
       }
     },
@@ -2372,8 +579,18 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 127.023,
-        "y": 91.574,
+        "x": 130.02,
+        "y": 89.236,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 105.93,
+        "y": 92.578,
         "unit": "mm"
       }
     },
@@ -2382,8 +599,8 @@
       "severity": "warning",
       "message": "Footprint 'D_SMA' does not match copy in library 'svc_din'",
       "location": {
-        "x": 68.983,
-        "y": 106.017,
+        "x": 69.733,
+        "y": 107.767,
         "unit": "mm"
       }
     },
@@ -2392,8 +609,8 @@
       "severity": "warning",
       "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
       "location": {
-        "x": 122.771,
-        "y": 93.8,
+        "x": 90.22,
+        "y": 88.166,
         "unit": "mm"
       }
     },
@@ -2402,8 +619,8 @@
       "severity": "warning",
       "message": "Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 115.25,
-        "y": 106.5,
+        "x": 119.069,
+        "y": 109.75,
         "unit": "mm"
       }
     },
@@ -2412,18 +629,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 125.438,
-        "y": 107.838,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 91.727,
-        "y": 84.366,
+        "x": 107.822,
+        "y": 84.525,
         "unit": "mm"
       }
     },
@@ -2432,8 +639,8 @@
       "severity": "warning",
       "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 91.0,
-        "y": 110.2,
+        "x": 122.0,
+        "y": 87.5,
         "unit": "mm"
       }
     },
@@ -2442,8 +649,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 119.55,
-        "y": 99.272,
+        "x": 121.679,
+        "y": 98.46,
         "unit": "mm"
       }
     },
@@ -2452,68 +659,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 127.65,
-        "y": 116.12,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 130.544,
-        "y": 90.176,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 105.794,
-        "y": 84.243,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 145.231,
-        "y": 93.456,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 77.605,
-        "y": 89.451,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 113.393,
-        "y": 85.57,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 114.741,
-        "y": 98.333,
+        "x": 129.15,
+        "y": 119.12,
         "unit": "mm"
       }
     },
@@ -2522,8 +669,98 @@
       "severity": "warning",
       "message": "Footprint 'D_SOD-323F' does not match copy in library 'svc_din'",
       "location": {
-        "x": 112.199,
-        "y": 98.039,
+        "x": 99.75,
+        "y": 106.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 132.331,
+        "y": 82.464,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 92.324,
+        "y": 91.12,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 145.762,
+        "y": 91.214,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 121.483,
+        "y": 90.517,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 74.175,
+        "y": 83.998,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 107.64,
+        "y": 94.937,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SOD-123F' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 108.25,
+        "y": 114.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 108.711,
+        "y": 103.083,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SOD-323F' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 91.75,
+        "y": 107.0,
         "unit": "mm"
       }
     },
@@ -2552,8 +789,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 118.624,
-        "y": 92.79,
+        "x": 111.214,
+        "y": 87.109,
         "unit": "mm"
       }
     },
@@ -2562,8 +799,8 @@
       "severity": "warning",
       "message": "Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 109.382,
-        "y": 104.68,
+        "x": 102.75,
+        "y": 115.0,
         "unit": "mm"
       }
     },
@@ -2572,8 +809,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 80.5,
-        "y": 101.0,
+        "x": 82.5,
+        "y": 83.0,
         "unit": "mm"
       }
     },
@@ -2582,8 +819,18 @@
       "severity": "warning",
       "message": "Footprint 'D_SMA' does not match copy in library 'svc_din'",
       "location": {
-        "x": 74.717,
-        "y": 98.383,
+        "x": 75.717,
+        "y": 99.883,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SOD-123' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 128.001,
+        "y": 82.342,
         "unit": "mm"
       }
     },
@@ -2592,8 +839,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 76.739,
-        "y": 74.272,
+        "x": 72.183,
+        "y": 94.821,
         "unit": "mm"
       }
     },
@@ -2602,8 +849,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 83.555,
-        "y": 85.079,
+        "x": 121.051,
+        "y": 101.605,
         "unit": "mm"
       }
     },
@@ -2612,8 +859,18 @@
       "severity": "warning",
       "message": "Footprint 'Fuse_1206_3216Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 128.25,
-        "y": 106.0,
+        "x": 130.75,
+        "y": 103.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 136.934,
+        "y": 103.337,
         "unit": "mm"
       }
     },
@@ -2632,8 +889,18 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 131.358,
-        "y": 106.48,
+        "x": 130.808,
+        "y": 108.498,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 87.618,
+        "y": 93.178,
         "unit": "mm"
       }
     },
@@ -2642,18 +909,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 78.342,
-        "y": 84.206,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 124.3,
-        "y": 111.1,
+        "x": 73.388,
+        "y": 87.41,
         "unit": "mm"
       }
     },
@@ -2672,8 +929,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 130.544,
-        "y": 86.866,
+        "x": 129.756,
+        "y": 79.329,
         "unit": "mm"
       }
     },
@@ -2682,8 +939,28 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 127.15,
-        "y": 113.12,
+        "x": 122.65,
+        "y": 122.12,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 102.974,
+        "y": 102.389,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_1206_3216Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 77.015,
+        "y": 115.55,
         "unit": "mm"
       }
     },
@@ -2692,38 +969,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 81.694,
-        "y": 110.548,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 91.067,
-        "y": 86.373,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 99.487,
-        "y": 94.66,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 141.605,
-        "y": 102.533,
+        "x": 102.554,
+        "y": 85.352,
         "unit": "mm"
       }
     },
@@ -2732,8 +979,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 124.991,
-        "y": 85.322,
+        "x": 129.419,
+        "y": 85.698,
         "unit": "mm"
       }
     },
@@ -2742,28 +989,8 @@
       "severity": "warning",
       "message": "Footprint 'D_SOD-123' does not match copy in library 'svc_din'",
       "location": {
-        "x": 85.804,
-        "y": 95.717,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 122.377,
-        "y": 121.828,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 101.237,
-        "y": 117.532,
+        "x": 95.0,
+        "y": 87.8,
         "unit": "mm"
       }
     },
@@ -2772,8 +999,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 131.183,
-        "y": 68.772,
+        "x": 133.137,
+        "y": 77.467,
         "unit": "mm"
       }
     },
@@ -2783,7 +1010,7 @@
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
         "x": 80.0,
-        "y": 74.0,
+        "y": 71.5,
         "unit": "mm"
       }
     },
@@ -2792,8 +1019,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 78.746,
-        "y": 110.535,
+        "x": 75.526,
+        "y": 94.902,
         "unit": "mm"
       }
     },
@@ -2802,8 +1029,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 112.729,
-        "y": 81.73,
+        "x": 109.058,
+        "y": 92.118,
         "unit": "mm"
       }
     },
@@ -2812,8 +1039,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 127.347,
-        "y": 98.994,
+        "x": 129.847,
+        "y": 91.994,
         "unit": "mm"
       }
     },
@@ -2822,28 +1049,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 92.708,
-        "y": 81.61,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 80.892,
-        "y": 97.392,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'D_SOD-123F' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 91.816,
-        "y": 103.541,
+        "x": 118.211,
+        "y": 100.455,
         "unit": "mm"
       }
     },
@@ -2852,8 +1059,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 133.308,
-        "y": 80.984,
+        "x": 132.817,
+        "y": 85.742,
         "unit": "mm"
       }
     },
@@ -2862,8 +1069,8 @@
       "severity": "warning",
       "message": "Footprint 'SOT-23-6' does not match copy in library 'svc_din'",
       "location": {
-        "x": 117.439,
-        "y": 115.214,
+        "x": 127.127,
+        "y": 106.225,
         "unit": "mm"
       }
     },
@@ -2872,8 +1079,8 @@
       "severity": "warning",
       "message": "Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 89.75,
-        "y": 90.82,
+        "x": 113.771,
+        "y": 94.607,
         "unit": "mm"
       }
     },
@@ -2882,8 +1089,78 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 102.905,
-        "y": 101.284,
+        "x": 103.608,
+        "y": 105.754,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SOD-323F' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 92.75,
+        "y": 110.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 114.679,
+        "y": 87.299,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 80.0,
+        "y": 75.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 78.0,
+        "y": 78.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 112.758,
+        "y": 84.064,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 139.319,
+        "y": 102.745,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 105.75,
+        "y": 109.5,
         "unit": "mm"
       }
     },
@@ -2892,8 +1169,8 @@
       "severity": "warning",
       "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
       "location": {
-        "x": 86.85,
-        "y": 85.55,
+        "x": 126.812,
+        "y": 114.8,
         "unit": "mm"
       }
     },
@@ -2902,18 +1179,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 78.5,
-        "y": 77.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 78.5,
-        "y": 81.0,
+        "x": 74.383,
+        "y": 119.754,
         "unit": "mm"
       }
     },
@@ -2922,8 +1189,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 123.909,
-        "y": 98.182,
+        "x": 134.446,
+        "y": 100.053,
         "unit": "mm"
       }
     },
@@ -2932,57 +1199,7 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 126.98,
-        "y": 88.085,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'D_SOD-123F' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 88.96,
-        "y": 115.975,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 121.588,
-        "y": 114.05,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 77.18,
-        "y": 116.951,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 134.588,
-        "y": 100.141,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 124.938,
+        "x": 123.438,
         "y": 114.6,
         "unit": "mm"
       }
@@ -2992,8 +1209,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 126.427,
-        "y": 95.225,
+        "x": 120.221,
+        "y": 94.229,
         "unit": "mm"
       }
     },
@@ -3002,8 +1219,18 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 122.702,
-        "y": 119.828,
+        "x": 128.338,
+        "y": 95.25,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 96.25,
+        "y": 112.0,
         "unit": "mm"
       }
     },
@@ -3012,28 +1239,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 130.338,
-        "y": 96.75,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 105.469,
-        "y": 109.929,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 96.85,
-        "y": 85.55,
+        "x": 81.021,
+        "y": 98.137,
         "unit": "mm"
       }
     },
@@ -3042,18 +1249,8 @@
       "severity": "warning",
       "message": "Footprint 'TSSOP-8_3x3mm_P0.65mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 110.195,
-        "y": 86.738,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'SOIC-8_3.9x4.9mm_P1.27mm' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 85.251,
-        "y": 101.25,
+        "x": 103.657,
+        "y": 96.967,
         "unit": "mm"
       }
     },
@@ -3062,8 +1259,28 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 114.372,
-        "y": 88.35,
+        "x": 141.332,
+        "y": 102.337,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SOD-323F' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 95.75,
+        "y": 106.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 107.328,
+        "y": 106.284,
         "unit": "mm"
       }
     },
@@ -3080,10 +1297,10 @@
     {
       "type": "lib_footprint_mismatch",
       "severity": "warning",
-      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "message": "Footprint 'D_SOD-123' does not match copy in library 'svc_din'",
       "location": {
-        "x": 81.515,
-        "y": 77.4,
+        "x": 76.501,
+        "y": 88.612,
         "unit": "mm"
       }
     },
@@ -3092,8 +1309,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 80.0,
-        "y": 70.5,
+        "x": 80.5,
+        "y": 86.5,
         "unit": "mm"
       }
     },
@@ -3102,8 +1319,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 119.179,
-        "y": 95.783,
+        "x": 117.846,
+        "y": 96.967,
         "unit": "mm"
       }
     },
@@ -3112,8 +1329,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 127.638,
-        "y": 79.038,
+        "x": 74.889,
+        "y": 78.247,
         "unit": "mm"
       }
     },
@@ -3122,8 +1339,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 104.56,
-        "y": 97.994,
+        "x": 97.891,
+        "y": 84.354,
         "unit": "mm"
       }
     },
@@ -3132,8 +1349,18 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 89.039,
-        "y": 109.573,
+        "x": 90.074,
+        "y": 104.538,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SOD-123' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 85.0,
+        "y": 87.8,
         "unit": "mm"
       }
     },
@@ -3142,8 +1369,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 77.324,
-        "y": 102.001,
+        "x": 71.082,
+        "y": 117.363,
         "unit": "mm"
       }
     },
@@ -3152,18 +1379,8 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 133.964,
-        "y": 111.877,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "lib_footprint_mismatch",
-      "severity": "warning",
-      "message": "Footprint 'SOT-23' does not match copy in library 'svc_din'",
-      "location": {
-        "x": 105.94,
-        "y": 87.91,
+        "x": 133.914,
+        "y": 112.003,
         "unit": "mm"
       }
     },
@@ -3172,8 +1389,8 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 113.98,
-        "y": 114.765,
+        "x": 116.799,
+        "y": 120.015,
         "unit": "mm"
       }
     },
@@ -3192,8 +1409,18 @@
       "severity": "warning",
       "message": "Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 100.75,
-        "y": 105.63,
+        "x": 85.271,
+        "y": 100.877,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SOD-123' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 126.668,
+        "y": 91.265,
         "unit": "mm"
       }
     },
@@ -3202,8 +1429,18 @@
       "severity": "warning",
       "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
       "location": {
-        "x": 97.807,
-        "y": 81.782,
+        "x": 81.515,
+        "y": 80.346,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 96.494,
+        "y": 90.801,
         "unit": "mm"
       }
     },
@@ -3212,8 +1449,48 @@
       "severity": "warning",
       "message": "Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'",
       "location": {
-        "x": 77.154,
-        "y": 113.786,
+        "x": 74.024,
+        "y": 114.231,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'D_SMA' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 73.733,
+        "y": 105.767,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 146.0,
+        "y": 44.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 55.0,
+        "y": 118.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 145.5,
+        "y": 84.5,
         "unit": "mm"
       }
     },
@@ -3222,8 +1499,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 137.67842,
-        "y": 103.755,
+        "x": 84.25,
+        "y": 86.05,
         "unit": "mm"
       }
     },
@@ -3232,8 +1509,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 134.156,
-        "y": 101.907,
+        "x": 109.383,
+        "y": 86.536,
         "unit": "mm"
       }
     },
@@ -3242,8 +1519,298 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 136.397742,
-        "y": 101.5385,
+        "x": 110.0,
+        "y": 88.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 115.0,
+        "y": 85.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 104.05,
+        "y": 84.65,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 105.0,
+        "y": 85.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 105.0,
+        "y": 85.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 105.0,
+        "y": 85.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 64.45,
+        "y": 111.3,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 80.975,
+        "y": 107.745,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 82.118,
+        "y": 96.719,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 82.104437,
+        "y": 96.36,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 83.0,
+        "y": 107.1,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 82.355,
+        "y": 106.745,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 80.975,
+        "y": 107.745,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 85.06,
+        "y": 113.06,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 84.05,
+        "y": 86.25,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 102.75,
+        "y": 114.71,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 95.588,
+        "y": 113.527,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 82.104437,
+        "y": 96.36,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 89.76,
+        "y": 97.74,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 87.06,
+        "y": 104.09,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 95.1,
+        "y": 57.55,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 78.5,
+        "y": 65.45,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 92.536,
+        "y": 100.780252,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 141.502,
+        "y": 98.913,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 139.747,
+        "y": 101.501,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 139.397742,
+        "y": 101.4495,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 136.049,
+        "y": 101.815,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 125.81,
+        "y": 87.44,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 128.3075,
+        "y": 95.928258,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 128.1905,
+        "y": 92.152258,
         "unit": "mm"
       }
     },
@@ -3272,16 +1839,6 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 124.304742,
-        "y": 101.4945,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
         "x": 119.152,
         "y": 115.226,
         "unit": "mm"
@@ -3292,8 +1849,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 116.209,
-        "y": 111.801,
+        "x": 123.8,
+        "y": 110.17,
         "unit": "mm"
       }
     },
@@ -3302,8 +1859,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 126.46,
-        "y": 112.68,
+        "x": 123.65942,
+        "y": 112.11,
         "unit": "mm"
       }
     },
@@ -3312,8 +1869,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 113.306,
-        "y": 112.561,
+        "x": 126.019,
+        "y": 105.865,
         "unit": "mm"
       }
     },
@@ -3322,8 +1879,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 113.306,
-        "y": 112.561,
+        "x": 126.019,
+        "y": 105.865,
         "unit": "mm"
       }
     },
@@ -3332,8 +1889,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 113.306,
-        "y": 112.561,
+        "x": 128.488,
+        "y": 99.322,
         "unit": "mm"
       }
     },
@@ -3342,8 +1899,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 102.0,
-        "y": 109.3,
+        "x": 126.939,
+        "y": 103.485,
         "unit": "mm"
       }
     },
@@ -3352,8 +1909,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 102.0,
-        "y": 115.78,
+        "x": 126.939,
+        "y": 101.485,
         "unit": "mm"
       }
     },
@@ -3362,8 +1919,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 124.194,
-        "y": 97.644,
+        "x": 114.05,
+        "y": 84.65,
         "unit": "mm"
       }
     },
@@ -3372,8 +1929,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 128.154,
-        "y": 96.884,
+        "x": 114.05,
+        "y": 86.25,
         "unit": "mm"
       }
     },
@@ -3382,8 +1939,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 128.154,
-        "y": 96.884,
+        "x": 115.0,
+        "y": 85.8,
         "unit": "mm"
       }
     },
@@ -3392,227 +1949,7 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 127.154,
-        "y": 96.884,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 63.95,
-        "y": 109.3,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 86.368,
-        "y": 113.275,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 86.368,
-        "y": 113.275,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 83.0,
-        "y": 107.1,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 78.4,
-        "y": 62.95,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 78.585,
-        "y": 98.94,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 78.5,
-        "y": 63.45,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 78.5,
-        "y": 63.45,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 84.25,
-        "y": 83.3,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 84.25,
-        "y": 83.3,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 84.05,
-        "y": 81.9,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 84.25,
-        "y": 62.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 84.05,
-        "y": 83.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 85.4,
-        "y": 86.7,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 82.104437,
-        "y": 96.36,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 82.104437,
-        "y": 96.36,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 82.118,
-        "y": 101.795,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 80.515,
-        "y": 99.59,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 81.515,
-        "y": 101.95,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 70.65,
-        "y": 50.95,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 95.56,
-        "y": 90.59,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 110.0,
+        "x": 95.45,
         "y": 88.8,
         "unit": "mm"
       }
@@ -3622,8 +1959,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 94.05,
-        "y": 83.5,
+        "x": 95.45,
+        "y": 88.8,
         "unit": "mm"
       }
     },
@@ -3632,8 +1969,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 94.25,
-        "y": 83.3,
+        "x": 94.998,
+        "y": 94.922,
         "unit": "mm"
       }
     },
@@ -3642,8 +1979,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 98.26,
-        "y": 84.24,
+        "x": 95.45,
+        "y": 88.8,
         "unit": "mm"
       }
     },
@@ -3652,8 +1989,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 92.895,
-        "y": 107.745,
+        "x": 126.355,
+        "y": 95.691,
         "unit": "mm"
       }
     },
@@ -3662,8 +1999,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 90.245,
-        "y": 107.745,
+        "x": 96.985,
+        "y": 99.024,
         "unit": "mm"
       }
     },
@@ -3672,125 +2009,165 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 94.752,
-        "y": 102.045,
+        "x": 125.65,
+        "y": 84.18,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 94.818,
-        "y": 101.207,
+        "x": 105.0,
+        "y": 85.8,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 88.839,
-        "y": 98.899,
+        "x": 82.694,
+        "y": 113.118,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 88.839,
-        "y": 98.899,
+        "x": 99.845,
+        "y": 112.627,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 90.449,
-        "y": 96.199,
+        "x": 99.845,
+        "y": 112.627,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 115.278,
-        "y": 86.217,
+        "x": 88.955,
+        "y": 108.145,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 117.638,
-        "y": 83.217,
+        "x": 87.1,
+        "y": 105.638,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 111.084,
-        "y": 86.114,
+        "x": 86.845,
+        "y": 113.627,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 112.084,
-        "y": 86.114,
+        "x": 79.08,
+        "y": 91.57,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 101.036,
-        "y": 87.280252,
+        "x": 92.946,
+        "y": 99.062,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 123.91,
-        "y": 85.29,
+        "x": 89.776,
+        "y": 100.069,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 122.91,
-        "y": 85.29,
+        "x": 141.105,
+        "y": 102.497,
         "unit": "mm"
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 139.747,
+        "y": 101.501,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 141.105,
+        "y": 102.497,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 139.747,
+        "y": 101.501,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 136.049,
+        "y": 101.815,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
         "x": 128.231,
         "y": 92.138,
@@ -3798,22 +2175,12 @@
       }
     },
     {
-      "type": "silk_overlap",
+      "type": "silk_over_copper",
       "severity": "warning",
-      "message": "Silkscreen clearance",
+      "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 127.98,
-        "y": 92.095,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 124.98,
-        "y": 89.735,
+        "x": 128.322,
+        "y": 95.8,
         "unit": "mm"
       }
     },
@@ -3822,8 +2189,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 138.2,
-        "y": 104.24,
+        "x": 128.231,
+        "y": 92.138,
         "unit": "mm"
       }
     },
@@ -3832,38 +2199,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 134.156,
-        "y": 101.907,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 134.156,
-        "y": 101.907,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 134.156,
-        "y": 101.907,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 137.819,
-        "y": 101.815,
+        "x": 128.322,
+        "y": 95.8,
         "unit": "mm"
       }
     },
@@ -3882,26 +2219,6 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 124.4,
-        "y": 101.72,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 124.4,
-        "y": 101.72,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
         "x": 119.152,
         "y": 115.226,
         "unit": "mm"
@@ -3912,77 +2229,7 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 119.152,
-        "y": 115.226,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 116.209,
-        "y": 111.801,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 119.908,
-        "y": 99.207,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 119.908,
-        "y": 99.207,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 121.908,
-        "y": 97.207,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 124.194,
-        "y": 97.644,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 132.772,
-        "y": 99.57,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 130.549,
+        "x": 136.049,
         "y": 101.815,
         "unit": "mm"
       }
@@ -3992,8 +2239,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 140.59,
-        "y": 99.815,
+        "x": 139.635,
+        "y": 99.497,
         "unit": "mm"
       }
     },
@@ -4002,8 +2249,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 136.635,
-        "y": 99.586,
+        "x": 139.635,
+        "y": 99.497,
         "unit": "mm"
       }
     },
@@ -4012,8 +2259,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 136.635,
-        "y": 99.586,
+        "x": 139.635,
+        "y": 99.497,
         "unit": "mm"
       }
     },
@@ -4022,8 +2269,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 140.59,
-        "y": 99.815,
+        "x": 139.635,
+        "y": 99.497,
         "unit": "mm"
       }
     },
@@ -4032,8 +2279,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 136.635,
-        "y": 99.586,
+        "x": 129.299,
+        "y": 100.485,
         "unit": "mm"
       }
     },
@@ -4042,8 +2289,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 136.635,
-        "y": 99.586,
+        "x": 131.519,
+        "y": 101.985,
         "unit": "mm"
       }
     },
@@ -4052,8 +2299,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 136.635,
-        "y": 99.586,
+        "x": 116.346,
+        "y": 109.766,
         "unit": "mm"
       }
     },
@@ -4062,8 +2309,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 136.635,
-        "y": 99.586,
+        "x": 116.898,
+        "y": 114.311,
         "unit": "mm"
       }
     },
@@ -4072,8 +2319,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 136.635,
-        "y": 99.586,
+        "x": 116.898,
+        "y": 114.311,
         "unit": "mm"
       }
     },
@@ -4082,8 +2329,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 136.635,
-        "y": 99.586,
+        "x": 141.502,
+        "y": 98.913,
         "unit": "mm"
       }
     },
@@ -4092,8 +2339,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 143.932,
-        "y": 95.6,
+        "x": 141.712,
+        "y": 91.0,
         "unit": "mm"
       }
     },
@@ -4102,18 +2349,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 141.707,
-        "y": 95.75,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 141.707,
-        "y": 95.75,
+        "x": 144.057,
+        "y": 95.131,
         "unit": "mm"
       }
     },
@@ -4123,7 +2360,17 @@
       "message": "Silkscreen clipped by solder mask",
       "location": {
         "x": 141.707,
-        "y": 95.75,
+        "y": 95.25,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 144.057,
+        "y": 95.131,
         "unit": "mm"
       }
     },
@@ -4133,7 +2380,7 @@
       "message": "Silkscreen clipped by solder mask",
       "location": {
         "x": 141.707,
-        "y": 95.75,
+        "y": 95.25,
         "unit": "mm"
       }
     },
@@ -4142,8 +2389,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 143.932,
-        "y": 95.6,
+        "x": 141.707,
+        "y": 95.25,
         "unit": "mm"
       }
     },
@@ -4152,8 +2399,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 124.542,
-        "y": 99.542,
+        "x": 141.707,
+        "y": 95.25,
         "unit": "mm"
       }
     },
@@ -4162,8 +2409,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 86.892,
-        "y": 111.159,
+        "x": 135.772,
+        "y": 99.538,
         "unit": "mm"
       }
     },
@@ -4172,8 +2419,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 83.0,
-        "y": 107.1,
+        "x": 135.772,
+        "y": 99.538,
         "unit": "mm"
       }
     },
@@ -4182,8 +2429,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 90.618,
-        "y": 83.219,
+        "x": 135.772,
+        "y": 99.538,
         "unit": "mm"
       }
     },
@@ -4192,8 +2439,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 85.304,
-        "y": 83.217,
+        "x": 135.772,
+        "y": 99.538,
         "unit": "mm"
       }
     },
@@ -4202,8 +2449,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 82.118,
-        "y": 101.795,
+        "x": 135.772,
+        "y": 99.538,
         "unit": "mm"
       }
     },
@@ -4212,8 +2459,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 81.811,
-        "y": 104.072,
+        "x": 115.0,
+        "y": 85.8,
         "unit": "mm"
       }
     },
@@ -4222,8 +2469,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 81.811,
-        "y": 104.072,
+        "x": 97.557,
+        "y": 93.16,
         "unit": "mm"
       }
     },
@@ -4232,8 +2479,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 79.08,
-        "y": 89.57,
+        "x": 95.758,
+        "y": 90.962,
         "unit": "mm"
       }
     },
@@ -4242,8 +2489,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 80.515,
-        "y": 99.59,
+        "x": 95.758,
+        "y": 90.962,
         "unit": "mm"
       }
     },
@@ -4252,8 +2499,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 80.515,
-        "y": 99.59,
+        "x": 93.676,
+        "y": 94.915,
         "unit": "mm"
       }
     },
@@ -4262,8 +2509,128 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 95.6,
-        "y": 92.138,
+        "x": 95.45,
+        "y": 88.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 128.35,
+        "y": 87.71,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 128.35,
+        "y": 87.71,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 102.845,
+        "y": 112.627,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 97.791,
+        "y": 99.678,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 94.965,
+        "y": 97.724,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 94.965,
+        "y": 97.724,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 126.471,
+        "y": 83.83,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 126.471,
+        "y": 83.83,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 110.25,
+        "y": 109.87,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 110.25,
+        "y": 109.87,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 110.25,
+        "y": 109.87,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 110.25,
+        "y": 109.87,
         "unit": "mm"
       }
     },
@@ -4278,252 +2645,12 @@
       }
     },
     {
-      "type": "silk_over_copper",
+      "type": "silk_overlap",
       "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
+      "message": "Silkscreen clearance",
       "location": {
-        "x": 96.0,
-        "y": 83.4,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 98.276,
-        "y": 86.569,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 91.6,
-        "y": 91.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 86.892,
-        "y": 111.159,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 86.892,
-        "y": 111.159,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 86.368,
-        "y": 113.275,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 97.805,
-        "y": 105.575,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 92.118,
-        "y": 99.597,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 94.752,
-        "y": 102.045,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 93.967,
-        "y": 93.532,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 93.967,
-        "y": 93.532,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 92.118,
-        "y": 99.597,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 97.455,
-        "y": 94.645,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 117.638,
-        "y": 83.217,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 108.124,
-        "y": 86.874,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 101.446,
-        "y": 85.562,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 120.045,
-        "y": 92.542,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 120.045,
-        "y": 92.542,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 124.065,
-        "y": 85.331,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 119.95,
-        "y": 86.05,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 122.015,
-        "y": 90.86,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 141.712,
-        "y": 91.25,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 141.712,
-        "y": 91.25,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 124.98,
-        "y": 89.735,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 116.846,
-        "y": 86.43,
+        "x": 97.57,
+        "y": 88.0,
         "unit": "mm"
       }
     },
@@ -4532,8 +2659,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 100.743,
-        "y": 85.97,
+        "x": 96.494,
+        "y": 89.371,
         "unit": "mm"
       }
     },
@@ -4542,8 +2669,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 99.487,
-        "y": 93.23,
+        "x": 97.57,
+        "y": 88.0,
         "unit": "mm"
       }
     },
@@ -4552,8 +2679,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 127.638,
-        "y": 79.038,
+        "x": 96.494,
+        "y": 89.371,
         "unit": "mm"
       }
     },
@@ -4562,8 +2689,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 124.991,
-        "y": 85.322,
+        "x": 96.494,
+        "y": 89.371,
         "unit": "mm"
       }
     },
@@ -4572,8 +2699,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 119.65,
-        "y": 85.17,
+        "x": 99.75,
+        "y": 93.5,
         "unit": "mm"
       }
     },
@@ -4582,8 +2709,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 111.092,
-        "y": 102.50294,
+        "x": 97.96,
+        "y": 109.82294,
         "unit": "mm"
       }
     },
@@ -4592,8 +2719,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 103.985,
-        "y": 108.23,
+        "x": 99.75,
+        "y": 104.15,
         "unit": "mm"
       }
     },
@@ -4602,8 +2729,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 111.963,
-        "y": 85.57,
+        "x": 111.328,
+        "y": 84.064,
         "unit": "mm"
       }
     },
@@ -4612,8 +2739,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 118.624,
-        "y": 91.36,
+        "x": 116.787,
+        "y": 92.672,
         "unit": "mm"
       }
     },
@@ -4622,8 +2749,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 113.049,
-        "y": 96.429,
+        "x": 116.416,
+        "y": 96.967,
         "unit": "mm"
       }
     },
@@ -4632,8 +2759,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 115.311,
-        "y": 97.891,
+        "x": 116.387,
+        "y": 87.571,
         "unit": "mm"
       }
     },
@@ -4642,8 +2769,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 96.09,
-        "y": 87.11,
+        "x": 111.171,
+        "y": 91.372,
         "unit": "mm"
       }
     },
@@ -4652,8 +2779,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 102.0,
-        "y": 87.07,
+        "x": 118.7395,
+        "y": 92.434742,
         "unit": "mm"
       }
     },
@@ -4662,8 +2789,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 102.0,
-        "y": 87.07,
+        "x": 116.371,
+        "y": 97.842,
         "unit": "mm"
       }
     },
@@ -4672,8 +2799,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 107.645,
-        "y": 86.738,
+        "x": 106.85,
+        "y": 85.9,
         "unit": "mm"
       }
     },
@@ -4682,8 +2809,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 80.5,
-        "y": 101.0,
+        "x": 107.628,
+        "y": 92.118,
         "unit": "mm"
       }
     },
@@ -4692,8 +2819,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 77.324,
-        "y": 100.353,
+        "x": 107.628,
+        "y": 92.118,
         "unit": "mm"
       }
     },
@@ -4702,8 +2829,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 77.324,
-        "y": 100.353,
+        "x": 105.114,
+        "y": 102.142,
         "unit": "mm"
       }
     },
@@ -4712,8 +2839,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 103.985,
-        "y": 108.23,
+        "x": 105.114,
+        "y": 102.142,
         "unit": "mm"
       }
     },
@@ -4722,8 +2849,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 97.515,
-        "y": 108.23,
+        "x": 107.281,
+        "y": 103.083,
         "unit": "mm"
       }
     },
@@ -4732,8 +2859,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 101.237,
-        "y": 116.102,
+        "x": 107.281,
+        "y": 103.083,
         "unit": "mm"
       }
     },
@@ -4742,8 +2869,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 78.746,
-        "y": 108.887,
+        "x": 105.75,
+        "y": 106.87,
         "unit": "mm"
       }
     },
@@ -4752,8 +2879,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 78.746,
-        "y": 110.535,
+        "x": 73.388,
+        "y": 87.41,
         "unit": "mm"
       }
     },
@@ -4762,8 +2889,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 77.154,
-        "y": 113.786,
+        "x": 74.501,
+        "y": 90.832,
         "unit": "mm"
       }
     },
@@ -4772,8 +2899,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 84.988,
-        "y": 109.222,
+        "x": 82.5,
+        "y": 81.352,
         "unit": "mm"
       }
     },
@@ -4782,8 +2909,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 86.841,
-        "y": 115.24542,
+        "x": 75.444252,
+        "y": 112.177,
         "unit": "mm"
       }
     },
@@ -4792,8 +2919,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 137.719,
-        "y": 100.795,
+        "x": 71.383,
+        "y": 104.257,
         "unit": "mm"
       }
     },
@@ -4802,8 +2929,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 139.384,
-        "y": 103.185,
+        "x": 79.591,
+        "y": 98.137,
         "unit": "mm"
       }
     },
@@ -4812,8 +2939,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 131.36,
-        "y": 100.135,
+        "x": 79.591,
+        "y": 98.137,
         "unit": "mm"
       }
     },
@@ -4822,8 +2949,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 123.508,
-        "y": 114.6,
+        "x": 90.22,
+        "y": 85.766,
         "unit": "mm"
       }
     },
@@ -4832,8 +2959,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 124.008,
-        "y": 107.838,
+        "x": 89.46,
+        "y": 89.726,
         "unit": "mm"
       }
     },
@@ -4842,8 +2969,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 124.146258,
-        "y": 98.7045,
+        "x": 89.46,
+        "y": 88.726,
         "unit": "mm"
       }
     },
@@ -4852,8 +2979,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 122.377,
-        "y": 120.398,
+        "x": 87.618,
+        "y": 91.748,
         "unit": "mm"
       }
     },
@@ -4862,8 +2989,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 122.702,
-        "y": 118.398,
+        "x": 74.889,
+        "y": 76.599,
         "unit": "mm"
       }
     },
@@ -4872,8 +2999,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 115.039,
-        "y": 115.214,
+        "x": 79.206,
+        "y": 93.698,
         "unit": "mm"
       }
     },
@@ -4882,8 +3009,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 115.039,
-        "y": 115.214,
+        "x": 75.526,
+        "y": 93.254,
         "unit": "mm"
       }
     },
@@ -4892,8 +3019,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 123.909,
-        "y": 96.752,
+        "x": 97.57,
+        "y": 88.0,
         "unit": "mm"
       }
     },
@@ -4902,8 +3029,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 142.337,
-        "y": 91.62,
+        "x": 95.0,
+        "y": 85.8,
         "unit": "mm"
       }
     },
@@ -4912,28 +3039,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 142.337,
-        "y": 91.62,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 130.575258,
-        "y": 97.2725,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_overlap",
-      "severity": "warning",
-      "message": "Silkscreen clearance",
-      "location": {
-        "x": 131.98658,
-        "y": 94.883,
+        "x": 129.756,
+        "y": 79.329,
         "unit": "mm"
       }
     },
@@ -4952,8 +3059,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 86.515,
-        "y": 93.42,
+        "x": 123.291,
+        "y": 86.299,
         "unit": "mm"
       }
     },
@@ -4962,8 +3069,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 85.804,
-        "y": 93.717,
+        "x": 122.727,
+        "y": 118.697,
         "unit": "mm"
       }
     },
@@ -4972,8 +3079,98 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 91.515,
-        "y": 101.46,
+        "x": 122.65,
+        "y": 120.69,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 124.727,
+        "y": 106.225,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 133.016,
+        "y": 100.053,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 115.469,
+        "y": 109.75,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 135.959,
+        "y": 113.657,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 123.9605,
+        "y": 114.362742,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 134.194,
+        "y": 101.635,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 137.4565,
+        "y": 103.099742,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 94.75,
+        "y": 96.166,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 94.105,
+        "y": 94.846,
         "unit": "mm"
       }
     },
@@ -4983,7 +3180,7 @@
       "message": "Silkscreen clearance",
       "location": {
         "x": 97.985,
-        "y": 101.46,
+        "y": 102.366,
         "unit": "mm"
       }
     },
@@ -4992,8 +3189,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 70.633,
-        "y": 103.35,
+        "x": 95.75,
+        "y": 104.65,
         "unit": "mm"
       }
     },
@@ -5002,8 +3199,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 70.633,
-        "y": 102.507,
+        "x": 93.36,
+        "y": 107.85,
         "unit": "mm"
       }
     },
@@ -5012,8 +3209,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 76.609,
-        "y": 92.794,
+        "x": 81.796,
+        "y": 111.379,
         "unit": "mm"
       }
     },
@@ -5022,8 +3219,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 78.342,
-        "y": 84.206,
+        "x": 85.61558,
+        "y": 109.105,
         "unit": "mm"
       }
     },
@@ -5032,8 +3229,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 82.125,
-        "y": 85.079,
+        "x": 80.715,
+        "y": 111.002,
         "unit": "mm"
       }
     },
@@ -5042,8 +3239,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 78.342,
-        "y": 82.558,
+        "x": 89.25,
+        "y": 109.65,
         "unit": "mm"
       }
     },
@@ -5052,8 +3249,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 78.5,
-        "y": 79.352,
+        "x": 89.25,
+        "y": 109.65,
         "unit": "mm"
       }
     },
@@ -5062,8 +3259,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 91.278,
-        "y": 81.61,
+        "x": 90.9,
+        "y": 110.5,
         "unit": "mm"
       }
     },
@@ -5072,8 +3269,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 91.067,
-        "y": 84.943,
+        "x": 90.86,
+        "y": 110.65,
         "unit": "mm"
       }
     },
@@ -5082,8 +3279,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 91.304258,
-        "y": 86.8955,
+        "x": 90.86,
+        "y": 112.35,
         "unit": "mm"
       }
     },
@@ -5092,8 +3289,8 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 96.377,
-        "y": 81.782,
+        "x": 90.9,
+        "y": 110.5,
         "unit": "mm"
       }
     },
@@ -5102,8 +3299,118 @@
       "severity": "warning",
       "message": "Silkscreen clearance",
       "location": {
-        "x": 78.5,
-        "y": 75.852,
+        "x": 90.86,
+        "y": 110.65,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 93.6,
+        "y": 108.89,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 75.636,
+        "y": 105.77,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 82.625,
+        "y": 114.456,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 74.024,
+        "y": 114.231,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 144.332,
+        "y": 91.214,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 142.837,
+        "y": 91.995,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 135.504,
+        "y": 103.337,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 130.02,
+        "y": 89.236,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 121.051,
+        "y": 100.175,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 139.76,
+        "y": 99.02142,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 139.829,
+        "y": 102.60442,
         "unit": "mm"
       }
     },
@@ -5112,8 +3419,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 99.487,
-        "y": 93.23,
+        "x": 97.57,
+        "y": 88.0,
         "unit": "mm"
       }
     },
@@ -5122,8 +3429,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 100.82,
-        "y": 95.43,
+        "x": 99.75,
+        "y": 93.5,
         "unit": "mm"
       }
     },
@@ -5132,8 +3439,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 100.82,
-        "y": 95.43,
+        "x": 101.107,
+        "y": 96.967,
         "unit": "mm"
       }
     },
@@ -5142,238 +3449,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 126.665,
-        "y": 80.39,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 119.95,
-        "y": 86.071,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 119.95,
-        "y": 86.071,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 108.976,
-        "y": 108.442,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 111.65,
-        "y": 106.5,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 106.752,
-        "y": 104.68,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 106.752,
-        "y": 104.68,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 123.515,
-        "y": 88.28,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 110.25,
-        "y": 89.49,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 111.963,
-        "y": 85.57,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 118.624,
-        "y": 91.36,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 118.624,
-        "y": 91.36,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 111.299,
-        "y": 81.73,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 114.372,
-        "y": 86.92,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 115.311,
-        "y": 97.891,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 115.311,
-        "y": 97.891,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 117.749,
-        "y": 95.783,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 101.503,
-        "y": 83.01,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 105.794,
-        "y": 82.813,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 107.645,
-        "y": 86.738,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 98.0,
-        "y": 87.07,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 95.916,
-        "y": 91.32,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 110.25,
-        "y": 89.49,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 110.25,
-        "y": 89.49,
+        "x": 101.124,
+        "y": 85.352,
         "unit": "mm"
       }
     },
@@ -5392,8 +3469,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 100.75,
-        "y": 102.03,
+        "x": 98.345,
+        "y": 109.873,
         "unit": "mm"
       }
     },
@@ -5402,8 +3479,658 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 84.988,
-        "y": 109.222,
+        "x": 103.608,
+        "y": 104.324,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 111.214,
+        "y": 85.679,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 111.214,
+        "y": 85.679,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 116.387,
+        "y": 87.571,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 107.64,
+        "y": 93.507,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 107.628,
+        "y": 92.118,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 114.679,
+        "y": 85.869,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 118.791,
+        "y": 94.229,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 106.85,
+        "y": 85.9,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 106.85,
+        "y": 85.9,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 106.392,
+        "y": 84.525,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 107.64,
+        "y": 93.507,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 111.328,
+        "y": 84.064,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 107.281,
+        "y": 103.083,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 107.281,
+        "y": 103.083,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 100.574,
+        "y": 102.389,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 105.75,
+        "y": 106.87,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 74.501,
+        "y": 88.612,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 74.733,
+        "y": 109.417,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 91.445,
+        "y": 84.346,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 90.22,
+        "y": 85.766,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 92.324,
+        "y": 89.69,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 95.0,
+        "y": 85.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 87.618,
+        "y": 91.748,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 85.0,
+        "y": 85.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 82.5,
+        "y": 81.352,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 72.183,
+        "y": 93.173,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 75.526,
+        "y": 93.254,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 96.461,
+        "y": 84.354,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 128.001,
+        "y": 80.342,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 134.21,
+        "y": 95.193,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 123.291,
+        "y": 86.299,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 122.0,
+        "y": 86.07,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.668,
+        "y": 91.265,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.668,
+        "y": 91.265,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 122.953,
+        "y": 116.296,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.75,
+        "y": 98.9,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.75,
+        "y": 98.9,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 122.727,
+        "y": 118.697,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 122.727,
+        "y": 118.697,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 111.459,
+        "y": 115.513,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 122.65,
+        "y": 120.69,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 122.65,
+        "y": 120.69,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 115.369,
+        "y": 120.015,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.525,
+        "y": 108.2,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.727,
+        "y": 106.225,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.727,
+        "y": 106.225,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 133.016,
+        "y": 100.053,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 114.778,
+        "y": 100.645,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 115.35,
+        "y": 115.679,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 109.338,
+        "y": 109.53,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 106.345,
+        "y": 114.373,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 138.18,
+        "y": 110.25,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.412,
+        "y": 114.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 127.72,
+        "y": 119.12,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 124.412,
+        "y": 114.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 138.18,
+        "y": 110.25,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 134.194,
+        "y": 101.635,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 135.504,
+        "y": 103.337,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 137.889,
+        "y": 102.745,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 139.902,
+        "y": 102.337,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 133.914,
+        "y": 110.355,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 95.75,
+        "y": 104.65,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 91.75,
+        "y": 105.15,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 94.865,
+        "y": 91.886,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 85.517,
+        "y": 109.289,
         "unit": "mm"
       }
     },
@@ -5432,8 +4159,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 85.789,
-        "y": 105.179,
+        "x": 85.517,
+        "y": 109.289,
         "unit": "mm"
       }
     },
@@ -5442,8 +4169,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 85.789,
-        "y": 105.179,
+        "x": 89.25,
+        "y": 109.65,
         "unit": "mm"
       }
     },
@@ -5452,8 +4179,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 85.789,
-        "y": 105.179,
+        "x": 89.25,
+        "y": 109.65,
         "unit": "mm"
       }
     },
@@ -5462,8 +4189,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 89.57,
-        "y": 110.2,
+        "x": 89.628,
+        "y": 107.782,
         "unit": "mm"
       }
     },
@@ -5472,8 +4199,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 89.57,
-        "y": 110.2,
+        "x": 90.9,
+        "y": 110.5,
         "unit": "mm"
       }
     },
@@ -5482,8 +4209,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 81.851,
-        "y": 101.25,
+        "x": 90.9,
+        "y": 110.5,
         "unit": "mm"
       }
     },
@@ -5492,8 +4219,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 108.635,
-        "y": 113.238,
+        "x": 93.62,
+        "y": 112.0,
         "unit": "mm"
       }
     },
@@ -5502,8 +4229,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 108.635,
-        "y": 113.238,
+        "x": 82.625,
+        "y": 114.456,
         "unit": "mm"
       }
     },
@@ -5512,8 +4239,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 102.193,
-        "y": 112.916,
+        "x": 75.185,
+        "y": 115.55,
         "unit": "mm"
       }
     },
@@ -5522,8 +4249,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 102.193,
-        "y": 112.916,
+        "x": 74.024,
+        "y": 112.583,
         "unit": "mm"
       }
     },
@@ -5532,8 +4259,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 97.843,
-        "y": 108.315,
+        "x": 74.024,
+        "y": 112.583,
         "unit": "mm"
       }
     },
@@ -5542,8 +4269,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 94.118,
-        "y": 108.315,
+        "x": 71.233,
+        "y": 105.767,
         "unit": "mm"
       }
     },
@@ -5552,8 +4279,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 95.132,
-        "y": 113.32,
+        "x": 144.332,
+        "y": 91.214,
         "unit": "mm"
       }
     },
@@ -5562,88 +4289,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 84.988,
-        "y": 109.222,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 87.055,
-        "y": 115.848,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 87.055,
-        "y": 115.848,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 127.65,
-        "y": 114.69,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 138.18,
-        "y": 110.25,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 138.18,
-        "y": 110.25,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 125.72,
-        "y": 113.12,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 133.964,
-        "y": 110.229,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 133.964,
-        "y": 110.229,
+        "x": 140.662,
+        "y": 94.07,
         "unit": "mm"
       }
     },
@@ -5654,46 +4301,6 @@
       "location": {
         "x": 137.82,
         "y": 99.162,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 139.384,
-        "y": 103.185,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 139.384,
-        "y": 103.185,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 135.771,
-        "y": 103.088,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 137.719,
-        "y": 100.795,
         "unit": "mm"
       }
     },
@@ -5722,246 +4329,6 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 131.36,
-        "y": 100.135,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 133.158,
-        "y": 100.141,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 131.36,
-        "y": 100.135,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 133.158,
-        "y": 100.141,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 124.008,
-        "y": 107.838,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 124.3,
-        "y": 109.67,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 124.3,
-        "y": 109.67,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 125.917,
-        "y": 98.994,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 126.42,
-        "y": 106.0,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 122.377,
-        "y": 120.398,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 122.702,
-        "y": 118.398,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 123.508,
-        "y": 114.6,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 122.377,
-        "y": 120.398,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 122.702,
-        "y": 118.398,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 115.039,
-        "y": 115.214,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 115.039,
-        "y": 115.214,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 112.55,
-        "y": 114.765,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 123.25,
-        "y": 98.9,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 123.25,
-        "y": 98.9,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 124.997,
-        "y": 95.225,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 142.337,
-        "y": 91.62,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 142.337,
-        "y": 91.62,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 143.801,
-        "y": 93.456,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 140.662,
-        "y": 94.07,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
         "x": 134.21,
         "y": 95.193,
         "unit": "mm"
@@ -5972,8 +4339,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 130.338,
-        "y": 95.32,
+        "x": 139.789,
+        "y": 98.725,
         "unit": "mm"
       }
     },
@@ -5982,8 +4349,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 134.21,
-        "y": 95.193,
+        "x": 139.789,
+        "y": 98.725,
         "unit": "mm"
       }
     },
@@ -5992,8 +4359,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 95.916,
-        "y": 91.32,
+        "x": 139.902,
+        "y": 102.337,
         "unit": "mm"
       }
     },
@@ -6002,8 +4369,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 78.7,
-        "y": 91.5,
+        "x": 121.051,
+        "y": 100.175,
         "unit": "mm"
       }
     },
@@ -6012,8 +4379,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 66.483,
-        "y": 106.017,
+        "x": 131.846,
+        "y": 92.943,
         "unit": "mm"
       }
     },
@@ -6022,128 +4389,8 @@
       "severity": "warning",
       "message": "Silkscreen clipped by solder mask",
       "location": {
-        "x": 76.609,
-        "y": 92.794,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 82.125,
-        "y": 85.079,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 82.125,
-        "y": 85.079,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 86.85,
-        "y": 83.15,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 91.727,
-        "y": 82.936,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 91.727,
-        "y": 82.936,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 91.278,
-        "y": 81.61,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 91.067,
-        "y": 84.943,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 91.067,
-        "y": 84.943,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 89.75,
-        "y": 87.22,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 96.85,
-        "y": 83.15,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 96.85,
-        "y": 83.15,
-        "unit": "mm"
-      }
-    },
-    {
-      "type": "silk_over_copper",
-      "severity": "warning",
-      "message": "Silkscreen clipped by solder mask",
-      "location": {
-        "x": 96.377,
-        "y": 81.782,
+        "x": 128.338,
+        "y": 93.82,
         "unit": "mm"
       }
     }

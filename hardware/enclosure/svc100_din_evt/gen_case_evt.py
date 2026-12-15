@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SVC-100 DIN EVT layout check (R1.2 enclosure unchanged, part positions from the EVT KiCad board). R1.2 enclosure, 6 modules, DIN 43880-style profile. Units mm.  pip install cadquery ; python3 gen_case.py
+"""SVC-100 DIN EVT-R2 layout check (RD-28 J6 + harness, RD-29 RV1 + barrier opening) (R1.2 enclosure unchanged, part positions from the EVT KiCad board). R1.2 enclosure, 6 modules, DIN 43880-style profile. Units mm.  pip install cadquery ; python3 gen_case.py
 X = width, +Y = top (mains side), Z = out of the rail. Z=0 is the face that sits on the rail."""
 import cadquery as cq, itertools, json, sys, glob, os, math
 MODELS=sys.argv[1] if len(sys.argv)>1 else '/mnt/user-data/uploads/3dmodels'
@@ -113,10 +113,15 @@ def vol(a,b):
 solids=dict(base=base,cover=cover,foot=foot,button=btn); bad=[]; rep=[]
 for n,q in solids.items(): print(n,'solids',q.solids().size(),'valid',q.val().isValid(),'vol cm3 %.1f'%(q.val().Volume()/1000))
 for i,(x,y) in enumerate(HOLES): OPT['screw%d M3x14'%(i+1)]=cyl(x,y,3.0,3.0,14).union(cyl(x,y,.6,5.6,2.4))
-OPT['antenna coax 1.37']=route([(16,-9,13.2+.6),(16,-9,19.5),(17,-27,20.5),(14,-34.5,22.5),(-18,-34.5,22.5),(-27,-29,21.5),(-33,-30,21),(-33,-33,21)],1.5)
+OPT['antenna coax 1.37']=route([(16,-9,13.2+.6),(16,-9,19.5),(17,-27,20.5),(14,-34.5,22.5),(-18,-34.5,22.5),(-27,-31.5,21.5),(-33,-32.2,21),(-33,-33,21)],1.5)
 OPT['SMA bulkhead']=cq.Workplane(obj=cq.Solid.makeCylinder(4.0,9.8,cq.Vector(-33,-33,21),cq.Vector(0,-1,0))).union(cq.Workplane(obj=cq.Solid.makeCylinder(3.175,12,cq.Vector(-33,-42,21),cq.Vector(0,-1,0)))).union(cq.Workplane(obj=cq.Solid.makeCylinder(5.0,2.2,cq.Vector(-33,-45.02,21),cq.Vector(0,-1,0))))
 HJ=(-3.5,6.5); rb=lambda y0,z0,y1,z1:cq.Workplane('YZ').polyline([(y0-1.3,z0),(y0+1.3,z0),(y1+1.3,z1),(y1-1.3,z1)]).close().extrude(10,both=True)
-OPT['HMI harness']=box(2,-30.2,ZT+6.1,22,4.5,2.4).union(rb(-30.2,17.5,-30.2,22).translate((2,0,0))).union(rb(-30.2,22,-15,30).translate((0,0,0))).union(rb(-15,30,HJ[1],42).translate((-2,0,0))).union(rb(HJ[1],42,HJ[1],46).translate((-3.5,0,0))).union(box(HJ[0],HJ[1],46,22,4.5,2.4))
+# RD-28: J6 moved (EVT-R2). Plug body over J6 (JST PH 10-pin vertical: 22 x 4.5 mm footprint long axis follows the rotation),
+# flat cable modelled as a 2.6 mm round bundle: up from the plug, across under the cover to the HMI header J7 (HJ).
+_J6=PLACE['J6']; _jx,_jy,_ja=_J6[1],_J6[2],_J6[3]
+_c=math.cos(math.radians(_ja)); _sn=math.sin(math.radians(_ja)); _cx,_cy=_jx+9.0*_c,_jy+9.0*_sn     # pin 1 origin -> connector centre
+_plug=box(_cx,_cy,ZT+6.1,22 if abs(_c)>0.5 else 4.5,4.5 if abs(_c)>0.5 else 22,2.4)
+OPT['HMI harness']=_plug.union(route([(_cx,_cy,ZT+8.5),(_cx,_cy,40.0),(HJ[0],HJ[1],42.0),(HJ[0],HJ[1],46.2)],2.6))
 OPT['J7 header on HMI']=box(HJ[0],HJ[1],48.4,22,4.5,6.0)
 OPT['plug USB-C overmold']=box(UX,-44.1-15,ZT+1.6-3.25,12.35,30,6.5)
 OPT['plug RJ45 + boot']=box(38.2,-44.0-20,ZT+1.5,13.5,40,12.5)
@@ -132,7 +137,7 @@ for px in (33.76-1.275,33.76+10.155): blank=blank.union(cyl(px,-26.74-6.36,ZT-2.
 OPT['WiFi blanking plug']=blank
 b=parts['RV1'].val().BoundingBox(); g_,t_=.12,.43
 shield=cq.Workplane('XY').box(b.xlen+g_+t_,b.ylen+2*(g_+t_),b.zlen+.2+t_,centered=False).translate((b.xmin-g_-t_,b.ymin-g_-t_,ZT+.3)).cut(cq.Workplane('XY').box(b.xlen+g_+5,b.ylen+2*g_,b.zlen+.2,centered=False).translate((b.xmin-g_,b.ymin-g_,ZT+.2)))
-OPT['RV1 barrier Formex 0.43']=shield.cut(cq.Workplane('XY').box(20,1.2,40,centered=False).translate((-16.1,b.ymin-1.19,ZT)))   # K1 is 0.45 mm from RV1: no wall there
+OPT['RV1 barrier Formex 0.43']=shield.cut(cq.Workplane('XY').box(20,1.2,40,centered=False).translate((PLACE['RV1'][1]+8.25,b.ymin-1.19,ZT)))   # RD-29: opening follows RV1 (R1.2: -16.1 with RV1 at -24.35)   # K1 is 0.45 mm from RV1: no wall there
 bodies={**{k:(v,'part '+SRC[k]) for k,v in parts.items()},'pcb':(pcb,'pcb'),'hmi':(hmi,'pcb'),**{k:(v,'accessory') for k,v in OPT.items()}}
 bb={k:v[0].val().BoundingBox() if len(v[0].vals())==1 else cq.Compound.makeCompound(v[0].vals()).BoundingBox() for k,v in bodies.items()}; bb['base']=base.val().BoundingBox(); bb['cover']=cover.val().BoundingBox()
 sh=lambda w:w.val() if len(w.vals())==1 else cq.Compound.makeCompound(w.vals())
@@ -148,8 +153,8 @@ for p,q in itertools.combinations(names,2):
 for a_,b_ in (('base-cover',vol(base,cover)),('base-foot',vol(base,foot)),('cover-button',vol(cover,btn))):
     if b_>.05: bad.append((a_,round(b_,2)))
 def gap(p,q): return sh(get(p)).distance(sh(get(q)))
-rep=[('RV1 (TMOV max height) to cover',gap('RV1','cover')),('PS1 to cover',gap('PS1','cover')),('J1 to cover',gap('J1','cover')),('C1 to cover',gap('C1','cover')),('coax to cover',gap('antenna coax 1.37','cover')),('coax to HMI harness',gap('antenna coax 1.37','HMI harness')),('RJ45 boot to cover',gap('plug RJ45 + boot','cover')),('coax to PS1',gap('antenna coax 1.37','PS1')),('harness to cover',gap('HMI harness','cover')),('harness to K2',gap('HMI harness','K2')),('RV1 to J1',gap('RV1','J1')),('RV1 to F1',gap('RV1','F1')),('RV1 to PS1',gap('RV1','PS1')),('F2 to screw1',gap('F2','screw1 M3x14')),('F2 to RV5',gap('F2','RV5')),('PS1 pins to base floor',gap('PS1','base')),('J4 to cover window',gap('J4','cover')),('USB plug to cover',gap('plug USB-C overmold','cover')),('USB plug to base',gap('plug USB-C overmold','base'))]
-MB=['J1','F1','F2','RV1','RV2','RV3','RV4','RV5']; MET=['screw1 M3x14','screw2 M3x14','screw3 M3x14','SMA bulkhead','antenna coax 1.37','HMI harness','J5','BT1','hmi']
+rep=[('RV1 (TMOV max height) to cover',gap('RV1','cover')),('PS1 to cover',gap('PS1','cover')),('J1 to cover',gap('J1','cover')),('C1 to cover',gap('C1','cover')),('coax to cover',gap('antenna coax 1.37','cover')),('coax to HMI harness',gap('antenna coax 1.37','HMI harness')),('HMI harness to K4 (relay body)',gap('HMI harness','K4')),('HMI harness to K3',gap('HMI harness','K3')),('RV1 to K1 (RD-29)',gap('RV1','K1')),('RV1 to RV2 (RD-29)',gap('RV1','RV2')),('RJ45 boot to cover',gap('plug RJ45 + boot','cover')),('coax to PS1',gap('antenna coax 1.37','PS1')),('harness to cover',gap('HMI harness','cover')),('harness to K2',gap('HMI harness','K2')),('RV1 to J1',gap('RV1','J1')),('RV1 to F1',gap('RV1','F1')),('RV1 to PS1',gap('RV1','PS1')),('F2 to screw1',gap('F2','screw1 M3x14')),('F2 to RV5',gap('F2','RV5')),('PS1 pins to base floor',gap('PS1','base')),('J4 to cover window',gap('J4','cover')),('USB plug to cover',gap('plug USB-C overmold','cover')),('USB plug to base',gap('plug USB-C overmold','base'))]
+MB=['J1','F1','F2','RV1','RV2','RV3','RV4','RV5']; MET=['screw1 M3x14','screw2 M3x14','screw3 M3x14','SMA bulkhead','antenna coax 1.37','HMI harness','J5','J6','BT1','hmi']
 metal=[]
 for m in MET:
     d,k=min((gap(k,m),k) for k in MB); metal.append((m,k,round(d,2)))

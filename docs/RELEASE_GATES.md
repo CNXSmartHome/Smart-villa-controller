@@ -77,3 +77,16 @@ Current summary: Architecture GO; Preliminary placement GO; Prototype schematic 
 | 6 | Production design freeze | **NO-GO** | all of the above; SD-2B |
 
 Evidence: `docs/svc100_din_evt_layout/` (LAYOUT-REVIEW-BRIEF.md is the index).
+
+## SVC-100 DIN EVT-R2 (RD-27..RD-35, 2026-12-15) - branch `hardware/svc100-din-evt-r2`, no tag
+
+Reviewer status for baseline ca31aae: architecture GO; 4-layer stack-up approved in principle; placement GO; SELV routing development GO; final mains routing, fabrication, 230 VAC: NO-GO.
+
+| # | Stage | Status 2026-12-15 (EVT-R2) | Remaining |
+|---|---|---|---|
+| 1 | Prototype schematic release | R1.3c + DNP clamp D39 (RD-30): ERC 0, assertions 169/169, split PASS | production input option (EVT) |
+| 2 | PCB layout + independent safety design review | **IN PROGRESS** - placement v4, MAINS routed (2 inner chains), DRC 0 errors unrouted, rule test board 37/37, footprint audit 0 copper differences, enclosure no interference | SELV/critical manual routing (RD-32); RD-31 decision on inner-layer MAINS (approve solid insulation or re-design MOV row); manufacturer stack-up + Ethernet impedance; 42 land-pattern rows; fiducials, silkscreen, panel; THT keep-out (58 parts); opto max height; SD-2A; abnormal-heating/barrier assessment (RD-29); independent clearance/creepage audit |
+| 3 | Low-voltage prototype fabrication | **NO-GO** | stage 2 signed; PCBA DFM + quotations; U16 received |
+| 4 | Low-voltage EVT | NOT STARTED | stage 3 |
+| 5 | Mains safety validation | **NO-GO** - SD-1, SD-2A, SD-2B, SD-6 OPEN | approved lab |
+| 6 | Production freeze | **NO-GO** | all above |
