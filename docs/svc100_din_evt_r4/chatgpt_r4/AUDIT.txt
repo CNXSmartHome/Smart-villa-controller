@@ -1,0 +1,12 @@
+R3 SHA256 501f80cd044200f6dc4b66e5d6db55b4ffb34da85c71d001b658d6f71318b4d1
+Removed old LAN footprints: 33
+New LAN footprints: 9
+Master components: 232 -> 208
+Non-LAN pin/net mappings unchanged versus R3 native XML: PASS
+Retained PCB footprint blocks byte identical: PASS
+MAINS routed copper objects unchanged: 103 PASS
+HMI PCB copied unchanged: PASS
+Native ERC/DRC, zone refill, mechanical and 2-layer feasibility: NOT RUN
+New LAN footprint pad/net mappings vs generator table: PASS (both board candidates)
+Both main boards: 196 footprints including mechanical; 99 mains segments, 4 vias; no SELV tracks.
+D39 BOM population corrected to contingency DNP.

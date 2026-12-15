@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "da9e45b6-2217-5f60-b0ac-167450392845") (paper "A2")
-(title_block (title "SVC-100 DIN EVT-R3 - 04_FIELD_IO") (date "2026-12-15") (rev "EVT-R3") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "RS485 meter bus, DI, pulse"))
+(title_block (title "SVC-100 DIN EVT-R4 MODULAR TRIAL - 04_FIELD_IO") (date "2026-12-15") (rev "EVT-R4 MODULAR TRIAL") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "RS485 meter bus, DI, pulse"))
 (lib_symbols
 (symbol "svc_din:C" (pin_numbers hide) (pin_names (offset 0) hide) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "C" (at 0 0 0) (effects (font (size 1.27 1.27))))

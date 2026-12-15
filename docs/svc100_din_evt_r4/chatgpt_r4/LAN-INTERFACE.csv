@@ -1,0 +1,17 @@
+J9 pin,Net,WIZ850io reference adapter mapping,Note
+1,LAN_3V3,J2.2,Switched 3.3V
+2,GND,J1.1,
+3,ETH_SCLK,J1.4,GPIO32
+4,GND,J1.2,
+5,ETH_MOSI,J1.3,GPIO33
+6,ETH_MISO,J2.6,GPIO35
+7,ETH_CS,J1.5,GPIO5
+8,ETH_RST,J2.5,GPIO15
+9,ETH_INT,J1.6,GPIO36
+10,NC,,Reserved
+11,LAN_3V3,J2.3,
+12,GND,J2.1,
+13,NC,,Reserved
+14,NC,,Reserved
+15,NC,,Reserved
+16,NC,,Reserved

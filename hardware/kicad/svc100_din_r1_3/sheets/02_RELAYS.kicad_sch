@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "5a2c1978-b7d9-55d0-8b19-55e5be4810ea") (paper "A3")
-(title_block (title "SVC-100 DIN EVT-R3 - 02_RELAYS") (date "2026-12-15") (rev "EVT-R3") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "4x relay, contactor-coil duty, hardware master inhibit"))
+(title_block (title "SVC-100 DIN EVT-R4 MODULAR TRIAL - 02_RELAYS") (date "2026-12-15") (rev "EVT-R4 MODULAR TRIAL") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "4x relay, contactor-coil duty, hardware master inhibit"))
 (lib_symbols
 (symbol "svc_din:C" (pin_numbers hide) (pin_names (offset 0) hide) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "C" (at 0 0 0) (effects (font (size 1.27 1.27))))

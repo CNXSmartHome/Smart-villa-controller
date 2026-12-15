@@ -1,0 +1,20 @@
+missing MPN [('DNP rail clamp Schottky (RD-30, part TBD)', ['D39'])]
+fit count {'WIFI': 174, 'LAN': 174, 'WIFI-RTC': 177, 'LAN-RTC': 177}
+sheets [('01_POWER', 246), ('02_RELAYS', 211), ('03_MCU_USB', 300), ('04_FIELD_IO', 401), ('05_LAN_OPTION', 117), ('06_HMI_BOARD', 102)]
+parts 178 nets 120
+dup refs []
+single-pin nets {}
+== svc100_din_main_evt
+missing MPN [('DNP rail clamp Schottky (RD-30, part TBD)', ['D39'])]
+fit count {'WIFI': 160, 'LAN': 160, 'WIFI-RTC': 163, 'LAN-RTC': 163}
+sheets [('01_POWER', 246), ('02_RELAYS', 211), ('03_MCU_USB', 300), ('04_FIELD_IO', 401), ('05_LAN_OPTION', 117)]
+parts 163 nets 104
+dup refs []
+single-pin nets {}
+== svc100_din_hmi_evt
+missing MPN []
+fit count {'WIFI': 14, 'LAN': 14, 'WIFI-RTC': 14, 'LAN-RTC': 14}
+sheets [('06_HMI_BOARD', 102)]
+parts 15 nets 16
+dup refs []
+single-pin nets {}

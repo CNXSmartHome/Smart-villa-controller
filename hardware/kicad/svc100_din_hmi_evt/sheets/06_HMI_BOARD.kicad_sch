@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "b801edc2-468d-549f-8f8a-42ee213ab7bd") (paper "A3")
-(title_block (title "SVC-100 DIN EVT-R3 - 06_HMI_BOARD") (date "2026-12-15") (rev "EVT-R3") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "Front panel LED / button - separate small PCB"))
+(title_block (title "SVC-100 DIN EVT-R4 MODULAR TRIAL - 06_HMI_BOARD") (date "2026-12-15") (rev "EVT-R4 MODULAR TRIAL") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "Front panel LED / button - separate small PCB"))
 (lib_symbols
 (symbol "svc_din:J10" (pin_names (offset 0.8)) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27))))

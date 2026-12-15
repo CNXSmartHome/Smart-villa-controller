@@ -90,7 +90,7 @@ a('D3','TVS','SMAJ5.0A','Diode_SMD:D_SMA','+5V_PSU','GND',mpn='Littelfuse SMAJ5.
 a('D1','D','B340A','Diode_SMD:D_SMA','+5V','+5V_PSU',mpn='Diodes B340A-13-F'); C('C2','22uF 10V','+5V',fp=C12)
 a('C8','CP','100uF 16V 105C','Capacitor_SMD:CP_Elec_6.3x5.8','+5V','GND')
 a('D36','TVS','SMAJ5.0A','Diode_SMD:D_SMA','+5V','GND',mpn='Littelfuse SMAJ5.0A')
-a('D39','D','DNP rail clamp Schottky (RD-30, part TBD)','Diode_SMD:D_SMA','+5V','GND',dnp=True)   # RD-30: contingency, anode GND / cathode +5V, default DNP
+a('D39','D','DNP rail clamp Schottky (RD-30, part TBD)','Diode_SMD:D_SMA','+5V','GND',dnp=True,var='CONTINGENCY')   # RD-30: contingency, anode GND / cathode +5V, default DNP
 group('USB SERVICE MODE (not a UPS): 0.45A limit, OFF while PSU is good, PSU_SENSE -> GPIO39 input')
 a('U8','USBSW','TPS2553DBVR','Package_TO_SOT_SMD:SOT-23-6','VBUS','USB_EN','GND','+5V',None,'ILIM',mpn='TI TPS2553DBVR')
 R('R3','59.0k 1%','ILIM','GND'); R('R4','100k','VBUS','USB_EN'); C('C9','1uF 25V','VBUS'); C('C10','100nF','VBUS')
@@ -120,7 +120,7 @@ for i in range(1,5):
     a('K%d'%i,'RELAY','G5NB-1A4-EL-HA DC5','Relay_THT:Relay_SPST_Omron_G5NB','RLY_5V','COIL%d'%i,'COM_F','OUT%d'%i,mpn='Omron G5NB-1A4-EL-HA DC5')
     a('Q%d'%i,'NMOS','AO3400A',S23,'GATE%d'%i,'COIL%d'%i,'GND',mpn='AOS AO3400A'); a('D%d'%(10+i),'D','1N4148W','Diode_SMD:D_SOD-123','RLY_5V','COIL%d'%i,mpn='Diodes 1N4148W-7-F')
     R('R%d'%b,'100R','RLY%d_CTRL'%i,'GATE%d'%i); R('R%d'%(b+1),'4.7k','GATE%d'%i,'GND')
-    pass   # EVT-R3: optional on-board MOVs RV2-RV5 (DNP option SUPP) removed - contactor coil suppression is EXTERNAL
+    pass   # EVT-R4 MODULAR TRIAL: optional on-board MOVs RV2-RV5 (DNP option SUPP) removed - contactor coil suppression is EXTERNAL
            # (RC or varistor module on each contactor coil A1-A2, mandatory per installation instructions; SD-6 / SD-5).
 
 # ============ 3 MCU
@@ -171,25 +171,15 @@ a('F5','FUSE','PTC 0.1A 60V',PTC,'+5V_PSU','+5V_FIELD',mpn='Littelfuse 1206L010/
 a('J3','J8','DI1-4 PLS GND GND 5V','TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal','DI1_T','DI2_T','DI3_T','DI4_T','PLS_T','GND','GND','+5V_FIELD',mpn='Phoenix Contact PT 1,5/ 8-3,5-H')
 
 # ============ 5 LAN OPTION
-sheet('05_LAN_OPTION','W5500 Ethernet - whole sheet DNP on WiFi SKU'); o=dict(dnp=True,var='LAN')
-group('W5500')
-w={'28':'+3V3','32':'ETH_CS','33':'ETH_SCLK','34':'ETH_MISO','35':'ETH_MOSI','36':'ETH_INT','37':'ETH_RST','30':'XI','31':'XO','10':'EXRES','20':'TOCAP','22':'W1V2','2':'TXP','1':'TXN','6':'RXP','5':'RXN','29':'GND'}
-for x in ('4','8','11','15','17','21'): w[x]='+3V3A'
-for x in ('3','9','14','16','19','48','23'): w[x]='GND'  # 38-42 NC per W5500 datasheet v1.0.5
-a('U6','W5500','W5500','Package_QFP:LQFP-48_7x7mm_P0.5mm',mpn='WIZnet W5500',**o,**{'_'+k:v for k,v in w.items()})
-a('FB1','FB','120R@100MHz','Inductor_SMD:L_0603_1608Metric','+3V3','+3V3A',**o); flg(6,'+3V3A')
-for i,(v,n) in enumerate([('10uF','+3V3A'),('100nF','+3V3A'),('100nF','+3V3A'),('100nF','+3V3A'),('100nF','+3V3')]): C('C4%d'%i,v,n,fp=C8 if v=='10uF' else C6,**o)
-R('R120','12.4k 1%','EXRES','GND',**o); C('C45','4.7uF','TOCAP',**o); C('C46','10nF','W1V2',**o)
-for r,n in (('R121','ETH_CS'),('R122','ETH_INT')): R(r,'10k','+3V3',n,**o)
-R('R123','4.7k','ETH_RST','GND',**o)   # R1.3: W5500 held in reset from cold boot until firmware drives GPIO15 high (GPIO15 strap MTDO = 0: ROM boot log off)
-a('Y1','XTAL','25MHz CL=18pF','Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm','XI','GND','XO_X','GND',mpn='Abracon ABM8G-25.000MHZ-18-D2Y-T',**o); R('R124','1M','XI','XO',**o); R('R131','0R','XO','XO_X',**o); C('C47','27pF C0G','XI',**o); C('C48','27pF C0G','XO_X',**o)
-for i in (56,57,58): C('C%d'%i,'100nF','+3V3A',**o)
-C('C59','10uF','+3V3',fp=C8,**o)
-group('RJ45 with magnetics')
-a('J4','RJ45','HR911105A','Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal','TXP','TXN','TCT','RDP','RDN','RXCM','CHGND','CHGND',mpn='HanRun HR911105A',**o)
-R('R125','49.9R 1%','+3V3A','TXP',**o); R('R126','49.9R 1%','+3V3A','TXN',**o); R('R127','10R','+3V3A','TCT',**o); C('C50','22nF','TCT',**o)
-C('C51','6.8nF','RDP','RXP',**o); C('C52','6.8nF','RDN','RXN',**o); R('R128','49.9R 1%','RXP','RXCM',**o); R('R129','49.9R 1%','RXN','RXCM',**o); C('C53','10nF','RXCM',**o)
-C('C55','1nF 2kV X7R','CHGND',fp=C12,mpn='Johanson 202R18W102KV4E',**o)
+sheet('05_LAN_OPTION','Optional LAN expansion - draft interface, not for manufacture')
+S['LAN16']=hdr(16)
+S['LOADSW']=ic(10.16,[('1','VIN',PI),('2','GND',PI),('3','ON',I)],[('6','VOUT',PO),('5','QOD',P),('4','CT',P)])
+group('Switched LAN supply - PSU_SENSE high impedance enable; verify startup and backfeed')
+a('U17','LOADSW','TPS22918DBVR','Package_TO_SOT_SMD:SOT-23-6',_1='+3V3',_2='GND',_3='PSU_SENSE',_6='LAN_3V3',_5='LAN_3V3',_4='LAN_CT',mpn='TI TPS22918DBVR')
+C('C60','1uF','+3V3'); C('C61','1uF','LAN_3V3'); C('C62','1nF','LAN_CT',mpn='TBD CT capacitor')
+group('Common SPI connector - mechanical key and adapter TBD')
+a('J9','LAN16','CNX LAN EXP 2x8 DRAFT','svc_din:CNX_LAN_2x08_DRAFT','LAN_3V3','GND','ETH_SCLK','GND','ETH_MOSI','ETH_MISO','ETH_CS','ETH_RST','ETH_INT',None,'LAN_3V3','GND',None,None,None,None,mpn='TBD keyed 2x8 connector')
+R('R121','10k','LAN_3V3','ETH_CS'); R('R122','10k','LAN_3V3','ETH_INT'); R('R123','4.7k','ETH_RST','GND'); R('R132','100k','ETH_MISO','GND')
 
 # ============ 6 HMI BOARD
 sheet('06_HMI_BOARD','Front panel LED / button - separate small PCB')
@@ -278,11 +268,11 @@ for si,s in enumerate(sheets):
                 key=(c['val'],c['fp'],c['dnp'],c['mpn']); bom.setdefault(key,[]).append(c['ref'])
         gx+=gw+7.62; rowh=max(rowh,gh)
     s['bottom']=gy+rowh
-    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "%s")\n(title_block (title "SVC-100 DIN EVT-R3 - %s") (date "2026-12-15") (rev "EVT-R3") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],'A2' if s['bottom']>280 else 'A3',s['name'],s['title'])
+    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "%s")\n(title_block (title "SVC-100 DIN EVT-R4 MODULAR TRIAL - %s") (date "2026-12-15") (rev "EVT-R4 MODULAR TRIAL") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],'A2' if s['bottom']>280 else 'A3',s['name'],s['title'])
     for n in sorted(set(used)): out+=symdef(n,'svc_din:')
     out+=')\n'+body+')\n'
     open(os.path.join(HERE,'sheets',s['name']+'.kicad_sch'),'w').write(out)
-r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1.3b") (date "2026-12-15") (rev "EVT-R3") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
+r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1.3b") (date "2026-12-15") (rev "EVT-R4 MODULAR TRIAL") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
 for i,s in enumerate(sheets):
     x,y=25.4+(i%3)*83.82,45.72+(i//3)*50.8
     r+='(sheet (at %s %s) (size 63.5 25.4) (fields_autoplaced yes) (stroke (width 0.2) (type solid)) (fill (color 0 0 0 0)) (uuid "%s") (property "Sheetname" "%s" (at %s %s 0) (effects (font (size 2 2)) (justify left bottom))) (property "Sheetfile" "sheets/%s.kicad_sch" (at %s %s 0) (effects (font (size 1.2 1.2)) (justify left top))) (instances (project "%s" (path "/%s" (page "%d")))))\n'%(f(x),f(y),s['uuid'],s['name'],f(x),f(y-1),s['name'],f(x),f(y+26.5),PROJ,root,i+2)
@@ -306,7 +296,7 @@ DS_={'Schurter 3403.0279.11','Littelfuse TMOV14RP300E','Littelfuse 1206L010/60WR
 'Diodes B340A-13-F','Panasonic EEE-FK1C101P','TI TLV803MDBZR','TI TLV803SDBZR','AOS AO3400A','Lite-On LTV-817S-TA1-B','Nexperia PMEG6010CEJ,115','Nexperia 74LVC1G123DP,125','Coilcraft XAL4030-472MEC','Abracon ABM8G-25.000MHZ-18-D2Y-T','Littelfuse SMF28CA','Littelfuse SMAJ5.0A','TDK B72207S0301K101','Espressif ESP32-WROOM-32UE-N4','TI TPS2553DBVR','Phoenix Contact MKDS 1,5/ 9-5,08','TI THVD1406DR'}
 OP_={'Johanson 202R18W102KV4E':'LISTED (legacy P/N; current catalogue P/N VPDD202W102K1GV001E)','AOS AO3401A':'LISTED (aggregator only)'}
 EV=lambda m:'DATASHEET' if m in DS_ else OP_[m] if m in OP_ else 'LISTED (series ordering rule)' if m.startswith('Yageo RC0603FR') else 'LISTED'
-# option SUPP (RV2-RV5) removed in EVT-R3 (external coil suppression, SD-5/SD-6)
+# option SUPP (RV2-RV5) removed in EVT-R4 MODULAR TRIAL (external coil suppression, SD-5/SD-6)
 FITS={'WIFI':{'BASE'},'LAN':{'BASE','LAN'},'WIFI-RTC':{'BASE','RTC'},'LAN-RTC':{'BASE','LAN','RTC'}}
 with open(os.path.join(HERE,PROJ+'_bom.csv'),'w',newline='',encoding='utf-8-sig') as h:
     w=csv.writer(h); w.writerow(['Qty','References','Value','Manufacturer MPN','Footprint','PCB','Option','MPN evidence']+list(FITS))
