@@ -90,3 +90,10 @@ Reviewer status for baseline ca31aae: architecture GO; 4-layer stack-up approved
 | 4 | Low-voltage EVT | NOT STARTED | stage 3 |
 | 5 | Mains safety validation | **NO-GO** - SD-1, SD-2A, SD-2B, SD-6 OPEN | approved lab |
 | 6 | Production freeze | **NO-GO** | all above |
+
+## SVC-100 DIN EVT-R3 (2026-12-15) - branch `hardware/svc100-din-evt-r3` (EVT-R2 = 23fc5f6 unchanged), no tag
+| # | Stage | Status | Remaining |
+|---|---|---|---|
+| 1 | Schematic | RV2-RV5 removed (external coil suppression, to be confirmed with SD-6); ERC 0, 169/169, split PASS | reviewer/safety confirmation of the external suppressor requirement |
+| 2 | Layout + safety review | **IN PROGRESS** - MAINS outer-only, routed MAINS >= 3.59 mm to other MAINS, SELV >= 8.5 mm (pours at the rule); HMI fully routed (0 errors, 10 vias); **Main SELV NOT complete (174 unconnected pads)** | manual routing; thermals/islands; return-path review; stack-up/impedance; DFM items; independent audit |
+| 3-6 | Fabrication, EVT, mains validation, production | **NO-GO** | as before |
