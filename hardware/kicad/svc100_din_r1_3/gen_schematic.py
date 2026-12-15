@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SVC-100 DIN R1.3a (6-module, ESP32 classic) schematic generator -> KiCad 8 format.
+"""SVC-100 DIN R1.3b (6-module, ESP32 classic) schematic generator -> KiCad 8 format.
 Single source of truth for parts/nets. Re-run: python3 gen_schematic.py
 Emits root + sheets/*.kicad_sch, svc_din.kicad_sym, sym-lib-table, BOM csv, net report.
 Relay / DI / RS485 / I2C / button GPIOs are identical to firmware profile pcsf_ctrl_v12."""
@@ -156,13 +156,13 @@ a('R64','R','120R 1%','Resistor_SMD:R_1206_3216Metric','RS_A','TERM',mpn=ymp('12
 a('J2','J3','A B GND','TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal','485A','485B','GND',mpn='Phoenix Contact PT 1,5/ 3-3,5-H')
 for i in range(1,5):
     b=60+10*i; group('DI%d dry contact to GND - GPIO%d active low - 2.2k/2512 + PMEG6010CEJ clamp (R1.3a)'%(i,(14,27,26,25)[i-1]))
-    R('R%d'%b,'330R','+5V','DI%d_S'%i); a('D5%d'%i,'D','1N4148W','Diode_SMD:D_SOD-123','DI%d_A'%i,'DI%d_S'%i,mpn='Diodes 1N4148W-7-F'); a('U1%d'%i,'OPTO','LTV-817S-B','Package_DIP:SMDIP-4_W7.62mm','DI%d_A'%i,'DI%d_C'%i,'DI%d'%i,'GND',mpn='Lite-On LTV-817S-TA1-B')
+    R('R%d'%b,'330R','+5V','DI%d_S'%i); a('D5%d'%i,'D','1N4148W','Diode_SMD:D_SOD-123','DI%d_A'%i,'DI%d_S'%i,mpn='Diodes 1N4148W-7-F'); a('U1%d'%i,'OPTO','LTV-817S-B','Package_DIP:SMDIP-4_W9.53mm','DI%d_A'%i,'DI%d_C'%i,'DI%d'%i,'GND',mpn='Lite-On LTV-817S-TA1-B')
     R('R%d'%(b+2),'4.7k','DI%d_A'%i,'DI%d_C'%i); a('R%d'%(b+3),'R','2.2k 1% 1W','Resistor_SMD:R_2512_6332Metric','DI%d_C'%i,'DI%d_T'%i,mpn='Yageo RC2512FK-072K2L'); a('D6%d'%i,'D','PMEG6010CEJ','Diode_SMD:D_SOD-323F','DI%d_C'%i,'GND',mpn='Nexperia PMEG6010CEJ,115')
     R('R%d'%(b+1),'47k','+3V3','DI%d'%i); C('C3%d'%i,'100nF','DI%d'%i); a('D3%d'%i,'TVS','SMF28CA','Diode_SMD:D_SOD-123F','DI%d_T'%i,'GND',mpn='Littelfuse SMF28CA')
 group('Water pulse - GPIO34 via optocoupler, same input stage as DI (R1.3a) / field 5V')
 a('D35','TVS','SMF28CA','Diode_SMD:D_SOD-123F','PLS_T','GND',mpn='Littelfuse SMF28CA')
 R('R111','330R','+5V','PLS_S'); a('D55','D','1N4148W','Diode_SMD:D_SOD-123','PLS_A','PLS_S',mpn='Diodes 1N4148W-7-F')
-a('U15','OPTO','LTV-817S-B','Package_DIP:SMDIP-4_W7.62mm','PLS_A','PLS_C','PLS_N','GND',mpn='Lite-On LTV-817S-TA1-B'); R('R113','4.7k','PLS_A','PLS_C')
+a('U15','OPTO','LTV-817S-B','Package_DIP:SMDIP-4_W9.53mm','PLS_A','PLS_C','PLS_N','GND',mpn='Lite-On LTV-817S-TA1-B'); R('R113','4.7k','PLS_A','PLS_C')
 a('R114','R','2.2k 1% 1W','Resistor_SMD:R_2512_6332Metric','PLS_C','PLS_T',mpn='Yageo RC2512FK-072K2L'); a('D65','D','PMEG6010CEJ','Diode_SMD:D_SOD-323F','PLS_C','GND',mpn='Nexperia PMEG6010CEJ,115')
 R('R110','47k','+3V3','PLS_N'); R('R112','1k','PLS_N','PULSE'); C('C35','100nF','PULSE')
 a('F5','FUSE','PTC 0.1A 60V',PTC,'+5V_PSU','+5V_FIELD',mpn='Littelfuse 1206L010/60WR')
@@ -276,11 +276,11 @@ for si,s in enumerate(sheets):
                 key=(c['val'],c['fp'],c['dnp'],c['mpn']); bom.setdefault(key,[]).append(c['ref'])
         gx+=gw+7.62; rowh=max(rowh,gh)
     s['bottom']=gy+rowh
-    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "%s")\n(title_block (title "SVC-100 DIN R1.3a - %s") (date "2026-12-15") (rev "R1.3a-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],'A2' if s['bottom']>280 else 'A3',s['name'],s['title'])
+    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "%s")\n(title_block (title "SVC-100 DIN R1.3b - %s") (date "2026-12-15") (rev "R1.3b-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],'A2' if s['bottom']>280 else 'A3',s['name'],s['title'])
     for n in sorted(set(used)): out+=symdef(n,'svc_din:')
     out+=')\n'+body+')\n'
     open(os.path.join(HERE,'sheets',s['name']+'.kicad_sch'),'w').write(out)
-r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1.3a") (date "2026-12-15") (rev "R1.3a-draft") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
+r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1.3b") (date "2026-12-15") (rev "R1.3b-draft") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
 for i,s in enumerate(sheets):
     x,y=25.4+(i%3)*83.82,45.72+(i//3)*50.8
     r+='(sheet (at %s %s) (size 63.5 25.4) (fields_autoplaced yes) (stroke (width 0.2) (type solid)) (fill (color 0 0 0 0)) (uuid "%s") (property "Sheetname" "%s" (at %s %s 0) (effects (font (size 2 2)) (justify left bottom))) (property "Sheetfile" "sheets/%s.kicad_sch" (at %s %s 0) (effects (font (size 1.2 1.2)) (justify left top))) (instances (project "%s" (path "/%s" (page "%d")))))\n'%(f(x),f(y),s['uuid'],s['name'],f(x),f(y-1),s['name'],f(x),f(y+26.5),PROJ,root,i+2)
@@ -288,7 +288,7 @@ r+='(sheet_instances (path "/" (page "1"))))\n'
 open(os.path.join(HERE,PROJ+'.kicad_sch'),'w').write(r)
 open(os.path.join(HERE,'svc_din.kicad_sym'),'w').write('(kicad_symbol_lib (version 20231120) (generator "svc100_din_gen") (generator_version "8.0")\n'+''.join(symdef(n,'') for n in S)+')\n')
 open(os.path.join(HERE,'fp-lib-table'),'w').write('(fp_lib_table\n (version 7)\n (lib (name "svc_din")(type "KiCad")(uri "${KIPRJMOD}/svc_din.pretty")(options "")(descr "SVC-100 DIN footprints"))\n)\n')
-open(os.path.join(HERE,'sym-lib-table'),'w').write('(sym_lib_table\n (version 7)\n (lib (name "svc_din")(type "KiCad")(uri "${KIPRJMOD}/svc_din.kicad_sym")(options "")(descr "SVC-100 DIN R1.3a generated symbols"))\n)\n')
+open(os.path.join(HERE,'sym-lib-table'),'w').write('(sym_lib_table\n (version 7)\n (lib (name "svc_din")(type "KiCad")(uri "${KIPRJMOD}/svc_din.kicad_sym")(options "")(descr "SVC-100 DIN R1.3b generated symbols"))\n)\n')
 pro=os.path.join(HERE,PROJ+'.kicad_pro')
 NC=lambda n,cl,tw:{"name":n,"clearance":cl,"track_width":tw,"via_diameter":0.8,"via_drill":0.4,"microvia_diameter":0.3,"microvia_drill":0.1,"diff_pair_width":0.2,"diff_pair_gap":0.25,"diff_pair_via_gap":0.25,"bus_width":12,"line_style":0,"wire_width":6,"pcb_color":"rgba(0, 0, 0, 0.000)","schematic_color":"rgba(0, 0, 0, 0.000)"}
 PAT=[("MAINS_L",x) for x in ("AC_L","AC_LF")]+[("MAINS_N","AC_N")]+[("MAINS_SW",x) for x in ("COM","COM_F","OUT1","OUT2","OUT3","OUT4")]+[("POWER",x) for x in ("+5V","+5V_PSU","+3V3","+3V3A","VBUS","RLY_5V","GND","SW")]+[("FIELD",x) for x in ("485A","485B","RS_A","RS_B","PLS_T","DI?_T","+5V_FIELD")]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R1.3a netlist gate. Reads the netlist exported by KiCad (not the generator's data)."""
+"""R1.3b netlist gate. Reads the netlist exported by KiCad (not the generator's data)."""
 import sys, xml.etree.ElementTree as ET
 f=sys.argv[1] if len(sys.argv)>1 else 'svc100_din_r1_3.net'
 root=ET.parse(f); nets={n.get('name'):{(x.get('ref'),x.get('pin')) for x in n.iter('node')} for n in root.iter('net')}

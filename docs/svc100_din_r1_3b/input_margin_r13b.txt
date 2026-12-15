@@ -1,0 +1,42 @@
+# R1.3b input-stage verification (RD-09)
+
+## 1. LED current and contact (wetting) current, contact closed, all tolerance corners (S)
+Corners: +5V 4.18 / 5.125 V; feed 330R +/-1 %; shunt 4.7k +/-1 %; series 2.2k +/-1 % (+100 ohm cable in model).
+- LED current 0.73 .. 1.08 mA; contact (wetting) current 0.94 .. 1.29 mA
+- Wetting current is the current through the field contact and the 2.2k; LED current is the part of it that passes the LED (the rest goes through the 4.7k shunt). EVT-06 must measure both.
+- About 1 mA is a low wetting current for silver/tin contacts; gold-plated, reed and transistor (open-collector) outputs are suitable. Field device requirement to be stated in the installation guide (A).
+
+## 2. Optocoupler CTR at the actual operating current (LTV-817S rank B)
+- 25 C, ageing x1.0, pull-up 47k: Ic(min) 196 uA, needed 54 uA -> margin 3.65x
+- 25 C, ageing x1.0, pull-up 100k: Ic(min) 196 uA, needed 26 uA -> margin 7.61x
+- 25 C, ageing x0.5, pull-up 47k: Ic(min) 98 uA, needed 54 uA -> margin 1.83x
+- 25 C, ageing x0.5, pull-up 100k: Ic(min) 98 uA, needed 26 uA -> margin 3.80x
+- 70 C, ageing x1.0, pull-up 47k: Ic(min) 153 uA, needed 54 uA -> margin 2.85x
+- 70 C, ageing x1.0, pull-up 100k: Ic(min) 153 uA, needed 26 uA -> margin 5.93x
+- 70 C, ageing x0.5, pull-up 47k: Ic(min) 76 uA, needed 54 uA -> margin 1.42x
+- 70 C, ageing x0.5, pull-up 100k: Ic(min) 76 uA, needed 26 uA -> margin 2.97x
+- 85 C, ageing x1.0, pull-up 47k: Ic(min) 127 uA, needed 54 uA -> margin 2.37x
+- 85 C, ageing x1.0, pull-up 100k: Ic(min) 127 uA, needed 26 uA -> margin 4.95x
+- 85 C, ageing x0.5, pull-up 47k: Ic(min) 64 uA, needed 54 uA -> margin 1.19x
+- 85 C, ageing x0.5, pull-up 100k: Ic(min) 64 uA, needed 26 uA -> margin 2.47x
+- N.CTR at 0.73 mA read from Fig.5 = 0.21 (R1.3 design_calc assumed 0.5: optimistic). Fig.7: 0.78 at 70 C, 0.65 at 85 C (G).
+
+## 3. Clamp hot leakage vs false-trigger threshold (contact open)
+- Reverse voltage on clamp about 3.9 V; threshold 181 uA (GPIO below VIH, CTR max 260 % at 5 mA, conservative: real N.CTR at uA LED current is far below 1)
+- 85 C typical leakage 60-70 uA (G, PMEG6010CEJ Fig.2, Jan 2023, independently re-read: consistent with reviewer) -> margin 2.6x on typical
+- 125 C typical leakage 600-700 uA (G, PMEG6010CEJ Fig.2, Jan 2023, independently re-read: consistent with reviewer) -> **exceeds threshold: inputs not valid at 125 C**
+- No guaranteed hot maximum is published; EVT-06c target < 90 uA at 85 C kept.
+
+## 4. Feed resistor (330R 0603, 100 mW at 70 C, Yageo RC0603) fault dissipation (S/C)
+- -28 V on terminal, powered, clamp intact: feed current 10.3 mA -> 35 mW
+- -28 V, powered, clamp open (failed): feed current about 11.8 mA -> 46 mW
+- +28 V on terminal, powered: D5x blocks (1N4148W reverse about 23 V, VRRM 100 V); feed current about 0 -> about 0 mW
+- Terminal shorted to GND (normal closed contact): 1.29 mA -> 0.55 mW
+- Worst case 46 mW = 46 % of the 70 C rating; 0603 rating at higher board temperature must be derated (Yageo: linear to 0 at 155 C) -> at 85 C about 82 mW available (C).
+
+## 5. Unpowered board, miswire on all five inputs (S)
+- -28 V, rail load open: +5V rail -0.190 V
+- -28 V, rail load 1000k: +5V rail -0.175 V
+- -28 V, rail load 100k: +5V rail -0.109 V
+- +28 V: no forward path into +5V (D5x reverse-biased); rail stays at 0 V except leakage (1N4148W IR, nA). Partial powering cannot occur through the input stage (C).
+- Proposed EVT-06d acceptance: unpowered +5V, +3V3, RLY_5V each within -0.25 .. +0.10 V; EN stays low; no LED, UART or RF activity.

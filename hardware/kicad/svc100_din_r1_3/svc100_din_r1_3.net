@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>/Users/taweesakaon/Documents/Claude/Projects/svc-100/hardware/kicad/svc100_din_r1_3/svc100_din_r1_3.kicad_sch</source>
-    <date>2026-12-15T16:47:34</date>
+    <date>2026-12-15T17:14:33</date>
     <tool>Eeschema 10.0.4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title>SVC-100 DIN R1.3a</title>
+        <title>SVC-100 DIN R1.3b</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3a-draft</rev>
+        <rev>R1.3b-draft</rev>
         <date>2026-12-15</date>
         <source>svc100_din_r1_3.kicad_sch</source>
         <comment number="1" value=""/>
@@ -24,9 +24,9 @@
     </sheet>
     <sheet number="2" name="/01_POWER/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/">
       <title_block>
-        <title>SVC-100 DIN R1.3a - 01_POWER</title>
+        <title>SVC-100 DIN R1.3b - 01_POWER</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3a-draft</rev>
+        <rev>R1.3b-draft</rev>
         <date>2026-12-15</date>
         <source>01_POWER.kicad_sch</source>
         <comment number="1" value="AC input, isolated 5V, 3V3"/>
@@ -42,9 +42,9 @@
     </sheet>
     <sheet number="3" name="/02_RELAYS/" tstamps="/5a2c1978-b7d9-55d0-8b19-55e5be4810ea/">
       <title_block>
-        <title>SVC-100 DIN R1.3a - 02_RELAYS</title>
+        <title>SVC-100 DIN R1.3b - 02_RELAYS</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3a-draft</rev>
+        <rev>R1.3b-draft</rev>
         <date>2026-12-15</date>
         <source>02_RELAYS.kicad_sch</source>
         <comment number="1" value="4x relay, contactor-coil duty, hardware master inhibit"/>
@@ -60,9 +60,9 @@
     </sheet>
     <sheet number="4" name="/03_MCU_USB/" tstamps="/f6f38ea8-41d7-5565-8142-21ee6fdcd964/">
       <title_block>
-        <title>SVC-100 DIN R1.3a - 03_MCU_USB</title>
+        <title>SVC-100 DIN R1.3b - 03_MCU_USB</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3a-draft</rev>
+        <rev>R1.3b-draft</rev>
         <date>2026-12-15</date>
         <source>03_MCU_USB.kicad_sch</source>
         <comment number="1" value="ESP32-WROOM-32UE, USB programming, HMI link"/>
@@ -78,9 +78,9 @@
     </sheet>
     <sheet number="5" name="/04_FIELD_IO/" tstamps="/da9e45b6-2217-5f60-b0ac-167450392845/">
       <title_block>
-        <title>SVC-100 DIN R1.3a - 04_FIELD_IO</title>
+        <title>SVC-100 DIN R1.3b - 04_FIELD_IO</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3a-draft</rev>
+        <rev>R1.3b-draft</rev>
         <date>2026-12-15</date>
         <source>04_FIELD_IO.kicad_sch</source>
         <comment number="1" value="RS485 meter bus, DI, pulse"/>
@@ -96,9 +96,9 @@
     </sheet>
     <sheet number="6" name="/05_LAN_OPTION/" tstamps="/8c8dd6c3-a2a3-50e0-b84d-c933c0f00326/">
       <title_block>
-        <title>SVC-100 DIN R1.3a - 05_LAN_OPTION</title>
+        <title>SVC-100 DIN R1.3b - 05_LAN_OPTION</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3a-draft</rev>
+        <rev>R1.3b-draft</rev>
         <date>2026-12-15</date>
         <source>05_LAN_OPTION.kicad_sch</source>
         <comment number="1" value="W5500 Ethernet - whole sheet DNP on WiFi SKU"/>
@@ -114,9 +114,9 @@
     </sheet>
     <sheet number="7" name="/06_HMI_BOARD/" tstamps="/61e8cbbe-d3a6-5023-8013-677ba0a2dc56/">
       <title_block>
-        <title>SVC-100 DIN R1.3a - 06_HMI_BOARD</title>
+        <title>SVC-100 DIN R1.3b - 06_HMI_BOARD</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R1.3a-draft</rev>
+        <rev>R1.3b-draft</rev>
         <date>2026-12-15</date>
         <source>06_HMI_BOARD.kicad_sch</source>
         <comment number="1" value="Front panel LED / button - separate small PCB"/>
@@ -4613,10 +4613,10 @@
     </comp>
     <comp ref="U11">
       <value>LTV-817S-B</value>
-      <footprint>svc_din:SMDIP-4_W7.62mm</footprint>
+      <footprint>svc_din:SMDIP-4_W9.53mm</footprint>
       <fields>
         <field name="MPN">Lite-On LTV-817S-TA1-B</field>
-        <field name="Footprint">svc_din:SMDIP-4_W7.62mm</field>
+        <field name="Footprint">svc_din:SMDIP-4_W9.53mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -4639,10 +4639,10 @@
     </comp>
     <comp ref="U12">
       <value>LTV-817S-B</value>
-      <footprint>svc_din:SMDIP-4_W7.62mm</footprint>
+      <footprint>svc_din:SMDIP-4_W9.53mm</footprint>
       <fields>
         <field name="MPN">Lite-On LTV-817S-TA1-B</field>
-        <field name="Footprint">svc_din:SMDIP-4_W7.62mm</field>
+        <field name="Footprint">svc_din:SMDIP-4_W9.53mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -4665,10 +4665,10 @@
     </comp>
     <comp ref="U13">
       <value>LTV-817S-B</value>
-      <footprint>svc_din:SMDIP-4_W7.62mm</footprint>
+      <footprint>svc_din:SMDIP-4_W9.53mm</footprint>
       <fields>
         <field name="MPN">Lite-On LTV-817S-TA1-B</field>
-        <field name="Footprint">svc_din:SMDIP-4_W7.62mm</field>
+        <field name="Footprint">svc_din:SMDIP-4_W9.53mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -4691,10 +4691,10 @@
     </comp>
     <comp ref="U14">
       <value>LTV-817S-B</value>
-      <footprint>svc_din:SMDIP-4_W7.62mm</footprint>
+      <footprint>svc_din:SMDIP-4_W9.53mm</footprint>
       <fields>
         <field name="MPN">Lite-On LTV-817S-TA1-B</field>
-        <field name="Footprint">svc_din:SMDIP-4_W7.62mm</field>
+        <field name="Footprint">svc_din:SMDIP-4_W9.53mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
@@ -4717,10 +4717,10 @@
     </comp>
     <comp ref="U15">
       <value>LTV-817S-B</value>
-      <footprint>svc_din:SMDIP-4_W7.62mm</footprint>
+      <footprint>svc_din:SMDIP-4_W9.53mm</footprint>
       <fields>
         <field name="MPN">Lite-On LTV-817S-TA1-B</field>
-        <field name="Footprint">svc_din:SMDIP-4_W7.62mm</field>
+        <field name="Footprint">svc_din:SMDIP-4_W9.53mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>

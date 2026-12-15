@@ -36,3 +36,16 @@ Branch `hardware/svc100-din-r1.3a`, no release tag. Details: `docs/svc100_din_r1
 | Final PCB routing (RG-D-LAY) | NO-GO | RG-D-SCH; land patterns; DRC with proposed rules |
 | Production | NO-GO | all gates, EVT, sourcing of U16 / D61-D65 |
 | 230 VAC (RG-D-MAINS) | NO-GO | SD-1 corrected coordination evidence + lab test, SD-2, SD-6 (coil VA, inrush, temperature EVT-15) |
+
+## SVC-100 DIN R1.3b — reviewer status (2026-12-15)
+
+Branch `hardware/svc100-din-r1.3b`, no release tag. Details: `docs/svc100_din_r1_3b/REVIEWER-DECISIONS.md`.
+
+| Item | Status | Open items |
+|---|---|---|
+| Architecture | GO | - |
+| Preliminary placement | GO | U11-U15 footprint now SMDIP-4_W9.53mm (wider) |
+| Schematic freeze (RG-D-SCH) | CONDITIONAL | RD-09 pull-up decision (47k vs 100k/47 nF); acceptance of RD-08 (DP retained); EVT-06/06c/06d results |
+| Final PCB routing (RG-D-LAY) | NO-GO | RG-D-SCH; DRC with proposed rules |
+| Production | NO-GO | all gates; vendor data (VENDOR-DATA-REQUESTS.md) |
+| 230 VAC (RG-D-MAINS) | NO-GO | SD-1 (FR10GG50V2 coordination evidence, coil inrush), SD-2, SD-6 (CHINT data or lab EVT-14), EVT-10..15 in an approved laboratory |

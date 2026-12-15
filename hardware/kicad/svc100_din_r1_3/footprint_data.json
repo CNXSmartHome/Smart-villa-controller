@@ -3607,14 +3607,14 @@ null
 }
 ]
 },
-"svc_din:SMDIP-4_W7.62mm": {
+"svc_din:SMDIP-4_W9.53mm": {
 "pads": [
 [
 "1",
 "smd",
 "roundrect",
 [
--3.81,
+-4.765,
 -1.27
 ],
 [
@@ -3628,7 +3628,7 @@ null
 "smd",
 "roundrect",
 [
--3.81,
+-4.765,
 1.27
 ],
 [
@@ -3642,7 +3642,7 @@ null
 "smd",
 "roundrect",
 [
-3.81,
+4.765,
 1.27
 ],
 [
@@ -3656,7 +3656,7 @@ null
 "smd",
 "roundrect",
 [
-3.81,
+4.765,
 -1.27
 ],
 [
@@ -3667,9 +3667,9 @@ null
 ]
 ],
 "courtyard": [
--5.07,
+-6.02,
 -2.79,
-5.07,
+6.02,
 2.79
 ],
 "fab": [
@@ -3680,7 +3680,7 @@ null
 ],
 "models": [
 {
-"path": "Package_DIP.3dshapes/SMDIP-4_W7.62mm.step",
+"path": "Package_DIP.3dshapes/SMDIP-4_W9.53mm.step",
 "offset": [
 0.0,
 0.0,

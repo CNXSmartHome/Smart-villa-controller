@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "f6f38ea8-41d7-5565-8142-21ee6fdcd964") (paper "A2")
-(title_block (title "SVC-100 DIN R1.3a - 03_MCU_USB") (date "2026-12-15") (rev "R1.3a-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "ESP32-WROOM-32UE, USB programming, HMI link"))
+(title_block (title "SVC-100 DIN R1.3b - 03_MCU_USB") (date "2026-12-15") (rev "R1.3b-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "ESP32-WROOM-32UE, USB programming, HMI link"))
 (lib_symbols
 (symbol "svc_din:C" (pin_numbers hide) (pin_names (offset 0) hide) (exclude_from_sim no) (in_bom yes) (on_board yes)
  (property "Reference" "C" (at 0 0 0) (effects (font (size 1.27 1.27))))
