@@ -1,0 +1,975 @@
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+2026-12-15 23:40:09.104 INFO   Freerouting v2.1.0 (build-date: 2025-04-12)
+2026-12-15 23:40:09.211 WARN   No default constructor found for field: currentLocale
+2026-12-15 23:40:09.212 INFO   Settings were loaded from freerouting.json
+2026-12-15 23:40:09.219 ERROR  Failed to set property value for: router.via_costs
+java.lang.NoSuchFieldException: No field found with name or SerializedName: via_costs
+	at app.freerouting.management.ReflectionUtil.getFieldByNameOrSerializedName(ReflectionUtil.java:50) ~[freerouting.jar:unspecified]
+	at app.freerouting.management.ReflectionUtil.setFieldValue(ReflectionUtil.java:26) ~[freerouting.jar:unspecified]
+	at app.freerouting.settings.GlobalSettings.setValue(GlobalSettings.java:211) [freerouting.jar:unspecified]
+	at app.freerouting.settings.GlobalSettings.applyCommandLineArguments(GlobalSettings.java:239) [freerouting.jar:unspecified]
+	at app.freerouting.Freerouting.main(Freerouting.java:188) [freerouting.jar:unspecified]
+2026-12-15 23:40:09.219 ERROR  Failed to set property value for: router.via_costs
+java.lang.NoSuchFieldException: No field found with name or SerializedName: via_costs
+	at app.freerouting.management.ReflectionUtil.getFieldByNameOrSerializedName(ReflectionUtil.java:50) ~[freerouting.jar:unspecified]
+	at app.freerouting.management.ReflectionUtil.setFieldValue(ReflectionUtil.java:26) ~[freerouting.jar:unspecified]
+	at app.freerouting.settings.GlobalSettings.setValue(GlobalSettings.java:211) [freerouting.jar:unspecified]
+	at app.freerouting.settings.GlobalSettings.applyCommandLineArguments(GlobalSettings.java:239) [freerouting.jar:unspecified]
+	at app.freerouting.Freerouting.main(Freerouting.java:188) [freerouting.jar:unspecified]
+java.util.concurrent.CompletionException: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.encodeRelay(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeRelay(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture$UniCompose.tryFire(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeExceptionally(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.stopOnError(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.uniExceptionally(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeExceptionally(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run1(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadSubscription.signalCompletion(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.handleError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher.signalError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalWriteSubscriber.signalError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalWriteSubscriber.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run1(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer.processData(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer$WriterDownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer.schedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.resumeActivity(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.lambda$executeTasks$0(Unknown Source)
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.executeTasks(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.doHandshake(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.processData(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader$ReaderDownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$TryEndDeferredCompleter.complete(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(Unknown Source)
+	at java.base/sun.security.ssl.SSLHandshake.consume(Unknown Source)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(Unknown Source)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(Unknown Source)
+	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	... 14 more
+Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.validator.PKIXValidator.doBuild(Unknown Source)
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(Unknown Source)
+	at java.base/sun.security.validator.Validator.validate(Unknown Source)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(Unknown Source)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(Unknown Source)
+	... 21 more
+Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(Unknown Source)
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(Unknown Source)
+	at java.base/java.security.cert.CertPathBuilder.build(Unknown Source)
+	... 26 more
+2026-12-15 23:40:11.297 INFO   [0ECE14\E98710] Job '0ECE14\E98710' started at 2026-12-15T16:40:11.296866551Z
+2026-12-15 23:40:26.061 WARN   offset_shapes: shape is empty
+2026-12-15 23:40:26.062 WARN   offset_shapes: shape is empty
+2026-12-15 23:41:02.583 INFO   [0ECE14\E98710] Auto-router pass #1 on board '479d8bbcc7aab985b6ee09006edf6b92' was completed in 50.80 seconds with the score of 698.71 (234 unrouted and 1 violation), using 836.47 CPU seconds and 24873 MB memory.
+2026-12-15 23:41:23.241 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:41:23.241 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:41:23.241 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:41:23.241 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:41:23.241 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:41:23.241 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:41:23.241 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:41:23.241 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:41:23.528 INFO   [0ECE14\E98710] Auto-router pass #2 on board '992c6b9df09fa48b49126bfe13a1013b' was completed in 20.79 seconds with the score of 707.81 (235 unrouted and 1 violation), using 1750.77 CPU seconds and 39953 MB memory.
+2026-12-15 23:41:25.880 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:41:25.880 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 23:41:25.880 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 23:41:29.382 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:41:29.382 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 23:41:29.382 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 23:41:41.108 INFO   [0ECE14\E98710] Auto-router pass #3 on board '2859a22f57e511b3ff2fc407b54118f3' was completed in 17.43 seconds with the score of 723.42 (225 unrouted and 1 violation), using 2781.34 CPU seconds and 53367 MB memory.
+2026-12-15 23:42:37.021 INFO   [0ECE14\E98710] Auto-router pass #4 on board '20c9274d5191eb8af0f52c234cc7cc83' was completed in 55.80 seconds with the score of 821.82 (172 unrouted and 1 violation), using 7932.84 CPU seconds and 90027 MB memory.
+2026-12-15 23:42:46.504 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:42:46.505 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:42:46.505 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:42:51.918 INFO   [0ECE14\E98710] Auto-router pass #5 on board 'dd769cbd5b74974cc49519858c45141a' was completed in 14.79 seconds with the score of 817.40 (174 unrouted and 1 violation), using 9795.17 CPU seconds and 101832 MB memory.
+2026-12-15 23:43:04.290 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:43:04.290 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:43:04.290 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:43:04.290 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:43:04.290 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:43:04.290 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:43:04.290 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:43:06.581 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:43:06.581 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:43:06.581 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:43:07.539 INFO   [0ECE14\E98710] Auto-router pass #6 on board 'f33fb1e0720eb59137927669c1ba86dc' was completed in 15.55 seconds with the score of 816.84 (175 unrouted and 1 violation), using 12002.64 CPU seconds and 113928 MB memory.
+2026-12-15 23:43:17.635 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:43:17.636 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:43:17.636 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:43:21.556 INFO   [0ECE14\E98710] Auto-router pass #7 on board '78115ece7395035f7331e09d58380f3d' was completed in 13.95 seconds with the score of 817.78 (174 unrouted and 1 violation), using 14130.17 CPU seconds and 125571 MB memory.
+2026-12-15 23:43:37.585 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 821.82 (172 unrouted and 1 violation).
+2026-12-15 23:43:37.585 INFO   [0ECE14\E98710] Auto-router pass #8 on board '578345bebb06981c189090cdebda9595' was completed in 15.97 seconds with the score of 816.02 (175 unrouted and 1 violation), using 16788.32 CPU seconds and 138358 MB memory.
+2026-12-15 23:44:03.789 INFO   [0ECE14\E98710] Auto-router pass #9 on board 'dd769cbd5b74974cc49519858c45141a' was completed in 26.17 seconds with the score of 835.06 (164 unrouted and 1 violation), using 21616.45 CPU seconds and 156444 MB memory.
+2026-12-15 23:44:18.449 INFO   [0ECE14\E98710] Auto-router pass #10 on board 'c8a6a5f28a194a0aa23468fb54aff71b' was completed in 14.58 seconds with the score of 838.14 (163 unrouted and 1 violation), using 24478.97 CPU seconds and 167601 MB memory.
+2026-12-15 23:44:27.661 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.661 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.661 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.661 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.666 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.666 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.668 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.669 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.673 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.673 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.673 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.673 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.673 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.673 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.674 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.675 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.675 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:27.675 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:44:33.594 INFO   [0ECE14\E98710] Auto-router pass #11 on board 'aebdb6ce19d6088c0a619d052947a64d' was completed in 15.05 seconds with the score of 836.46 (163 unrouted and 1 violation), using 27975.04 CPU seconds and 179697 MB memory.
+2026-12-15 23:45:01.178 WARN   offset_shapes: shape is empty
+2026-12-15 23:45:01.178 WARN   offset_shapes: shape is empty
+2026-12-15 23:45:01.201 WARN   offset_shapes: shape is empty
+2026-12-15 23:45:42.834 INFO   [0ECE14\E98710] Auto-router pass #12 on board 'edc260cddfb89a0c11db39a939f951ed' was completed in 1 minute 9.18 seconds with the score of 873.82 (139 unrouted and 1 violation), using 45719.42 CPU seconds and 226649 MB memory.
+2026-12-15 23:45:45.558 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:45:45.558 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:45:45.558 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:45:45.851 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 6 out of bounds for length 6
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 23:45:45.851 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 6 out of bounds for length 6
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 23:45:51.811 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:45:51.811 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:45:51.811 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:45:56.059 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:45:56.059 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:45:56.059 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:00.830 INFO   [0ECE14\E98710] Auto-router pass #13 on board '2b8029ca13af4875762ea19ff0f5fe69' was completed in 17.87 seconds with the score of 871.80 (143 unrouted and 1 violation), using 51068.39 CPU seconds and 238819 MB memory.
+2026-12-15 23:46:08.198 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:46:08.198 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:08.198 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:16.157 INFO   [0ECE14\E98710] Auto-router pass #14 on board 'bc46088cd696f97bb9fd9588cd883966' was completed in 15.26 seconds with the score of 869.42 (144 unrouted and 1 violation), using 55758.96 CPU seconds and 249784 MB memory.
+2026-12-15 23:46:27.015 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:46:27.015 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:27.015 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:30.259 INFO   [0ECE14\E98710] Auto-router pass #15 on board '537dc2ad2b86df5fe9c63fd0a684eb24' was completed in 14.04 seconds with the score of 865.92 (146 unrouted and 1 violation), using 60328.43 CPU seconds and 260643 MB memory.
+2026-12-15 23:46:30.840 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:46:30.840 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:30.840 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:32.167 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:46:32.167 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:32.167 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:39.285 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:46:39.285 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:39.285 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:46:42.467 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:46:42.467 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:46:54.329 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 873.82 (139 unrouted and 1 violation).
+2026-12-15 23:46:54.329 INFO   [0ECE14\E98710] Auto-router pass #16 on board 'fce3df2fb6e58179653593f8f2b524cc' was completed in 24.00 seconds with the score of 838.44 (173 unrouted and 1 violation), using 68583.93 CPU seconds and 278738 MB memory.
+2026-12-15 23:47:18.171 INFO   [0ECE14\E98710] Auto-router pass #17 on board '2b8029ca13af4875762ea19ff0f5fe69' was completed in 23.82 seconds with the score of 868.57 (142 unrouted and 1 violation), using 77369.68 CPU seconds and 295855 MB memory.
+2026-12-15 23:47:32.057 INFO   [0ECE14\E98710] Auto-router pass #18 on board 'fef668281ee9ec36fe4dd73e853b4c56' was completed in 13.82 seconds with the score of 866.39 (144 unrouted and 1 violation), using 82746.40 CPU seconds and 306442 MB memory.
+2026-12-15 23:47:41.983 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:47:41.983 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:47:41.984 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:47:41.984 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:47:41.985 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:47:41.985 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:47:44.751 INFO   [0ECE14\E98710] Auto-router pass #19 on board '1e0866d5792f742621d0f82dfee0152d' was completed in 12.62 seconds with the score of 865.86 (143 unrouted and 1 violation), using 87905.41 CPU seconds and 316878 MB memory.
+2026-12-15 23:48:21.324 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 873.82 (139 unrouted and 1 violation).
+2026-12-15 23:48:21.324 INFO   [0ECE14\E98710] Auto-router pass #20 on board 'f3117461c8740bf4c8f23ba693fc2427' was completed in 36.51 seconds with the score of 864.85 (143 unrouted and 1 violation), using 103006.31 CPU seconds and 343341 MB memory.
+2026-12-15 23:48:43.011 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:48:43.012 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:48:43.012 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:48:46.206 INFO   [0ECE14\E98710] Auto-router pass #21 on board '2b8029ca13af4875762ea19ff0f5fe69' was completed in 24.86 seconds with the score of 870.75 (141 unrouted and 1 violation), using 114199.94 CPU seconds and 359948 MB memory.
+2026-12-15 23:49:02.405 INFO   [0ECE14\E98710] Auto-router pass #22 on board '1b3e8f126c7c84cb452fd464c53eab0a' was completed in 16.15 seconds with the score of 878.07 (133 unrouted and 1 violation), using 121670.38 CPU seconds and 371287 MB memory.
+2026-12-15 23:49:15.090 INFO   [0ECE14\E98710] Auto-router pass #23 on board '0a665abbcf4f4332b4f013b90dc51419' was completed in 12.61 seconds with the score of 878.06 (133 unrouted and 1 violation), using 127919.41 CPU seconds and 380589 MB memory.
+2026-12-15 23:51:15.401 INFO   [0ECE14\E98710] Auto-router pass #24 on board '956e9e40b9d55522a7bb6483fffeaec2' was completed in 2 minutes 0.24 seconds with the score of 889.16 (124 unrouted and 1 violation), using 192983.53 CPU seconds and 453503 MB memory.
+2026-12-15 23:51:19.998 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:51:19.999 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:51:19.999 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:51:23.008 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:51:23.009 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:51:23.009 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:51:24.195 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:51:24.195 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:51:25.542 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:51:25.542 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:51:31.502 INFO   [0ECE14\E98710] Auto-router pass #25 on board 'b3deed62dec0f590fd82186ae8dc471f' was completed in 16.00 seconds with the score of 886.33 (127 unrouted and 1 violation), using 202666.52 CPU seconds and 463744 MB memory.
+2026-12-15 23:51:34.615 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:51:34.615 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:51:43.579 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:51:43.579 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:51:43.579 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:51:43.579 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:51:43.579 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:51:43.579 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:51:43.579 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:51:43.580 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:51:45.466 INFO   [0ECE14\E98710] Auto-router pass #26 on board '8cb884112a2edcea5fb9c8d3612c62d7' was completed in 13.87 seconds with the score of 883.18 (130 unrouted and 1 violation), using 211337.45 CPU seconds and 473343 MB memory.
+2026-12-15 23:51:59.802 INFO   [0ECE14\E98710] Auto-router pass #27 on board '1ee6ff920d1f27edc5142d691e4051ba' was completed in 14.27 seconds with the score of 876.10 (136 unrouted and 1 violation), using 220193.22 CPU seconds and 482426 MB memory.
+2026-12-15 23:52:01.029 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:01.029 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:03.614 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:52:03.615 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:52:03.615 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:52:04.630 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:04.630 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:05.561 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:05.561 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:10.244 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:52:10.244 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:52:10.244 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:52:11.234 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:11.234 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:12.382 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:12.382 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:12.490 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:12.490 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:12.491 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:12.491 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:12.491 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:12.491 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:12.764 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:12.764 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:18.329 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.329 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.342 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.342 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.342 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.342 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.351 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.351 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.353 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.355 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.355 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.355 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.355 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.355 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.355 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.356 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.362 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.362 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.362 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.362 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.362 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.362 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.362 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:18.362 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:19.107 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:19.107 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:30.044 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:30.044 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:30.340 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:30.340 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:30.340 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:30.340 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:30.392 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:30.392 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:30.392 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:30.393 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:31.027 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:31.027 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:31.028 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:31.028 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:52:31.451 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:31.451 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:32.127 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:32.127 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:32.487 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:32.487 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:52:32.912 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 889.16 (124 unrouted and 1 violation).
+2026-12-15 23:52:32.913 INFO   [0ECE14\E98710] Auto-router pass #28 on board '3e1b32a287931b943f8cf197cc47ef65' was completed in 33.05 seconds with the score of 880.69 (131 unrouted and 1 violation), using 241800.77 CPU seconds and 503139 MB memory.
+2026-12-15 23:53:31.563 INFO   [0ECE14\E98710] Auto-router pass #29 on board 'b3deed62dec0f590fd82186ae8dc471f' was completed in 58.62 seconds with the score of 899.20 (115 unrouted and 1 violation), using 282971.75 CPU seconds and 537163 MB memory.
+2026-12-15 23:53:35.867 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:53:35.867 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:53:45.203 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:53:45.204 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:53:53.626 INFO   [0ECE14\E98710] Auto-router pass #30 on board '10737de8cd0cc1762c9308d83b1af5fa' was completed in 21.97 seconds with the score of 899.60 (116 unrouted and 1 violation), using 299162.56 CPU seconds and 550728 MB memory.
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.253 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.257 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.257 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.257 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.257 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.259 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.259 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.259 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.259 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.267 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.267 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.276 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:00.276 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:01.408 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:54:01.408 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:54:01.408 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:54:03.051 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:54:03.051 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:54:03.051 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:54:05.119 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:05.119 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:05.120 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:05.120 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:08.390 INFO   [0ECE14\E98710] Auto-router pass #31 on board 'd545ad4862bfd1d7c4ec789aea6fa095' was completed in 14.62 seconds with the score of 898.30 (116 unrouted and 1 violation), using 310466.12 CPU seconds and 560603 MB memory.
+2026-12-15 23:54:56.591 INFO   [0ECE14\E98710] Auto-router pass #32 on board '6de52b0aa46aa8c4ffdc8d5db5830604' was completed in 48.12 seconds with the score of 903.40 (110 unrouted and 1 violation), using 348039.81 CPU seconds and 592552 MB memory.
+2026-12-15 23:54:59.353 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.353 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.354 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.364 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.364 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.365 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.365 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.365 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.365 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.365 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.365 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.365 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.365 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.366 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.366 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.372 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.372 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.372 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.372 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.372 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.372 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.380 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.380 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.380 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.380 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.382 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.382 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.384 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.384 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.386 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.386 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.386 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.386 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.386 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.387 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.387 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.387 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.387 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.387 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.389 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:54:59.389 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:03.122 WARN   offset_shapes: shape is empty
+2026-12-15 23:55:03.122 WARN   offset_shapes: shape is empty
+2026-12-15 23:55:08.666 INFO   [0ECE14\E98710] Auto-router pass #33 on board 'ae23320c4e272997ccddcb31d0ccd764' was completed in 12.00 seconds with the score of 895.92 (117 unrouted and 1 violation), using 357771.38 CPU seconds and 601582 MB memory.
+2026-12-15 23:55:09.769 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:55:09.769 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:09.769 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:10.849 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:55:10.849 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:55:16.446 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:16.446 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:16.900 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:55:16.900 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:16.900 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:17.142 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:55:17.142 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:55:18.469 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:55:18.469 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:18.469 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:20.398 INFO   [0ECE14\E98710] Auto-router pass #34 on board '82f8b78f819b49b426fe98d5712604e1' was completed in 11.67 seconds with the score of 895.24 (116 unrouted and 1 violation), using 367637.31 CPU seconds and 610572 MB memory.
+2026-12-15 23:55:21.624 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.624 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.625 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.625 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.625 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.625 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.625 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.625 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.643 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.643 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.647 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:21.647 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:27.863 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:27.863 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:27.863 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:27.863 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:27.876 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:27.876 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:27.876 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:27.876 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:29.396 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:29.396 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:29.396 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:29.396 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:29.399 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:29.399 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:29.399 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:29.399 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:55:30.705 INFO   [0ECE14\E98710] Auto-router pass #35 on board '86193fee5d94b953cc2ecbd268d625b1' was completed in 10.24 seconds with the score of 893.68 (119 unrouted and 1 violation), using 375962.66 CPU seconds and 619227 MB memory.
+2026-12-15 23:55:38.019 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:55:38.019 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:38.019 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:41.934 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:55:41.934 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:41.934 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:55:43.309 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 903.40 (110 unrouted and 1 violation).
+2026-12-15 23:55:43.309 INFO   [0ECE14\E98710] Auto-router pass #36 on board 'b5262d2526f909b596cb314ce2786917' was completed in 12.53 seconds with the score of 885.05 (130 unrouted and 1 violation), using 386927.56 CPU seconds and 630914 MB memory.
+2026-12-15 23:56:37.321 INFO   [0ECE14\E98710] Auto-router pass #37 on board 'ae23320c4e272997ccddcb31d0ccd764' was completed in 53.97 seconds with the score of 899.35 (114 unrouted and 1 violation), using 434155.91 CPU seconds and 665894 MB memory.
+2026-12-15 23:56:40.440 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:56:40.440 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:56:55.690 INFO   [0ECE14\E98710] Auto-router pass #38 on board '789dfc8b716b7e3b6fa77143bde505b2' was completed in 18.30 seconds with the score of 908.00 (104 unrouted and 1 violation), using 450495.88 CPU seconds and 678892 MB memory.
+2026-12-15 23:56:57.088 WARN   LocateFoundConnectionAlgo45Degree.calculate_next_trace_corners: next_room is null
+2026-12-15 23:57:01.494 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:57:01.494 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:57:06.245 INFO   [0ECE14\E98710] Auto-router pass #39 on board '60356c88ac2bd53754907024b3059968' was completed in 10.49 seconds with the score of 903.66 (109 unrouted and 1 violation), using 460631.38 CPU seconds and 687906 MB memory.
+2026-12-15 23:57:48.136 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 908.00 (104 unrouted and 1 violation).
+2026-12-15 23:57:48.136 INFO   [0ECE14\E98710] Auto-router pass #40 on board 'def91ac48cb2b5604add6682f3a7d32c' was completed in 41.81 seconds with the score of 897.81 (111 unrouted and 1 violation), using 499403.16 CPU seconds and 718451 MB memory.
+2026-12-15 23:58:14.998 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:14.998 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:14.998 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:29.376 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:29.376 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:29.376 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:35.318 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:35.319 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:35.320 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:35.320 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:35.320 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:35.320 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:36.226 INFO   [0ECE14\E98710] Auto-router pass #41 on board '60356c88ac2bd53754907024b3059968' was completed in 48.07 seconds with the score of 896.14 (119 unrouted and 1 violation), using 547784.81 CPU seconds and 751398 MB memory.
+2026-12-15 23:58:37.213 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.213 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.218 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:58:37.219 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.219 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.232 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.232 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.247 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.247 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.254 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.254 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.276 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.276 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.284 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:37.284 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:37.623 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.623 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.625 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.625 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.629 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.629 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.630 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.630 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:37.636 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:58:37.651 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:37.651 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:37.997 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:58:37.998 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:58:37.998 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 23:58:38.932 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:38.932 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:39.218 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:39.218 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:39.218 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:39.218 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:39.220 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:39.220 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:39.220 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:39.404 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:39.404 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:39.404 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:42.179 WARN   offset_shapes: shape is empty
+2026-12-15 23:58:42.792 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.792 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.792 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.792 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.792 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.792 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.792 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.792 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.794 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.794 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.794 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.794 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.794 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.794 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.794 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.794 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.907 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.907 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.907 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.907 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.908 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.908 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.908 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.908 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.908 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.908 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.908 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.909 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.909 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.909 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.909 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.909 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:42.996 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:42.996 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:45.530 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:45.530 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:45.884 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:45.884 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:45.949 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:45.949 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:45.949 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:46.057 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.057 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.057 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.057 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.058 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.058 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.058 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.058 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.059 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.059 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.059 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.059 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.060 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.060 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.060 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.060 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.097 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.097 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.097 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.097 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:46.906 WARN   offset_shapes: shape is empty
+2026-12-15 23:58:47.045 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:47.045 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:47.045 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:49.081 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:49.081 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:49.103 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:49.103 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:49.103 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:49.453 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:49.453 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:49.453 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:49.453 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 23:58:49.455 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:49.455 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:50.212 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:50.212 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:51.805 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:51.805 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:51.805 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:54.699 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:54.699 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:58:56.251 INFO   [0ECE14\E98710] Auto-router pass #42 on board '3295a2b32d1b690dee735cb292f7df04' was completed in 19.95 seconds with the score of 878.14 (136 unrouted and 1 violation), using 568168.12 CPU seconds and 767081 MB memory.
+2026-12-15 23:58:57.547 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:57.547 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:57.547 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:59.797 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:58:59.798 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:58:59.798 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:00.215 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:59:00.215 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:59:01.180 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:59:01.180 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:01.180 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:02.013 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:59:02.013 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 23:59:02.377 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:59:02.377 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:02.377 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:03.100 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:59:03.100 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:03.100 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:03.231 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:59:03.231 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:03.231 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:07.720 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:59:07.720 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:07.720 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:09.371 INFO   [0ECE14\E98710] Auto-router pass #43 on board 'cb882bacb4533a68531c5cc6c91cf8d6' was completed in 13.05 seconds with the score of 865.38 (150 unrouted and 1 violation), using 581618.25 CPU seconds and 778309 MB memory.
+2026-12-15 23:59:32.254 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 23:59:32.255 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:32.255 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 23:59:48.376 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 908.00 (104 unrouted and 1 violation).
+2026-12-15 23:59:48.376 INFO   [0ECE14\E98710] Auto-router pass #44 on board '3d8b77506395fbba13a21a92493d1bd2' was completed in 38.95 seconds with the score of 879.03 (135 unrouted and 1 violation), using 622897.88 CPU seconds and 809532 MB memory.
+2026-12-16 00:00:40.249 INFO   [0ECE14\E98710] Auto-router pass #45 on board '60356c88ac2bd53754907024b3059968' was completed in 51.85 seconds with the score of 928.73 (84 unrouted and 1 violation), using 679020.69 CPU seconds and 845210 MB memory.
+2026-12-16 00:00:47.312 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:00:47.312 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:00:47.392 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:00:47.393 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:00:47.420 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:00:47.420 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:00:47.494 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-16 00:00:47.494 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-16 00:00:48.116 WARN   RoutingBoard.insert_forced_trace_polyline: shove trace failed
+2026-12-16 00:00:49.693 INFO   [0ECE14\E98710] Auto-router pass #46 on board '48f1c97f1f7d9711d49a35d4f1bc7d36' was completed in 9.39 seconds with the score of 924.73 (88 unrouted and 1 violation), using 690311.88 CPU seconds and 853588 MB memory.
+2026-12-16 00:01:00.028 INFO   [0ECE14\E98710] Auto-router pass #47 on board 'cf37e05d7e980b49f31072e528ea7a77' was completed in 10.26 seconds with the score of 924.83 (88 unrouted and 1 violation), using 701697.38 CPU seconds and 861501 MB memory.
+2026-12-16 00:01:37.598 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 928.73 (84 unrouted and 1 violation).
+2026-12-16 00:01:37.598 INFO   [0ECE14\E98710] Auto-router pass #48 on board 'd2176370f0a6ca323ec4d532da3712db' was completed in 37.49 seconds with the score of 923.62 (88 unrouted and 1 violation), using 745807.31 CPU seconds and 889952 MB memory.
+2026-12-16 00:02:04.216 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:02:04.216 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:02:04.291 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:02:04.291 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:02:04.320 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:02:04.320 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:02:10.773 INFO   [0ECE14\E98710] Auto-router pass #49 on board '48f1c97f1f7d9711d49a35d4f1bc7d36' was completed in 33.15 seconds with the score of 928.56 (87 unrouted and 1 violation), using 785198.75 CPU seconds and 913071 MB memory.
+2026-12-16 00:02:11.411 INFO   [0ECE14\E98710] Restoring an earlier board that has the score of 928.73 (84 unrouted and 1 violation).
+2026-12-16 00:02:11.411 INFO   [0ECE14\E98710] Auto-router pass #50 on board 'c158ae5d81496c992464c672e5ba7dbb' was completed in 0.57 seconds with the score of 928.56 (87 unrouted and 1 violation), using 786408.31 CPU seconds and 913853 MB memory.
+{
+  "host": "KiCad's Pcbnew,10.0.4",
+  "unit": "mm",
+  "board": {
+    "bounding_box": {
+      "x": 1501.0,
+      "y": -399.0,
+      "width": 499.0,
+      "height": -1251.0
+    },
+    "size": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1002.0,
+      "height": 852.0
+    }
+  },
+  "layers": {
+    "total_count": 4,
+    "signal_count": 3
+  },
+  "items": {
+    "total_count": 3013,
+    "trace_count": 768,
+    "via_count": 197,
+    "conduction_area_count": 1,
+    "drill_item_count": 574,
+    "pin_count": 0,
+    "component_count": 1448,
+    "other_count": 25
+  },
+  "components": {
+    "total_count": 202
+  },
+  "pads": {
+    "total_count": 574
+  },
+  "nets": {
+    "total_count": 110,
+    "class_count": 7
+  },
+  "connections": {
+    "maximum_count": 1406,
+    "incomplete_count": 84
+  },
+  "traces": {
+    "total_count": 768,
+    "total_segment_count": 2085,
+    "total_length": 40815.727,
+    "total_weighted_length": 1.2569017E8,
+    "average_length": 53.14548,
+    "total_vertical_length": 10263.467,
+    "total_horizontal_length": 10155.057,
+    "total_angled_length": 15668.192
+  },
+  "bends": {
+    "total_count": 1317,
+    "90_degree_count": 11,
+    "45_degree_count": 1280,
+    "other_angle_count": 26
+  },
+  "vias": {
+    "total_count": 197,
+    "through_hole_count": 197,
+    "blind_count": 0,
+    "buried_count": 0
+  },
+  "clearance_violations": {
+    "total_count": 1
+  }
+}

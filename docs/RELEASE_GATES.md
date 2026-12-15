@@ -97,3 +97,16 @@ Reviewer status for baseline ca31aae: architecture GO; 4-layer stack-up approved
 | 1 | Schematic | RV2-RV5 removed (external coil suppression, to be confirmed with SD-6); ERC 0, 169/169, split PASS | reviewer/safety confirmation of the external suppressor requirement |
 | 2 | Layout + safety review | **IN PROGRESS** - MAINS outer-only, routed MAINS >= 3.59 mm to other MAINS, SELV >= 8.5 mm (pours at the rule); HMI fully routed (0 errors, 10 vias); **Main SELV NOT complete (174 unconnected pads)** | manual routing; thermals/islands; return-path review; stack-up/impedance; DFM items; independent audit |
 | 3-6 | Fabrication, EVT, mains validation, production | **NO-GO** | as before |
+
+## EVT-R4b (modular LAN) - branch hardware/svc100-din-evt-r4
+| Gate | Status | Class |
+|---|---|---|
+| Schematic: ERC 0, check_netlist 154 PASS, split 199+15=214 | PASS | G |
+| GPIO map unchanged | PASS | G |
+| TPS22918 pin map | PASS | D+G |
+| SPI backfeed barrier (U18 74LVC125A IOFF) | PASS in netlist; hardware OPEN | G / M |
+| MAINS copper identical to R3, insulation rules unchanged, 0 clearance/creepage errors | PASS | G |
+| Main PCB fully routed (2L or 4L) | OPEN (2L 140, 4L 116 missing links) | G |
+| LAN module mechanical fit in enclosure | OPEN (not demonstrated) | C/A -> M |
+| Adapter PCB | OPEN (module header pitch to measure) | M |
+| Production release | NOT AUTHORIZED | |
