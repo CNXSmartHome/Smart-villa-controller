@@ -1,0 +1,460 @@
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+2026-12-15 20:39:09.136 INFO   Freerouting v2.1.0 (build-date: 2025-04-12)
+2026-12-15 20:39:09.310 WARN   No default constructor found for field: currentLocale
+2026-12-15 20:39:09.312 INFO   Settings were loaded from freerouting.json
+java.util.concurrent.CompletionException: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.encodeRelay(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeRelay(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture$UniCompose.tryFire(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeExceptionally(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.stopOnError(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.uniExceptionally(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeExceptionally(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run1(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadSubscription.signalCompletion(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.handleError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher.signalError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalWriteSubscriber.signalError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalWriteSubscriber.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run1(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer.processData(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer$WriterDownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer.schedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.resumeActivity(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.lambda$executeTasks$0(Unknown Source)
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.executeTasks(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.doHandshake(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.processData(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader$ReaderDownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$TryEndDeferredCompleter.complete(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(Unknown Source)
+	at java.base/sun.security.ssl.SSLHandshake.consume(Unknown Source)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(Unknown Source)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(Unknown Source)
+	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	... 14 more
+Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.validator.PKIXValidator.doBuild(Unknown Source)
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(Unknown Source)
+	at java.base/sun.security.validator.Validator.validate(Unknown Source)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(Unknown Source)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(Unknown Source)
+	... 21 more
+Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(Unknown Source)
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(Unknown Source)
+	at java.base/java.security.cert.CertPathBuilder.build(Unknown Source)
+	... 26 more
+2026-12-15 20:39:11.538 INFO   [0F0EFC\AA69D4] Job '0F0EFC\AA69D4' started at 2026-12-15T13:39:11.537932210Z
+2026-12-15 20:40:06.571 INFO   [0F0EFC\AA69D4] Auto-router pass #1 on board '77b869dd7b2209871175ba404e65ac97' was completed in 54.39 seconds with the score of 640.03 (292 unrouted and 1 violation), using 1004.94 CPU seconds and 26199 MB memory.
+2026-12-15 20:40:29.810 INFO   [0F0EFC\AA69D4] Auto-router pass #2 on board '8f17c598b6c20a321a81318aefb87c01' was completed in 23.07 seconds with the score of 663.97 (283 unrouted and 1 violation), using 2215.79 CPU seconds and 42416 MB memory.
+2026-12-15 20:40:56.148 INFO   [0F0EFC\AA69D4] Auto-router pass #3 on board 'c2ccad942e2ed601ecfbace5ff2cbc67' was completed in 26.21 seconds with the score of 673.74 (279 unrouted and 1 violation), using 4138.65 CPU seconds and 57892 MB memory.
+2026-12-15 20:42:16.547 INFO   [0F0EFC\AA69D4] Auto-router pass #4 on board '68f08a249b7fda094b366aeb7ac92b94' was completed in 1 minute 20.25 seconds with the score of 821.77 (188 unrouted and 1 violation), using 13801.60 CPU seconds and 105311 MB memory.
+2026-12-15 20:42:36.896 INFO   [0F0EFC\AA69D4] Auto-router pass #5 on board '52539afaac91c1a42de4ddace2cca8cc' was completed in 20.24 seconds with the score of 822.24 (187 unrouted and 1 violation), using 17341.98 CPU seconds and 120626 MB memory.
+2026-12-15 20:42:54.904 INFO   [0F0EFC\AA69D4] Auto-router pass #6 on board '6bf52ea78c68848fb5e862435ec93d03' was completed in 17.85 seconds with the score of 823.23 (186 unrouted and 1 violation), using 20711.77 CPU seconds and 133292 MB memory.
+2026-12-15 20:43:12.533 INFO   [0F0EFC\AA69D4] Auto-router pass #7 on board 'ba6936b55d8ab1514690c0349ff689e8' was completed in 17.51 seconds with the score of 825.04 (185 unrouted and 1 violation), using 24183.24 CPU seconds and 144153 MB memory.
+2026-12-15 20:43:32.773 INFO   [0F0EFC\AA69D4] Auto-router pass #8 on board '94aacf2411ecf71bd8cf010fcbf891d6' was completed in 20.15 seconds with the score of 826.37 (184 unrouted and 1 violation), using 28629.30 CPU seconds and 157359 MB memory.
+2026-12-15 20:43:47.688 INFO   [0F0EFC\AA69D4] Auto-router pass #9 on board '6f0b73a859fe37ff3c79b1dedb1e37ea' was completed in 14.81 seconds with the score of 827.13 (184 unrouted and 1 violation), using 32217.67 CPU seconds and 168761 MB memory.
+2026-12-15 20:44:02.178 INFO   [0F0EFC\AA69D4] Auto-router pass #10 on board 'd6f86729f79fa4c05bb1dd94ece8468b' was completed in 14.35 seconds with the score of 826.99 (184 unrouted and 1 violation), using 36023.92 CPU seconds and 180055 MB memory.
+2026-12-15 20:44:16.773 INFO   [0F0EFC\AA69D4] Auto-router pass #11 on board '9279363a7ee043c5dbfbff4e5918311f' was completed in 14.48 seconds with the score of 826.99 (184 unrouted and 1 violation), using 39772.72 CPU seconds and 190759 MB memory.
+2026-12-15 20:44:32.244 INFO   [0F0EFC\AA69D4] Restoring an earlier board that has the score of 827.13 (184 unrouted and 1 violation).
+2026-12-15 20:44:32.244 INFO   [0F0EFC\AA69D4] Auto-router pass #12 on board '510f26922ea9c1a81c6d2047e1656c9a' was completed in 15.39 seconds with the score of 826.99 (184 unrouted and 1 violation), using 44290.15 CPU seconds and 203363 MB memory.
+2026-12-15 20:45:06.241 INFO   [0F0EFC\AA69D4] Auto-router pass #13 on board 'd6f86729f79fa4c05bb1dd94ece8468b' was completed in 33.98 seconds with the score of 845.58 (171 unrouted and 1 violation), using 54699.54 CPU seconds and 225308 MB memory.
+2026-12-15 20:45:10.628 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 20:45:10.628 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:45:10.628 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:45:21.133 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 20:45:21.133 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:45:21.133 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:45:23.310 INFO   [0F0EFC\AA69D4] Auto-router pass #14 on board 'fb689f79f9745afc8d194619fed7d32f' was completed in 16.99 seconds with the score of 851.51 (167 unrouted and 1 violation), using 60318.20 CPU seconds and 237327 MB memory.
+2026-12-15 20:45:38.896 INFO   [0F0EFC\AA69D4] Auto-router pass #15 on board '72e0f5d0a2ca3e709327fd4e67543571' was completed in 15.52 seconds with the score of 851.97 (166 unrouted and 1 violation), using 65856.54 CPU seconds and 248573 MB memory.
+2026-12-15 20:46:45.958 INFO   [0F0EFC\AA69D4] Auto-router pass #16 on board 'ab040d1a2615346233f982be64831a4e' was completed in 1 minute 6.99 seconds with the score of 862.01 (157 unrouted and 1 violation), using 91708.52 CPU seconds and 292419 MB memory.
+2026-12-15 20:46:49.697 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 20:46:49.697 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:46:49.697 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot invoke "app.freerouting.geometry.planar.TileShape.nearest_point_approx(app.freerouting.geometry.planar.FloatPoint)" because "target_shape" is null
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_target_doors(MazeSearchAlgo.java:534) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:398) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:46:52.468 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 20:46:52.468 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 20:46:52.468 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 20:47:00.178 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:47:00.178 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:47:03.865 INFO   [0F0EFC\AA69D4] Auto-router pass #17 on board '364c43768230130a7857c510064241c8' was completed in 17.84 seconds with the score of 857.61 (162 unrouted and 1 violation), using 98950.81 CPU seconds and 303628 MB memory.
+2026-12-15 20:47:11.777 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:47:11.777 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:47:11.777 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:47:11.777 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:47:11.777 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:47:11.777 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:47:20.304 INFO   [0F0EFC\AA69D4] Auto-router pass #18 on board 'b40894bf5a36204b83258f7828b0f0ba' was completed in 16.32 seconds with the score of 851.56 (166 unrouted and 1 violation), using 106473.87 CPU seconds and 315612 MB memory.
+2026-12-15 20:47:27.191 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:47:27.191 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:47:37.816 INFO   [0F0EFC\AA69D4] Auto-router pass #19 on board 'ecf66f2cb6d1e4f6db5ae8df10f7caa9' was completed in 17.41 seconds with the score of 850.55 (166 unrouted and 1 violation), using 114277.74 CPU seconds and 326749 MB memory.
+2026-12-15 20:47:46.431 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:47:46.431 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:47:57.582 INFO   [0F0EFC\AA69D4] Restoring an earlier board that has the score of 862.01 (157 unrouted and 1 violation).
+2026-12-15 20:47:57.582 INFO   [0F0EFC\AA69D4] Auto-router pass #20 on board '02900d1fe8574f34b72fd4cd6d927fef' was completed in 19.70 seconds with the score of 845.20 (172 unrouted and 1 violation), using 123816.12 CPU seconds and 341794 MB memory.
+2026-12-15 20:48:25.617 INFO   [0F0EFC\AA69D4] Auto-router pass #21 on board '364c43768230130a7857c510064241c8' was completed in 27.99 seconds with the score of 866.51 (153 unrouted and 1 violation), using 137813.50 CPU seconds and 361105 MB memory.
+2026-12-15 20:48:31.520 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:48:31.520 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:48:38.214 INFO   [0F0EFC\AA69D4] Auto-router pass #22 on board 'eef9ba6823a34876f6abd93cfd666e1a' was completed in 12.49 seconds with the score of 865.80 (153 unrouted and 1 violation), using 144569.33 CPU seconds and 371493 MB memory.
+2026-12-15 20:48:48.315 INFO   [0F0EFC\AA69D4] Auto-router pass #23 on board '4b748ec7a5f20d65bd59d7c096e9ee00' was completed in 10.04 seconds with the score of 865.80 (153 unrouted and 1 violation), using 149877.45 CPU seconds and 381014 MB memory.
+2026-12-15 20:49:14.523 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 20:49:14.523 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 20:49:25.914 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 20:49:25.914 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 20:49:29.954 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:49:29.954 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:49:30.948 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 20:49:30.948 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 20:49:33.191 INFO   [0F0EFC\AA69D4] Auto-router pass #24 on board '4b748ec7a5f20d65bd59d7c096e9ee00' was completed in 44.86 seconds with the score of 878.12 (142 unrouted and 1 violation), using 174933.86 CPU seconds and 415753 MB memory.
+2026-12-15 20:49:37.540 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:49:37.540 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:49:37.545 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:49:37.545 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:49:45.101 INFO   [0F0EFC\AA69D4] Auto-router pass #25 on board '5cd3ed28dd83dabef988ed5120d29374' was completed in 11.84 seconds with the score of 877.46 (145 unrouted and 1 violation), using 181942.05 CPU seconds and 426446 MB memory.
+2026-12-15 20:49:51.762 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:49:51.762 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-15 20:49:55.523 INFO   [0F0EFC\AA69D4] Auto-router pass #26 on board 'b37ed006d91337f180db158130082dd8' was completed in 10.32 seconds with the score of 875.96 (145 unrouted and 1 violation), using 187887.30 CPU seconds and 435936 MB memory.
+2026-12-15 20:50:05.090 INFO   [0F0EFC\AA69D4] Auto-router pass #27 on board '942c1555607454c1640965189bb08908' was completed in 9.51 seconds with the score of 875.96 (145 unrouted and 1 violation), using 193929.94 CPU seconds and 446340 MB memory.
+2026-12-15 20:50:17.902 INFO   [0F0EFC\AA69D4] Restoring an earlier board that has the score of 878.12 (142 unrouted and 1 violation).
+2026-12-15 20:50:17.903 INFO   [0F0EFC\AA69D4] Auto-router pass #28 on board 'da2050c93f0c4b277f169b845fa80e2c' was completed in 12.72 seconds with the score of 871.02 (149 unrouted and 1 violation), using 201309.47 CPU seconds and 457697 MB memory.
+2026-12-15 20:50:42.817 INFO   [0F0EFC\AA69D4] Auto-router pass #29 on board '5cd3ed28dd83dabef988ed5120d29374' was completed in 24.89 seconds with the score of 885.77 (136 unrouted and 1 violation), using 217121.91 CPU seconds and 477175 MB memory.
+2026-12-15 20:50:44.835 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 20:50:44.835 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 20:50:44.835 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 20:50:51.001 WARN   PolylineTrace.get_trace_connection_shape p_index out of range
+2026-12-15 20:50:51.002 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 20:50:51.002 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-15 20:50:53.069 INFO   [0F0EFC\AA69D4] Auto-router pass #30 on board '89749409736567ccc1e572131070e1c4' was completed in 10.19 seconds with the score of 885.38 (134 unrouted and 1 violation), using 224268.06 CPU seconds and 487814 MB memory.
+2026-12-15 20:51:02.448 INFO   [0F0EFC\AA69D4] Auto-router pass #31 on board '482de08405f48b0fbb96e53a49504fe3' was completed in 9.31 seconds with the score of 886.44 (134 unrouted and 1 violation), using 230202.00 CPU seconds and 496992 MB memory.
+2026-12-15 20:52:20.620 INFO   [0F0EFC\AA69D4] Auto-router pass #32 on board '61ce63e4e7f92a793dfb0b9ff6bdb03f' was completed in 1 minute 18.12 seconds with the score of 895.23 (127 unrouted and 1 violation), using 284851.97 CPU seconds and 556549 MB memory.
+2026-12-15 20:52:25.180 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:25.180 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:28.583 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:28.583 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:30.876 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:30.876 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:33.267 INFO   [0F0EFC\AA69D4] Auto-router pass #33 on board '686cc79fbdee332d7c10198e817787eb' was completed in 12.57 seconds with the score of 885.71 (140 unrouted and 1 violation), using 294522.94 CPU seconds and 568243 MB memory.
+2026-12-15 20:52:35.964 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:52:35.964 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:52:35.964 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:35.964 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:35.970 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:52:35.970 WARN   Polyline.corner_approx: p_no must be less than arr.length - 1
+2026-12-15 20:52:35.970 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:35.970 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:35.970 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:35.970 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:42.250 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:42.250 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:42.251 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:42.251 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:42.351 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:42.351 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:42.351 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:42.351 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:44.093 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:44.093 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:44.093 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:44.093 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:46.574 INFO   [0F0EFC\AA69D4] Auto-router pass #34 on board '6b5cb2c452f29a78c3b84d24cbab73d3' was completed in 13.25 seconds with the score of 876.10 (150 unrouted and 1 violation), using 304355.34 CPU seconds and 579656 MB memory.
+2026-12-15 20:52:55.591 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:55.591 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:55.591 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:55.591 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-15 20:52:58.507 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 20:52:58.507 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-15 20:52:59.042 INFO   [0F0EFC\AA69D4] Auto-router pass #35 on board '47ba233427fc1b82309c21815a6d95c0' was completed in 12.40 seconds with the score of 873.21 (155 unrouted and 1 violation), using 313575.12 CPU seconds and 590658 MB memory.
+2026-12-15 20:53:12.251 INFO   [0F0EFC\AA69D4] Restoring an earlier board that has the score of 895.23 (127 unrouted and 1 violation).
+2026-12-15 20:53:12.251 INFO   [0F0EFC\AA69D4] Auto-router pass #36 on board '9b12289e1c72a92abf2c15f169645485' was completed in 13.15 seconds with the score of 870.31 (155 unrouted and 1 violation), using 324503.88 CPU seconds and 601285 MB memory.
+{
+  "host": "KiCad's Pcbnew,10.0.4",
+  "unit": "mm",
+  "board": {
+    "bounding_box": {
+      "x": 1501.0,
+      "y": -399.0,
+      "width": 499.0,
+      "height": -1251.0
+    },
+    "size": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1002.0,
+      "height": 852.0
+    }
+  },
+  "layers": {
+    "total_count": 4,
+    "signal_count": 3
+  },
+  "items": {
+    "total_count": 3070,
+    "trace_count": 689,
+    "via_count": 169,
+    "conduction_area_count": 1,
+    "drill_item_count": 646,
+    "pin_count": 0,
+    "component_count": 1527,
+    "other_count": 38
+  },
+  "components": {
+    "total_count": 223
+  },
+  "pads": {
+    "total_count": 646
+  },
+  "nets": {
+    "total_count": 118,
+    "class_count": 7
+  },
+  "connections": {
+    "maximum_count": 1342,
+    "incomplete_count": 127
+  },
+  "traces": {
+    "total_count": 689,
+    "total_segment_count": 1837,
+    "total_length": 33459.21,
+    "total_weighted_length": 9.6821976E7,
+    "average_length": 48.561993,
+    "total_vertical_length": 6830.913,
+    "total_horizontal_length": 8567.291,
+    "total_angled_length": 12610.065
+  },
+  "bends": {
+    "total_count": 1148,
+    "90_degree_count": 11,
+    "45_degree_count": 1096,
+    "other_angle_count": 41
+  },
+  "vias": {
+    "total_count": 169,
+    "through_hole_count": 169,
+    "blind_count": 0,
+    "buried_count": 0
+  },
+  "clearance_violations": {
+    "total_count": 1
+  }
+}
