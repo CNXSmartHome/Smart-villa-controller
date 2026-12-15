@@ -1,0 +1,1108 @@
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+2026-12-16 00:23:15.254 INFO   Freerouting v2.1.0 (build-date: 2025-04-12)
+2026-12-16 00:23:15.386 WARN   No default constructor found for field: currentLocale
+2026-12-16 00:23:15.387 INFO   Settings were loaded from freerouting.json
+2026-12-16 00:23:15.395 ERROR  Failed to set property value for: router.via_costs
+java.lang.NoSuchFieldException: No field found with name or SerializedName: via_costs
+	at app.freerouting.management.ReflectionUtil.getFieldByNameOrSerializedName(ReflectionUtil.java:50) ~[freerouting.jar:unspecified]
+	at app.freerouting.management.ReflectionUtil.setFieldValue(ReflectionUtil.java:26) ~[freerouting.jar:unspecified]
+	at app.freerouting.settings.GlobalSettings.setValue(GlobalSettings.java:211) [freerouting.jar:unspecified]
+	at app.freerouting.settings.GlobalSettings.applyCommandLineArguments(GlobalSettings.java:239) [freerouting.jar:unspecified]
+	at app.freerouting.Freerouting.main(Freerouting.java:188) [freerouting.jar:unspecified]
+2026-12-16 00:23:15.395 ERROR  Failed to set property value for: router.via_costs
+java.lang.NoSuchFieldException: No field found with name or SerializedName: via_costs
+	at app.freerouting.management.ReflectionUtil.getFieldByNameOrSerializedName(ReflectionUtil.java:50) ~[freerouting.jar:unspecified]
+	at app.freerouting.management.ReflectionUtil.setFieldValue(ReflectionUtil.java:26) ~[freerouting.jar:unspecified]
+	at app.freerouting.settings.GlobalSettings.setValue(GlobalSettings.java:211) [freerouting.jar:unspecified]
+	at app.freerouting.settings.GlobalSettings.applyCommandLineArguments(GlobalSettings.java:239) [freerouting.jar:unspecified]
+	at app.freerouting.Freerouting.main(Freerouting.java:188) [freerouting.jar:unspecified]
+java.util.concurrent.CompletionException: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.encodeRelay(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeRelay(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture$UniCompose.tryFire(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeExceptionally(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.stopOnError(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.uniExceptionally(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.completeExceptionally(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run1(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$ReadSubscription.signalCompletion(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.read(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$SocketFlowTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher$InternalReadSubscription.handleError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalReadPublisher.signalError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalWriteSubscriber.signalError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube$InternalWriteSubscriber.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.SocketTube.onError(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run1(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper$DownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SubscriberWrapper.errorCommon(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer.processData(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer$WriterDownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler.runOrSchedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Writer.schedule(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.resumeActivity(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.lambda$executeTasks$0(Unknown Source)
+	at java.net.http/jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.executeTasks(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate.doHandshake(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.processData(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader$ReaderDownstreamPusher.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$TryEndDeferredCompleter.complete(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(Unknown Source)
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(Unknown Source)
+	at java.base/sun.security.ssl.SSLHandshake.consume(Unknown Source)
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(Unknown Source)
+	at java.base/sun.security.ssl.SSLEngineImpl$DelegatedTask.run(Unknown Source)
+	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	... 14 more
+Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.validator.PKIXValidator.doBuild(Unknown Source)
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(Unknown Source)
+	at java.base/sun.security.validator.Validator.validate(Unknown Source)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(Unknown Source)
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(Unknown Source)
+	... 21 more
+Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(Unknown Source)
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(Unknown Source)
+	at java.base/java.security.cert.CertPathBuilder.build(Unknown Source)
+	... 26 more
+2026-12-16 00:23:17.561 INFO   [2F88D6\2CF47C] Job '2F88D6\2CF47C' started at 2026-12-15T17:23:17.560938137Z
+2026-12-16 00:23:31.243 INFO   [2F88D6\2CF47C] Auto-router pass #1 on board 'fc324ba9520bf443ebdc56db78251ef3' was completed in 13.20 seconds with the score of 729.78 (94 unrouted and 1 violation), using 53.29 CPU seconds and 5980 MB memory.
+2026-12-16 00:23:38.269 INFO   [2F88D6\2CF47C] Auto-router pass #2 on board '37ac2c4c7adf0e953dae5145dd3cf16f' was completed in 6.96 seconds with the score of 732.77 (94 unrouted and 1 violation), using 126.34 CPU seconds and 10240 MB memory.
+2026-12-16 00:23:43.720 INFO   [2F88D6\2CF47C] Auto-router pass #3 on board '7f7e12099a03771495e786806a061b5c' was completed in 5.37 seconds with the score of 735.26 (94 unrouted and 1 violation), using 221.20 CPU seconds and 15057 MB memory.
+2026-12-16 00:24:01.921 INFO   [2F88D6\2CF47C] Auto-router pass #4 on board '4ad08e70b7a47999302477bbeff91dc3' was completed in 18.13 seconds with the score of 828.75 (55 unrouted and 1 violation), using 662.48 CPU seconds and 24705 MB memory.
+2026-12-16 00:24:05.675 INFO   [2F88D6\2CF47C] Auto-router pass #5 on board 'd044ba237028630f8e44360397d163bc' was completed in 3.66 seconds with the score of 824.30 (55 unrouted and 1 violation), using 795.01 CPU seconds and 27615 MB memory.
+2026-12-16 00:24:09.064 INFO   [2F88D6\2CF47C] Auto-router pass #6 on board '044233ece6563215618a20affef57cdd' was completed in 3.31 seconds with the score of 829.21 (54 unrouted and 1 violation), using 904.08 CPU seconds and 30083 MB memory.
+2026-12-16 00:24:12.392 INFO   [2F88D6\2CF47C] Auto-router pass #7 on board '6522d3cbbe3b44f7c8a87a55f796ae63' was completed in 3.25 seconds with the score of 833.06 (54 unrouted and 1 violation), using 1021.50 CPU seconds and 32554 MB memory.
+2026-12-16 00:24:16.155 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 833.06 (54 unrouted and 1 violation).
+2026-12-16 00:24:16.155 INFO   [2F88D6\2CF47C] Auto-router pass #8 on board '00017c1d473530aafdc9d41baf7ea65b' was completed in 3.67 seconds with the score of 833.06 (54 unrouted and 1 violation), using 1190.51 CPU seconds and 35608 MB memory.
+2026-12-16 00:24:29.119 INFO   [2F88D6\2CF47C] Auto-router pass #9 on board '00017c1d473530aafdc9d41baf7ea65b' was completed in 12.95 seconds with the score of 941.22 (21 unrouted and 1 violation), using 1829.57 CPU seconds and 43006 MB memory.
+2026-12-16 00:24:29.513 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:29.513 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:29.513 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:29.513 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:29.513 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:29.513 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:29.718 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:31.048 INFO   [2F88D6\2CF47C] Auto-router pass #10 on board 'c637617fb36408760c29242d2d65bdab' was completed in 1.88 seconds with the score of 940.41 (21 unrouted and 1 violation), using 1941.17 CPU seconds and 44579 MB memory.
+2026-12-16 00:24:32.700 INFO   [2F88D6\2CF47C] Auto-router pass #11 on board '211448c2c4995b8e1ea0777e0f321308' was completed in 1.58 seconds with the score of 940.41 (21 unrouted and 1 violation), using 2056.01 CPU seconds and 45954 MB memory.
+2026-12-16 00:24:33.066 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.066 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.076 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.091 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.208 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.215 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.372 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.418 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.606 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.606 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.607 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.607 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.956 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:33.956 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:34.437 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:34.437 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:34.573 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:34.577 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:34.577 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:34.577 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:34.577 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:34.577 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:35.266 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:35.266 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:35.266 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:35.524 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:35.525 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:36.893 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:36.893 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:36.907 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:36.907 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:36.907 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:36.908 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:24:38.192 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 941.22 (21 unrouted and 1 violation).
+2026-12-16 00:24:38.193 INFO   [2F88D6\2CF47C] Auto-router pass #12 on board '211448c2c4995b8e1ea0777e0f321308' was completed in 5.48 seconds with the score of 940.41 (21 unrouted and 1 violation), using 2358.20 CPU seconds and 48991 MB memory.
+2026-12-16 00:24:44.609 INFO   [2F88D6\2CF47C] Auto-router pass #13 on board 'c637617fb36408760c29242d2d65bdab' was completed in 6.39 seconds with the score of 935.72 (23 unrouted and 1 violation), using 2749.27 CPU seconds and 52569 MB memory.
+2026-12-16 00:24:46.463 INFO   [2F88D6\2CF47C] Auto-router pass #14 on board '734a59d5c738851c6f2d5a2760ee3ae8' was completed in 1.79 seconds with the score of 935.49 (23 unrouted and 1 violation), using 2886.89 CPU seconds and 54077 MB memory.
+2026-12-16 00:24:47.970 INFO   [2F88D6\2CF47C] Auto-router pass #15 on board 'eedfe36dc95e4029588ec185005d1ada' was completed in 1.46 seconds with the score of 935.49 (23 unrouted and 1 violation), using 3028.17 CPU seconds and 55728 MB memory.
+2026-12-16 00:24:54.565 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 941.22 (21 unrouted and 1 violation).
+2026-12-16 00:24:54.565 INFO   [2F88D6\2CF47C] Auto-router pass #16 on board 'eedfe36dc95e4029588ec185005d1ada' was completed in 6.58 seconds with the score of 937.33 (22 unrouted and 1 violation), using 3472.88 CPU seconds and 59491 MB memory.
+2026-12-16 00:24:58.917 INFO   [2F88D6\2CF47C] Auto-router pass #17 on board 'c637617fb36408760c29242d2d65bdab' was completed in 4.34 seconds with the score of 946.76 (19 unrouted and 1 violation), using 3866.61 CPU seconds and 62457 MB memory.
+2026-12-16 00:25:00.627 INFO   [2F88D6\2CF47C] Auto-router pass #18 on board '4e603699e663d7288feb23ec5d108e65' was completed in 1.65 seconds with the score of 946.76 (19 unrouted and 1 violation), using 3947.68 CPU seconds and 63009 MB memory.
+2026-12-16 00:25:02.338 INFO   [2F88D6\2CF47C] Auto-router pass #19 on board 'b3c99648516cdef39ec7cf59a417662a' was completed in 1.66 seconds with the score of 947.56 (18 unrouted and 1 violation), using 4112.47 CPU seconds and 64496 MB memory.
+2026-12-16 00:25:09.011 INFO   [2F88D6\2CF47C] Auto-router pass #20 on board 'a9c540521006738aee8b0f79ecea4268' was completed in 6.63 seconds with the score of 951.96 (16 unrouted and 1 violation), using 4716.99 CPU seconds and 68816 MB memory.
+2026-12-16 00:25:10.412 INFO   [2F88D6\2CF47C] Auto-router pass #21 on board '8ac5a555e4f6386ac1f178ccc280791a' was completed in 1.35 seconds with the score of 952.34 (16 unrouted and 1 violation), using 4806.96 CPU seconds and 69576 MB memory.
+2026-12-16 00:25:12.299 INFO   [2F88D6\2CF47C] Auto-router pass #22 on board 'ab0c96470c2af06f3cce1acd9f192393' was completed in 1.84 seconds with the score of 952.13 (16 unrouted and 1 violation), using 4989.58 CPU seconds and 71041 MB memory.
+2026-12-16 00:25:14.075 INFO   [2F88D6\2CF47C] Auto-router pass #23 on board 'ab80e503e68362232fec43fd5b4eaf58' was completed in 1.71 seconds with the score of 951.96 (16 unrouted and 1 violation), using 5175.11 CPU seconds and 72237 MB memory.
+2026-12-16 00:25:15.564 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 952.34 (16 unrouted and 1 violation).
+2026-12-16 00:25:15.564 INFO   [2F88D6\2CF47C] Auto-router pass #24 on board 'd35b0fd5a2a29cd08c1a52ce6ca16a4a' was completed in 1.42 seconds with the score of 951.96 (16 unrouted and 1 violation), using 5269.12 CPU seconds and 72963 MB memory.
+2026-12-16 00:25:23.307 INFO   [2F88D6\2CF47C] Auto-router pass #25 on board 'ab0c96470c2af06f3cce1acd9f192393' was completed in 7.72 seconds with the score of 949.25 (17 unrouted and 1 violation), using 6051.08 CPU seconds and 77580 MB memory.
+2026-12-16 00:25:25.625 INFO   [2F88D6\2CF47C] Auto-router pass #26 on board '75d30ce7aa834426a002c1a53f852e45' was completed in 2.27 seconds with the score of 937.80 (22 unrouted and 1 violation), using 6255.10 CPU seconds and 78823 MB memory.
+2026-12-16 00:25:27.080 INFO   [2F88D6\2CF47C] Auto-router pass #27 on board 'fce1f33e1dee69ddc7c35ec599f86f1c' was completed in 1.41 seconds with the score of 937.80 (22 unrouted and 1 violation), using 6462.57 CPU seconds and 80420 MB memory.
+2026-12-16 00:25:37.478 INFO   [2F88D6\2CF47C] Auto-router pass #28 on board 'fce1f33e1dee69ddc7c35ec599f86f1c' was completed in 10.38 seconds with the score of 960.41 (13 unrouted and 1 violation), using 7554.17 CPU seconds and 87237 MB memory.
+2026-12-16 00:25:38.110 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.110 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.110 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.111 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.111 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.111 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.111 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.113 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.113 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.113 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.113 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.125 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.125 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.125 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.125 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.136 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.136 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.137 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.152 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.173 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.173 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.173 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.173 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.173 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.178 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.178 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.178 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.178 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.179 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.179 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.182 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.183 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.184 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.184 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.184 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.184 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.185 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.185 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.185 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.185 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:25:38.880 INFO   [2F88D6\2CF47C] Auto-router pass #29 on board 'b63e5a0b4eaf9aef8f65ff5c10e51f1e' was completed in 1.36 seconds with the score of 960.41 (13 unrouted and 1 violation), using 7783.37 CPU seconds and 88828 MB memory.
+2026-12-16 00:25:39.968 INFO   [2F88D6\2CF47C] Auto-router pass #30 on board 'b63e5a0b4eaf9aef8f65ff5c10e51f1e' was completed in 1.07 seconds with the score of 960.41 (13 unrouted and 1 violation), using 7899.33 CPU seconds and 89657 MB memory.
+2026-12-16 00:25:41.126 INFO   [2F88D6\2CF47C] Auto-router pass #31 on board '0fb789df85f463aed9b9da555be30971' was completed in 1.11 seconds with the score of 960.41 (13 unrouted and 1 violation), using 8016.20 CPU seconds and 90484 MB memory.
+2026-12-16 00:25:43.015 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 960.41 (13 unrouted and 1 violation).
+2026-12-16 00:25:43.015 INFO   [2F88D6\2CF47C] Auto-router pass #32 on board '50caf5da33b1740ea236fc692e9525ce' was completed in 1.83 seconds with the score of 960.41 (13 unrouted and 1 violation), using 8252.70 CPU seconds and 92022 MB memory.
+2026-12-16 00:25:49.453 INFO   [2F88D6\2CF47C] Auto-router pass #33 on board 'b63e5a0b4eaf9aef8f65ff5c10e51f1e' was completed in 6.42 seconds with the score of 967.21 (9 unrouted and 1 violation), using 8983.44 CPU seconds and 95782 MB memory.
+2026-12-16 00:25:50.348 INFO   [2F88D6\2CF47C] Auto-router pass #34 on board '10ccd39d59be94f366465edac3d71eb5' was completed in 0.85 seconds with the score of 967.21 (9 unrouted and 1 violation), using 9108.34 CPU seconds and 96512 MB memory.
+2026-12-16 00:25:51.204 INFO   [2F88D6\2CF47C] Auto-router pass #35 on board '10ccd39d59be94f366465edac3d71eb5' was completed in 0.84 seconds with the score of 967.21 (9 unrouted and 1 violation), using 9234.12 CPU seconds and 97260 MB memory.
+2026-12-16 00:25:51.294 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.294 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.294 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.294 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.294 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.325 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.325 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.325 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.364 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.364 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.364 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.366 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.367 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.375 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.380 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.380 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.380 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.380 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.381 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.382 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.386 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.386 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.387 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.439 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.439 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.476 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.476 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.476 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.484 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.484 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.484 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.486 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.486 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.487 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.487 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.490 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.491 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.491 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.491 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.492 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.545 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.545 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:25:51.545 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:26:00.986 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 967.21 (9 unrouted and 1 violation).
+2026-12-16 00:26:00.987 INFO   [2F88D6\2CF47C] Auto-router pass #36 on board '10ccd39d59be94f366465edac3d71eb5' was completed in 9.76 seconds with the score of 956.54 (14 unrouted and 1 violation), using 10541.71 CPU seconds and 103645 MB memory.
+2026-12-16 00:26:04.550 INFO   [2F88D6\2CF47C] Auto-router pass #37 on board '10ccd39d59be94f366465edac3d71eb5' was completed in 3.55 seconds with the score of 967.21 (9 unrouted and 1 violation), using 10951.49 CPU seconds and 105437 MB memory.
+2026-12-16 00:26:05.500 INFO   [2F88D6\2CF47C] Auto-router pass #38 on board 'ccd186863c275d2ae1163edd78231ba1' was completed in 0.91 seconds with the score of 964.80 (10 unrouted and 1 violation), using 11089.84 CPU seconds and 106155 MB memory.
+2026-12-16 00:26:06.591 INFO   [2F88D6\2CF47C] Auto-router pass #39 on board '8ed17ece6ffe9a619e44509cf0887827' was completed in 1.03 seconds with the score of 964.84 (10 unrouted and 1 violation), using 11229.07 CPU seconds and 106908 MB memory.
+2026-12-16 00:26:12.309 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 967.21 (9 unrouted and 1 violation).
+2026-12-16 00:26:12.309 INFO   [2F88D6\2CF47C] Auto-router pass #40 on board '18c843bda91b23c6bb18bb9a4f0a038e' was completed in 5.68 seconds with the score of 966.93 (9 unrouted and 1 violation), using 12083.15 CPU seconds and 110846 MB memory.
+2026-12-16 00:26:15.685 INFO   [2F88D6\2CF47C] Auto-router pass #41 on board '10ccd39d59be94f366465edac3d71eb5' was completed in 3.34 seconds with the score of 967.28 (9 unrouted and 1 violation), using 12522.10 CPU seconds and 112767 MB memory.
+2026-12-16 00:26:16.581 INFO   [2F88D6\2CF47C] Auto-router pass #42 on board 'bf10d0ec165f43b557ab50e9abd826a0' was completed in 0.86 seconds with the score of 967.46 (9 unrouted and 1 violation), using 12670.23 CPU seconds and 113572 MB memory.
+2026-12-16 00:26:17.620 INFO   [2F88D6\2CF47C] Auto-router pass #43 on board '70c1b63d7e3b11cb4202233479c6ff10' was completed in 0.99 seconds with the score of 967.46 (9 unrouted and 1 violation), using 12819.29 CPU seconds and 114350 MB memory.
+2026-12-16 00:26:25.206 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 967.46 (9 unrouted and 1 violation).
+2026-12-16 00:26:25.206 INFO   [2F88D6\2CF47C] Auto-router pass #44 on board '46e86ba5c32ce1f48491b284854a7d4b' was completed in 7.55 seconds with the score of 963.55 (11 unrouted and 1 violation), using 14043.20 CPU seconds and 119588 MB memory.
+2026-12-16 00:26:28.202 INFO   [2F88D6\2CF47C] Auto-router pass #45 on board '46e86ba5c32ce1f48491b284854a7d4b' was completed in 2.98 seconds with the score of 967.34 (9 unrouted and 1 violation), using 14517.06 CPU seconds and 121657 MB memory.
+2026-12-16 00:26:28.990 INFO   [2F88D6\2CF47C] Auto-router pass #46 on board '58439dcb158cae0c94f51096b316b73b' was completed in 0.74 seconds with the score of 967.34 (9 unrouted and 1 violation), using 14676.83 CPU seconds and 122504 MB memory.
+2026-12-16 00:26:29.738 INFO   [2F88D6\2CF47C] Auto-router pass #47 on board '58439dcb158cae0c94f51096b316b73b' was completed in 0.73 seconds with the score of 967.34 (9 unrouted and 1 violation), using 14676.83 CPU seconds and 122504 MB memory.
+2026-12-16 00:26:35.614 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:26:35.614 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:26:35.765 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:26:35.765 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:26:35.847 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:26:35.847 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10
+	at app.freerouting.autoroute.MazeShoveTraceAlgo.check_shove_trace_line(MazeShoveTraceAlgo.java:123) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.shove_trace_room(MazeSearchAlgo.java:1214) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:443) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:26:42.765 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 967.46 (9 unrouted and 1 violation).
+2026-12-16 00:26:42.766 INFO   [2F88D6\2CF47C] Auto-router pass #48 on board '58439dcb158cae0c94f51096b316b73b' was completed in 13.01 seconds with the score of 956.61 (14 unrouted and 1 violation), using 16834.77 CPU seconds and 131250 MB memory.
+2026-12-16 00:26:45.745 INFO   [2F88D6\2CF47C] Auto-router pass #49 on board '46e86ba5c32ce1f48491b284854a7d4b' was completed in 2.97 seconds with the score of 967.34 (9 unrouted and 1 violation), using 17354.27 CPU seconds and 133160 MB memory.
+2026-12-16 00:26:46.540 INFO   [2F88D6\2CF47C] Auto-router pass #50 on board '58439dcb158cae0c94f51096b316b73b' was completed in 0.78 seconds with the score of 967.34 (9 unrouted and 1 violation), using 17529.21 CPU seconds and 133962 MB memory.
+2026-12-16 00:26:47.399 INFO   [2F88D6\2CF47C] Auto-router pass #51 on board '58439dcb158cae0c94f51096b316b73b' was completed in 0.83 seconds with the score of 967.34 (9 unrouted and 1 violation), using 17705.08 CPU seconds and 134748 MB memory.
+2026-12-16 00:26:52.675 INFO   [2F88D6\2CF47C] Auto-router pass #52 on board '58439dcb158cae0c94f51096b316b73b' was completed in 5.26 seconds with the score of 969.53 (8 unrouted and 1 violation), using 18598.19 CPU seconds and 138263 MB memory.
+2026-12-16 00:26:53.425 INFO   [2F88D6\2CF47C] Auto-router pass #53 on board '0353aacbab483c477c198d75263d3a10' was completed in 0.71 seconds with the score of 969.53 (8 unrouted and 1 violation), using 18779.53 CPU seconds and 139069 MB memory.
+2026-12-16 00:26:54.126 INFO   [2F88D6\2CF47C] Auto-router pass #54 on board '0353aacbab483c477c198d75263d3a10' was completed in 0.69 seconds with the score of 969.53 (8 unrouted and 1 violation), using 18961.81 CPU seconds and 139889 MB memory.
+2026-12-16 00:26:54.802 INFO   [2F88D6\2CF47C] Auto-router pass #55 on board '0353aacbab483c477c198d75263d3a10' was completed in 0.66 seconds with the score of 969.53 (8 unrouted and 1 violation), using 19145.04 CPU seconds and 140745 MB memory.
+2026-12-16 00:26:55.542 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.53 (8 unrouted and 1 violation).
+2026-12-16 00:26:55.546 INFO   [2F88D6\2CF47C] Auto-router pass #56 on board '0353aacbab483c477c198d75263d3a10' was completed in 0.72 seconds with the score of 969.53 (8 unrouted and 1 violation), using 19145.04 CPU seconds and 140745 MB memory.
+2026-12-16 00:27:02.481 INFO   [2F88D6\2CF47C] Auto-router pass #57 on board '0353aacbab483c477c198d75263d3a10' was completed in 6.92 seconds with the score of 963.51 (11 unrouted and 1 violation), using 20453.26 CPU seconds and 145197 MB memory.
+2026-12-16 00:27:03.037 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:03.037 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:03.480 INFO   [2F88D6\2CF47C] Auto-router pass #58 on board 'ec1a4f84852ea858f8d5a73c199879e2' was completed in 0.95 seconds with the score of 961.49 (12 unrouted and 1 violation), using 20643.75 CPU seconds and 145928 MB memory.
+2026-12-16 00:27:04.358 INFO   [2F88D6\2CF47C] Auto-router pass #59 on board 'b92731b5808f59b36a40dd9fabfc9efa' was completed in 0.84 seconds with the score of 961.43 (12 unrouted and 1 violation), using 20835.16 CPU seconds and 146823 MB memory.
+2026-12-16 00:27:04.506 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.507 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.508 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.508 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.508 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.508 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.534 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.536 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.536 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.536 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.536 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.538 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.538 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.550 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.550 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.550 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.560 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.563 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:04.564 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:11.602 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.53 (8 unrouted and 1 violation).
+2026-12-16 00:27:11.602 INFO   [2F88D6\2CF47C] Auto-router pass #60 on board '6f1c83e090eca2dbc9d58c890940e6fa' was completed in 7.20 seconds with the score of 964.53 (11 unrouted and 1 violation), using 22200.40 CPU seconds and 151665 MB memory.
+2026-12-16 00:27:18.233 INFO   [2F88D6\2CF47C] Auto-router pass #61 on board '0353aacbab483c477c198d75263d3a10' was completed in 6.62 seconds with the score of 971.42 (7 unrouted and 1 violation), using 23609.78 CPU seconds and 156213 MB memory.
+2026-12-16 00:27:18.548 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:18.548 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:18.549 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:18.549 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:18.881 INFO   [2F88D6\2CF47C] Auto-router pass #62 on board '3069b12a6cba9321cf33ce82c92f971b' was completed in 0.61 seconds with the score of 971.45 (7 unrouted and 1 violation), using 23814.77 CPU seconds and 157089 MB memory.
+2026-12-16 00:27:19.456 INFO   [2F88D6\2CF47C] Auto-router pass #63 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 0.53 seconds with the score of 971.45 (7 unrouted and 1 violation), using 23814.77 CPU seconds and 157089 MB memory.
+2026-12-16 00:27:19.640 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.670 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.671 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.672 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.673 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.674 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.674 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.674 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.674 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.674 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.675 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.675 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.676 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.676 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.677 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.693 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.694 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.704 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.705 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.705 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.705 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.705 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.706 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.706 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.707 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.707 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.708 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.709 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.737 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.737 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.737 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.738 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.788 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.905 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.905 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.905 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.991 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.991 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:19.991 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.011 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.011 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.053 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.105 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.105 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.110 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.110 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.111 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:20.111 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:27:28.815 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.45 (7 unrouted and 1 violation).
+2026-12-16 00:27:28.816 INFO   [2F88D6\2CF47C] Auto-router pass #64 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 9.35 seconds with the score of 967.74 (9 unrouted and 1 violation), using 25700.77 CPU seconds and 163521 MB memory.
+2026-12-16 00:27:33.593 INFO   [2F88D6\2CF47C] Auto-router pass #65 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 4.77 seconds with the score of 958.38 (13 unrouted and 1 violation), using 26780.61 CPU seconds and 166875 MB memory.
+2026-12-16 00:27:35.056 INFO   [2F88D6\2CF47C] Auto-router pass #66 on board 'd2751f2c3abc5865f693378cc2504ae0' was completed in 1.42 seconds with the score of 958.38 (13 unrouted and 1 violation), using 27218.90 CPU seconds and 168411 MB memory.
+2026-12-16 00:27:36.110 INFO   [2F88D6\2CF47C] Auto-router pass #67 on board 'd2751f2c3abc5865f693378cc2504ae0' was completed in 1.03 seconds with the score of 958.38 (13 unrouted and 1 violation), using 27439.44 CPU seconds and 169271 MB memory.
+2026-12-16 00:27:42.815 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.45 (7 unrouted and 1 violation).
+2026-12-16 00:27:42.815 INFO   [2F88D6\2CF47C] Auto-router pass #68 on board 'd2751f2c3abc5865f693378cc2504ae0' was completed in 6.68 seconds with the score of 964.52 (10 unrouted and 1 violation), using 28780.90 CPU seconds and 173449 MB memory.
+2026-12-16 00:27:45.706 INFO   [2F88D6\2CF47C] Auto-router pass #69 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 2.88 seconds with the score of 968.17 (9 unrouted and 1 violation), using 29463.74 CPU seconds and 175631 MB memory.
+2026-12-16 00:27:46.438 INFO   [2F88D6\2CF47C] Auto-router pass #70 on board '9efb9f65b4c722bd23c74561611f9b76' was completed in 0.68 seconds with the score of 968.17 (9 unrouted and 1 violation), using 29693.16 CPU seconds and 176430 MB memory.
+2026-12-16 00:27:47.163 INFO   [2F88D6\2CF47C] Auto-router pass #71 on board '9efb9f65b4c722bd23c74561611f9b76' was completed in 0.70 seconds with the score of 968.17 (9 unrouted and 1 violation), using 29923.49 CPU seconds and 177326 MB memory.
+2026-12-16 00:27:49.552 WARN   offset_shapes: shape is empty
+2026-12-16 00:27:49.553 WARN   offset_shapes: shape is empty
+2026-12-16 00:27:54.029 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.45 (7 unrouted and 1 violation).
+2026-12-16 00:27:54.029 INFO   [2F88D6\2CF47C] Auto-router pass #72 on board '9efb9f65b4c722bd23c74561611f9b76' was completed in 6.85 seconds with the score of 966.42 (10 unrouted and 1 violation), using 31560.59 CPU seconds and 182320 MB memory.
+2026-12-16 00:27:57.476 INFO   [2F88D6\2CF47C] Auto-router pass #73 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 3.43 seconds with the score of 966.08 (10 unrouted and 1 violation), using 32275.67 CPU seconds and 184254 MB memory.
+2026-12-16 00:27:58.385 INFO   [2F88D6\2CF47C] Auto-router pass #74 on board '79982ff44ca1a9a73a1040135d750a3d' was completed in 0.86 seconds with the score of 966.08 (10 unrouted and 1 violation), using 32515.83 CPU seconds and 185090 MB memory.
+2026-12-16 00:27:59.117 INFO   [2F88D6\2CF47C] Auto-router pass #75 on board '79982ff44ca1a9a73a1040135d750a3d' was completed in 0.72 seconds with the score of 966.08 (10 unrouted and 1 violation), using 32756.93 CPU seconds and 185998 MB memory.
+2026-12-16 00:28:05.578 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.45 (7 unrouted and 1 violation).
+2026-12-16 00:28:05.578 INFO   [2F88D6\2CF47C] Auto-router pass #76 on board '79982ff44ca1a9a73a1040135d750a3d' was completed in 6.45 seconds with the score of 965.55 (10 unrouted and 1 violation), using 34221.97 CPU seconds and 190508 MB memory.
+2026-12-16 00:28:08.689 INFO   [2F88D6\2CF47C] Auto-router pass #77 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 3.10 seconds with the score of 967.62 (9 unrouted and 1 violation), using 34966.84 CPU seconds and 192499 MB memory.
+2026-12-16 00:28:09.583 INFO   [2F88D6\2CF47C] Auto-router pass #78 on board '4e74a55bd490ecd00152bebb3b5c20fd' was completed in 0.86 seconds with the score of 967.62 (9 unrouted and 1 violation), using 35216.92 CPU seconds and 193334 MB memory.
+2026-12-16 00:28:10.367 INFO   [2F88D6\2CF47C] Auto-router pass #79 on board '4e74a55bd490ecd00152bebb3b5c20fd' was completed in 0.77 seconds with the score of 967.62 (9 unrouted and 1 violation), using 35467.94 CPU seconds and 194177 MB memory.
+2026-12-16 00:28:15.835 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.42 (7 unrouted and 1 violation).
+2026-12-16 00:28:15.836 INFO   [2F88D6\2CF47C] Auto-router pass #80 on board '4e74a55bd490ecd00152bebb3b5c20fd' was completed in 5.45 seconds with the score of 967.39 (9 unrouted and 1 violation), using 36736.83 CPU seconds and 197800 MB memory.
+2026-12-16 00:28:19.045 INFO   [2F88D6\2CF47C] Auto-router pass #81 on board '3069b12a6cba9321cf33ce82c92f971b' was completed in 3.19 seconds with the score of 958.06 (14 unrouted and 1 violation), using 37768.30 CPU seconds and 200692 MB memory.
+2026-12-16 00:28:20.266 INFO   [2F88D6\2CF47C] Auto-router pass #82 on board '96ea7b3d00e0fc882ab0797215a22567' was completed in 1.18 seconds with the score of 957.50 (14 unrouted and 1 violation), using 38028.44 CPU seconds and 201519 MB memory.
+2026-12-16 00:28:21.304 INFO   [2F88D6\2CF47C] Auto-router pass #83 on board 'b323be35a58f16d4c585f9c3f5178072' was completed in 1.00 seconds with the score of 957.50 (14 unrouted and 1 violation), using 38289.54 CPU seconds and 202389 MB memory.
+2026-12-16 00:28:21.671 WARN   offset_shapes: shape is empty
+2026-12-16 00:28:21.671 WARN   offset_shapes: shape is empty
+2026-12-16 00:28:34.315 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.42 (7 unrouted and 1 violation).
+2026-12-16 00:28:34.315 INFO   [2F88D6\2CF47C] Auto-router pass #84 on board 'b323be35a58f16d4c585f9c3f5178072' was completed in 13.00 seconds with the score of 959.30 (13 unrouted and 1 violation), using 41766.83 CPU seconds and 211201 MB memory.
+2026-12-16 00:28:37.883 INFO   [2F88D6\2CF47C] Auto-router pass #85 on board '3069b12a6cba9321cf33ce82c92f971b' was completed in 3.55 seconds with the score of 953.29 (16 unrouted and 1 violation), using 42590.85 CPU seconds and 213210 MB memory.
+2026-12-16 00:28:39.446 INFO   [2F88D6\2CF47C] Auto-router pass #86 on board 'a6ced8f54010833919b1e521e0b63043' was completed in 1.52 seconds with the score of 951.46 (17 unrouted and 1 violation), using 43144.67 CPU seconds and 214717 MB memory.
+2026-12-16 00:28:40.791 INFO   [2F88D6\2CF47C] Auto-router pass #87 on board '263718142ca6c28f767362e0ad8ea146' was completed in 1.31 seconds with the score of 951.36 (17 unrouted and 1 violation), using 43422.98 CPU seconds and 215536 MB memory.
+2026-12-16 00:28:47.535 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.42 (7 unrouted and 1 violation).
+2026-12-16 00:28:47.536 INFO   [2F88D6\2CF47C] Auto-router pass #88 on board '670ca47c2c1707d92f45412d80d116b1' was completed in 6.71 seconds with the score of 956.59 (14 unrouted and 1 violation), using 45396.81 CPU seconds and 220586 MB memory.
+2026-12-16 00:28:50.446 INFO   [2F88D6\2CF47C] Auto-router pass #89 on board '3069b12a6cba9321cf33ce82c92f971b' was completed in 2.90 seconds with the score of 967.93 (9 unrouted and 1 violation), using 46255.95 CPU seconds and 222664 MB memory.
+2026-12-16 00:28:51.145 INFO   [2F88D6\2CF47C] Auto-router pass #90 on board '8f08043d058461be4210c784da5b4f33' was completed in 0.65 seconds with the score of 967.93 (9 unrouted and 1 violation), using 46544.16 CPU seconds and 223570 MB memory.
+2026-12-16 00:28:51.927 INFO   [2F88D6\2CF47C] Auto-router pass #91 on board '8f08043d058461be4210c784da5b4f33' was completed in 0.77 seconds with the score of 967.93 (9 unrouted and 1 violation), using 46833.31 CPU seconds and 224404 MB memory.
+2026-12-16 00:28:55.349 WARN   offset_shapes: shape is empty
+2026-12-16 00:28:55.349 WARN   offset_shapes: shape is empty
+2026-12-16 00:29:00.185 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-16 00:29:00.185 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-16 00:29:00.544 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-16 00:29:00.544 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.ArrayIndexOutOfBoundsException: null
+2026-12-16 00:29:00.925 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.42 (7 unrouted and 1 violation).
+2026-12-16 00:29:00.926 INFO   [2F88D6\2CF47C] Auto-router pass #92 on board '8f08043d058461be4210c784da5b4f33' was completed in 8.98 seconds with the score of 957.88 (14 unrouted and 1 violation), using 49476.19 CPU seconds and 230661 MB memory.
+2026-12-16 00:29:03.838 INFO   [2F88D6\2CF47C] Auto-router pass #93 on board '3069b12a6cba9321cf33ce82c92f971b' was completed in 2.90 seconds with the score of 971.45 (7 unrouted and 1 violation), using 50073.47 CPU seconds and 231897 MB memory.
+2026-12-16 00:29:04.451 INFO   [2F88D6\2CF47C] Auto-router pass #94 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 0.60 seconds with the score of 971.45 (7 unrouted and 1 violation), using 50373.46 CPU seconds and 232694 MB memory.
+2026-12-16 00:29:05.069 INFO   [2F88D6\2CF47C] Auto-router pass #95 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 0.60 seconds with the score of 971.45 (7 unrouted and 1 violation), using 50674.39 CPU seconds and 233550 MB memory.
+2026-12-16 00:29:10.916 INFO   [2F88D6\2CF47C] Auto-router pass #96 on board '7c56007fb22e4c5711ff9ced57b12a99' was completed in 5.83 seconds with the score of 971.65 (7 unrouted and 1 violation), using 52192.70 CPU seconds and 237106 MB memory.
+2026-12-16 00:29:11.463 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.463 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.463 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.479 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.479 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.479 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.479 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.479 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.480 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.480 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.480 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.480 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.480 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.480 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.481 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.483 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.483 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.483 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.484 WARN   ShapeSearchTree45Degree.complete_shape: cannot convert room shape Simplex to IntOctagon
+2026-12-16 00:29:11.657 INFO   [2F88D6\2CF47C] Auto-router pass #97 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 0.68 seconds with the score of 971.65 (7 unrouted and 1 violation), using 52499.09 CPU seconds and 237850 MB memory.
+2026-12-16 00:29:12.241 INFO   [2F88D6\2CF47C] Auto-router pass #98 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 0.57 seconds with the score of 971.65 (7 unrouted and 1 violation), using 52806.39 CPU seconds and 238643 MB memory.
+2026-12-16 00:29:12.845 INFO   [2F88D6\2CF47C] Auto-router pass #99 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 0.59 seconds with the score of 971.65 (7 unrouted and 1 violation), using 52806.39 CPU seconds and 238643 MB memory.
+2026-12-16 00:29:13.578 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.65 (7 unrouted and 1 violation).
+2026-12-16 00:29:13.578 INFO   [2F88D6\2CF47C] Auto-router pass #100 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 0.72 seconds with the score of 971.65 (7 unrouted and 1 violation), using 53114.63 CPU seconds and 239525 MB memory.
+2026-12-16 00:29:16.577 INFO   [2F88D6\2CF47C] Auto-router pass #101 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 2.98 seconds with the score of 971.65 (7 unrouted and 1 violation), using 54044.80 CPU seconds and 241484 MB memory.
+2026-12-16 00:29:17.141 INFO   [2F88D6\2CF47C] Auto-router pass #102 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 0.55 seconds with the score of 971.65 (7 unrouted and 1 violation), using 54356.65 CPU seconds and 242318 MB memory.
+2026-12-16 00:29:17.779 INFO   [2F88D6\2CF47C] Auto-router pass #103 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 0.63 seconds with the score of 971.65 (7 unrouted and 1 violation), using 54356.65 CPU seconds and 242318 MB memory.
+2026-12-16 00:29:25.329 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.65 (7 unrouted and 1 violation).
+2026-12-16 00:29:25.329 INFO   [2F88D6\2CF47C] Auto-router pass #104 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 7.54 seconds with the score of 967.86 (9 unrouted and 1 violation), using 56884.20 CPU seconds and 247940 MB memory.
+2026-12-16 00:29:28.791 INFO   [2F88D6\2CF47C] Auto-router pass #105 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 3.45 seconds with the score of 968.23 (9 unrouted and 1 violation), using 57846.99 CPU seconds and 249897 MB memory.
+2026-12-16 00:29:29.751 INFO   [2F88D6\2CF47C] Auto-router pass #106 on board '372ff0612161f53a5d5d71e55e5c921b' was completed in 0.89 seconds with the score of 968.23 (9 unrouted and 1 violation), using 58169.69 CPU seconds and 250610 MB memory.
+2026-12-16 00:29:30.446 INFO   [2F88D6\2CF47C] Auto-router pass #107 on board '372ff0612161f53a5d5d71e55e5c921b' was completed in 0.68 seconds with the score of 968.23 (9 unrouted and 1 violation), using 58493.31 CPU seconds and 251404 MB memory.
+2026-12-16 00:29:37.935 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.65 (7 unrouted and 1 violation).
+2026-12-16 00:29:37.935 INFO   [2F88D6\2CF47C] Auto-router pass #108 on board '372ff0612161f53a5d5d71e55e5c921b' was completed in 7.48 seconds with the score of 969.72 (8 unrouted and 1 violation), using 60784.18 CPU seconds and 256097 MB memory.
+2026-12-16 00:29:41.118 INFO   [2F88D6\2CF47C] Auto-router pass #109 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 3.17 seconds with the score of 971.95 (7 unrouted and 1 violation), using 62113.37 CPU seconds and 258779 MB memory.
+2026-12-16 00:29:41.888 INFO   [2F88D6\2CF47C] Auto-router pass #110 on board '02da92648178b2ea716bc06aabbe8c73' was completed in 0.70 seconds with the score of 971.95 (7 unrouted and 1 violation), using 62113.37 CPU seconds and 258779 MB memory.
+2026-12-16 00:29:42.837 INFO   [2F88D6\2CF47C] Auto-router pass #111 on board '02da92648178b2ea716bc06aabbe8c73' was completed in 0.91 seconds with the score of 971.95 (7 unrouted and 1 violation), using 62447.85 CPU seconds and 259494 MB memory.
+2026-12-16 00:29:43.407 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.407 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:43.407 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:43.634 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.643 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.643 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:43.643 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:43.781 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.782 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.782 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.782 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.787 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.854 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.854 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:43.854 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:43.928 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.938 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:43.943 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:44.099 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:44.099 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:44.099 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:45.201 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:45.201 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:45.201 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:45.660 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:45.661 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:45.661 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: Cannot read field "item" because "p_other" is null
+	at app.freerouting.autoroute.ObstacleExpansionRoom.create_overlap_door(ObstacleExpansionRoom.java:98) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate_neighbours(SortedRoomNeighbours.java:178) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.SortedRoomNeighbours.calculate(SortedRoomNeighbours.java:45) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.calculate_doors(AutorouteEngine.java:520) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.complete_neighbour_rooms(AutorouteEngine.java:560) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.expand_to_room_doors(MazeSearchAlgo.java:335) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.occupy_next_element(MazeSearchAlgo.java:286) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.MazeSearchAlgo.find_connection(MazeSearchAlgo.java:206) ~[freerouting.jar:unspecified]
+	at app.freerouting.autoroute.AutorouteEngine.autoroute_connection(AutorouteEngine.java:155) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_item(BatchAutorouter.java:610) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.autoroute_pass(BatchAutorouter.java:332) [freerouting.jar:unspecified]
+	at app.freerouting.autoroute.BatchAutorouter.runBatchLoop(BatchAutorouter.java:447) [freerouting.jar:unspecified]
+	at app.freerouting.management.RoutingJobSchedulerActionThread.thread_action(RoutingJobSchedulerActionThread.java:131) [freerouting.jar:unspecified]
+	at app.freerouting.core.StoppableThread.run(StoppableThread.java:26) [freerouting.jar:unspecified]
+2026-12-16 00:29:45.741 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.95 (7 unrouted and 1 violation).
+2026-12-16 00:29:45.741 INFO   [2F88D6\2CF47C] Auto-router pass #112 on board '02da92648178b2ea716bc06aabbe8c73' was completed in 2.89 seconds with the score of 971.95 (7 unrouted and 1 violation), using 63456.23 CPU seconds and 261546 MB memory.
+2026-12-16 00:29:49.888 INFO   [2F88D6\2CF47C] Auto-router pass #113 on board '02da92648178b2ea716bc06aabbe8c73' was completed in 4.12 seconds with the score of 961.50 (12 unrouted and 1 violation), using 64813.47 CPU seconds and 264215 MB memory.
+2026-12-16 00:29:51.149 INFO   [2F88D6\2CF47C] Auto-router pass #114 on board '7476007b2acc8d91b5e6c376940a9f2b' was completed in 1.22 seconds with the score of 961.73 (12 unrouted and 1 violation), using 65497.58 CPU seconds and 265793 MB memory.
+2026-12-16 00:29:52.194 INFO   [2F88D6\2CF47C] Auto-router pass #115 on board 'ab4bba0e5a4138b49755a4b149253d87' was completed in 1.00 seconds with the score of 961.73 (12 unrouted and 1 violation), using 65841.03 CPU seconds and 266578 MB memory.
+2026-12-16 00:29:52.285 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:52.285 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:52.286 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:52.289 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:29:52.289 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-16 00:29:52.289 ERROR  AutorouteEngine.autoroute_connection: Exception in maze_search_algo.find_connection
+java.lang.NullPointerException: null
+2026-12-16 00:29:55.140 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.95 (7 unrouted and 1 violation).
+2026-12-16 00:29:55.141 INFO   [2F88D6\2CF47C] Auto-router pass #116 on board 'ab4bba0e5a4138b49755a4b149253d87' was completed in 2.93 seconds with the score of 963.81 (11 unrouted and 1 violation), using 66876.99 CPU seconds and 268689 MB memory.
+2026-12-16 00:29:59.049 INFO   [2F88D6\2CF47C] Auto-router pass #117 on board '02da92648178b2ea716bc06aabbe8c73' was completed in 3.90 seconds with the score of 965.30 (10 unrouted and 1 violation), using 68271.09 CPU seconds and 271393 MB memory.
+2026-12-16 00:30:00.097 INFO   [2F88D6\2CF47C] Auto-router pass #118 on board '63ec5e6f05be56785627fc2b6d3f09a5' was completed in 1.00 seconds with the score of 965.30 (10 unrouted and 1 violation), using 68621.89 CPU seconds and 272092 MB memory.
+2026-12-16 00:30:00.870 INFO   [2F88D6\2CF47C] Auto-router pass #119 on board '63ec5e6f05be56785627fc2b6d3f09a5' was completed in 0.76 seconds with the score of 965.30 (10 unrouted and 1 violation), using 68621.89 CPU seconds and 272092 MB memory.
+2026-12-16 00:30:01.192 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.211 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.236 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.236 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.236 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.236 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.236 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.237 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.239 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.239 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.240 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.240 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.385 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.386 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.386 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:01.402 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:08.258 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.95 (7 unrouted and 1 violation).
+2026-12-16 00:30:08.258 INFO   [2F88D6\2CF47C] Auto-router pass #120 on board '63ec5e6f05be56785627fc2b6d3f09a5' was completed in 7.37 seconds with the score of 962.53 (11 unrouted and 1 violation), using 71461.63 CPU seconds and 277557 MB memory.
+2026-12-16 00:30:11.796 INFO   [2F88D6\2CF47C] Auto-router pass #121 on board '02da92648178b2ea716bc06aabbe8c73' was completed in 3.52 seconds with the score of 973.93 (6 unrouted and 1 violation), using 72541.62 CPU seconds and 279481 MB memory.
+2026-12-16 00:30:12.454 INFO   [2F88D6\2CF47C] Auto-router pass #122 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 0.60 seconds with the score of 973.93 (6 unrouted and 1 violation), using 72903.34 CPU seconds and 280216 MB memory.
+2026-12-16 00:30:13.038 INFO   [2F88D6\2CF47C] Auto-router pass #123 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 0.57 seconds with the score of 973.93 (6 unrouted and 1 violation), using 73265.98 CPU seconds and 280992 MB memory.
+2026-12-16 00:30:13.167 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.167 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.180 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.181 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.187 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.187 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.240 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.245 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.248 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.248 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.249 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.262 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.262 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.262 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.262 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.272 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.282 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.283 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.287 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:13.339 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:30:20.091 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 973.93 (6 unrouted and 1 violation).
+2026-12-16 00:30:20.092 INFO   [2F88D6\2CF47C] Auto-router pass #124 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 7.04 seconds with the score of 960.30 (13 unrouted and 1 violation), using 75829.83 CPU seconds and 285716 MB memory.
+2026-12-16 00:30:24.139 INFO   [2F88D6\2CF47C] Auto-router pass #125 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 4.03 seconds with the score of 965.88 (10 unrouted and 1 violation), using 77313.93 CPU seconds and 287935 MB memory.
+2026-12-16 00:30:25.193 INFO   [2F88D6\2CF47C] Auto-router pass #126 on board '63b4a726d96a424a51cfcf6122de1b37' was completed in 1.01 seconds with the score of 965.93 (10 unrouted and 1 violation), using 77687.21 CPU seconds and 288740 MB memory.
+2026-12-16 00:30:26.137 INFO   [2F88D6\2CF47C] Auto-router pass #127 on board '0ee61d81efe5a6144be25ce5335711f3' was completed in 0.90 seconds with the score of 965.93 (10 unrouted and 1 violation), using 78061.39 CPU seconds and 289466 MB memory.
+2026-12-16 00:30:31.613 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 973.93 (6 unrouted and 1 violation).
+2026-12-16 00:30:31.613 INFO   [2F88D6\2CF47C] Auto-router pass #128 on board '0ee61d81efe5a6144be25ce5335711f3' was completed in 5.46 seconds with the score of 965.93 (10 unrouted and 1 violation), using 79945.16 CPU seconds and 292529 MB memory.
+2026-12-16 00:30:34.366 INFO   [2F88D6\2CF47C] Auto-router pass #129 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 2.72 seconds with the score of 973.93 (6 unrouted and 1 violation), using 81086.02 CPU seconds and 294553 MB memory.
+2026-12-16 00:30:34.905 INFO   [2F88D6\2CF47C] Auto-router pass #130 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 0.52 seconds with the score of 973.93 (6 unrouted and 1 violation), using 81086.02 CPU seconds and 294553 MB memory.
+2026-12-16 00:30:35.457 INFO   [2F88D6\2CF47C] Auto-router pass #131 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 0.54 seconds with the score of 973.93 (6 unrouted and 1 violation), using 81468.13 CPU seconds and 295385 MB memory.
+2026-12-16 00:30:43.253 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 973.93 (6 unrouted and 1 violation).
+2026-12-16 00:30:43.254 INFO   [2F88D6\2CF47C] Auto-router pass #132 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 7.78 seconds with the score of 970.36 (8 unrouted and 1 violation), using 84558.11 CPU seconds and 300407 MB memory.
+2026-12-16 00:30:46.577 INFO   [2F88D6\2CF47C] Auto-router pass #133 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 3.30 seconds with the score of 965.90 (10 unrouted and 1 violation), using 85731.93 CPU seconds and 302080 MB memory.
+2026-12-16 00:30:47.495 INFO   [2F88D6\2CF47C] Auto-router pass #134 on board '6c879ba4c7783e0496dc5c4f15e67e3f' was completed in 0.88 seconds with the score of 965.90 (10 unrouted and 1 violation), using 86125.02 CPU seconds and 302824 MB memory.
+2026-12-16 00:30:48.129 INFO   [2F88D6\2CF47C] Auto-router pass #135 on board '6c879ba4c7783e0496dc5c4f15e67e3f' was completed in 0.62 seconds with the score of 965.90 (10 unrouted and 1 violation), using 86519.05 CPU seconds and 303771 MB memory.
+2026-12-16 00:30:57.307 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 973.93 (6 unrouted and 1 violation).
+2026-12-16 00:30:57.307 INFO   [2F88D6\2CF47C] Auto-router pass #136 on board '6c879ba4c7783e0496dc5c4f15e67e3f' was completed in 9.16 seconds with the score of 962.35 (12 unrouted and 1 violation), using 90107.03 CPU seconds and 309486 MB memory.
+2026-12-16 00:31:01.772 INFO   [2F88D6\2CF47C] Auto-router pass #137 on board '0fb1e45768f7aab0275e70617f55d25a' was completed in 4.45 seconds with the score of 951.04 (17 unrouted and 1 violation), using 91725.79 CPU seconds and 311665 MB memory.
+2026-12-16 00:31:03.605 INFO   [2F88D6\2CF47C] Auto-router pass #138 on board '06a8d6d05ac409c34aa7a134d6493766' was completed in 1.76 seconds with the score of 950.93 (17 unrouted and 1 violation), using 92540.70 CPU seconds and 312833 MB memory.
+2026-12-16 00:31:04.888 INFO   [2F88D6\2CF47C] Auto-router pass #139 on board 'e8946f0d660b3f9ba6a4b1271b487ce5' was completed in 1.24 seconds with the score of 950.93 (17 unrouted and 1 violation), using 92949.55 CPU seconds and 313582 MB memory.
+2026-12-16 00:31:04.967 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.968 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.968 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.968 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.970 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.970 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.985 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.985 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.985 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.985 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.986 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.986 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:04.986 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:31:13.304 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.95 (7 unrouted and 1 violation).
+2026-12-16 00:31:13.304 INFO   [2F88D6\2CF47C] Auto-router pass #140 on board 'e8946f0d660b3f9ba6a4b1271b487ce5' was completed in 8.40 seconds with the score of 962.18 (12 unrouted and 1 violation), using 96670.45 CPU seconds and 319381 MB memory.
+2026-12-16 00:31:17.640 INFO   [2F88D6\2CF47C] Auto-router pass #141 on board '02da92648178b2ea716bc06aabbe8c73' was completed in 4.31 seconds with the score of 963.49 (11 unrouted and 1 violation), using 98348.06 CPU seconds and 321594 MB memory.
+2026-12-16 00:31:18.211 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:31:18.212 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:31:18.212 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:31:18.212 WARN   MazeShoveTraceAlgo.check_shove_trace_line: trace_corner_no to big
+2026-12-16 00:31:19.105 INFO   [2F88D6\2CF47C] Auto-router pass #142 on board '324fef9dd402ed2f1b09595927e4121b' was completed in 1.40 seconds with the score of 963.22 (11 unrouted and 1 violation), using 99192.38 CPU seconds and 322860 MB memory.
+2026-12-16 00:31:20.202 INFO   [2F88D6\2CF47C] Auto-router pass #143 on board 'd7e9696c5643d5e8bcc74468d8674f12' was completed in 1.05 seconds with the score of 961.17 (12 unrouted and 1 violation), using 99615.95 CPU seconds and 323554 MB memory.
+2026-12-16 00:31:31.718 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.65 (7 unrouted and 1 violation).
+2026-12-16 00:31:31.719 INFO   [2F88D6\2CF47C] Auto-router pass #144 on board 'd6e1f5e662e21b88bf3a01ac7746fc12' was completed in 11.48 seconds with the score of 967.70 (9 unrouted and 1 violation), using 104336.70 CPU seconds and 330270 MB memory.
+2026-12-16 00:31:34.757 INFO   [2F88D6\2CF47C] Auto-router pass #145 on board '116e960f1a582f05a0e352b7e39b126f' was completed in 3.02 seconds with the score of 967.66 (9 unrouted and 1 violation), using 105642.87 CPU seconds and 332197 MB memory.
+2026-12-16 00:31:35.681 INFO   [2F88D6\2CF47C] Auto-router pass #146 on board 'b96487b60e67a7bbf38b7adab287da5d' was completed in 0.88 seconds with the score of 967.66 (9 unrouted and 1 violation), using 106080.09 CPU seconds and 333031 MB memory.
+2026-12-16 00:31:36.514 INFO   [2F88D6\2CF47C] Auto-router pass #147 on board 'b96487b60e67a7bbf38b7adab287da5d' was completed in 0.82 seconds with the score of 967.66 (9 unrouted and 1 violation), using 106518.26 CPU seconds and 333841 MB memory.
+2026-12-16 00:31:42.424 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.53 (8 unrouted and 1 violation).
+2026-12-16 00:31:42.424 INFO   [2F88D6\2CF47C] Auto-router pass #148 on board 'b96487b60e67a7bbf38b7adab287da5d' was completed in 5.89 seconds with the score of 969.70 (8 unrouted and 1 violation), using 109166.23 CPU seconds and 337725 MB memory.
+2026-12-16 00:31:46.182 INFO   [2F88D6\2CF47C] Auto-router pass #149 on board '0353aacbab483c477c198d75263d3a10' was completed in 3.74 seconds with the score of 971.87 (7 unrouted and 1 violation), using 110949.55 CPU seconds and 340267 MB memory.
+2026-12-16 00:31:46.907 INFO   [2F88D6\2CF47C] Auto-router pass #150 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 0.67 seconds with the score of 971.87 (7 unrouted and 1 violation), using 110949.55 CPU seconds and 340267 MB memory.
+2026-12-16 00:31:47.717 INFO   [2F88D6\2CF47C] Auto-router pass #151 on board '8815c726189f5a259c14f924cc3e6199' was completed in 0.75 seconds with the score of 971.87 (7 unrouted and 1 violation), using 111397.68 CPU seconds and 341031 MB memory.
+2026-12-16 00:31:57.205 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.87 (7 unrouted and 1 violation).
+2026-12-16 00:31:57.205 INFO   [2F88D6\2CF47C] Auto-router pass #152 on board '8815c726189f5a259c14f924cc3e6199' was completed in 9.46 seconds with the score of 965.72 (10 unrouted and 1 violation), using 115928.93 CPU seconds and 347547 MB memory.
+2026-12-16 00:32:01.566 INFO   [2F88D6\2CF47C] Auto-router pass #153 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 4.34 seconds with the score of 964.71 (11 unrouted and 1 violation), using 117767.07 CPU seconds and 350045 MB memory.
+2026-12-16 00:32:02.799 INFO   [2F88D6\2CF47C] Auto-router pass #154 on board '3018b9fc7007b8e60a05b748c027c218' was completed in 1.19 seconds with the score of 964.71 (11 unrouted and 1 violation), using 118228.92 CPU seconds and 350867 MB memory.
+2026-12-16 00:32:03.771 INFO   [2F88D6\2CF47C] Auto-router pass #155 on board '3018b9fc7007b8e60a05b748c027c218' was completed in 0.96 seconds with the score of 964.71 (11 unrouted and 1 violation), using 118691.70 CPU seconds and 351658 MB memory.
+2026-12-16 00:32:10.341 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.87 (7 unrouted and 1 violation).
+2026-12-16 00:32:10.341 INFO   [2F88D6\2CF47C] Auto-router pass #156 on board '3018b9fc7007b8e60a05b748c027c218' was completed in 6.55 seconds with the score of 967.33 (9 unrouted and 1 violation), using 121956.97 CPU seconds and 356511 MB memory.
+2026-12-16 00:32:13.645 INFO   [2F88D6\2CF47C] Auto-router pass #157 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 3.25 seconds with the score of 971.87 (7 unrouted and 1 violation), using 123369.34 CPU seconds and 358244 MB memory.
+2026-12-16 00:32:14.274 INFO   [2F88D6\2CF47C] Auto-router pass #158 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 0.61 seconds with the score of 971.87 (7 unrouted and 1 violation), using 123841.96 CPU seconds and 359051 MB memory.
+2026-12-16 00:32:14.857 INFO   [2F88D6\2CF47C] Auto-router pass #159 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 0.57 seconds with the score of 971.87 (7 unrouted and 1 violation), using 123841.96 CPU seconds and 359051 MB memory.
+2026-12-16 00:32:22.307 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.87 (7 unrouted and 1 violation).
+2026-12-16 00:32:22.307 INFO   [2F88D6\2CF47C] Auto-router pass #160 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 7.44 seconds with the score of 971.91 (7 unrouted and 1 violation), using 127656.31 CPU seconds and 364876 MB memory.
+2026-12-16 00:32:25.287 INFO   [2F88D6\2CF47C] Auto-router pass #161 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 2.97 seconds with the score of 971.87 (7 unrouted and 1 violation), using 129101.83 CPU seconds and 366951 MB memory.
+2026-12-16 00:32:25.827 INFO   [2F88D6\2CF47C] Auto-router pass #162 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 0.53 seconds with the score of 971.87 (7 unrouted and 1 violation), using 129101.83 CPU seconds and 366951 MB memory.
+2026-12-16 00:32:26.434 INFO   [2F88D6\2CF47C] Auto-router pass #163 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 0.59 seconds with the score of 971.87 (7 unrouted and 1 violation), using 129585.53 CPU seconds and 367853 MB memory.
+2026-12-16 00:32:34.893 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.87 (7 unrouted and 1 violation).
+2026-12-16 00:32:34.894 INFO   [2F88D6\2CF47C] Auto-router pass #164 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 8.45 seconds with the score of 972.07 (7 unrouted and 1 violation), using 133488.45 CPU seconds and 373500 MB memory.
+2026-12-16 00:32:40.641 INFO   [2F88D6\2CF47C] Auto-router pass #165 on board '66e82ac5e76d36f5c5cd943a9c3cdb0d' was completed in 5.72 seconds with the score of 964.32 (11 unrouted and 1 violation), using 136454.30 CPU seconds and 377209 MB memory.
+2026-12-16 00:32:41.767 INFO   [2F88D6\2CF47C] Auto-router pass #166 on board 'd25b14fd4ee70551fbe5e2002cc0b1a3' was completed in 1.07 seconds with the score of 964.32 (11 unrouted and 1 violation), using 136951.78 CPU seconds and 377927 MB memory.
+2026-12-16 00:32:42.620 INFO   [2F88D6\2CF47C] Auto-router pass #167 on board 'd25b14fd4ee70551fbe5e2002cc0b1a3' was completed in 0.84 seconds with the score of 964.32 (11 unrouted and 1 violation), using 137450.20 CPU seconds and 378719 MB memory.
+2026-12-16 00:32:43.199 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.246 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.246 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.246 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.246 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.246 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.247 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.340 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.341 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.341 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.454 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.454 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.454 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.454 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.454 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.454 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.455 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.512 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.611 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.663 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.663 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.688 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.689 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.689 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.748 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.780 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.810 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.811 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.811 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.811 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.812 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.828 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:43.828 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.033 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.033 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.033 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.061 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.061 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.335 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.335 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.336 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.352 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.352 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.352 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.352 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.352 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.363 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.364 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.364 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.364 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.580 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.580 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.580 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.588 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.589 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.589 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.590 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.590 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.590 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.591 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.591 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.591 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.592 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.592 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.592 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:44.918 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:47.652 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.87 (7 unrouted and 1 violation).
+2026-12-16 00:32:47.652 INFO   [2F88D6\2CF47C] Auto-router pass #168 on board 'd25b14fd4ee70551fbe5e2002cc0b1a3' was completed in 5.01 seconds with the score of 964.32 (11 unrouted and 1 violation), using 139955.84 CPU seconds and 382271 MB memory.
+2026-12-16 00:32:52.743 INFO   [2F88D6\2CF47C] Auto-router pass #169 on board '8815c726189f5a259c14f924cc3e6199' was completed in 5.08 seconds with the score of 965.79 (10 unrouted and 1 violation), using 142483.52 CPU seconds and 385443 MB memory.
+2026-12-16 00:32:52.861 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:52.861 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:32:53.814 INFO   [2F88D6\2CF47C] Auto-router pass #170 on board '6f669e73e5ea3861e3400755b2d5bc64' was completed in 1.03 seconds with the score of 965.79 (10 unrouted and 1 violation), using 142991.81 CPU seconds and 386169 MB memory.
+2026-12-16 00:32:54.626 INFO   [2F88D6\2CF47C] Auto-router pass #171 on board '6f669e73e5ea3861e3400755b2d5bc64' was completed in 0.80 seconds with the score of 965.79 (10 unrouted and 1 violation), using 143501.05 CPU seconds and 386951 MB memory.
+2026-12-16 00:32:55.414 WARN   offset_shapes: shape is empty
+2026-12-16 00:32:55.415 WARN   offset_shapes: shape is empty
+2026-12-16 00:32:55.419 WARN   offset_shapes: shape is empty
+2026-12-16 00:33:07.329 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.87 (7 unrouted and 1 violation).
+2026-12-16 00:33:07.329 INFO   [2F88D6\2CF47C] Auto-router pass #172 on board '6f669e73e5ea3861e3400755b2d5bc64' was completed in 12.67 seconds with the score of 965.86 (10 unrouted and 1 violation), using 150201.50 CPU seconds and 395333 MB memory.
+2026-12-16 00:33:10.842 INFO   [2F88D6\2CF47C] Auto-router pass #173 on board '8815c726189f5a259c14f924cc3e6199' was completed in 3.50 seconds with the score of 966.51 (10 unrouted and 1 violation), using 151769.72 CPU seconds and 397230 MB memory.
+2026-12-16 00:33:11.897 INFO   [2F88D6\2CF47C] Auto-router pass #174 on board 'dd9fad64ef9c3d4579dbb369a461d8ac' was completed in 1.00 seconds with the score of 966.51 (10 unrouted and 1 violation), using 152294.27 CPU seconds and 398005 MB memory.
+2026-12-16 00:33:12.868 INFO   [2F88D6\2CF47C] Auto-router pass #175 on board 'dd9fad64ef9c3d4579dbb369a461d8ac' was completed in 0.96 seconds with the score of 966.51 (10 unrouted and 1 violation), using 152819.75 CPU seconds and 398784 MB memory.
+2026-12-16 00:33:28.504 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.87 (7 unrouted and 1 violation).
+2026-12-16 00:33:28.504 INFO   [2F88D6\2CF47C] Auto-router pass #176 on board 'dd9fad64ef9c3d4579dbb369a461d8ac' was completed in 15.61 seconds with the score of 962.23 (12 unrouted and 1 violation), using 161353.00 CPU seconds and 409948 MB memory.
+2026-12-16 00:33:33.140 INFO   [2F88D6\2CF47C] Auto-router pass #177 on board '8815c726189f5a259c14f924cc3e6199' was completed in 4.62 seconds with the score of 963.94 (11 unrouted and 1 violation), using 163523.11 CPU seconds and 412432 MB memory.
+2026-12-16 00:33:34.148 INFO   [2F88D6\2CF47C] Auto-router pass #178 on board '781e73c8636cda9f02f8a0b1e137fab8' was completed in 0.95 seconds with the score of 961.78 (12 unrouted and 1 violation), using 164067.91 CPU seconds and 413201 MB memory.
+2026-12-16 00:33:35.051 INFO   [2F88D6\2CF47C] Auto-router pass #179 on board 'e528c26601c7256ce27fec584976bb66' was completed in 0.85 seconds with the score of 961.72 (12 unrouted and 1 violation), using 164613.62 CPU seconds and 414028 MB memory.
+2026-12-16 00:33:42.790 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 971.87 (7 unrouted and 1 violation).
+2026-12-16 00:33:42.790 INFO   [2F88D6\2CF47C] Auto-router pass #180 on board 'fe02c293986c8eb0c2206dc8bdaef12f' was completed in 7.70 seconds with the score of 947.98 (18 unrouted and 1 violation), using 169012.28 CPU seconds and 419518 MB memory.
+2026-12-16 00:33:47.319 INFO   [2F88D6\2CF47C] Auto-router pass #181 on board '8815c726189f5a259c14f924cc3e6199' was completed in 4.52 seconds with the score of 964.30 (11 unrouted and 1 violation), using 171789.88 CPU seconds and 422631 MB memory.
+2026-12-16 00:33:48.471 INFO   [2F88D6\2CF47C] Auto-router pass #182 on board '5a95552be772eba848a981d758eff1e3' was completed in 1.11 seconds with the score of 962.16 (12 unrouted and 1 violation), using 172348.16 CPU seconds and 423370 MB memory.
+2026-12-16 00:33:49.456 INFO   [2F88D6\2CF47C] Auto-router pass #183 on board 'f73fcadaea20ef3b042529fcd2658498' was completed in 0.95 seconds with the score of 962.10 (12 unrouted and 1 violation), using 172907.36 CPU seconds and 424131 MB memory.
+2026-12-16 00:33:50.543 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:50.885 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:50.886 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:50.887 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:50.887 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:50.943 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:50.945 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:50.945 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:50.945 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:51.350 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:51.350 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:51.350 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:51.350 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:51.351 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:51.551 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:51.780 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:51.781 WARN   ItemAutorouteInfo.get_expansion_room: p_index out of range
+2026-12-16 00:33:54.829 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.53 (8 unrouted and 1 violation).
+2026-12-16 00:33:54.830 INFO   [2F88D6\2CF47C] Auto-router pass #184 on board 'f9de80f8592a830ec8fee97f586c74a3' was completed in 5.31 seconds with the score of 962.10 (12 unrouted and 1 violation), using 175717.00 CPU seconds and 427325 MB memory.
+2026-12-16 00:34:00.424 INFO   [2F88D6\2CF47C] Auto-router pass #185 on board '0353aacbab483c477c198d75263d3a10' was completed in 5.57 seconds with the score of 969.38 (8 unrouted and 1 violation), using 179118.66 CPU seconds and 430908 MB memory.
+2026-12-16 00:34:01.305 INFO   [2F88D6\2CF47C] Auto-router pass #186 on board 'e3bb63760f5fa218477ac435a8a69500' was completed in 0.83 seconds with the score of 969.54 (8 unrouted and 1 violation), using 179688.80 CPU seconds and 431655 MB memory.
+2026-12-16 00:34:02.130 INFO   [2F88D6\2CF47C] Auto-router pass #187 on board 'b97a78d2e5a5e5e15003f874810a4770' was completed in 0.78 seconds with the score of 967.58 (9 unrouted and 1 violation), using 179688.80 CPU seconds and 431655 MB memory.
+2026-12-16 00:34:13.033 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.54 (8 unrouted and 1 violation).
+2026-12-16 00:34:13.034 INFO   [2F88D6\2CF47C] Auto-router pass #188 on board '9bca440a86e70032d8f1003407340d43' was completed in 10.86 seconds with the score of 965.39 (10 unrouted and 1 violation), using 186021.14 CPU seconds and 439202 MB memory.
+2026-12-16 00:34:16.298 INFO   [2F88D6\2CF47C] Auto-router pass #189 on board 'b97a78d2e5a5e5e15003f874810a4770' was completed in 3.25 seconds with the score of 965.71 (10 unrouted and 1 violation), using 188351.38 CPU seconds and 442013 MB memory.
+2026-12-16 00:34:17.325 INFO   [2F88D6\2CF47C] Auto-router pass #190 on board 'bf507a9c175728ddcfc845c64462553a' was completed in 0.98 seconds with the score of 963.57 (11 unrouted and 1 violation), using 188936.25 CPU seconds and 442819 MB memory.
+2026-12-16 00:34:18.274 INFO   [2F88D6\2CF47C] Auto-router pass #191 on board 'ebd0fb0af767a9be14f2bac76cf0ee56' was completed in 0.91 seconds with the score of 963.51 (11 unrouted and 1 violation), using 189522.06 CPU seconds and 443633 MB memory.
+2026-12-16 00:34:26.249 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.54 (8 unrouted and 1 violation).
+2026-12-16 00:34:26.249 INFO   [2F88D6\2CF47C] Auto-router pass #192 on board '588ebdac3d2e65d1b71568957d2a25a6' was completed in 7.94 seconds with the score of 967.66 (9 unrouted and 1 violation), using 193647.16 CPU seconds and 448092 MB memory.
+2026-12-16 00:34:29.859 INFO   [2F88D6\2CF47C] Auto-router pass #193 on board 'b97a78d2e5a5e5e15003f874810a4770' was completed in 3.60 seconds with the score of 967.61 (9 unrouted and 1 violation), using 196023.92 CPU seconds and 450684 MB memory.
+2026-12-16 00:34:30.847 INFO   [2F88D6\2CF47C] Auto-router pass #194 on board 'dc884d8af3b9c7379470a6c73b5b560d' was completed in 0.90 seconds with the score of 967.60 (9 unrouted and 1 violation), using 196620.36 CPU seconds and 451420 MB memory.
+2026-12-16 00:34:31.721 INFO   [2F88D6\2CF47C] Auto-router pass #195 on board '04bed1ab0bc915b9f106c92bacb3bab0' was completed in 0.83 seconds with the score of 967.60 (9 unrouted and 1 violation), using 197217.70 CPU seconds and 452221 MB memory.
+2026-12-16 00:34:39.034 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.54 (8 unrouted and 1 violation).
+2026-12-16 00:34:39.035 INFO   [2F88D6\2CF47C] Auto-router pass #196 on board '04bed1ab0bc915b9f106c92bacb3bab0' was completed in 7.29 seconds with the score of 967.41 (9 unrouted and 1 violation), using 201424.70 CPU seconds and 457087 MB memory.
+2026-12-16 00:34:41.897 INFO   [2F88D6\2CF47C] Auto-router pass #197 on board 'b97a78d2e5a5e5e15003f874810a4770' was completed in 2.85 seconds with the score of 969.44 (8 unrouted and 1 violation), using 203241.39 CPU seconds and 459066 MB memory.
+2026-12-16 00:34:42.648 INFO   [2F88D6\2CF47C] Auto-router pass #198 on board '4000e8885d9a7fb20ad876ae8e8f2cb7' was completed in 0.70 seconds with the score of 969.44 (8 unrouted and 1 violation), using 203848.75 CPU seconds and 459859 MB memory.
+2026-12-16 00:34:43.373 INFO   [2F88D6\2CF47C] Auto-router pass #199 on board '4000e8885d9a7fb20ad876ae8e8f2cb7' was completed in 0.71 seconds with the score of 969.44 (8 unrouted and 1 violation), using 204457.03 CPU seconds and 460663 MB memory.
+2026-12-16 00:34:47.681 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.54 (8 unrouted and 1 violation).
+2026-12-16 00:34:47.681 INFO   [2F88D6\2CF47C] Auto-router pass #200 on board '4000e8885d9a7fb20ad876ae8e8f2cb7' was completed in 4.29 seconds with the score of 969.44 (8 unrouted and 1 violation), using 206899.27 CPU seconds and 463449 MB memory.
+2026-12-16 00:34:51.867 INFO   [2F88D6\2CF47C] Auto-router pass #201 on board 'b97a78d2e5a5e5e15003f874810a4770' was completed in 4.17 seconds with the score of 965.79 (10 unrouted and 1 violation), using 209356.09 CPU seconds and 466077 MB memory.
+2026-12-16 00:34:53.058 INFO   [2F88D6\2CF47C] Auto-router pass #202 on board '25e00634c8818ff5140eac390e4fbfc8' was completed in 1.12 seconds with the score of 963.66 (11 unrouted and 1 violation), using 209972.48 CPU seconds and 466715 MB memory.
+2026-12-16 00:34:54.045 INFO   [2F88D6\2CF47C] Auto-router pass #203 on board '346a8b8a2c95accd5629f78f090221c3' was completed in 0.93 seconds with the score of 963.61 (11 unrouted and 1 violation), using 210589.78 CPU seconds and 467463 MB memory.
+2026-12-16 00:34:59.988 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.44 (8 unrouted and 1 violation).
+2026-12-16 00:34:59.988 INFO   [2F88D6\2CF47C] Auto-router pass #204 on board 'e50527f0c910a5343b5f6470995a2418' was completed in 5.90 seconds with the score of 960.80 (12 unrouted and 1 violation), using 214312.08 CPU seconds and 471409 MB memory.
+2026-12-16 00:35:03.158 INFO   [2F88D6\2CF47C] Auto-router pass #205 on board '4000e8885d9a7fb20ad876ae8e8f2cb7' was completed in 3.16 seconds with the score of 969.44 (8 unrouted and 1 violation), using 216185.28 CPU seconds and 473369 MB memory.
+2026-12-16 00:35:03.901 INFO   [2F88D6\2CF47C] Auto-router pass #206 on board '4000e8885d9a7fb20ad876ae8e8f2cb7' was completed in 0.73 seconds with the score of 969.44 (8 unrouted and 1 violation), using 216811.52 CPU seconds and 474040 MB memory.
+2026-12-16 00:35:04.631 INFO   [2F88D6\2CF47C] Auto-router pass #207 on board '4000e8885d9a7fb20ad876ae8e8f2cb7' was completed in 0.71 seconds with the score of 969.44 (8 unrouted and 1 violation), using 217438.69 CPU seconds and 474851 MB memory.
+2026-12-16 00:35:12.392 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.44 (8 unrouted and 1 violation).
+2026-12-16 00:35:12.392 INFO   [2F88D6\2CF47C] Auto-router pass #208 on board '4000e8885d9a7fb20ad876ae8e8f2cb7' was completed in 7.75 seconds with the score of 969.47 (8 unrouted and 1 violation), using 222489.16 CPU seconds and 480290 MB memory.
+2026-12-16 00:35:15.326 INFO   [2F88D6\2CF47C] Auto-router pass #209 on board '4000e8885d9a7fb20ad876ae8e8f2cb7' was completed in 2.92 seconds with the score of 969.62 (8 unrouted and 1 violation), using 224398.09 CPU seconds and 482437 MB memory.
+2026-12-16 00:35:16.079 INFO   [2F88D6\2CF47C] Auto-router pass #210 on board 'ec7c903b38eeebb4facbe0165ebb9876' was completed in 0.69 seconds with the score of 969.62 (8 unrouted and 1 violation), using 224398.09 CPU seconds and 482437 MB memory.
+2026-12-16 00:35:16.848 INFO   [2F88D6\2CF47C] Auto-router pass #211 on board '1d5dbd5bc93cb8af03e3ae20b6df54ef' was completed in 0.71 seconds with the score of 969.62 (8 unrouted and 1 violation), using 225036.22 CPU seconds and 483260 MB memory.
+2026-12-16 00:35:18.399 INFO   [2F88D6\2CF47C] Restoring an earlier board that has the score of 969.62 (8 unrouted and 1 violation).
+2026-12-16 00:35:18.399 INFO   [2F88D6\2CF47C] Auto-router pass #212 on board '1d5dbd5bc93cb8af03e3ae20b6df54ef' was completed in 1.54 seconds with the score of 967.79 (9 unrouted and 1 violation), using 226315.22 CPU seconds and 484740 MB memory.
+{
+  "host": "KiCad's Pcbnew,10.0.4",
+  "unit": "mm",
+  "board": {
+    "bounding_box": {
+      "x": 1501.0,
+      "y": -399.0,
+      "width": 499.0,
+      "height": -1251.0
+    },
+    "size": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1002.0,
+      "height": 852.0
+    }
+  },
+  "layers": {
+    "total_count": 4,
+    "signal_count": 3
+  },
+  "items": {
+    "total_count": 2410,
+    "trace_count": 292,
+    "via_count": 70,
+    "conduction_area_count": 1,
+    "drill_item_count": 574,
+    "pin_count": 0,
+    "component_count": 1448,
+    "other_count": 25
+  },
+  "components": {
+    "total_count": 202
+  },
+  "pads": {
+    "total_count": 574
+  },
+  "nets": {
+    "total_count": 59,
+    "class_count": 7
+  },
+  "connections": {
+    "maximum_count": 508,
+    "incomplete_count": 8
+  },
+  "traces": {
+    "total_count": 292,
+    "total_segment_count": 878,
+    "total_length": 19366.889,
+    "total_weighted_length": 5.018848E7,
+    "average_length": 66.32496,
+    "total_vertical_length": 4024.179,
+    "total_horizontal_length": 5881.415,
+    "total_angled_length": 7441.463
+  },
+  "bends": {
+    "total_count": 586,
+    "90_degree_count": 4,
+    "45_degree_count": 556,
+    "other_angle_count": 26
+  },
+  "vias": {
+    "total_count": 70,
+    "through_hole_count": 70,
+    "blind_count": 0,
+    "buried_count": 0
+  },
+  "clearance_violations": {
+    "total_count": 1
+  }
+}

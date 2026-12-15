@@ -1,0 +1,170 @@
+{
+ "module": {
+  "HMI (as built)": 151.87,
+  "HMI (right edge cut)": 0.0,
+  "cover (with opening)": 1014.77,
+  "assembly hits": [
+   {
+    "solid": 1,
+    "vol": 1072.52,
+    "bbox": [
+     -52.5,
+     52.5,
+     -45.0,
+     45.0,
+     9.1,
+     62.0
+    ]
+   },
+   {
+    "solid": 5,
+    "vol": 148.33,
+    "bbox": [
+     -47.0,
+     40.0,
+     -12.0,
+     12.0,
+     54.4,
+     56.0
+    ]
+   }
+  ]
+ },
+ "adapter": {
+  "HMI (as built)": 0.0,
+  "HMI (right edge cut)": 0.0,
+  "cover (with opening)": 0.0,
+  "assembly hits": [
+   {
+    "solid": 77,
+    "vol": 42.41,
+    "bbox": [
+     -4.8,
+     26.2,
+     -27.0,
+     7.8,
+     15.2,
+     46.2
+    ]
+   }
+  ]
+ },
+ "J1_box_header": {
+  "HMI (as built)": 0.0,
+  "HMI (right edge cut)": 0.0,
+  "cover (with opening)": 0.0,
+  "assembly hits": [
+   {
+    "solid": 77,
+    "vol": 2.41,
+    "bbox": [
+     -4.8,
+     26.2,
+     -27.0,
+     7.8,
+     15.2,
+     46.2
+    ]
+   }
+  ]
+ },
+ "bracket": {
+  "HMI (as built)": 0.0,
+  "HMI (right edge cut)": 0.0,
+  "cover (with opening)": "attached",
+  "assembly hits": [
+   {
+    "solid": 77,
+    "vol": 21.7,
+    "bbox": [
+     -4.8,
+     26.2,
+     -27.0,
+     7.8,
+     15.2,
+     46.2
+    ]
+   }
+  ]
+ },
+ "plug": {
+  "HMI (as built)": 75.29,
+  "HMI (right edge cut)": 0.0,
+  "cover (with opening)": 333.12,
+  "assembly hits": [
+   {
+    "solid": 1,
+    "vol": 681.5,
+    "bbox": [
+     -52.5,
+     52.5,
+     -45.0,
+     45.0,
+     9.1,
+     62.0
+    ]
+   },
+   {
+    "solid": 5,
+    "vol": 75.29,
+    "bbox": [
+     -47.0,
+     40.0,
+     -12.0,
+     12.0,
+     54.4,
+     56.0
+    ]
+   }
+  ]
+ },
+ "cover hit bbox": {
+  "module": [
+   34.8,
+   50.0,
+   -11.5,
+   11.5,
+   39.0,
+   59.0
+  ],
+  "plug": [
+   36.6,
+   49.8,
+   -6.9,
+   6.9,
+   52.0,
+   59.0
+  ]
+ },
+ "geometry": {
+  "RJ45_x": [
+   36.39,
+   50.0
+  ],
+  "module_pcb_x": [
+   34.79,
+   36.39
+  ],
+  "adapter_x": [
+   22.15,
+   23.75
+  ],
+  "adapter_z": [
+   16.9,
+   53.9
+  ],
+  "module_z": [
+   34.25,
+   60.0
+  ],
+  "opening": [
+   36.09,
+   50.3,
+   -8.35,
+   8.35
+  ],
+  "HMI_right_edge_now": 40.0,
+  "HMI_right_edge_required": 33.79,
+  "bracket_x0": 20.15
+ }
+}

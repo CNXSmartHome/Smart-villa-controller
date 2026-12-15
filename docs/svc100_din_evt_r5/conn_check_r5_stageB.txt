@@ -1,0 +1,65 @@
+pads 550 tracks 1092 vias 82 zone polys 131
+MISSING LINKS TOTAL 125 in 63 nets
+  GND             19  BT1.2,C1.2,C10.2 | C35.2 | R123.2 | U2.1
+  +3V3             6  C12.1,C17.1,C20.1 | U1.1,U4.8 | U17.1 | R53.1
+  PSU_OK           4  R12.1 | R5.2 | U9.2 | Q9.1
+  EN               3  C22.1,Q7.1,U7.2 | U16.3,U2.3 | TP7.1 | Q5.3,R50.2
+  PULSE            3  C35.1 | U2.6 | R112.2 | TP27.1
+  DI4              3  U2.10 | C34.1 | R101.2 | U14.4
+  DI1              3  U2.13 | R71.2 | C31.1 | U11.4
+  BTN_SET          3  U2.16 | J6.4 | C23.1 | R52.2
+  SDA              3  U2.33 | J6.2 | U5.7 | R53.2
+  USB_EN           3  U8.3 | TP26.1 | R4.2 | Q9.3
+  GATE3            3  TP19.1 | Q3.1 | R31.1 | R30.2
+  DI3_C            3  U13.2 | D63.1 | R93.1 | R92.2
+  ARM_Q            3  TP30.1 | Q10.1 | U16.5 | R9.1
+  DI4_C            3  R102.2 | U14.2 | R103.1 | D64.1
+  +5V              2  R100.1,R111.1,R90.1 | C2.1,C3.1,C8.1 | U1.3
+  RLY1_CTRL        2  R10.1 | U2.37 | J6.7
+  RTS              2  U3.14 | Q5.2 | R60.1
+  ETH_INT          2  R122.2 | U2.4 | J9.11
+  DI2_A            2  D52.1 | U12.1 | R82.1
+  IO0              2  SW1.1,TP8.1,U2.25 | Q6.3 | R51.2
+  SCL              2  U2.36 | J6.3,R54.2 | U5.8
+  PLS_N            2  R112.1 | U15.4 | R110.2
+  GATE2            2  Q2.1 | R20.2,R21.1 | TP18.1
+  RLY_INH          2  Q7.3 | Q8.1,R6.2 | TP16.1
+  DI2_C            2  U12.2 | R82.2 | D62.1,R83.1
+  DI1_C            2  D61.1,R73.1 | R72.2 | U11.2
+  DI4_A            2  D54.1 | R102.1 | U14.1
+  DI1_A            2  R72.1 | D51.1 | U11.1
+  RLY_5V           1  D11.1,K1.A1,TP15.1 | D12.1,D13.1,D14.1
+  CC1              1  J5.A5 | R55.1
+  USB_DM           1  D20.3,D20.4,J5.A7 | U3.6
+  CC2              1  J5.B5 | R56.1
+  LAN_3V3          1  R126.1 | C61.1,C63.1,J9.1
+  LAN_CS           1  R126.2,U18.8 | J9.9
+  PSU_SENSE        1  R12.2 | C15.1,R13.1,TP1.1
+  PLS_C            1  R113.2,R114.1,U15.2 | D65.1
+  GATE1            1  R10.2,R11.1 | Q1.1,TP17.1
+  DTR              1  U3.13 | Q6.2,R59.1
+  COIL3            1  D13.2,K3.A2,Q3.3 | TP23.1
+  +5V_PSU          1  C1.1,D1.2,D3.1 | C11.1,F5.1,R5.1
+  LAN_MOSI         1  R125.2 | J9.5
+  ETH_RST          1  R123.1,U18.12 | U2.23
+  U0RXD            1  R57.2,U2.34 | TP10.1
+  LAN_SCLK_B       1  R124.1 | U18.3
+  DI3              1  U2.11 | C33.1,R91.2,U13.4
+  DI2              1  R81.2,U12.4,U2.12 | C32.1
+  RLY_ARM          1  R7.1,R8.1,U2.14 | TP29.1
+  LED_STAT         1  U2.24 | J6.5
+  RLY4_CTRL        1  J6.10,U2.26 | R40.1
+  RS485_RX         1  U2.27 | R62.2,TP12.1,U4.1
+  RS485_TX         1  U2.28 | R63.2,TP11.1,U4.4
+  U0TXD            1  R58.1,U2.35 | TP9.1
+  TERM             1  JP1.1 | R64.2
+  PLS_A            1  D55.1,U15.1 | R113.1
+  LAN_RST          1  J9.12,U18.11 | R127.1
+  VBAT             1  U5.6 | BT1.1,BT1.1
+  ILIM             1  U8.5 | R3.1
+  RLY_INH_A        1  Q7.2 | Q10.3
+  DI3_A            1  U13.1 | D53.1,R92.1
+  DI1_S            1  R70.2 | D51.2
+  Q6B              1  Q6.1 | R60.2
+  ARM_RC           1  R16.2,U16.7 | C13.1
+  Q5B              1  Q5.1 | R59.2
