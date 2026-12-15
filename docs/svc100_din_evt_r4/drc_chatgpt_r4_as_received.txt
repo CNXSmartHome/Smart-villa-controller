@@ -1,0 +1,7 @@
+Native KiCad 10.0.4 DRC, ChatGPT R4 trial as received (both 4L svc100_din_main_evt.kicad_pcb and R4_2L_FEASIBILITY_ONLY.kicad_pcb, identical results)
+errors 5, warnings 362 (lib_footprint_mismatch 126, silk_overlap 118, silk_over_copper 115, silk_edge_clearance 3)
+ERROR shorting_items      Items shorting two nets (ETH_INT and ETH_MISO) at (143.962, 95.25)  [R122 placed on R132]
+ERROR solder_mask_bridge  Front mask aperture bridges different nets at (143.962, 95.25)
+ERROR courtyards_overlap  at (127.668, 91.915)
+ERROR courtyards_overlap  at (143.137, 95.25)
+ERROR courtyards_overlap  at (129.752, 95.8)
