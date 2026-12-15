@@ -1,0 +1,13 @@
+Nominal  +5V_PSU 5.000 V -> PSU_SENSE 3.012 V   (reviewer value 3.012 V)
+PSU low  (5 V -2.5 %)                         lo 2.913 V  hi 2.960 V
+PSU high (5 V +2.5 %)                         lo 3.063 V  hi 3.112 V
+brown-out edge, just above max VIT (4.48 V)   lo 2.678 V  hi 2.721 V
+GPIO39 VIH at VDD 3.0 V = 2.250 V -> margin at PSU low +0.663 V (PASS)
+GPIO39 VIH at VDD 3.3 V = 2.475 V -> margin at PSU low +0.438 V (PASS)
+GPIO39 VIH at VDD 3.6 V = 2.700 V -> margin at PSU low +0.213 V (PASS)
+Brown-out edge vs VIH(3.6 V)=2.70 V: 2.678 V -> NOT GUARANTEED (undefined logic zone during brown-out only)
+U17 ON: min 2.913 V vs VIH 1.0 V (margin +1.91 V); max 3.112 V vs abs max 5.5 V
+Rise (after TLV803 200 ms delay): tau 3.98 ms; U17 ON>1.0 V at 1.60 ms; GPIO39 > 2.475 V (VDD 3.3) at 6.86 ms
+Fall (PSU_OK pulled low): tau 3.59 ms; GPIO39 < 0.825 V at 4.65 ms; U17 ON < 1.0 V at 3.96 ms, < 0.5 V at 6.45 ms
++5V_PSU 4.38 -> 3.6 V on 470 uF at 0.2 A: 1.83 ms (A: other caps/PSU output stage ignored) -> +3V3 can collapse before U17 ON falls
++5V_PSU 4.38 -> 3.6 V on 470 uF at 0.5 A: 0.73 ms (A: other caps/PSU output stage ignored) -> +3V3 can collapse before U17 ON falls

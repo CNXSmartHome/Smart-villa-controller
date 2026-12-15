@@ -1,0 +1,41 @@
+old rows 536, new rows 563
+refs removed vs old baseline: []
+intended differences (approved RD-49/RD-50): 36
+   C63.1  None -> LAN_3V3
+   C63.2  None -> GND
+   J9.10  None -> GND
+   J9.11  LAN_3V3 -> ETH_INT
+   J9.12  GND -> LAN_RST
+   J9.13  None -> LAN_3V3
+   J9.14  None -> GND
+   J9.3  ETH_SCLK -> LAN_SCLK
+   J9.5  ETH_MOSI -> LAN_MOSI
+   J9.6  ETH_MISO -> GND
+   J9.7  ETH_CS -> ETH_MISO
+   J9.8  ETH_RST -> GND
+   J9.9  ETH_INT -> LAN_CS
+   R121.1  LAN_3V3 -> +3V3
+   R124.1  None -> LAN_SCLK_B
+   R124.2  None -> LAN_SCLK
+   R125.1  None -> LAN_MOSI_B
+   R125.2  None -> LAN_MOSI
+   R126.1  None -> LAN_3V3
+   R126.2  None -> LAN_CS
+   R127.1  None -> LAN_RST
+   R127.2  None -> GND
+   U18.1  None -> GND
+   U18.10  None -> GND
+   U18.11  None -> LAN_RST
+   U18.12  None -> ETH_RST
+   U18.13  None -> GND
+   U18.14  None -> LAN_3V3
+   U18.2  None -> ETH_SCLK
+   U18.3  None -> LAN_SCLK_B
+   U18.4  None -> GND
+   U18.5  None -> ETH_MOSI
+   U18.6  None -> LAN_MOSI_B
+   U18.7  None -> GND
+   U18.8  None -> LAN_CS
+   U18.9  None -> ETH_CS
+UNEXPECTED differences: 0
+RESULT PASS

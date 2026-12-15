@@ -110,3 +110,16 @@ Reviewer status for baseline ca31aae: architecture GO; 4-layer stack-up approved
 | LAN module mechanical fit in enclosure | OPEN (not demonstrated) | C/A -> M |
 | Adapter PCB | OPEN (module header pitch to measure) | M |
 | Production release | NOT AUTHORIZED | |
+
+## EVT-R5 (reviewer RD-49..RD-54) - branch hardware/svc100-din-evt-r5
+| Gate | Status | Class |
+|---|---|---|
+| RD-49 PSU_SENSE corrected (3.012 V), worst-case margins and timing | DONE (brown-out edge not guaranteed -> firmware ADC threshold) | C |
+| RD-49 backfeed protection complete | NOT CLAIMED - hardware validation open | M |
+| RD-50 J9 = CNX LAN Expansion Interface V1.0; EXPECTED-PIN-NETS rebased, 0 unexpected differences | PASS | G |
+| RD-52 2L archived; 4L retained; published stack-up documented | DONE; order-specific stack-up OPEN | D / M |
+| RD-53 SELV re-placement + placement DRC | OPEN | |
+| RD-54 4L fully routed, no starved thermals / dangling / unintended islands | OPEN (116 links) | |
+| RD-51 adapter PCB, bracket, front RJ45 opening, blanking insert, enclosure STEP | OPEN (physical module dimensions M) | M |
+| SD-1, SD-2A, SD-2B, SD-6, contactor suppression | OPEN | |
+| PCB fabrication / 230 VAC | NO-GO | |
