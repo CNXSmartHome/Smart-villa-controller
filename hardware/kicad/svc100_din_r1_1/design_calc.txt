@@ -1,0 +1,36 @@
+1) RELAY RAIL  (G5NB DC5: must-operate max 75% = 3.75V at coil 23C [D], 125R +-10% [D])
+  Tamb | PSU valley | coil V R1.1 (R1) | cold coil needs, margin R1.1 (R1) | just-released hot coil +40K [A] needs, margin R1.1
+   25C | 4.775V | 4.718V (4.241V) | 3.78V +0.94 (+0.46) | 4.36V +0.36
+   40C | 4.753V | 4.695V (4.219V) | 4.00V +0.70 (+0.22) | 4.58V +0.12
+   45C | 4.745V | 4.688V (4.211V) | 4.07V +0.62 (+0.14) | 4.65V +0.03
+   50C | 4.738V | 4.680V (4.204V) | 4.14V +0.54 (+0.06) | 4.73V -0.05
+   60C | 4.723V | 4.665V (4.189V) | 4.29V +0.38 (-0.10) | 4.87V -0.21
+   70C | 4.708V | 4.650V (4.174V) | 4.43V +0.22 (-0.26) | 5.02V -0.37
+  first pull-in guaranteed below 84C (R1: 54C); immediate OFF->ON after long ON guaranteed below 48C
+2) LOGIC RAIL / BUCK (AP63203: VIN min 3.8V, UVLO rising 3.70V max [D])
+  PSU path at 70C: +5V min 4.18V, margin to 3.8V = 0.38V
+  WiFi SKU: 3V3 peak 530mA -> 5V logic 563mA + 4 coils 185mA = 0.75A peak
+  LAN SKU: 3V3 peak 662mA -> 5V logic 685mA + 4 coils 185mA = 0.87A peak
+  IRM-10-5 2A derating [D curve]: 50C 2.0A | 60C 1.5A | 70C 1.0A | 80C 0.46A | 85C 0.2A  -> LAN peak fits to 70C, not at 80C
+3) USB: TPS2553 RILIM 59.0k -> limit min/nom/max 401/446/497 mA (target max <=500)
+  R1: 470uF+32uF directly on VBUS through a diode (USB 2.0 limit 10uF). R1.1: 1.1uF on VBUS; 154uF behind switch charges in 1.7 ms at 446 mA
+  VBUS 4.25V [A, worst cable] -> +5V 4.18V, margin 0.38V
+  WiFi SKU peak needs 477mA from USB at 4.5V (min limit 401) -> bulk C must carry the peak, bench-verify
+  LAN SKU peak needs 591mA from USB at 4.5V (min limit 401) -> bulk C must carry the peak, bench-verify
+4) PULSE GPIO34: 3V3 via 22k, 3.3k series, BAT54S, 1k
+  closed contact 0.43V (VIL max 0.825V)
+  terminal +24V: 6.2mA, R111 125mW (1206 250mW), node 3.70V, GPIO injection <0.10mA
+  terminal +28V: 7.4mA, R111 179mW (1206 250mW), node 3.70V, GPIO injection <0.10mA
+  terminal -24V: -7.2mA, R111 169mW (1206 250mW), node -0.40V, GPIO injection <0.10mA
+  terminal -28V: -8.4mA, R111 231mW (1206 250mW), node -0.40V, GPIO injection <0.10mA
+  NOTE +28V pushes 7.4mA into +3V3 through D37: less than the board load, so the rail is not lifted while running; with the board unpowered it back-feeds +3V3
+5) DI: +5V-680R-1N4148W-LED-contact
+  LED 2.9..4.7 mA; collector available 0.47mA (CTR 50% x0.8 low-If x0.8 hot x0.5 aged [A]) vs 0.15mA needed = 3.1x
+6) Gate hold-off: GPIO hi-Z, worst internal pull-up 30k [A]: 0.45V vs AO3400A Vth min 0.65V [D]
+7) W5500 crystal: CL = 27/2 + 4pF stray [A] = 17.5pF (required 18pF [D]); R1 was 13.0pF
+8) F1 vs 8/20us surge (generator 2 ohm L-N, +325V mains peak, MOV holds 775V [D, clamps higher at kA => conservative])
+  1000V: 275A -> 0.9 A2s | T2A melts 11.8 [D], T3.15A melts 43 [D] -> T3.15A uses 2%
+  2000V: 775A -> 7.3 A2s | T2A melts 11.8 [D], T3.15A melts 43 [D] -> T3.15A uses 17%
+  4000V: 1775A -> 38.3 A2s | T2A melts 11.8 [D], T3.15A melts 43 [D] -> T3.15A uses 89%
+  PSU inrush 40A pk [D] ~0.5ms half-sine [A] = 0.40 A2s
+9) UMT-H breaks 1500A at 277VAC [D]: needs loop impedance >= 0.153 ohm; 1.5mm2 Cu 12.1 mohm/m -> 6.3 m of cable run (L+N) from a stiff 230V source

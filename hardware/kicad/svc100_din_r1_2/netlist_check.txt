@@ -1,0 +1,135 @@
+--- GPIO map (R1/R1.1 mapping unchanged; R1.2 ADDS GPIO12=RLY_ARM, GPIO39=PSU_SENSE input)
+PASS U2.14=RLY_ARM (GPIO12)
+PASS U2.5=PSU_SENSE (GPIO39 input only)
+PASS U2.37=RLY1_CTRL
+PASS U2.31=RLY2_CTRL
+PASS U2.30=RLY3_CTRL
+PASS U2.26=RLY4_CTRL
+PASS U2.13=DI1
+PASS U2.12=DI2
+PASS U2.11=DI3
+PASS U2.10=DI4
+PASS U2.28=RS485_TX
+PASS U2.27=RS485_RX
+PASS U2.33=SDA
+PASS U2.36=SCL
+PASS U2.16=BTN_SET
+PASS U2.6=PULSE
+PASS U2.24=LED_STAT
+PASS U2.25=IO0
+PASS U2.8=ETH_SCLK
+PASS U2.9=ETH_MOSI
+PASS U2.7=ETH_MISO
+PASS U2.29=ETH_CS
+PASS U2.4=ETH_INT
+PASS U2.23=ETH_RST
+PASS U2.3=EN
+--- W5500 vs WIZnet "RJ45 with transformer" reference, net by net
+PASS net RXP        C51.2 R128.1 U6.6
+PASS net RXN        C52.2 R129.1 U6.5
+PASS net RDP        C51.1 J4.3
+PASS net RDN        C52.1 J4.6
+PASS net RXCM       C53.1 J4.5 R128.2 R129.2
+PASS net TXP        J4.1 R125.2 U6.2
+PASS net TXN        J4.2 R126.2 U6.1
+PASS net TCT        C50.1 J4.4 R127.2
+PASS net CHGND      C55.1 J4.8 J4.SH
+PASS net XI         C47.1 R124.1 U6.30 Y1.1
+PASS net XO         R124.2 R131.1 U6.31
+PASS net XO_X       C48.1 R131.2 Y1.3
+PASS net EXRES      R120.1 U6.10
+PASS net TOCAP      C45.1 U6.20
+PASS net W1V2       C46.1 U6.22
+PASS net ETH_RST    R123.2 U2.23 U6.37
+PASS U6.38 NC
+PASS U6.39 NC
+PASS U6.40 NC
+PASS U6.41 NC
+PASS U6.42 NC
+PASS U6.43 NC
+PASS U6.44 NC
+PASS U6.45 NC
+PASS U6.18 NC
+PASS U6.23 GND
+PASS R128=49.9R 1%
+PASS R129=49.9R 1%
+PASS C51=6.8nF
+PASS C52=6.8nF
+PASS C53=10nF
+PASS C50=22nF
+PASS R127=10R
+PASS R120=12.4k 1%
+PASS C45=4.7uF
+PASS C46=10nF
+--- relay inhibit
+PASS net EN         C22.1 Q5.3 Q7.1 R50.2 TP7.1 U2.3 U7.2
+PASS net RLY_INH    Q7.3 Q8.1 R6.2 TP16.1
+PASS net RLY_INH_A  Q10.3 Q7.2
+--- RELAY_ARM heartbeat pump
+PASS net RLY_ARM    R7.1 R8.1 TP29.1 U2.14
+PASS R8 pull-down keeps GPIO12 strap low
+PASS net ARM_C      C13.1 R7.2
+PASS net ARM_X      C13.2 D38.3
+PASS net ARM_DC     C14.1 D38.2 Q10.1 R9.1 TP30.1
+PASS D38 anode GND
+PASS Q10 source GND
+PASS no DC path GPIO12 -> Q10 gate (series C13)
+PASS RLY_INH reaches GND only through Q7 then Q10
+PASS net RLY_5V     D11.1 D12.1 D13.1 D14.1 K1.A1 K2.A1 K3.A1 K4.A1 Q8.3 TP15.1
+PASS net GATE1      Q1.1 R10.2 R11.1 TP17.1
+PASS R11 4.7k to GND
+PASS MOV1 OUT-N
+PASS net GATE2      Q2.1 R20.2 R21.1 TP18.1
+PASS R21 4.7k to GND
+PASS MOV2 OUT-N
+PASS net GATE3      Q3.1 R30.2 R31.1 TP19.1
+PASS R31 4.7k to GND
+PASS MOV3 OUT-N
+PASS net GATE4      Q4.1 R40.2 R41.1 TP20.1
+PASS R41 4.7k to GND
+PASS MOV4 OUT-N
+PASS HMI order ['+3V3', 'SDA', 'SCL', 'BTN_SET', 'LED_STAT', 'GND', 'RLY1_CTRL', 'RLY2_CTRL', 'RLY3_CTRL', 'RLY4_CTRL']
+PASS HMI J6/J7 same pinout
+--- 5V / USB
+PASS net USB_EN     Q9.3 R4.2 TP26.1 U8.3
+PASS net PSU_OK     Q9.1 R12.1 R5.2 TP25.1 U9.2
+PASS net PSU_SENSE  C15.1 R12.2 R13.1 TP1.1 U2.5
+PASS net VBUS_SN    C16.1 R15.2
+PASS net ILIM       R3.1 U8.5
+PASS C1 on PSU rail, not USB side
+PASS VBUS->+5V only through U8
+--- factory test points
+PASS TP nets present 29
+--- J1 left-to-right (rot 180): L - N - COM 1 2 3 4
+PASS J1 order ['AC_L', 'unconnected-(J1-Pad8)', 'AC_N', 'unconnected-(J1-Pad6)', 'COM', 'OUT1', 'OUT2', 'OUT3', 'OUT4']
+--- THVD1406 auto-direction
+PASS net RS_EN      R61.2 U4.2 U4.3
+PASS R61 to +3V3
+PASS net RS485_RX   R62.2 TP12.1 U2.27 U4.1
+PASS net RS485_TX   R63.2 TP11.1 U2.28 U4.4
+--- inputs
+PASS net PULSE      C35.1 R112.2 TP27.1 U2.6
+PASS net PLS_N      R110.2 R112.1 U15.4
+PASS net PLS_T      D35.1 J3.5 R113.2 U15.2
+PASS net PLS_A      D55.1 R113.1 U15.1
+PASS net PLS_S      D55.2 R111.2
+PASS D55 blocks terminal -> +5V (K=PLS_A, A=PLS_S)
+PASS K1 is NOT flagged dnp (self-test of the dnp check)
+PASS R111 fed from +5V, 2512
+PASS U15 emitter GND
+PASS D37 removed
+PASS J3.5 has no R/D/L/F path to +3V3 ['+5V', '+5V_FIELD', '+5V_PSU', 'BUCK_EN', 'DI1_A', 'DI1_S', 'DI2_A', 'DI2_S', 'DI3_A', 'DI3_S', 'DI4_A', 'DI4_S', 'PLS_A', 'PLS_S', 'PLS_T', 'PSU_OK', 'PSU_SENSE', 'RLY_INH']
+PASS J3.1 has no R/D/L/F path to +3V3
+PASS J3.2 has no R/D/L/F path to +3V3
+PASS J3.3 has no R/D/L/F path to +3V3
+PASS J3.4 has no R/D/L/F path to +3V3
+PASS RV2-RV5 not fitted (SD-5)
+PASS DI1 blocking diode
+PASS DI2 blocking diode
+PASS DI3 blocking diode
+PASS DI4 blocking diode
+PASS no TP on mains
+--- isolation
+PASS only isolators cross mains/SELV ['K1', 'K2', 'K3', 'K4', 'PS1']
+
+RESULT ALL PASS

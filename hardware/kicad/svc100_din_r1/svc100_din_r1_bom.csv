@@ -1,0 +1,70 @@
+﻿Qty,References,Value,MPN,Footprint,Fit
+1,J1,L - N - COM R1 R2 R3 R4,"Phoenix MKDS 1,5/9-5,08","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal",FIT
+1,F1,T2A 250V,Littelfuse 392 series T2A,Fuse:Fuseholder_TR5_Littelfuse_No560_No460,FIT
+1,RV1,10D471K,,Varistor:RV_Disc_D12mm_W4.8mm_P7.5mm,FIT
+1,PS1,IRM-10-5,Mean Well IRM-10-5,Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT,FIT
+1,F2,T3.15A 250V,Littelfuse 392 series T3.15A,Fuse:Fuseholder_TR5_Littelfuse_No560_No460,FIT
+2,D1 D2,SS34,,Diode_SMD:D_SMA,FIT
+1,C1,470uF 10V,,Capacitor_SMD:CP_Elec_8x10.5,FIT
+1,C2,22uF 25V,,Capacitor_SMD:C_1206_3216Metric,FIT
+1,D3,SMAJ5.0CA,,Diode_SMD:D_SMA,FIT
+1,U1,AP63203WU-7,Diodes AP63203WU-7,Package_TO_SOT_SMD:TSOT-23-6,FIT
+1,R1,100k,,Resistor_SMD:R_0603_1608Metric,FIT
+1,C3,10uF 25V,,Capacitor_SMD:C_1206_3216Metric,FIT
+11,C4 C7 C21 C23 C24 C30 C31 C32 C33 C34 C35,100nF,,Capacitor_SMD:C_0603_1608Metric,FIT
+1,L1,3.9uH 3A,,Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm,FIT
+3,C5 C6 C20,22uF 10V,,Capacitor_SMD:C_1206_3216Metric,FIT
+4,K1 K2 K3 K4,G5NB-1A-E DC5,Omron G5NB-1A-E DC5,Relay_THT:Relay_SPST_Omron_G5NB,FIT
+4,Q1 Q2 Q3 Q4,AO3400A,,Package_TO_SOT_SMD:SOT-23,FIT
+4,D11 D12 D13 D14,1N4148W,,Diode_SMD:D_SOD-123,FIT
+6,R10 R20 R30 R40 R57 R58,100R,,Resistor_SMD:R_0603_1608Metric,FIT
+17,R11 R21 R31 R41 R50 R51 R52 R59 R60 R61 R62 R63 R71 R81 R91 R101 R110,10k,,Resistor_SMD:R_0603_1608Metric,FIT
+4,RV2 RV3 RV4 RV5,7D471K,,Varistor:RV_Disc_D9mm_W4.4mm_P5mm,FIT
+1,U2,ESP32-WROOM-32UE-N4,Espressif ESP32-WROOM-32UE-N4,RF_Module:ESP32-WROOM-32UE,FIT
+1,C22,1uF,,Capacitor_SMD:C_0603_1608Metric,FIT
+1,SW1,BOOT,,Button_Switch_SMD:SW_SPST_B3U-1000P,FIT
+2,R53 R54,4.7k,,Resistor_SMD:R_0603_1608Metric,FIT
+1,J5,USB4105,GCT USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,FIT
+2,R55 R56,5.1k,,Resistor_SMD:R_0603_1608Metric,FIT
+1,D20,USBLC6-2SC6,,Package_TO_SOT_SMD:SOT-23-6,FIT
+1,U3,CH340C,WCH CH340C,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,FIT
+2,Q5 Q6,MMBT3904,,Package_TO_SOT_SMD:SOT-23,FIT
+2,J6 J7,HMI cable,,Connector_JST:JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical,FIT
+1,U5,DS3231MZ,,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,DNP / option
+5,C25 C41 C42 C43 C44,100nF,,Capacitor_SMD:C_0603_1608Metric,DNP / option
+1,BT1,CR1220,,Battery:BatteryHolder_Keystone_3000_1x12mm,DNP / option
+1,U4,THVD1406D,TI THVD1406DR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,FIT
+1,D21,SM712,,Package_TO_SOT_SMD:SOT-23,FIT
+3,F3 F4 F5,PTC 0.1A,,Fuse:Fuse_1206_3216Metric,FIT
+1,R64,120R 1%,,Resistor_SMD:R_1206_3216Metric,FIT
+1,JP1,TERM jumper,,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,FIT
+1,J2,A B GND,"Phoenix PT 1,5/3-3,5-H","TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",FIT
+11,R70 R80 R90 R100 R111 R140 R141 R142 R143 R144 R145,1k,,Resistor_SMD:R_0603_1608Metric,FIT
+4,U11 U12 U13 U14,LTV-817S,Lite-On LTV-817S,Package_DIP:SMDIP-4_W7.62mm,FIT
+5,D31 D32 D33 D34 D35,SMF6.0CA,,Diode_SMD:D_SOD-123F,FIT
+1,J3,DI1-4 PLS GND GND 5V,"Phoenix PT 1,5/8-3,5-H","TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal",FIT
+1,U6,W5500,WIZnet W5500,Package_QFP:LQFP-48_7x7mm_P0.5mm,DNP / option
+1,FB1,120R@100MHz,,Inductor_SMD:L_0603_1608Metric,DNP / option
+1,C40,10uF,,Capacitor_SMD:C_0805_2012Metric,DNP / option
+1,R120,12.4k 1%,,Resistor_SMD:R_0603_1608Metric,DNP / option
+1,C45,4.7uF,,Capacitor_SMD:C_0603_1608Metric,DNP / option
+3,C46 C53 C54,10nF,,Capacitor_SMD:C_0603_1608Metric,DNP / option
+3,R121 R122 R123,10k,,Resistor_SMD:R_0603_1608Metric,DNP / option
+1,Y1,25MHz 18pF,,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,DNP / option
+1,R124,1M,,Resistor_SMD:R_0603_1608Metric,DNP / option
+2,C47 C48,18pF,,Capacitor_SMD:C_0603_1608Metric,DNP / option
+1,J4,HR911105A,HanRun HR911105A,Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal,DNP / option
+4,R125 R126 R128 R129,49.9R 1%,,Resistor_SMD:R_0603_1608Metric,DNP / option
+1,R127,10R,,Resistor_SMD:R_0603_1608Metric,DNP / option
+1,C50,22nF,,Capacitor_SMD:C_0603_1608Metric,DNP / option
+2,C51 C52,6.8nF,,Capacitor_SMD:C_0603_1608Metric,DNP / option
+1,C55,1nF 2kV,,Capacitor_SMD:C_1206_3216Metric,DNP / option
+1,R130,1M,,Resistor_SMD:R_1206_3216Metric,DNP / option
+1,D40,PWR green,,LED_SMD:LED_0805_2012Metric,FIT
+1,D41,NET blue,,LED_SMD:LED_0805_2012Metric,FIT
+1,D42,R1 amber,,LED_SMD:LED_0805_2012Metric,FIT
+1,D43,R2 amber,,LED_SMD:LED_0805_2012Metric,FIT
+1,D44,R3 amber,,LED_SMD:LED_0805_2012Metric,FIT
+1,D45,R4 amber,,LED_SMD:LED_0805_2012Metric,FIT
+1,SW2,SET,,Button_Switch_SMD:SW_SPST_B3U-1000P,FIT
+1,J8,OLED SDA/SCL pads,,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,DNP / option

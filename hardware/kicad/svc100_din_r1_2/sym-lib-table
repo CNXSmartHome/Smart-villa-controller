@@ -1,0 +1,4 @@
+(sym_lib_table
+ (version 7)
+ (lib (name "svc_din")(type "KiCad")(uri "${KIPRJMOD}/svc_din.kicad_sym")(options "")(descr "SVC-100 DIN R1.2 generated symbols"))
+)

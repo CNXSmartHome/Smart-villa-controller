@@ -1,0 +1,16 @@
+(version 1)
+# SVC-100 DIN R1.2 - PROPOSED custom design rules. Not yet loaded in a board: syntax and values must be checked in the PCB editor.
+(rule "MAINS to everything else, all layers"
+  (condition "A.NetClass == 'MAINS' && B.NetClass != 'MAINS'")
+  (constraint clearance (min 8.0mm))
+  (constraint creepage (min 8.0mm)))
+(rule "MAINS different nets (L-N, L-COM, N-OUT)"
+  (condition "A.NetClass == 'MAINS' && B.NetClass == 'MAINS' && A.Net != B.Net")
+  (constraint clearance (min 3.2mm))
+  (constraint creepage (min 3.2mm)))
+(rule "MAINS to board edge"
+  (condition "A.NetClass == 'MAINS'")
+  (constraint edge_clearance (min 1.0mm)))
+(rule "MAINS to mounting holes"
+  (condition "A.NetClass == 'MAINS'")
+  (constraint hole_clearance (min 6.4mm)))

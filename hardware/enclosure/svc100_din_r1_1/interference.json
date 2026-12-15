@@ -1,0 +1,144 @@
+{
+ "interference": [],
+ "gaps": [
+  [
+   "RV1 (TMOV max height) to cover",
+   1.8999999999999986
+  ],
+  [
+   "PS1 to cover",
+   2.3999999999999986
+  ],
+  [
+   "J1 to cover",
+   0.6999999999999886
+  ],
+  [
+   "C1 to cover",
+   15.212001072628068
+  ],
+  [
+   "coax to cover",
+   7.75
+  ],
+  [
+   "coax to HMI harness",
+   2.2211254108328315
+  ],
+  [
+   "RJ45 boot to cover",
+   1.6000000000000014
+  ],
+  [
+   "coax to PS1",
+   2.5000000000172657
+  ],
+  [
+   "harness to cover",
+   4.517740398476436
+  ],
+  [
+   "harness to K2",
+   11.340176475000264
+  ],
+  [
+   "RV1 to J1",
+   0.9000000000000021
+  ],
+  [
+   "RV1 to F1",
+   1.4999999999999964
+  ],
+  [
+   "RV1 to PS1",
+   0.649999999999995
+  ],
+  [
+   "F2 to screw1",
+   8.843143864415694
+  ],
+  [
+   "F2 to RV5",
+   4.549999999999997
+  ],
+  [
+   "PS1 pins to base floor",
+   1.9416487838947603
+  ],
+  [
+   "J4 to cover window",
+   0.3299999999999983
+  ],
+  [
+   "USB plug to cover",
+   0.25
+  ],
+  [
+   "USB plug to base",
+   0.34999999999999964
+  ]
+ ],
+ "source": {
+  "J1": "STEP",
+  "F1": "DIM",
+  "F2": "DIM",
+  "RV1": "DIM",
+  "PS1": "DIM",
+  "K1": "STEP",
+  "K2": "STEP",
+  "K3": "STEP",
+  "K4": "STEP",
+  "RV2": "STEP",
+  "RV3": "STEP",
+  "RV4": "STEP",
+  "RV5": "STEP",
+  "J2": "STEP",
+  "J3": "STEP",
+  "J4": "DIM",
+  "J5": "STEP",
+  "J6": "STEP",
+  "U2": "DIM",
+  "U3": "STEP",
+  "U4": "STEP",
+  "U6": "STEP",
+  "U8": "STEP",
+  "U11": "STEP",
+  "U12": "STEP",
+  "U13": "STEP",
+  "U14": "STEP",
+  "C1": "STEP",
+  "C8": "STEP",
+  "BT1": "STEP"
+ },
+ "accessories": [
+  "screw1 M3x14",
+  "screw2 M3x14",
+  "screw3 M3x14",
+  "antenna coax 1.37",
+  "SMA bulkhead",
+  "HMI harness",
+  "J7 header on HMI",
+  "plug USB-C overmold",
+  "plug RJ45 + boot",
+  "wire J1.9 2.5mm2",
+  "wire J1.7 2.5mm2",
+  "wire J1.5 2.5mm2",
+  "wire J1.4 2.5mm2",
+  "wire J1.3 2.5mm2",
+  "wire J1.2 2.5mm2",
+  "wire J1.1 2.5mm2",
+  "wire SELV 1 1mm2",
+  "wire SELV 2 1mm2",
+  "wire SELV 3 1mm2",
+  "wire SELV 4 1mm2",
+  "wire SELV 5 1mm2",
+  "wire SELV 6 1mm2",
+  "wire SELV 7 1mm2",
+  "wire SELV 8 1mm2",
+  "wire SELV 9 1mm2",
+  "wire SELV 10 1mm2",
+  "wire SELV 11 1mm2",
+  "screwdriver J1",
+  "screwdriver J3"
+ ]
+}

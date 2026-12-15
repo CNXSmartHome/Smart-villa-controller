@@ -1,0 +1,21 @@
+Board unpowered, terminal driven negative, rail loads open (worst case)
+| Terminal | R1.2: +5V rail | R1.2: current out of rail | R1.3: +5V rail | R1.3: clamp node | R1.3: current out of rail | R1.3: clamp current | R1.3 with clamp Is/10 (higher VF): +5V rail |
+|---|---|---|---|---|---|---|---|
+| -5 V | -0.519 V | 1.31 mA | -0.1289 V | -0.271 V | 0.054 uA | 2.15 mA | -0.1570 V |
+| -12 V | -0.566 V | 4.42 mA | -0.1401 V | -0.295 V | 0.072 uA | 5.32 mA | -0.1681 V |
+| -24 V | -0.597 V | 9.83 mA | -0.1487 V | -0.314 V | 0.091 uA | 10.77 mA | -0.1766 V |
+| -28 V | -0.604 V | 11.64 mA | -0.1507 V | -0.319 V | 0.095 uA | 12.58 mA | -0.1785 V |
+
+Same, R1.3 stage, with a resistive load on the unpowered +5V rail (the real rail has the buck, U8 and the four other inputs on it)
+| Terminal | rail load 10 Mohm | 1 Mohm | 100 kohm |
+|---|---|---|---|
+| -12 V | -0.1362 V | -0.1091 V | -0.0470 V |
+| -28 V | -0.1474 V | -0.1234 V | -0.0581 V |
+
+Board powered (+5V = 4.18 V minimum / 5.125 V maximum), contact 100 ohm
+| Rail | Terminal | LED current | R114 power | clamp current |
+|---|---|---|---|---|
+| 4.18 V | 0 V | 0.83 mA | 2 mW | -0.00 mA |
+| 4.18 V | -28 V | 4.05 mA | 319 mW | 7.94 mA |
+| 5.12 V | 0 V | 1.14 mA | 3 mW | -0.00 mA |
+| 5.12 V | -28 V | 5.40 mA | 319 mW | 6.59 mA |

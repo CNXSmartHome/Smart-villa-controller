@@ -1,0 +1,42 @@
+1) RELAY RAIL (Q8 AO3401A RDS(on) max 60 mohm at VGS=-4.5V [D, AOS product page; older datasheet 55])
+  ambient | +5V_PSU valley | Q8 VGS | coil V min | coil temp limit | tolerable self-heating
+   25C | 4.775V | -4.78V | 4.725V | 90C | +65K
+   45C | 4.745V | -4.75V | 4.695V | 88C | +43K
+   50C | 4.738V | -4.74V | 4.687V | 87C | +37K
+   60C | 4.723V | -4.72V | 4.672V | 86C | +26K
+   70C | 4.708V | -4.71V | 4.657V | 85C | +15K
+  |VGS(Q8)| >= 4.71V > 4.5V where 60 mohm is specified [D] -> the RDS(on) used is a datasheet point, not an extrapolation
+2) RELAY_ARM (U16 SN74LVC1G123DCTR)
+  R6 10k: Q7+Q10 sink 0.51 mA max [C]
+  Q10 VGS = U16 VOH >= VCC-0.1V at IOH -100uA [D] -> >= 3.10V at +3V3 3.2V min (R9 100k load 33uA); RDS(on) <= 48 mohm at VGS 2.5V [D] -> Vds 25 uV
+  Q7  VGS = EN (3.2V min) - 25 uV -> RDS(on) <= 48 mohm [D]; RLY_INH low level 49 uV -> Q8 fully enhanced
+  OFF: Q7 or Q10 off -> R6 pulls Q8 gate to source; Q7/Q10 IDSS assumed <= 1uA [A, not read] -> |VGS(Q8)| <= 10 mV vs |VGS(th)| min 0.5V [D]
+  tw = K*Rext*Cext: K 0.9..1.3 read from TI Fig. 5-6 [D, plot]; check point 10k/10nF = 100..110 us at 3.3V [D]
+  Rext 100k 1%, Cext 1uF X5R: -10% tol, -15% temp, -10% DC bias [A] -> tw 61 .. 166 ms [C]
+  heartbeat requirement: rising edge every <= 20 ms -> 3.1x margin to tw min; a stall longer than tw disarms
+  Q8 turn-off after Q10 opens: RC to |Vth|min 0.5V = 15 us; gate charge 7nC/0.51mA = 14 us [D Ciss 645pF, Qg 7nC] -> <= 23 us
+  heartbeat stop -> RLY_5V off: <= 166 ms + 0.03 ms; relay release with 1N4148W clamp: NOT KNOWN (G5NB release time not read) -> EVT-04b
+  GPIO12 strap: R8 10k to GND, U16 B leakage +-1uA [D] -> 10 mV at sampling; tH 1 ms after EN [D] satisfied (B is an input, GPIO12 undriven until app)
+3) INPUTS DI1-DI4 and PULSE (R1.3 stage: +5V - 680R - 1N4148W - LED (22k shunt) - node C - 2.2k/2512 - terminal; BAT54WS GND->C)
+  LED / wetting current min: 0.71 mA
+  LED / wetting current max: 1.27 mA
+  CTR rank B 130% [D] x0.5 low IF x0.75 at 70C x0.5 ageing [A] -> Ic 0.172 mA vs 3.3V/47k + 2.3uA = 0.073 mA -> 2.4x
+  +28V on terminal: clamp reverse (IR 2uA at 25V [D]); D5x/D55 reverse; no current into any rail
+  -28V on terminal: clamp D6x/D65 conducts, 12.7 mA from GND, R(2.2k) 352 mW in a 2512 (rating not read from Yageo table) ; +5V rail NOT in the path
+  all five inputs at -28V at once: 1.76 W total in the series resistors [C]
+  beyond +-28V the SMF28CA conducts (VBR 31.1V min [D]); AC on J3 is not supported
+  DI response: R(47k)*C(100nF) = 4.7 ms; pulse as before (47k/100nF): min pulse 15 ms closed / 25 ms open, 25 Hz max
+4) USB PROGRAMMING / DIAGNOSTIC MODE (USB only, before firmware, LAN SKU, worst case)
+  3V3: ESP32 CPU active, Wi-Fi off, 240 MHz dual core (modem-sleep 30..68 mA [D])  68.0 mA
+  3V3: W5500 held in reset by R123 pull-down (current in reset not read) [A]     15.0 mA
+  3V3: CH340C (not read) [A]                                                     20.0 mA
+  3V3: THVD1406 idle, U16, supervisors [A]                                        2.0 mA
+  3V3: HMI PWR LED 1k from 3V3 [C]                                                1.3 mA
+  -> +5V side at VBUS 4.75V: 88 mA (buck 85% [A]) + 5 input LEDs closed 5.7 mA = 94 mA; field 5V (J3.8) is fed from +5V_PSU = 0 mA
+  USB 2.0 unit load before configuration 100 mA: calculated 94 mA -> margin 6 mA, depends on two unread values -> EVT-02
+  Relays cannot energise: no +5V_PSU (D1 blocks +5V -> +5V_PSU) [N]
+  Wi-Fi ON in USB mode needs firmware opt-in; peak 3V3 0.53 A -> 548 mA > 401 mA min limit: brown-out possible, not supported
+5) L1 Coilcraft XAL4030-472MEC [D]: 4.7uH +-20%, DCR max 44.1 mohm, Isat 4.6A (30% drop, 25C), Irms 3.9A (20C rise)
+  ripple at L-20%, f 1.0 MHz [A]: 0.31 A p-p; peak at 0.70 A load: 0.86 A
+  overload: AP63203 HS peak limit 2.5/2.8/3.1A, LS valley limit 2.5/3.2/3.9A [D] -> inductor current <= ~3.9A + small ripple: 85% of Isat(25C); Isat at hot not read
+  copper loss at 0.7A: 22 mW; AP63203 table value 3.9uH, 2.2-10uH allowed [D] -> 4.7uH needs load-step test EVT-01b

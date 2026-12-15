@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""SVC-100 DIN R1 (6-module, ESP32 classic) schematic generator -> KiCad 8 format.
+Single source of truth for parts/nets. Re-run: python3 gen_schematic.py
+Emits root + sheets/*.kicad_sch, svc_din.kicad_sym, sym-lib-table, BOM csv, net report.
+Relay / DI / RS485 / I2C / button GPIOs are identical to firmware profile pcsf_ctrl_v12."""
+import uuid, os, csv, json, collections
+NS=uuid.UUID('5c100d14-0000-4000-8000-000000000001'); _n=[0]
+def U():
+    _n[0]+=1; return str(uuid.uuid5(NS,str(_n[0])))
+HERE=os.path.dirname(os.path.abspath(__file__)); PROJ='svc100_din_r1'
+f=lambda v:('%.4f'%v).rstrip('0').rstrip('.') or '0'
+P,I,O,B,PI,PO,OC='passive input output bidirectional power_in power_out open_collector'.split()
+two=lambda a,b:('v',[(a[0],a[1],0,3.81,P),(b[0],b[1],0,-3.81,P)],3.0,5.08)
+def ic(hw,L,R):
+    n=max(len(L),len(R)); top=((n-1)//2)*2.54
+    ps=[(a,b,-hw,top-i*2.54,t) for i,(a,b,t) in enumerate(L)]+[(a,b,hw,top-i*2.54,t) for i,(a,b,t) in enumerate(R)]
+    return ('h',ps,2*hw-5.08,n*2.54+2.54)
+def hdr(n,names=None): return ic(7.62,[(str(i+1),(names or {}).get(i+1,str(i+1)),P) for i in range(n)],[])
+S={
+'R':two(('1','~'),('2','~')),'C':two(('1','~'),('2','~')),'CP':two(('1','+'),('2','-')),
+'L':two(('1','~'),('2','~')),'FB':two(('1','~'),('2','~')),'FUSE':two(('1','~'),('2','~')),'MOV':two(('1','~'),('2','~')),
+'D':two(('1','K'),('2','A')),'LED':two(('1','K'),('2','A')),'TVS':two(('1','~'),('2','~')),'SW':two(('1','~'),('2','~')),
+'FLAG':('v',[('1','pwr',0,0,PO)],0,0),'TP':('v',[('1','1',0,0,P)],0,0),
+'NMOS':ic(7.62,[('1','G',I)],[('3','D',P),('2','S',P)]),'NPN':ic(7.62,[('1','B',I)],[('3','C',P),('2','E',P)]),
+'RELAY':ic(10.16,[('A1','COIL',P),('A2','COIL',P)],[('13','COM',P),('14','NO',P)]),
+'OPTO':ic(10.16,[('1','A',P),('2','K',P)],[('4','C',P),('3','E',P)]),
+'ACDC':ic(12.7,[('2','AC/L',PI),('1','AC/N',PI)],[('4','+Vo',PO),('3','-Vo',PO)]),
+'BUCK':ic(10.16,[('3','VIN',PI),('2','EN',I),('4','GND',PI)],[('5','SW',O),('6','BST',P),('1','FB',I)]),
+'XCVR':ic(10.16,[('1','R',O),('2','~{RE}',I),('3','~{SHDN}',I),('4','D',I)],[('8','VCC',PI),('7','B',B),('6','A',B),('5','GND',PI)]),
+'ESD3':ic(7.62,[('1','IO1',P),('2','IO2',P)],[('3','GND',P)]),
+'USBESD':ic(10.16,[('1','IO1',P),('2','GND',P),('3','IO2',P)],[('6','IO1',P),('5','VBUS',P),('4','IO2',P)]),
+'RTC':ic(10.16,[('8','SCL',I),('7','SDA',B),('4','~{RST}',B),('6','VBAT',PI)],[('2','VCC',PI),('1','32K',OC),('3','~{INT}',OC),('5','GND',PI)]),
+'XTAL':ic(7.62,[('1','X1',P),('2','G',P)],[('3','X2',P),('4','G',P)]),
+'CH340C':ic(12.7,[('16','VCC',PI),('4','V3',P),('5','UD+',B),('6','UD-',B),('15','R232',I),('1','GND',PI),('7','NC',P),('8','NC',P)],
+ [('2','TXD',O),('3','RXD',I),('13','~{DTR}',O),('14','~{RTS}',O),('9','~{CTS}',I),('10','~{DSR}',I),('11','~{RI}',I),('12','~{DCD}',I)]),
+'USBC':ic(10.16,[('A4','VBUS',P),('A9','VBUS',P),('B4','VBUS',P),('B9','VBUS',P),('A5','CC1',B),('B5','CC2',B),('A1','GND',P),('A12','GND',P),('B1','GND',P),('B12','GND',P)],
+ [('A6','D+',B),('B6','D+',B),('A7','D-',B),('B7','D-',B),('A8','SBU1',P),('B8','SBU2',P),('SH','SH',P)]),
+'ESP32':ic(17.78,[('2','3V3',PI),('3','EN',I),('25','IO0',B),('35','TXD0',B),('34','RXD0',B),('4','IO36',I),('5','IO39',I),('6','IO34',I),('7','IO35',I),('8','IO32',B),('9','IO33',B),('24','IO2',B),('29','IO5',B),('14','IO12',B),('23','IO15',B),('1','GND',PI),('15','GND',PI),('38','GND',PI),('39','EP',PI)],
+ [('37','IO23',B),('31','IO19',B),('30','IO18',B),('26','IO4',B),('13','IO14',B),('12','IO27',B),('11','IO26',B),('10','IO25',B),('28','IO17',B),('27','IO16',B),('33','IO21',B),('36','IO22',B),('16','IO13',B)]),
+'W5500':ic(15.24,[('28','VDD',PI)]+[(x,'AVDD',PI) for x in ('4','8','11','15','17','21')]+[('32','~{SCS}',I),('33','SCLK',I),('34','MISO',O),('35','MOSI',I),('36','~{INT}',O),('37','~{RST}',I),('30','XI',I),('31','XO',O),('10','EXRES1',P),('20','TOCAP',P),('22','1V2O',P),('18','VBG',P),('45','PMODE0',I),('44','PMODE1',I),('43','PMODE2',I)],
+ [('2','TXP',O),('1','TXN',O),('6','RXP',I),('5','RXN',I),('24','SPDLED',O),('25','LINKLED',O),('26','DUPLED',O),('27','ACTLED',O),('29','GND',PI)]+[(x,'AGND',PI) for x in ('3','9','14','16','19','48')]+[(x,'RSVD',I) for x in ('23','38','39','40','41','42')]),
+'RJ45':ic(10.16,[('1','TD+',P),('2','TD-',P),('4','TCT',P),('3','RD+',P),('6','RD-',P),('5','RCT',P)],[('8','CHS',P),('SH','SH',P),('9','LED',P),('10','LED',P),('11','LED',P),('12','LED',P),('7','NC',P)]),
+}
+for n in (3,8,9,10): S['J%d'%n]=hdr(n)
+PREF=dict(R='R',C='C',CP='C',L='L',FB='FB',FUSE='F',MOV='RV',D='D',LED='D',TVS='D',SW='SW',FLAG='#FLG',TP='TP',NMOS='Q',NPN='Q',RELAY='K',OPTO='U',ACDC='PS',XTAL='Y',USBC='J',RJ45='J')
+R6,C6='Resistor_SMD:R_0603_1608Metric','Capacitor_SMD:C_0603_1608Metric'
+C8,C12='Capacitor_SMD:C_0805_2012Metric','Capacitor_SMD:C_1206_3216Metric'
+SO8='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'; S23='Package_TO_SOT_SMD:SOT-23'; LD='LED_SMD:LED_0805_2012Metric'
+JST='Connector_JST:JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical'
+sheets=[]; cur=None; cnt=collections.Counter()
+def sheet(n,t): sheets.append(dict(name=n,title=t,groups=[]))
+def group(t): sheets[-1]['groups'].append((t,[]))
+def a(ref,sym,val,fp,*nets,dnp=False,mpn='',**kw):
+    pins=[p[0] for p in S[sym][1]]
+    m=dict(zip(pins,nets)) if nets else {}
+    m.update({k.lstrip('_'):v for k,v in kw.items()})
+    bad=set(m)-set(pins); assert not bad,(ref,bad)
+    sheets[-1]['groups'][-1][1].append(dict(ref=ref,sym=sym,val=val,fp=fp,nets=m,dnp=dnp,mpn=mpn))
+R=lambda r,v,x,y,**k:a(r,'R',v,R6,x,y,**k)
+C=lambda r,v,x,y='GND',fp=C6,**k:a(r,'C',v,fp,x,y,**k)
+flg=lambda n,net:a('#FLG%02d'%n,'FLAG','PWR_FLAG','',net)
+
+# ============ 1 AC INPUT + POWER
+sheet('01_POWER','AC input, isolated 5V, 3V3')
+group('MAINS ZONE 230VAC - J1 pins 2,4 unused: spacing for L/N/COM')
+a('J1','J9','L - N - COM R1 R2 R3 R4','TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal','AC_L',None,'AC_N',None,'COM','OUT1','OUT2','OUT3','OUT4',mpn='Phoenix MKDS 1,5/9-5,08')
+TR='Fuse:Fuseholder_TR5_Littelfuse_No560_No460'
+a('F1','FUSE','T2A 250V',TR,'AC_L','AC_LF',mpn='Littelfuse 392 series T2A')
+a('RV1','MOV','10D471K','Varistor:RV_Disc_D12mm_W4.8mm_P7.5mm','AC_LF','AC_N')
+a('PS1','ACDC','IRM-10-5','Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT','AC_LF','AC_N','+5V_PSU','GND',mpn='Mean Well IRM-10-5')
+a('F2','FUSE','T3.15A 250V',TR,'COM','COM_F',mpn='Littelfuse 392 series T3.15A')
+flg(1,'AC_LF');flg(2,'AC_N')
+group('5V OR-ing: PSU / USB')
+a('D1','D','SS34','Diode_SMD:D_SMA','+5V','+5V_PSU'); a('D2','D','SS34','Diode_SMD:D_SMA','+5V','VBUS')
+a('C1','CP','470uF 10V','Capacitor_SMD:CP_Elec_8x10.5','+5V','GND'); C('C2','22uF 25V','+5V',fp=C12)
+a('D3','TVS','SMAJ5.0CA','Diode_SMD:D_SMA','+5V_PSU','GND'); flg(3,'+5V')
+group('3V3 buck 2A')
+a('U1','BUCK','AP63203WU-7','Package_TO_SOT_SMD:TSOT-23-6','+5V','BUCK_EN','GND','SW','BST','+3V3',mpn='Diodes AP63203WU-7')
+R('R1','100k','+5V','BUCK_EN'); C('C3','10uF 25V','+5V',fp=C12); C('C4','100nF','BST','SW')
+a('L1','L','3.9uH 3A','Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm','SW','+3V3')
+C('C5','22uF 10V','+3V3',fp=C12); C('C6','22uF 10V','+3V3',fp=C12); C('C7','100nF','+3V3'); flg(4,'+3V3')
+
+# ============ 2 RELAYS
+sheet('02_RELAYS','4x relay, contactor-coil duty')
+for i in range(1,5):
+    group('RELAY %d - GPIO%d, active high, OFF at reset'%(i,(23,19,18,4)[i-1])); b=10*i
+    a('K%d'%i,'RELAY','G5NB-1A-E DC5','Relay_THT:Relay_SPST_Omron_G5NB','+5V','COIL%d'%i,'COM_F','OUT%d'%i,mpn='Omron G5NB-1A-E DC5')
+    a('Q%d'%i,'NMOS','AO3400A',S23,'GATE%d'%i,'COIL%d'%i,'GND'); a('D%d'%(10+i),'D','1N4148W','Diode_SMD:D_SOD-123','+5V','COIL%d'%i)
+    R('R%d'%b,'100R','RLY%d_CTRL'%i,'GATE%d'%i); R('R%d'%(b+1),'10k','GATE%d'%i,'GND')
+    a('RV%d'%(i+1),'MOV','7D471K','Varistor:RV_Disc_D9mm_W4.4mm_P5mm','COM_F','OUT%d'%i)
+
+# ============ 3 MCU
+sheet('03_MCU_USB','ESP32-WROOM-32UE, USB programming, HMI link')
+group('ESP32 - external antenna via U.FL to SMA bulkhead')
+a('U2','ESP32','ESP32-WROOM-32UE-N4','RF_Module:ESP32-WROOM-32UE',_2='+3V3',_3='EN',_25='IO0',_35='U0TXD',_34='U0RXD',_4='ETH_INT',_5='IO39_SPARE',_6='PULSE',_7='ETH_MISO',_8='ETH_SCLK',_9='ETH_MOSI',_24='LED_STAT',_29='ETH_CS',_23='ETH_RST',_1='GND',_15='GND',_38='GND',_39='GND',_37='RLY1_CTRL',_31='RLY2_CTRL',_30='RLY3_CTRL',_26='RLY4_CTRL',_13='DI1',_12='DI2',_11='DI3',_10='DI4',_28='RS485_TX',_27='RS485_RX',_33='SDA',_36='SCL',_16='BTN_SET',mpn='Espressif ESP32-WROOM-32UE-N4')
+C('C20','22uF 10V','+3V3',fp=C12); C('C21','100nF','+3V3'); R('R20A'.replace('20A','50'),'10k','+3V3','EN'); C('C22','1uF','EN')
+R('R51','10k','+3V3','IO0'); a('SW1','SW','BOOT','Button_Switch_SMD:SW_SPST_B3U-1000P','IO0','GND')
+R('R52','10k','+3V3','BTN_SET'); C('C23','100nF','BTN_SET'); R('R53','4.7k','+3V3','SDA'); R('R54','4.7k','+3V3','SCL')
+a('TP1','TP','IO39','TestPoint:TestPoint_Pad_D1.5mm','IO39_SPARE')
+group('USB-C service port (flash / log)')
+a('J5','USBC','USB4105','Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal',*(['VBUS']*4+['CC1','CC2']+['GND']*4+['USB_DP','USB_DP','USB_DM','USB_DM',None,None,'GND']),mpn='GCT USB4105-GF-A')
+R('R55','5.1k','CC1','GND'); R('R56','5.1k','CC2','GND')
+a('D20','USBESD','USBLC6-2SC6','Package_TO_SOT_SMD:SOT-23-6','USB_DP','GND','USB_DM','USB_DP','VBUS','USB_DM')
+a('U3','CH340C','CH340C','Package_SO:SOIC-16_3.9x9.9mm_P1.27mm',_16='+3V3',_4='+3V3',_5='USB_DP',_6='USB_DM',_1='GND',_2='CH_TX',_3='CH_RX',_13='DTR',_14='RTS',mpn='WCH CH340C')
+C('C24','100nF','+3V3'); R('R57','100R','CH_TX','U0RXD'); R('R58','100R','U0TXD','CH_RX')
+group('Auto reset')
+a('Q5','NPN','MMBT3904',S23,'Q5B','EN','RTS'); R('R59','10k','DTR','Q5B'); a('Q6','NPN','MMBT3904',S23,'Q6B','IO0','DTR'); R('R60','10k','RTS','Q6B')
+group('HMI cable / RTC option')
+a('J6','J10','HMI cable',JST,'+3V3','GND','LED_STAT','BTN_SET','RLY1_CTRL','RLY2_CTRL','RLY3_CTRL','RLY4_CTRL','SDA','SCL')
+a('U5','RTC','DS3231MZ',SO8,_8='SCL',_7='SDA',_6='VBAT',_2='+3V3',_5='GND',dnp=True); C('C25','100nF','+3V3',dnp=True)
+a('BT1','CP','CR1220','Battery:BatteryHolder_Keystone_3000_1x12mm','VBAT','GND',dnp=True); flg(5,'VBAT')
+
+# ============ 4 FIELD IO
+sheet('04_FIELD_IO','RS485 meter bus, DI, pulse')
+group('RS485 auto-direction (no DE GPIO) - SDM120M / DDSU666')
+a('U4','XCVR','THVD1406D',SO8,'RS485_RX','RS_EN','RS_EN','RS485_TX','+3V3','RS_B','RS_A','GND',mpn='TI THVD1406DR')
+R('R61','10k','+3V3','RS_EN'); R('R62','10k','+3V3','RS485_RX'); R('R63','10k','+3V3','RS485_TX'); C('C30','100nF','+3V3')
+a('D21','ESD3','SM712',S23,'RS_A','RS_B','GND'); PTC='Fuse:Fuse_1206_3216Metric'
+a('F3','FUSE','PTC 0.1A',PTC,'RS_A','485A'); a('F4','FUSE','PTC 0.1A',PTC,'RS_B','485B')
+a('R64','R','120R 1%','Resistor_SMD:R_1206_3216Metric','RS_A','TERM'); a('JP1','SW','TERM jumper','Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical','TERM','RS_B')
+a('J2','J3','A B GND','TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal','485A','485B','GND',mpn='Phoenix PT 1,5/3-3,5-H')
+for i in range(1,5):
+    b=60+10*i; group('DI%d dry contact to GND - GPIO%d active low'%(i,(14,27,26,25)[i-1]))
+    R('R%d'%b,'1k','+5V','DI%d_A'%i); a('U1%d'%i,'OPTO','LTV-817S','Package_DIP:SMDIP-4_W7.62mm','DI%d_A'%i,'DI%d_T'%i,'DI%d'%i,'GND',mpn='Lite-On LTV-817S')
+    R('R%d'%(b+1),'10k','+3V3','DI%d'%i); C('C3%d'%i,'100nF','DI%d'%i); a('D3%d'%i,'TVS','SMF6.0CA','Diode_SMD:D_SOD-123F','DI%d_T'%i,'GND')
+group('Water pulse - GPIO34 / field 5V')
+R('R110','10k','+3V3','PLS_T'); R('R111','1k','PLS_T','PULSE'); C('C35','100nF','PULSE'); a('D35','TVS','SMF6.0CA','Diode_SMD:D_SOD-123F','PLS_T','GND')
+a('F5','FUSE','PTC 0.1A',PTC,'+5V','+5V_FIELD')
+a('J3','J8','DI1-4 PLS GND GND 5V','TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal','DI1_T','DI2_T','DI3_T','DI4_T','PLS_T','GND','GND','+5V_FIELD',mpn='Phoenix PT 1,5/8-3,5-H')
+
+# ============ 5 LAN OPTION
+sheet('05_LAN_OPTION','W5500 Ethernet - whole sheet DNP on WiFi SKU'); o=dict(dnp=True)
+group('W5500')
+w={'28':'+3V3','32':'ETH_CS','33':'ETH_SCLK','34':'ETH_MISO','35':'ETH_MOSI','36':'ETH_INT','37':'ETH_RST','30':'XI','31':'XO','10':'EXRES','20':'TOCAP','22':'W1V2','2':'TXP','1':'TXN','6':'RXP','5':'RXN','29':'GND'}
+for x in ('4','8','11','15','17','21'): w[x]='+3V3A'
+for x in ('3','9','14','16','19','48','23','38','39','40','41','42'): w[x]='GND'
+a('U6','W5500','W5500','Package_QFP:LQFP-48_7x7mm_P0.5mm',mpn='WIZnet W5500',**o,**{'_'+k:v for k,v in w.items()})
+a('FB1','FB','120R@100MHz','Inductor_SMD:L_0603_1608Metric','+3V3','+3V3A',**o); flg(6,'+3V3A')
+for i,(v,n) in enumerate([('10uF','+3V3A'),('100nF','+3V3A'),('100nF','+3V3A'),('100nF','+3V3A'),('100nF','+3V3')]): C('C4%d'%i,v,n,fp=C8 if v=='10uF' else C6,**o)
+R('R120','12.4k 1%','EXRES','GND',**o); C('C45','4.7uF','TOCAP',**o); C('C46','10nF','W1V2',**o)
+for r,n in (('R121','ETH_CS'),('R122','ETH_INT'),('R123','ETH_RST')): R(r,'10k','+3V3',n,**o)
+a('Y1','XTAL','25MHz 18pF','Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm','XI','GND','XO','GND',**o); R('R124','1M','XI','XO',**o); C('C47','18pF','XI',**o); C('C48','18pF','XO',**o)
+group('RJ45 with magnetics')
+a('J4','RJ45','HR911105A','Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal','TXP','TXN','TCT','RDP','RDN','RCT','CHGND','CHGND',mpn='HanRun HR911105A',**o)
+R('R125','49.9R 1%','+3V3A','TXP',**o); R('R126','49.9R 1%','+3V3A','TXN',**o); R('R127','10R','+3V3A','TCT',**o); C('C50','22nF','TCT',**o)
+C('C51','6.8nF','RDP','RXP',**o); C('C52','6.8nF','RDN','RXN',**o); R('R128','49.9R 1%','RDP','RXCM',**o); R('R129','49.9R 1%','RDN','RXCM',**o); C('C53','10nF','RXCM',**o); C('C54','10nF','RCT',**o)
+C('C55','1nF 2kV','CHGND',fp=C12,**o); a('R130','R','1M','Resistor_SMD:R_1206_3216Metric','CHGND','GND',**o)
+
+# ============ 6 HMI BOARD
+sheet('06_HMI_BOARD','Front panel LED / button - separate small PCB')
+group('HMI (nets H_* are on the small PCB, linked by 10-way cable)')
+a('J7','J10','HMI cable',JST,'H_3V3','H_GND','H_STAT','H_BTN','H_R1','H_R2','H_R3','H_R4','H_SDA','H_SCL')
+for i,(n,v) in enumerate([('H_3V3','PWR green'),('H_STAT','NET blue'),('H_R1','R1 amber'),('H_R2','R2 amber'),('H_R3','R3 amber'),('H_R4','R4 amber')]):
+    R('R14%d'%i,'1k',n,'H_LED%d'%i); a('D4%d'%i,'LED',v,LD,'H_GND','H_LED%d'%i)
+a('SW2','SW','SET','Button_Switch_SMD:SW_SPST_B3U-1000P','H_BTN','H_GND')
+a('J8','SW','OLED SDA/SCL pads','Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical','H_SDA','H_SCL',dnp=True)
+
+# ============ emit
+def gfx(n):
+    s='(stroke (width 0.2) (type default)) (fill (type %s))'
+    L=lambda *p,fill='none':'(polyline (pts %s) %s)\n'%(' '.join('(xy %s %s)'%(f(x),f(y)) for x,y in p),s%fill)
+    if n=='C': return L((-1.6,.5),(1.6,.5))+L((-1.6,-.5),(1.6,-.5))+L((0,.5),(0,1.4))+L((0,-.5),(0,-1.4))
+    if n=='CP': return L((-1.6,.5),(1.6,.5))+L((-1.6,-.1),(-1.6,-.6),(1.6,-.6),(1.6,-.1))+L((0,.5),(0,1.4))+L((0,-.6),(0,-1.4))+L((1.1,1.2),(1.9,1.2))+L((1.5,.8),(1.5,1.6))
+    if n in('D','LED'): 
+        g=L((-1.2,.9),(1.2,.9))+L((0,.9),(-1.2,-.9),(1.2,-.9),(0,.9),fill='outline')+L((0,.9),(0,1.4))+L((0,-.9),(0,-1.4))
+        return g+(L((1.6,.2),(2.6,1.2)) if n=='LED' else '')
+    if n=='TVS': return L((-1,1.2),(1,1.2),(-1,-1.2),(1,-1.2),(-1,1.2))
+    if n in('L','FB'): return '(rectangle (start -0.9 1.4) (end 0.9 -1.4) %s)\n'%(s%'outline')
+    if n=='FUSE': return '(rectangle (start -0.9 1.4) (end 0.9 -1.4) %s)\n'%(s%'none')+L((0,1.4),(0,-1.4))
+    if n=='MOV': return '(rectangle (start -0.9 1.4) (end 0.9 -1.4) %s)\n'%(s%'none')+L((-1.8,-1.4),(1.8,1.4))
+    if n=='SW': return L((0,-1.4),(1.3,1.2))
+    if n=='TP': return '(circle (center 0 1.3) (radius 0.6) %s)\n'%(s%'none')+L((0,0),(0,.7))
+    if n=='FLAG': return L((0,0),(0,1),(-1,1.8),(0,2.6),(1,1.8),(0,1))
+    if n=='R': return '(rectangle (start -0.9 1.4) (end 0.9 -1.4) %s)\n'%(s%'none')
+    k,ps,w,h=S[n]; ys=[p[3] for p in ps]
+    return '(rectangle (start %s %s) (end %s %s) %s)\n'%(f(-w/2),f(max(ys)+2.54),f(w/2),f(min(ys)-2.54),(s%'background').replace('0.2','0.254'))
+def symdef(n,pre):
+    k,ps,w,h=S[n]; hide='(pin_numbers hide) (pin_names (offset 0) hide)' if k=='v' else '(pin_names (offset 0.8))'
+    o='(symbol "%s%s" %s (exclude_from_sim no) (in_bom %s) (on_board %s)\n'%(pre,n,hide,*(('no','no') if n=='FLAG' else ('yes','yes')))
+    e='(effects (font (size 1.27 1.27))%s)'
+    for q,v,hd in (('Reference',PREF.get(n,'#FLG' if n=='FLAG' else ('J' if n[0]=='J' else 'U')),''),('Value',n,''),('Footprint','',' hide'),('Datasheet','',' hide')):
+        o+=' (property "%s" "%s" (at 0 0 0) %s)\n'%(q,v,e%hd)
+    o+=' (symbol "%s_0_1"\n%s )\n (symbol "%s_1_1"\n'%(n,gfx(n),n)
+    for num,nm,x,y,t in ps:
+        if k=='v': ln=0 if x==0 and y==0 else 2.41; ang=270 if y>0 else 90
+        else: ln=2.54; ang=0 if x<0 else 180
+        o+='  (pin %s line (at %s %s %d) (length %s) (name "%s" (effects (font (size 1.1 1.1)))) (number "%s" (effects (font (size 1 1)))))\n'%(t,f(x),f(y),ang,f(ln),nm,num)
+    return o+' ))\n'
+root=U(); allnets=collections.defaultdict(list); bom=collections.OrderedDict(); refs=collections.Counter()
+g=lambda v:round(v/2.54)*2.54
+for s in sheets: s['uuid']=U()
+for si,s in enumerate(sheets):
+    body=''; used=[]; X0,Y0=20.32,30.48; W=405; gx,gy,rowh=X0,Y0,0
+    for title,comps in s['groups']:
+        # flow layout inside the group
+        x=y=0; rh=0; maxw=0; pos=[]; lim=250 if len(comps)>7 else 125
+        for c in comps:
+            k,ps,w,h=S[c['sym']]
+            if k=='v': cw,up,dn,ox=27.94,10.16,10.16,5.08
+            else:
+                hw=max(abs(p[2]) for p in ps); ll=max([len(c['nets'].get(p[0]) or '') for p in ps if p[2]<0]+[0]); rl=max([len(c['nets'].get(p[0]) or '') for p in ps if p[2]>0]+[0])
+                ox=hw+ll*1.25+6; cw=ox+hw+rl*1.25+8; ys=[p[3] for p in ps]; up=max(ys)+10.16; dn=-min(ys)+10.16
+            if x and x+cw>lim: x=0; y+=rh; rh=0
+            pos.append((c,x+ox,y,up)); x+=cw; rh=max(rh,up+dn); maxw=max(maxw,x)
+        gh=y+rh+7.62; gw=max(maxw,len(title)*2.0+6)
+        if gx+gw>W and gx>X0: gx=X0; gy+=rowh+7.62; rowh=0
+        # align within row: use per-row max 'up'
+        rows=collections.defaultdict(float)
+        for c,px,py,up in pos: rows[py]=max(rows[py],up)
+        body+='(rectangle (start %s %s) (end %s %s) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "%s"))\n'%(f(gx),f(gy),f(gx+gw),f(gy+gh),U())
+        body+='(text "%s" (exclude_from_sim no) (at %s %s 0) (effects (font (size 2 2) bold) (justify left bottom)) (uuid "%s"))\n'%(title,f(gx+2),f(gy+4.5),U())
+        for c,px,py,up in pos:
+            k,ps,w,h=S[c['sym']]; n=c['sym']; used.append(n); cx,cy=g(gx+px),g(gy+6+py+rows[py]); refs[c['ref']]+=1
+            flag=n=='FLAG'; e='(effects (font (size 1.27 1.27))%s)'
+            body+='(symbol (lib_id "svc_din:%s") (at %s %s 0) (unit 1) (exclude_from_sim no) (in_bom %s) (on_board %s) (dnp %s) (uuid "%s")\n'%(n,f(cx),f(cy),*(('no','no') if flag else ('yes','yes')),'yes' if c['dnp'] else 'no',U())
+            if k=='v': rx,ry,vx,vy,j=cx+2.6,cy-1.1,cx+2.6,cy+1.1,' (justify left)'
+            else:
+                ys=[p[3] for p in ps]; rx,ry,vx,vy,j=cx,cy-max(ys)-5.6,cx,cy-max(ys)-3.6,''
+            body+=' (property "Reference" "%s" (at %s %s 0) %s)\n'%(c['ref'],f(rx),f(ry),e%(' hide' if flag else j))
+            body+=' (property "Value" "%s" (at %s %s 0) %s)\n'%(c['val'],f(vx),f(vy),e%(' hide' if flag or n=='TP' else j))
+            for q,v in (('Footprint',c['fp']),('Datasheet',''),('MPN',c['mpn'])): body+=' (property "%s" "%s" (at %s %s 0) %s)\n'%(q,v,f(cx),f(cy),e%' hide')
+            for p in ps: body+=' (pin "%s" (uuid "%s"))\n'%(p[0],U())
+            body+=' (instances (project "%s" (path "/%s/%s" (reference "%s") (unit 1)))))\n'%(PROJ,root,s['uuid'],c['ref'])
+            for num,nm,lx,ly,t in ps:
+                X,Y=cx+lx,cy-ly; net=c['nets'].get(num)
+                if net is None: body+='(no_connect (at %s %s) (uuid "%s"))\n'%(f(X),f(Y),U()); continue
+                if not flag: allnets[net].append(c['ref']+'.'+num)
+                left=lx<0
+                body+='(global_label "%s" (shape passive) (at %s %s %d) (fields_autoplaced yes) (effects (font (size 1.1 1.1)) (justify %s)) (uuid "%s") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1 1)) hide)))\n'%(net,f(X),f(Y),180 if left else 0,'right' if left else 'left',U())
+            if not flag and n!='TP':
+                key=(c['val'],c['fp'],c['dnp'],c['mpn']); bom.setdefault(key,[]).append(c['ref'])
+        gx+=gw+7.62; rowh=max(rowh,gh)
+    s['bottom']=gy+rowh
+    out='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A3")\n(title_block (title "SVC-100 DIN R1 - %s") (date "2026-12-15") (rev "R1-draft") (company "CNX Smart Solutions Co., Ltd.") (comment 1 "%s"))\n(lib_symbols\n'%(s['uuid'],s['name'],s['title'])
+    for n in sorted(set(used)): out+=symdef(n,'svc_din:')
+    out+=')\n'+body+')\n'
+    open(os.path.join(HERE,'sheets',s['name']+'.kicad_sch'),'w').write(out)
+r='(kicad_sch (version 20231120) (generator "svc100_din_gen") (generator_version "8.0") (uuid "%s") (paper "A4")\n(title_block (title "SVC-100 DIN R1") (date "2026-12-15") (rev "R1-draft") (company "CNX Smart Solutions Co., Ltd."))\n(lib_symbols)\n'%root
+for i,s in enumerate(sheets):
+    x,y=25.4+(i%3)*83.82,45.72+(i//3)*50.8
+    r+='(sheet (at %s %s) (size 63.5 25.4) (fields_autoplaced yes) (stroke (width 0.2) (type solid)) (fill (color 0 0 0 0)) (uuid "%s") (property "Sheetname" "%s" (at %s %s 0) (effects (font (size 2 2)) (justify left bottom))) (property "Sheetfile" "sheets/%s.kicad_sch" (at %s %s 0) (effects (font (size 1.2 1.2)) (justify left top))) (instances (project "%s" (path "/%s" (page "%d")))))\n'%(f(x),f(y),s['uuid'],s['name'],f(x),f(y-1),s['name'],f(x),f(y+26.5),PROJ,root,i+2)
+r+='(sheet_instances (path "/" (page "1"))))\n'
+open(os.path.join(HERE,PROJ+'.kicad_sch'),'w').write(r)
+open(os.path.join(HERE,'svc_din.kicad_sym'),'w').write('(kicad_symbol_lib (version 20231120) (generator "svc100_din_gen") (generator_version "8.0")\n'+''.join(symdef(n,'') for n in S)+')\n')
+open(os.path.join(HERE,'sym-lib-table'),'w').write('(sym_lib_table\n (version 7)\n (lib (name "svc_din")(type "KiCad")(uri "${KIPRJMOD}/svc_din.kicad_sym")(options "")(descr "SVC-100 DIN R1 generated symbols"))\n)\n')
+pro=os.path.join(HERE,PROJ+'.kicad_pro')
+if not os.path.exists(pro): json.dump({"meta":{"filename":PROJ+".kicad_pro","version":1},"board":{},"sheets":[],"text_variables":{}},open(pro,'w'),indent=1)
+with open(os.path.join(HERE,PROJ+'_bom.csv'),'w',newline='',encoding='utf-8-sig') as h:
+    c=csv.writer(h); c.writerow(['Qty','References','Value','MPN','Footprint','Fit'])
+    for (v,fp,d,m),rs in bom.items(): c.writerow([len(rs),' '.join(rs),v,m,fp,'DNP / option' if d else 'FIT'])
+dup=[k for k,v in refs.items() if v>1]; one={k:v for k,v in allnets.items() if len(v)<2}
+print('sheets',[(s['name'],round(s['bottom'])) for s in sheets]); print('parts',sum(len(v) for v in bom.values()),'nets',len(allnets)); print('dup refs',dup); print('single-pin nets',one)

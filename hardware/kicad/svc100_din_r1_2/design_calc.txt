@@ -1,0 +1,69 @@
+1) RELAY K1-K4  G5NB-1A4-EL-HA DC5 [D]: coil 125R +-10% at 23C, must-operate <= 75% (3.75V) at 23C; copper +0.39%/K
+  coil temp | coil R min..max | must-operate V of a worst-case part
+    23C | 112.5..137.5 R | 3.75V
+    45C | 122.1..149.2 R | 4.07V
+    65C | 130.8..159.9 R | 4.36V
+    85C | 139.6..170.6 R | 4.65V
+    90C | 141.8..173.3 R | 4.73V
+   100C | 146.1..178.6 R | 4.87V
+   110C | 150.5..184.0 R | 5.02V
+  ambient | min coil V at K.A1-A2 (calc) | coil temp at which margin = 0 | self-heating that can be tolerated
+   25C | 4.718V | 89C | +64K
+   45C | 4.688V | 87C | +42K
+   50C | 4.680V | 87C | +37K
+   60C | 4.665V | 86C | +26K
+   70C | 4.650V | 85C | +15K
+  The real coil temperature rise in this enclosure is NOT known (R1.1 assumed +40K). No hot-restart guarantee is claimed. EVT-07 measures coil R hot and must-operate V.
+2) LOGIC RAIL  AP63203 VIN min 3.8V [D]; D1 B340A Vf max 0.50V at 3A 25C [D]
+  PSU path at 70C: +5V min 4.18V, margin to 3.8V = 0.38V
+  WiFi SKU: 3V3 peak 530mA -> 5V 563mA + 4 coils 185mA = 0.75A peak (IRM-10-5: 1.0A at 70C, 0.46A at 80C [D curve])
+  LAN SKU: 3V3 peak 662mA -> 5V 685mA + 4 coils 185mA = 0.87A peak (IRM-10-5: 1.0A at 70C, 0.46A at 80C [D curve])
+  L1 INTERIM 3.3uH: ripple 0.31A p-p, peak at 0.66A load 0.81A vs Isat 2.2A min [D]; AP63203 peak limit 2.5/2.8/3.1A [D] > Isat -> OPEN
+3) USB SERVICE MODE  U8 TPS2553 R3 59.0k [D formula]
+  current limit min/nom/max 401/446/497 mA; kept <= 500 mA (limit NOT raised)
+  bulk behind the switch: C8 80uF (ESR 0.36R [D]) + ceramics 21.7uF after DC bias [A] ; 3V3-side caps not counted
+  VBUS at J5 | load case | input demand | deficit vs MIN limit | hold-up to +5V = 3.8V
+  4.75V | WiFi TX burst, W5500 in reset (service mode) | 548mA | 147mA | 1 ms (ESR step 42mV)
+  4.75V | WiFi TX burst + W5500 active (NOT allowed on USB) | 679mA | 278mA | 0 ms (ESR step 79mV)
+  4.75V | ESP32 TX 240mA typ (datasheet typical, not re-read) + 30mA | 289mA | none | not limited
+  4.40V | WiFi TX burst, W5500 in reset (service mode) | 548mA | 147mA | 0 ms (ESR step 42mV)
+  4.40V | WiFi TX burst + W5500 active (NOT allowed on USB) | 679mA | 278mA | 0 ms (ESR step 79mV)
+  4.40V | ESP32 TX 240mA typ (datasheet typical, not re-read) + 30mA | 289mA | none | not limited
+  4.25V | WiFi TX burst, W5500 in reset (service mode) | 548mA | 147mA | 0 ms (ESR step 42mV)
+  4.25V | WiFi TX burst + W5500 active (NOT allowed on USB) | 679mA | 278mA | 0 ms (ESR step 79mV)
+  4.25V | ESP32 TX 240mA typ (datasheet typical, not re-read) + 30mA | 289mA | none | not limited
+  compare: longest single 802.11b frame ~12 ms [A]. Hold-up is for TX bursts only; USB is NOT a UPS.
+  PSU -> USB: at U9 trip (4.38V typ, 4.28..4.48 [D]) +5V = 3.98V; load 0.75A on 478uF -> 1.57 V/ms -> below 3.8V in 0.11 ms, U8 turn-on is ms-class (value not read) -> RESET EXPECTED, by design
+  USB -> PSU: U9 releases 120..280 ms [D] after PSU > 4.38V, then Q9 turns U8 off; during overlap D1 blocks PSU<-USB and U8 reverse comparator (135mV, 4ms [D]) blocks USB<-PSU
+  VBUS hot-plug: C on VBUS = 1uF + 100nF + snubber 1R/4.7uF = 5.8uF nominal (<= 10uF USB limit); snubber R15 ~ sqrt(L/C) of 1.5uH [A] cable / 1.1uF = 1.17 ohm
+  PSU_SENSE (GPIO39 input): PSU_OK high 3.01..3.29V at pin (VIH 2.475V, abs max 3.6V [D]); USB only: 0V
+4) PULSE INPUT (R1.2)  +5V - R111 2.2k/2512 - D55 1N4148W - U15 LED (R113 22k across) - J3.5 - contact - GND
+  LED current 0.86..1.69 mA (also the contact wetting current)
+  CTR rank B 130% min at 5mA [D] x0.5 (IF~1mA) x0.75 (70C) x0.5 (ageing) [A] = 24% -> Ic 0.21 mA vs needed 0.073 mA (R110 47k + dark current) = 2.9x
+  if a non-ranked part (CTR min 50% [D]) were fitted: 1.1x -> rank B or better is mandatory in the BOM
+  dark current 100nA max at 25C [D], x23 at 70C [A] -> high level 3.19V (VIH 2.475V)
+  filter R110+R112 / C35 (+20%): contact opens -> GPIO34 reads HIGH after <= 8.0 ms; contact closes -> LOW after <= 2.1 ms (worst CTR)
+  firmware debounce: LOW valid after 5 ms stable, HIGH valid after 10 ms stable (1 ms sampling)
+  MINIMUM VALID PULSE: contact closed >= 15 ms and open >= 25 ms -> max 25 Hz. Meter model not specified -> to confirm
+  +28V on J3.5: D55 reverse biased (VR 100V [D]); leakage <= 1uA 25C / ~50uA hot [A] -> LED reverse <= 1.1V via R113 (VR 6V [D]); current into +5V rail = leakage only; no path to +3V3
+  -28V on J3.5, board powered: loop 14.5 mA, R111 0.46 W (2512: 1W per distributor listing, Yageo table not read), LED 14.5 mA (max 50 [D])
+  -28V on J3.5, board unpowered: 11.8 mA drawn out of GND through D36/D3 forward; +5V rail sits at about -0.8V [A]; nothing is driven positive -> EVT-06 must confirm no damage
+  beyond +-28V D35 SMF28CA conducts (VBR 31.1V min [D], 1W at TL=50C [D]): not rated. AC or mains on J3: not protected.
+5) DI1-DI4 (unchanged from R1.1): rated dry contact to GND, miswire 0..+28VDC. Negative voltage is NOT rated: -28V gives 1.46 W in the 0603 680R
+  LED 2.9 mA min; CTR margin with rank B and the same derating: 7.6x
+6) GATE HOLD-OFF  GPIO hi-Z, internal pull-up 30k worst [A], R11/21/31/41 4.7k: 0.45V vs AO3400A Vth min 0.65V [D]
+7) RELAY_ARM  GPIO12 square wave -> R7 1k -> C13 1uF -> D38 BAT54S -> C14 2.2uF // R9 100k -> Q10 gate
+  heartbeat   50 Hz: ARM_DC = 1.84V (Q10 Vth max 1.45V [D]) margin 0.39V
+  heartbeat  100 Hz: ARM_DC = 2.11V (Q10 Vth max 1.45V [D]) margin 0.66V
+  heartbeat 1000 Hz: ARM_DC = 2.42V (Q10 Vth max 1.45V [D]) margin 0.97V
+  heartbeat stops (stuck high, stuck low, reset, flashing): Q10 off after 58..404 ms (to Vth max / Vth min, C14 -30%..+20%)
+  GPIO12 strap: R8 10k to GND + internal pull-down [D] -> reads 0 at reset = 3.3V flash (correct for WROOM-32UE). C13 blocks DC, so the pump cannot pull GPIO12 high.
+8) W5500 crystal: CL = 27/2 + 4pF stray [A] = 17.5pF (18pF required [D]); ABM8G ESR 60R max, drive level 10uW typ / 100uW max [D]; actual drive level not calculated -> EVT-08
+9) F1 vs 8/20us surge  source 2 ohm, +325V mains peak, RV1 clamps 775V [D]
+  UMT-H 3.15A melting I2t: 39 A2s in the current Schurter table, 43 A2s in older issues and at DigiKey -> 39 is used
+  1000V: 275A -> 0.9 A2s = 2% of 39 A2s
+  1500V (residual with a Type 2 SPD, Up <= 1.5kV): 525A -> 3.4 A2s = 9% of 39 A2s
+  2000V: 775A -> 7.3 A2s = 19% of 39 A2s
+  4000V (OVC III level, no SPD): 1775A -> 38.3 A2s = 98% of 39 A2s
+  rule of thumb [A]: a fuse survives repeated pulses only below ~20-30% of melting I2t -> without an SPD F1 can open on a 4kV surge
+10) UMT-H breaking capacity 1500A at 277VAC [D] -> needs loop impedance >= 0.153 ohm. In a consumer unit this cannot be assumed -> upstream gG 10x38 fuse (120kA [D]) required, SD-1
