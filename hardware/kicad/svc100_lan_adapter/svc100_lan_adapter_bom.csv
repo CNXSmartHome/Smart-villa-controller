@@ -1,0 +1,6 @@
+﻿Qty,References,Value,Manufacturer MPN,Footprint,PCB,Option,MPN evidence,WIFI,LAN,WIFI-RTC,LAN-RTC
+1,J1,LAN EXP 2x8 keyed,Wurth 61201621621,svc_din:IDC-Header_2x08_P2.54mm_Vertical,MAIN,BASE,LISTED,1,1,1,1
+1,J2,WIZ J1 (SPI),Wurth 61300611821,svc_din:PinSocket_1x06_P2.54mm_Vertical,MAIN,BASE,LISTED,1,1,1,1
+1,J3,WIZ J2 (PWR/CTRL),Wurth 61300611821,svc_din:PinSocket_1x06_P2.54mm_Vertical,MAIN,BASE,LISTED,1,1,1,1
+1,C1,10uF,Murata GRM21BR71A106KE51L,svc_din:C_0805_2012Metric,MAIN,BASE,LISTED,1,1,1,1
+1,C2,100nF,Murata GRM188R71H104KA93D,svc_din:C_0603_1608Metric,MAIN,BASE,LISTED,1,1,1,1

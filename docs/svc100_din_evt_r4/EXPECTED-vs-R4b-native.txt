@@ -1,0 +1,16 @@
+expected pins 536, native pins (same refs) 556, auto no-connect pins 17
+refs only in native: ['C63', 'R124', 'R125', 'R126', 'R127', 'U18']
+differences: 12
+  J9.10 expected=None native=GND
+  J9.11 expected=LAN_3V3 native=ETH_INT
+  J9.12 expected=GND native=LAN_RST
+  J9.13 expected=None native=LAN_3V3
+  J9.14 expected=None native=GND
+  J9.3 expected=ETH_SCLK native=LAN_SCLK
+  J9.5 expected=ETH_MOSI native=LAN_MOSI
+  J9.6 expected=ETH_MISO native=GND
+  J9.7 expected=ETH_CS native=ETH_MISO
+  J9.8 expected=ETH_RST native=GND
+  J9.9 expected=ETH_INT native=LAN_CS
+  R121.1 expected=LAN_3V3 native=+3V3
+RESULT FAIL

@@ -177,9 +177,19 @@ S['LOADSW']=ic(10.16,[('1','VIN',PI),('2','GND',PI),('3','ON',I)],[('6','VOUT',P
 group('Switched LAN supply - PSU_SENSE high impedance enable; verify startup and backfeed')
 a('U17','LOADSW','TPS22918DBVR','Package_TO_SOT_SMD:SOT-23-6',_1='+3V3',_2='GND',_3='PSU_SENSE',_6='LAN_3V3',_5='LAN_3V3',_4='LAN_CT',mpn='TI TPS22918DBVR')
 C('C60','1uF','+3V3'); C('C61','1uF','LAN_3V3'); C('C62','1nF','LAN_CT',mpn='TBD CT capacitor')
-group('Common SPI connector - mechanical key and adapter TBD')
-a('J9','LAN16','CNX LAN EXP 2x8 DRAFT','svc_din:CNX_LAN_2x08_DRAFT','LAN_3V3','GND','ETH_SCLK','GND','ETH_MOSI','ETH_MISO','ETH_CS','ETH_RST','ETH_INT',None,'LAN_3V3','GND',None,None,None,None,mpn='TBD keyed 2x8 connector')
-R('R121','10k','LAN_3V3','ETH_CS'); R('R122','10k','LAN_3V3','ETH_INT'); R('R123','4.7k','ETH_RST','GND'); R('R132','100k','ETH_MISO','GND')
+group('EVT-R4: Ioff backfeed barrier - ESP32 outputs never see an unpowered LAN module (Nexperia 74LVC125A: IOFF specified, powered from LAN_3V3)')
+S['BUF125']=ic(10.16,[('14','VCC',PI),('2','1A',I),('5','2A',I),('9','3A',I),('12','4A',I),('1','~{1OE}',I),('4','~{2OE}',I),('10','~{3OE}',I),('13','~{4OE}',I),('7','GND',PI)],[('3','1Y',O),('6','2Y',O),('8','3Y',O),('11','4Y',O)])
+a('U18','BUF125','74LVC125APW (IOFF)','Package_SO:TSSOP-14_4.4x5mm_P0.65mm',_14='LAN_3V3',_7='GND',_1='GND',_4='GND',_10='GND',_13='GND',
+  _2='ETH_SCLK',_3='LAN_SCLK_B',_5='ETH_MOSI',_6='LAN_MOSI_B',_9='ETH_CS',_8='LAN_CS',_12='ETH_RST',_11='LAN_RST',mpn='Nexperia 74LVC125APW,118')
+C('C63','100nF','LAN_3V3')
+R('R124','33R','LAN_SCLK_B','LAN_SCLK'); R('R125','33R','LAN_MOSI_B','LAN_MOSI')   # source series termination into the ribbon
+R('R121','10k','+3V3','ETH_CS')          # ESP32-side: CS idle high while GPIO5 is not yet driven (was to LAN_3V3 = backfeed path)
+R('R126','10k','LAN_3V3','LAN_CS')       # module-side: CS high while buffer powers up
+R('R123','4.7k','ETH_RST','GND')         # ESP32-side: W5500 held in reset through boot (unchanged value)
+R('R127','10k','LAN_RST','GND')          # module-side: reset asserted while buffer is unpowered / ramping
+R('R122','10k','LAN_3V3','ETH_INT'); R('R132','100k','ETH_MISO','GND')   # module->ESP32 lines are inputs on GPIO36/GPIO35: no drive into the module
+group('EVT-R4: keyed LAN expansion connector (shrouded box header, 16-way IDC ribbon to adapter) - GND between every signal pair')
+a('J9','LAN16','LAN EXP 2x8 keyed','Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical','LAN_3V3','GND','LAN_SCLK','GND','LAN_MOSI','GND','ETH_MISO','GND','LAN_CS','GND','ETH_INT','LAN_RST','LAN_3V3','GND',None,None,mpn='Wurth 61201621621')
 
 # ============ 6 HMI BOARD
 sheet('06_HMI_BOARD','Front panel LED / button - separate small PCB')

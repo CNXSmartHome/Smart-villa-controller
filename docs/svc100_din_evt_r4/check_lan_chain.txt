@@ -1,0 +1,13 @@
+PASS J2.1 GND   adapter=GND       J9 pins 10,14,2,4,6,8 main=['GND'] 
+PASS J2.2 GND   adapter=GND       J9 pins 10,14,2,4,6,8 main=['GND'] 
+PASS J2.3 MOSI  adapter=LAN_MOSI  J9 pins 5            main=['LAN_MOSI'] GPIO33
+PASS J2.4 SCLK  adapter=LAN_SCLK  J9 pins 3            main=['LAN_SCLK'] GPIO32
+PASS J2.5 SCSn  adapter=LAN_CS    J9 pins 9            main=['LAN_CS'] GPIO5
+PASS J2.6 INTn  adapter=ETH_INT   J9 pins 11           main=['ETH_INT'] GPIO36
+PASS J3.1 GND   adapter=GND       J9 pins 10,14,2,4,6,8 main=['GND'] 
+PASS J3.2 3V3   adapter=LAN_3V3   J9 pins 1,13         main=['LAN_3V3'] 
+PASS J3.3 3V3   adapter=LAN_3V3   J9 pins 1,13         main=['LAN_3V3'] 
+PASS J3.4 NC    adapter=unconnected-(J3-Pad4)
+PASS J3.5 RSTn  adapter=LAN_RST   J9 pins 12           main=['LAN_RST'] GPIO15
+PASS J3.6 MISO  adapter=ETH_MISO  J9 pins 7            main=['ETH_MISO'] GPIO35
+RESULT PASS
