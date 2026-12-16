@@ -1,0 +1,6 @@
+new +5V_PSU branch: total 18.6 mm {'F.Cu': 17.7, 'B.Cu': 0.9}, 21 segments, 14 shorter than 0.8 mm, width 0.3
+new via (via (at 92.6 92.85) (size 0.5) (drill 0.25) (layers "F.Cu" "B.Cu") (net "+5V_PSU") (uuid  annular ring 0.125 mm
+min clearance new copper -> other nets 0.261 mm ('GND', 'via@90.889,93.289')
+min dist new copper -> MAINS copper 12.915 mm
+pads directly touched by the new branch: ['R6.1']
+R6 pads: [('R6.1', '+5V_PSU'), ('R6.2', 'RLY_INH')]
