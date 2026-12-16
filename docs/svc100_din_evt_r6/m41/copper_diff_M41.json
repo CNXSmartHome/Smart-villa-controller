@@ -1,0 +1,282 @@
+{
+ "nets_changed": {
+  "+3V3": {
+   "tracks_added": 1,
+   "tracks_removed": 4,
+   "vias_added": 0,
+   "vias_removed": 1
+  },
+  "EN": {
+   "tracks_added": 6,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "ETH_MISO": {
+   "tracks_added": 0,
+   "tracks_removed": 4,
+   "vias_added": 0,
+   "vias_removed": 1
+  },
+  "GND": {
+   "tracks_added": 1,
+   "tracks_removed": 1,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "LAN_RST": {
+   "tracks_added": 9,
+   "tracks_removed": 0,
+   "vias_added": 1,
+   "vias_removed": 0
+  }
+ },
+ "unauthorized_nets": [],
+ "removed_tracks": [
+  [
+   "track",
+   "F.Cu",
+   "GND",
+   [
+    [
+     98.104,
+     92.971
+    ],
+    [
+     99.05,
+     92.425
+    ]
+   ],
+   0.4
+  ],
+  [
+   "track",
+   "F.Cu",
+   "+3V3",
+   [
+    [
+     100.01,
+     92.16
+    ],
+    [
+     100.01,
+     93.98
+    ]
+   ],
+   0.4
+  ],
+  [
+   "track",
+   "F.Cu",
+   "+3V3",
+   [
+    [
+     99.05,
+     93.98
+    ],
+    [
+     100.01,
+     93.98
+    ]
+   ],
+   0.4
+  ],
+  [
+   "track",
+   "F.Cu",
+   "+3V3",
+   [
+    [
+     100.01,
+     92.16
+    ],
+    [
+     101.25,
+     92.16
+    ]
+   ],
+   0.4
+  ],
+  [
+   "track",
+   "F.Cu",
+   "+3V3",
+   [
+    [
+     99.05,
+     93.975
+    ],
+    [
+     99.889,
+     94.814
+    ]
+   ],
+   0.4
+  ],
+  [
+   "track",
+   "F.Cu",
+   "ETH_MISO",
+   [
+    [
+     105.1,
+     96.9
+    ],
+    [
+     105.4,
+     96.8
+    ]
+   ],
+   0.2
+  ],
+  [
+   "track",
+   "B.Cu",
+   "ETH_MISO",
+   [
+    [
+     104.0,
+     95.8
+    ],
+    [
+     105.1,
+     96.9
+    ]
+   ],
+   0.2
+  ],
+  [
+   "track",
+   "B.Cu",
+   "ETH_MISO",
+   [
+    [
+     102.4,
+     95.8
+    ],
+    [
+     104.0,
+     95.8
+    ]
+   ],
+   0.2
+  ],
+  [
+   "track",
+   "B.Cu",
+   "ETH_MISO",
+   [
+    [
+     100.6,
+     94.0
+    ],
+    [
+     102.4,
+     95.8
+    ]
+   ],
+   0.2
+  ]
+ ],
+ "removed_vias": [
+  [
+   "+3V3",
+   99.889,
+   94.814,
+   0.6,
+   0.3,
+   "F.Cu",
+   "B.Cu"
+  ],
+  [
+   "ETH_MISO",
+   105.1,
+   96.9,
+   0.8,
+   0.4,
+   "F.Cu",
+   "B.Cu"
+  ]
+ ],
+ "footprints_changed": {
+  "C21": {
+   "before": [
+    "svc_din:C_0603_1608Metric",
+    99.05,
+    93.2,
+    90.0,
+    "F.Cu"
+   ],
+   "after": [
+    "svc_din:C_0603_1608Metric",
+    99.0,
+    92.5,
+    -90.0,
+    "F.Cu"
+   ]
+  }
+ },
+ "pad_net_changes": {},
+ "zones_changed": {
+  "10a19723-fcca-4d48-a494-1fcee6ccc10e": {
+   "before": {
+    "name": "GND_In1Cu",
+    "net": "GND",
+    "layers": [
+     "In1.Cu"
+    ],
+    "digest": "6382ae23d36e",
+    "outline_pts": 4
+   },
+   "after": {
+    "name": "GND_In1Cu",
+    "net": "GND",
+    "layers": [
+     "In1.Cu"
+    ],
+    "digest": "0ac571ad0e62",
+    "outline_pts": 4
+   }
+  },
+  "2e11ccee-5440-4ee7-be01-c3aba001b75e": {
+   "before": {
+    "name": "GND_BCu",
+    "net": "GND",
+    "layers": [
+     "B.Cu"
+    ],
+    "digest": "3ebf8a6471b3",
+    "outline_pts": 4
+   },
+   "after": {
+    "name": "GND_BCu",
+    "net": "GND",
+    "layers": [
+     "B.Cu"
+    ],
+    "digest": "37bd17ba7221",
+    "outline_pts": 4
+   }
+  },
+  "f8b5f5d8-ec46-48b0-bcbe-06e22778035f": {
+   "before": {
+    "name": "GND_FCu",
+    "net": "GND",
+    "layers": [
+     "F.Cu"
+    ],
+    "digest": "8ba7ca7ac1bf",
+    "outline_pts": 4
+   },
+   "after": {
+    "name": "GND_FCu",
+    "net": "GND",
+    "layers": [
+     "F.Cu"
+    ],
+    "digest": "9e91135395d0",
+    "outline_pts": 4
+   }
+  }
+ }
+}

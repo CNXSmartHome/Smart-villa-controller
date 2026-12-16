@@ -1,0 +1,4 @@
+EN [('U7.2', True), ('U2.3', True), ('Q7.1', True), ('TP7.1', True), ('C22.1', True), ('Q5.3', True), ('U16.3', True), ('R50.2', True)]
+LAN_RST [('U18.11', True), ('J9.12', True), ('R127.1', True)]
+ETH_MISO [('U2.7', True), ('R132.1', True), ('J9.7', True)]
+PASS: all listed signal pads joined via centerline/pad-via geometry; no filled zones used.

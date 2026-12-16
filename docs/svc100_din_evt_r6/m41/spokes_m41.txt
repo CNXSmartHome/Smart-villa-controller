@@ -1,0 +1,4 @@
+J3.7 F.Cu spokes_ok=1 spokes_to_isolated=1 tracks=0 at (110.75, 120.00)
+J9.8 F.Cu spokes_ok=0 spokes_to_isolated=1 tracks=0 at (143.54, 100.62)
+J9.10 F.Cu spokes_ok=0 spokes_to_isolated=1 tracks=0 at (143.54, 103.16)
+D20.2 B.Cu spokes_ok=0 spokes_to_isolated=1 tracks=0 at (127.13, 105.09)

@@ -1,0 +1,11 @@
+copper_diff: svc100_din_main_evt.kicad_pcb -> m41_filled.kicad_pcb
+ tracks +17 -9, vias +1 -2
+  +3V3           {'tracks_added': 1, 'tracks_removed': 4, 'vias_added': 0, 'vias_removed': 1} 
+  EN             {'tracks_added': 6, 'tracks_removed': 0, 'vias_added': 0, 'vias_removed': 0} 
+  ETH_MISO       {'tracks_added': 0, 'tracks_removed': 4, 'vias_added': 0, 'vias_removed': 1} 
+  GND            {'tracks_added': 1, 'tracks_removed': 1, 'vias_added': 0, 'vias_removed': 0} 
+  LAN_RST        {'tracks_added': 9, 'tracks_removed': 0, 'vias_added': 1, 'vias_removed': 0} 
+ footprints changed: C21 (99.05, 93.2, 90.0)->(99.0, 92.5, -90.0)
+ pad net changes: none
+ zones changed (fills ignored): ['10a19723-fcca-4d48-a494-1fcee6ccc10e', '2e11ccee-5440-4ee7-be01-c3aba001b75e', 'f8b5f5d8-ec46-48b0-bcbe-06e22778035f']
+ RESULT: REVIEW (unauthorized nets / zones / pad nets changed)
