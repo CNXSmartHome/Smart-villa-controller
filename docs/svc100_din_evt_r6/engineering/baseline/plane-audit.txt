@@ -1,0 +1,126 @@
+== 1. Zones
+ zone f8b5f5d8 name=GND_FCu    net=GND    keepout=False layers=F.Cu fills=F.Cu:38/2676.1mm2
+ zone 5f51ac25 name=MAINS_ISO  net=-      keepout=True  layers=F.Cu,B.Cu,In1.Cu,In2.Cu fills=none
+ zone 2e11ccee name=GND_BCu    net=GND    keepout=False layers=B.Cu fills=B.Cu:23/3058.5mm2
+ zone a1417d5f name=ENCL_BOTTOM_SUPPORTS net=-      keepout=True  layers=B.Cu fills=none
+ zone a5148894 name=ENCL_BOTTOM_SUPPORTS net=-      keepout=True  layers=B.Cu fills=none
+ zone c4384bcd name=ENCL_BOTTOM_SUPPORTS net=-      keepout=True  layers=B.Cu fills=none
+ zone f3d579f1 name=ENCL_BOTTOM_SUPPORTS net=-      keepout=True  layers=B.Cu fills=none
+ zone f3ecd243 name=ENCL_BOTTOM_SUPPORTS net=-      keepout=True  layers=B.Cu fills=none
+ zone 10a19723 name=GND_In1Cu  net=GND    keepout=False layers=In1.Cu fills=In1.Cu:1/4377.4mm2
+ zone ea7b4c7d name=3V3_In2Cu  net=+3V3   keepout=False layers=In2.Cu fills=In2.Cu:1/4326.3mm2
+
+== 2. Fill islands (electrical connectivity)
+ OK       fill:f8b5f5d8:F.Cu:5 GND     area     3.11 mm2 at (109.00, 120.43) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:6 GND     area     1.34 mm2 at (112.06, 121.12) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:7 GND     area     2.65 mm2 at (128.73, 119.24) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:11 GND     area     0.64 mm2 at (128.29, 114.40) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:13 GND     area     3.68 mm2 at (129.49, 112.77) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:14 GND     area     1.98 mm2 at (128.65, 109.46) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:15 GND     area     2.58 mm2 at (135.77, 108.70) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:18 GND     area     1.85 mm2 at (82.67, 107.76) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:22 GND     area     2.20 mm2 at (87.40, 104.39) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:25 GND     area     1.67 mm2 at (142.17, 104.14) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:26 GND     area     1.59 mm2 at (95.22, 103.43) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:28 GND     area     0.81 mm2 at (87.50, 101.52) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:30 GND     area     1.66 mm2 at (142.16, 99.64) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:31 GND     area     3.04 mm2 at (141.64, 96.78) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:35 GND     area     1.71 mm2 at (80.56, 94.16) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:36 GND     area     0.82 mm2 at (110.03, 92.85) pads=132 vias/tracks=177
+ OK       fill:f8b5f5d8:F.Cu:37 GND     area     0.93 mm2 at (135.60, 92.77) pads=132 vias/tracks=177
+ OK       fill:2e11ccee:B.Cu:3 GND     area     1.31 mm2 at (128.30, 119.02) pads=132 vias/tracks=177
+ OK       fill:2e11ccee:B.Cu:7 GND     area     2.87 mm2 at (131.01, 111.61) pads=132 vias/tracks=177
+ OK       fill:2e11ccee:B.Cu:11 GND     area     0.48 mm2 at (128.77, 110.13) pads=132 vias/tracks=177
+ OK       fill:2e11ccee:B.Cu:14 GND     area     0.77 mm2 at (145.01, 108.44) pads=132 vias/tracks=177
+ OK       fill:2e11ccee:B.Cu:18 GND     area     3.04 mm2 at (141.64, 99.32) pads=132 vias/tracks=177
+ OK       fill:2e11ccee:B.Cu:19 GND     area     2.96 mm2 at (141.66, 96.81) pads=132 vias/tracks=177
+ OK       fill:2e11ccee:B.Cu:21 GND     area     1.52 mm2 at (95.01, 95.79) pads=132 vias/tracks=177
+ OK       fill:2e11ccee:B.Cu:22 GND     area     3.87 mm2 at (132.17, 89.67) pads=132 vias/tracks=177
+ fill islands total 63, ISOLATED 0, FLOATING 0 (others OK and listed only if < 5 mm2)
+
+== 3. Missing links per net (pad groups - 1)
+ MISSING LINKS TOTAL 185 in 78 nets
+  RLY_5V           9  K1.A1 | D13.1 | D14.1 | K4.A1
+  VBUS             8  J5.A4,J5.B9 | J5.A9,J5.B4 | C10.1 | R15.1
+  LAN_3V3          6  R126.1 | R122.1 | C63.1 | C61.1
+  +5V_PSU          4  C1.1,D1.2 | C11.1,R5.1 | Q8.2 | U9.3
+  RS_A             4  U4.6 | D21.1 | F3.1 | R64.1
+  RS_B             4  U4.7 | JP1.2 | F4.1 | D21.2
+  USB_DM           4  J5.A7 | J5.B7 | U3.6 | D20.3
+  USB_DP           4  J5.A6 | J5.B6 | U3.5 | D20.1
+  ARM_Q            3  TP30.1 | Q10.1 | U16.5 | R9.1
+  BTN_SET          3  U2.16 | J6.4 | C23.1 | R52.2
+  COIL1            3  K1.A2 | Q1.3 | TP21.1 | D11.2
+  COIL2            3  Q2.3 | K2.A2 | TP22.1 | D12.2
+  COIL3            3  D13.2 | K3.A2 | Q3.3 | TP23.1
+  COIL4            3  D14.2 | K4.A2 | Q4.3 | TP24.1
+  DI1              3  U2.13 | R71.2 | C31.1 | U11.4
+  DI1_C            3  D61.1 | R73.1 | R72.2 | U11.2
+  DI2              3  U2.12 | C32.1 | U12.4 | R81.2
+  DI2_C            3  U12.2 | R82.2 | D62.1 | R83.1
+  DI3              3  U2.11 | U13.4 | R91.2 | C33.1
+  DI3_C            3  U13.2 | D63.1 | R93.1 | R92.2
+  DI4              3  U2.10 | C34.1 | R101.2 | U14.4
+  DI4_C            3  R102.2 | U14.2 | R103.1 | D64.1
+  GATE1            3  R10.2 | Q1.1 | TP17.1 | R11.1
+  GATE2            3  Q2.1 | R20.2 | TP18.1 | R21.1
+  GATE3            3  TP19.1 | Q3.1 | R31.1 | R30.2
+  GATE4            3  Q4.1 | R40.2 | R41.1 | TP20.1
+  PLS_C            3  R114.1 | R113.2 | U15.2 | D65.1
+  PULSE            3  C35.1 | U2.6 | R112.2 | TP27.1
+  RLY_ARM          3  U2.14 | R7.1 | R8.1 | TP29.1
+  RLY_INH          3  Q7.3 | Q8.1 | R6.2 | TP16.1
+  RS485_RX         3  U2.27 | U4.1 | TP12.1 | R62.2
+  RS485_TX         3  U2.28 | U4.4 | R63.2 | TP11.1
+  SCL              3  U2.36 | J6.3 | U5.8 | R54.2
+  SDA              3  U2.33 | J6.2 | U5.7 | R53.2
+  USB_EN           3  U8.3 | TP26.1 | R4.2 | Q9.3
+  ARM_RC           2  R16.2 | C13.1 | U16.7
+  DI1_A            2  R72.1 | D51.1 | U11.1
+  DI1_T            2  J3.1 | D31.1 | R73.2
+  DI2_A            2  D52.1 | U12.1 | R82.1
+  DI2_T            2  J3.2 | D32.1 | R83.2
+  DI3_A            2  U13.1 | R92.1 | D53.1
+  DI3_T            2  D33.1 | J3.3 | R93.2
+  DI4_A            2  D54.1 | R102.1 | U14.1
+  DI4_T            2  J3.4 | D34.1 | R103.2
+  PLS_A            2  D55.1 | R113.1 | U15.1
+  PLS_N            2  R112.1 | U15.4 | R110.2
+  PLS_T            2  R114.2 | J3.5 | D35.1
+  RLY1_CTRL        2  R10.1 | U2.37 | J6.7
+  RLY2_CTRL        2  U2.31 | J6.8 | R20.1
+  RLY3_CTRL        2  U2.30 | J6.9 | R30.1
+  RLY4_CTRL        2  U2.26 | J6.10 | R40.1
+  RS_EN            2  U4.2 | U4.3 | R61.2
+  VBAT             2  U5.6 | BT1.1 | BT1.1
+  +5V_FIELD        1  J3.8 | F5.2
+  485A             1  J2.1 | F3.2
+  485B             1  J2.2 | F4.2
+  ARM_B            1  R7.2 | U16.2
+  ARM_CX           1  C13.2 | U16.6
+  CC1              1  J5.A5 | R55.1
+  CC2              1  J5.B5 | R56.1
+  CH_RX            1  U3.3 | R58.2
+  CH_TX            1  U3.2 | R57.1
+  DI1_S            1  R70.2 | D51.2
+  DI2_S            1  D52.2 | R80.2
+  DI3_S            1  R90.2 | D53.2
+  DI4_S            1  R100.2 | D54.2
+  GND              1  BT1.2,C1.2 | D20.2
+  ILIM             1  U8.5 | R3.1
+  LED_STAT         1  U2.24 | J6.5
+  PLS_S            1  D55.2 | R111.2
+  PSU_OK           1  R12.1 | Q9.1,R5.2
+  Q5B              1  Q5.1 | R59.2
+  Q6B              1  Q6.1 | R60.2
+  RLY_INH_A        1  Q7.2 | Q10.3
+  TERM             1  JP1.1 | R64.2
+  U0RXD            1  R57.2 | TP10.1,U2.34
+  U0TXD            1  TP9.1,U2.35 | R58.1
+  VBUS_SN          1  C16.1 | R15.2
+
+== 4. Plane bottleneck +3V3 on In2.Cu (see LIMITATIONS in the header)
+  L1.2 -> U2.2   : connected up to r=1.35 mm -> narrowest plane width on best path ~2.70 mm
+  L1.2 -> U3.16  : connected up to r=1.60 mm -> narrowest plane width on best path ~3.20 mm
+  L1.2 -> C60.1  : connected up to r=0.80 mm -> narrowest plane width on best path ~1.60 mm
+  L1.2 -> U17.1  : connected up to r=0.80 mm -> narrowest plane width on best path ~1.60 mm

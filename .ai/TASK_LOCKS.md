@@ -10,7 +10,7 @@ when done, to avoid concurrent edits across ChatGPT / Claude / Codex / Gemini.
 
 ## Active Locks
 
-_(none)_
+| EVT-R6-ENG | Codex | Main EVT PCB routing, docs/svc100_din_evt_r6/engineering, engineering verification scripts | Active | 2026-12-16 | — |
 
 ## History
 

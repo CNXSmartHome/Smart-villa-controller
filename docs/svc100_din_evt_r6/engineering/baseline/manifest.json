@@ -1,0 +1,12 @@
+{
+  "commit": "584c84d00f0dfcb4318f5f8b2dd5ce528b63cb0f",
+  "board_sha256": "fd585340c235e7fcc961d4603080ad941e29687e2787f46f6516956b99fdecb2",
+  "native_drc": {
+    "error:starved_thermal": 1,
+    "warning:silk_edge_clearance": 3,
+    "warning:lib_footprint_mismatch": 127,
+    "warning:silk_overlap": 135,
+    "warning:silk_over_copper": 130
+  },
+  "native_missing_connections": 185
+}

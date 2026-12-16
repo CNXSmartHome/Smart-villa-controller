@@ -1,0 +1,6 @@
+copper_diff: M45.kicad_pcb -> svc100_din_main_evt.kicad_pcb
+ tracks +0 -0, vias +0 -0
+ footprints changed: none
+ pad net changes: none
+ zones changed (fills ignored): none
+ RESULT: PASS (only authorized nets changed)

@@ -16,6 +16,8 @@ This file is the shared task queue for ChatGPT, Claude, Codex, Gemini, and futur
 
 ## Status Legend
 
+EVT-R6-ENG — Owner-authorized hardware routing M4.6–M8 and independent review package, 2026-12-16. Owner: Codex. Status: In Progress. Engineering branch only; fabrication and 230 VAC NO-GO; preserve MAINS, isolation, schematic and mechanical architecture.
+
 - `Planned`
 - `Ready`
 - `In Progress`
