@@ -1,0 +1,1 @@
+D20.2 B.Cu spokes_ok=0 spokes_to_isolated=1 tracks=0 at (127.13, 105.09)

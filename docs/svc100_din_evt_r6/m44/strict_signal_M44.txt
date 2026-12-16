@@ -1,0 +1,1 @@
+PASS: all listed signal pads joined via centerline/pad-via geometry; no filled zones used.

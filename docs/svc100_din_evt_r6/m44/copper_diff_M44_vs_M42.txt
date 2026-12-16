@@ -1,0 +1,9 @@
+copper_diff: m42_filled.kicad_pcb -> m44_filled.kicad_pcb
+ tracks +52 -0, vias +4 -0
+  +5V_PSU        {'tracks_added': 45, 'tracks_removed': 0, 'vias_added': 3, 'vias_removed': 0} 
+  GND            {'tracks_added': 1, 'tracks_removed': 0, 'vias_added': 0, 'vias_removed': 0} 
+  LAN_3V3        {'tracks_added': 6, 'tracks_removed': 0, 'vias_added': 1, 'vias_removed': 0} 
+ footprints changed: none
+ pad net changes: none
+ zones changed (fills ignored): none
+ RESULT: PASS (only authorized nets changed)

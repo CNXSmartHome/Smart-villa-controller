@@ -1,0 +1,5 @@
+R2.2 B.Cu: fill contacts 1, GND tracks ['0.3'], pad [79.42, 94.68, 80.23, 95.62]
+new copper vs M4.2: length {('GND', 'B.Cu'): 1.6, ('LAN_3V3', 'F.Cu'): 2.7, ('LAN_3V3', 'B.Cu'): 4.1, ('+5V_PSU', 'F.Cu'): 20.6, ('+5V_PSU', 'B.Cu'): 21.9} segments {'GND': 1, 'LAN_3V3': 6, '+5V_PSU': 45} segments <0.8 mm {'GND': 0, 'LAN_3V3': 3, '+5V_PSU': 32}
+widths ['0.3', '0.5']
+min clearance new copper -> other nets 0.325 mm ('+5V_PSU', 'GND', 'R2.2')
+min dist new copper -> MAINS copper 13.791 mm

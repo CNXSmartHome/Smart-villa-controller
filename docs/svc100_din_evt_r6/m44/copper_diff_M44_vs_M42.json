@@ -1,0 +1,28 @@
+{
+ "nets_changed": {
+  "+5V_PSU": {
+   "tracks_added": 45,
+   "tracks_removed": 0,
+   "vias_added": 3,
+   "vias_removed": 0
+  },
+  "GND": {
+   "tracks_added": 1,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "LAN_3V3": {
+   "tracks_added": 6,
+   "tracks_removed": 0,
+   "vias_added": 1,
+   "vias_removed": 0
+  }
+ },
+ "unauthorized_nets": [],
+ "removed_tracks": [],
+ "removed_vias": [],
+ "footprints_changed": {},
+ "pad_net_changes": {},
+ "zones_changed": {}
+}
