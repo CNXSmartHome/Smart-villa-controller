@@ -1,0 +1,2 @@
+R2.2 B.Cu spokes_ok=1 spokes_to_isolated=0 tracks=0 at (79.83, 95.15)
+D20.2 B.Cu spokes_ok=0 spokes_to_isolated=1 tracks=0 at (127.13, 105.09)
