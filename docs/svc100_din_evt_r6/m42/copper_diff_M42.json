@@ -1,0 +1,16 @@
+{
+ "nets_changed": {
+  "GND": {
+   "tracks_added": 4,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  }
+ },
+ "unauthorized_nets": [],
+ "removed_tracks": [],
+ "removed_vias": [],
+ "footprints_changed": {},
+ "pad_net_changes": {},
+ "zones_changed": {}
+}

@@ -1,0 +1,4 @@
+3cfad2e8 F.Cu nearest other-net copper 0.341 mm ('track', 'seg', 'LAN_MOSI')
+42d1d6c6 F.Cu nearest other-net copper 0.327 mm ('track', 'seg', 'LAN_MOSI')
+c082fa64 F.Cu nearest other-net copper 0.673 mm ('track', 'seg', 'ETH_MISO')
+d656cf6f F.Cu nearest other-net copper 0.595 mm ('track', 'seg', 'ETH_SCLK')

@@ -1,0 +1,6 @@
+netlist pins 542, board pads 549
+named-net mismatches 0 []
+auto-named nets split/merged on board 0 []
+netlist pins without a board pad 0 []
+board pads with a net but not in netlist 0 []
+RESULT: PASS
