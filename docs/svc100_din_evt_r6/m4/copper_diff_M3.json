@@ -1,0 +1,206 @@
+{
+ "nets_changed": {
+  "+3V3": {
+   "tracks_added": 46,
+   "tracks_removed": 0,
+   "vias_added": 40,
+   "vias_removed": 0
+  },
+  "+5V": {
+   "tracks_added": 5,
+   "tracks_removed": 5,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "BUCK_EN": {
+   "tracks_added": 9,
+   "tracks_removed": 5,
+   "vias_added": 2,
+   "vias_removed": 0
+  },
+  "GND": {
+   "tracks_added": 2,
+   "tracks_removed": 0,
+   "vias_added": 1,
+   "vias_removed": 0
+  }
+ },
+ "unauthorized_nets": [
+  "BUCK_EN"
+ ],
+ "removed_tracks": [
+  [
+   "track",
+   "F.Cu",
+   "+5V",
+   [
+    [
+     124.7,
+     113.2
+    ],
+    [
+     124.7375,
+     113.2
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "F.Cu",
+   "+5V",
+   [
+    [
+     124.3,
+     112.8
+    ],
+    [
+     124.7,
+     113.2
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "F.Cu",
+   "+5V",
+   [
+    [
+     123.9,
+     112.8
+    ],
+    [
+     124.3,
+     112.8
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "F.Cu",
+   "+5V",
+   [
+    [
+     123.3,
+     112.2
+    ],
+    [
+     123.9,
+     112.8
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "B.Cu",
+   "+5V",
+   [
+    [
+     88.7,
+     105.3
+    ],
+    [
+     88.7,
+     105.7759
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "F.Cu",
+   "BUCK_EN",
+   [
+    [
+     83.6,
+     108.4
+    ],
+    [
+     84.1,
+     107.9
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "F.Cu",
+   "BUCK_EN",
+   [
+    [
+     84.1,
+     107.9
+    ],
+    [
+     84.3,
+     107.9
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "F.Cu",
+   "BUCK_EN",
+   [
+    [
+     83.6,
+     112.8
+    ],
+    [
+     85.5,
+     114.7
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "F.Cu",
+   "BUCK_EN",
+   [
+    [
+     83.6,
+     108.4
+    ],
+    [
+     83.6,
+     112.8
+    ]
+   ],
+   0.3
+  ],
+  [
+   "track",
+   "F.Cu",
+   "BUCK_EN",
+   [
+    [
+     84.3,
+     107.9
+    ],
+    [
+     85.5,
+     106.7
+    ]
+   ],
+   0.3
+  ]
+ ],
+ "removed_vias": [],
+ "footprints_changed": {},
+ "pad_net_changes": {},
+ "zones_changed": {},
+ "dru": {
+  "before": "2ff14115cab170d15cd6c6df7a139a6f",
+  "after": "2ff14115cab170d15cd6c6df7a139a6f",
+  "identical": true
+ },
+ "pro_rules": {
+  "identical": true,
+  "changed_keys": []
+ }
+}

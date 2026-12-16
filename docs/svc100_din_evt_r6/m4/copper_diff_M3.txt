@@ -1,0 +1,12 @@
+copper_diff: b_872263c.kicad_pcb -> b_7543efc.kicad_pcb
+ tracks +62 -10, vias +43 -0
+  +3V3           {'tracks_added': 46, 'tracks_removed': 0, 'vias_added': 40, 'vias_removed': 0} 
+  +5V            {'tracks_added': 5, 'tracks_removed': 5, 'vias_added': 0, 'vias_removed': 0} 
+  BUCK_EN        {'tracks_added': 9, 'tracks_removed': 5, 'vias_added': 2, 'vias_removed': 0} <-- UNAUTHORIZED
+  GND            {'tracks_added': 2, 'tracks_removed': 0, 'vias_added': 1, 'vias_removed': 0} 
+ footprints changed: none
+ pad net changes: none
+ zones changed (fills ignored): none
+ .kicad_dru identical: True
+ .kicad_pro rules/netclasses identical: True []
+ RESULT: REVIEW (unauthorized nets / zones / pad nets changed)

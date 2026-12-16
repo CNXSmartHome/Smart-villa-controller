@@ -1,0 +1,2 @@
+# SVC-100 layout audit scripts (layout_scripts/audit). Python >= 3.9
+shapely>=2.0

@@ -1,0 +1,82 @@
+{
+ "nets_changed": {
+  "+5V": {
+   "tracks_added": 115,
+   "tracks_removed": 0,
+   "vias_added": 12,
+   "vias_removed": 0
+  },
+  "BST": {
+   "tracks_added": 7,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "BUCK_EN": {
+   "tracks_added": 5,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "GND": {
+   "tracks_added": 22,
+   "tracks_removed": 0,
+   "vias_added": 30,
+   "vias_removed": 0
+  },
+  "SW": {
+   "tracks_added": 12,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  }
+ },
+ "unauthorized_nets": [],
+ "removed_tracks": [],
+ "removed_vias": [],
+ "footprints_changed": {
+  "TP18": {
+   "before": [
+    "svc_din:TestPoint_Pad_D1.5mm",
+    130.558,
+    70.009,
+    0.0,
+    "B.Cu"
+   ],
+   "after": [
+    "svc_din:TestPoint_Pad_D1.5mm",
+    135.0,
+    86.6,
+    0.0,
+    "B.Cu"
+   ]
+  },
+  "TP19": {
+   "before": [
+    "svc_din:TestPoint_Pad_D1.5mm",
+    130.983,
+    74.129,
+    0.0,
+    "B.Cu"
+   ],
+   "after": [
+    "svc_din:TestPoint_Pad_D1.5mm",
+    137.6,
+    84.2,
+    0.0,
+    "B.Cu"
+   ]
+  }
+ },
+ "pad_net_changes": {},
+ "zones_changed": {},
+ "dru": {
+  "before": "2ff14115cab170d15cd6c6df7a139a6f",
+  "after": "2ff14115cab170d15cd6c6df7a139a6f",
+  "identical": true
+ },
+ "pro_rules": {
+  "identical": true,
+  "changed_keys": []
+ }
+}

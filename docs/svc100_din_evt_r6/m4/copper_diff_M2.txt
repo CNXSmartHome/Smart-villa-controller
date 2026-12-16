@@ -1,0 +1,13 @@
+copper_diff: b_8258607.kicad_pcb -> b_872263c.kicad_pcb
+ tracks +161 -0, vias +42 -0
+  +5V            {'tracks_added': 115, 'tracks_removed': 0, 'vias_added': 12, 'vias_removed': 0} 
+  BST            {'tracks_added': 7, 'tracks_removed': 0, 'vias_added': 0, 'vias_removed': 0} 
+  BUCK_EN        {'tracks_added': 5, 'tracks_removed': 0, 'vias_added': 0, 'vias_removed': 0} 
+  GND            {'tracks_added': 22, 'tracks_removed': 0, 'vias_added': 30, 'vias_removed': 0} 
+  SW             {'tracks_added': 12, 'tracks_removed': 0, 'vias_added': 0, 'vias_removed': 0} 
+ footprints changed: TP18 (130.558, 70.009, 0.0)->(135.0, 86.6, 0.0), TP19 (130.983, 74.129, 0.0)->(137.6, 84.2, 0.0)
+ pad net changes: none
+ zones changed (fills ignored): none
+ .kicad_dru identical: True
+ .kicad_pro rules/netclasses identical: True []
+ RESULT: PASS (only authorized nets changed)

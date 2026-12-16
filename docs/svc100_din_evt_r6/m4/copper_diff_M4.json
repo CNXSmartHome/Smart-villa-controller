@@ -1,0 +1,157 @@
+{
+ "nets_changed": {
+  "+3V3": {
+   "tracks_added": 3,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "DTR": {
+   "tracks_added": 31,
+   "tracks_removed": 0,
+   "vias_added": 6,
+   "vias_removed": 0
+  },
+  "EN": {
+   "tracks_added": 99,
+   "tracks_removed": 0,
+   "vias_added": 5,
+   "vias_removed": 0
+  },
+  "ETH_CS": {
+   "tracks_added": 52,
+   "tracks_removed": 0,
+   "vias_added": 4,
+   "vias_removed": 0
+  },
+  "ETH_INT": {
+   "tracks_added": 48,
+   "tracks_removed": 0,
+   "vias_added": 8,
+   "vias_removed": 0
+  },
+  "ETH_MISO": {
+   "tracks_added": 55,
+   "tracks_removed": 0,
+   "vias_added": 8,
+   "vias_removed": 0
+  },
+  "ETH_MOSI": {
+   "tracks_added": 14,
+   "tracks_removed": 0,
+   "vias_added": 2,
+   "vias_removed": 0
+  },
+  "ETH_RST": {
+   "tracks_added": 20,
+   "tracks_removed": 0,
+   "vias_added": 3,
+   "vias_removed": 0
+  },
+  "ETH_SCLK": {
+   "tracks_added": 32,
+   "tracks_removed": 0,
+   "vias_added": 4,
+   "vias_removed": 0
+  },
+  "GND": {
+   "tracks_added": 61,
+   "tracks_removed": 0,
+   "vias_added": 56,
+   "vias_removed": 0
+  },
+  "IO0": {
+   "tracks_added": 28,
+   "tracks_removed": 0,
+   "vias_added": 4,
+   "vias_removed": 0
+  },
+  "LAN_CS": {
+   "tracks_added": 9,
+   "tracks_removed": 0,
+   "vias_added": 2,
+   "vias_removed": 0
+  },
+  "LAN_CT": {
+   "tracks_added": 3,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "LAN_MOSI": {
+   "tracks_added": 13,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "LAN_MOSI_B": {
+   "tracks_added": 30,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "LAN_RST": {
+   "tracks_added": 28,
+   "tracks_removed": 0,
+   "vias_added": 3,
+   "vias_removed": 0
+  },
+  "LAN_SCLK": {
+   "tracks_added": 4,
+   "tracks_removed": 0,
+   "vias_added": 1,
+   "vias_removed": 0
+  },
+  "LAN_SCLK_B": {
+   "tracks_added": 7,
+   "tracks_removed": 0,
+   "vias_added": 2,
+   "vias_removed": 0
+  },
+  "PSU_OK": {
+   "tracks_added": 82,
+   "tracks_removed": 0,
+   "vias_added": 3,
+   "vias_removed": 0
+  },
+  "PSU_SENSE": {
+   "tracks_added": 48,
+   "tracks_removed": 0,
+   "vias_added": 4,
+   "vias_removed": 0
+  },
+  "RTS": {
+   "tracks_added": 20,
+   "tracks_removed": 0,
+   "vias_added": 1,
+   "vias_removed": 0
+  },
+  "U0RXD": {
+   "tracks_added": 18,
+   "tracks_removed": 0,
+   "vias_added": 1,
+   "vias_removed": 0
+  },
+  "U0TXD": {
+   "tracks_added": 22,
+   "tracks_removed": 0,
+   "vias_added": 1,
+   "vias_removed": 0
+  }
+ },
+ "unauthorized_nets": [],
+ "removed_tracks": [],
+ "removed_vias": [],
+ "footprints_changed": {},
+ "pad_net_changes": {},
+ "zones_changed": {},
+ "dru": {
+  "before": "2ff14115cab170d15cd6c6df7a139a6f",
+  "after": "2ff14115cab170d15cd6c6df7a139a6f",
+  "identical": true
+ },
+ "pro_rules": {
+  "identical": true,
+  "changed_keys": []
+ }
+}

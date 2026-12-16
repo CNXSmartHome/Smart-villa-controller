@@ -1,0 +1,82 @@
+pads 550 tracks 1039 vias 207 zone polys 142
+MISSING LINKS TOTAL 196 in 80 nets
+  +5V_PSU         11  PS1.4 | R5.1 | C1.1 | C11.1
+  RLY_5V           9  K1.A1 | D13.1 | D14.1 | K4.A1
+  VBUS             8  J5.A4,J5.B9 | J5.A9,J5.B4 | C10.1 | R15.1
+  LAN_3V3          8  R126.1 | R122.1 | C63.1 | C61.1
+  USB_DP           4  J5.A6 | J5.B6 | U3.5 | D20.1
+  USB_DM           4  J5.A7 | J5.B7 | U3.6 | D20.3
+  RS_A             4  U4.6 | D21.1 | F3.1 | R64.1
+  RS_B             4  U4.7 | JP1.2 | F4.1 | D21.2
+  COIL1            3  K1.A2 | Q1.3 | TP21.1 | D11.2
+  PLS_C            3  R114.1 | R113.2 | U15.2 | D65.1
+  GATE1            3  R10.2 | Q1.1 | TP17.1 | R11.1
+  COIL3            3  D13.2 | K3.A2 | Q3.3 | TP23.1
+  COIL4            3  D14.2 | K4.A2 | Q4.3 | TP24.1
+  PULSE            3  C35.1 | U2.6 | R112.2 | TP27.1
+  DI4              3  U2.10 | C34.1 | R101.2 | U14.4
+  DI3              3  U2.11 | U13.4 | R91.2 | C33.1
+  DI2              3  U2.12 | C32.1 | U12.4 | R81.2
+  DI1              3  U2.13 | R71.2 | C31.1 | U11.4
+  RLY_ARM          3  U2.14 | R7.1 | R8.1 | TP29.1
+  BTN_SET          3  U2.16 | J6.4 | C23.1 | R52.2
+  RS485_RX         3  U2.27 | U4.1 | TP12.1 | R62.2
+  RS485_TX         3  U2.28 | U4.4 | R63.2 | TP11.1
+  SDA              3  U2.33 | J6.2 | U5.7 | R53.2
+  SCL              3  U2.36 | J6.3 | U5.8 | R54.2
+  GATE2            3  Q2.1 | R20.2 | TP18.1 | R21.1
+  COIL2            3  Q2.3 | K2.A2 | TP22.1 | D12.2
+  USB_EN           3  U8.3 | TP26.1 | R4.2 | Q9.3
+  GATE4            3  Q4.1 | R40.2 | R41.1 | TP20.1
+  RLY_INH          3  Q7.3 | Q8.1 | R6.2 | TP16.1
+  GATE3            3  TP19.1 | Q3.1 | R31.1 | R30.2
+  DI2_C            3  U12.2 | R82.2 | D62.1 | R83.1
+  DI3_C            3  U13.2 | D63.1 | R93.1 | R92.2
+  DI1_C            3  D61.1 | R73.1 | R72.2 | U11.2
+  ARM_Q            3  TP30.1 | Q10.1 | U16.5 | R9.1
+  DI4_C            3  R102.2 | U14.2 | R103.1 | D64.1
+  PLS_T            2  R114.2 | J3.5 | D35.1
+  RLY1_CTRL        2  R10.1 | U2.37 | J6.7
+  DI3_T            2  D33.1 | J3.3 | R93.2
+  DI2_A            2  D52.1 | U12.1 | R82.1
+  RLY4_CTRL        2  U2.26 | J6.10 | R40.1
+  RLY3_CTRL        2  U2.30 | J6.9 | R30.1
+  RLY2_CTRL        2  U2.31 | J6.8 | R20.1
+  RS_EN            2  U4.2 | U4.3 | R61.2
+  PLS_A            2  D55.1 | R113.1 | U15.1
+  PLS_N            2  R112.1 | U15.4 | R110.2
+  DI1_T            2  J3.1 | D31.1 | R73.2
+  DI2_T            2  J3.2 | D32.1 | R83.2
+  DI4_T            2  J3.4 | D34.1 | R103.2
+  VBAT             2  U5.6 | BT1.1 | BT1.1
+  DI3_A            2  U13.1 | R92.1 | D53.1
+  ARM_RC           2  R16.2 | C13.1 | U16.7
+  DI4_A            2  D54.1 | R102.1 | U14.1
+  DI1_A            2  R72.1 | D51.1 | U11.1
+  GND              1  BT1.2,C1.2,C10.2 | D20.2
+  CC1              1  J5.A5 | R55.1
+  CC2              1  J5.B5 | R56.1
+  DI3_S            1  R90.2 | D53.2
+  PSU_OK           1  R12.1 | Q9.1,R5.2,TP25.1
+  485A             1  J2.1 | F3.2
+  485B             1  J2.2 | F4.2
+  CH_TX            1  U3.2 | R57.1
+  CH_RX            1  U3.3 | R58.2
+  EN               1  C22.1,Q5.3,Q7.1 | U2.3
+  DI2_S            1  D52.2 | R80.2
+  U0RXD            1  R57.2 | TP10.1,U2.34
+  LED_STAT         1  U2.24 | J6.5
+  U0TXD            1  TP9.1,U2.35 | R58.1
+  TERM             1  JP1.1 | R64.2
+  PLS_S            1  D55.2 | R111.2
+  VBUS_SN          1  C16.1 | R15.2
+  +5V_FIELD        1  J3.8 | F5.2
+  LAN_RST          1  J9.12,U18.11 | R127.1
+  ILIM             1  U8.5 | R3.1
+  DI4_S            1  R100.2 | D54.2
+  ARM_B            1  R7.2 | U16.2
+  RLY_INH_A        1  Q7.2 | Q10.3
+  DI1_S            1  R70.2 | D51.2
+  Q6B              1  Q6.1 | R60.2
+  Q5B              1  Q5.1 | R59.2
+  ARM_CX           1  C13.2 | U16.6
