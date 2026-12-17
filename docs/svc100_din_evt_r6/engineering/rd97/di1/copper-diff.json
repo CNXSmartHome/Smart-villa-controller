@@ -1,0 +1,46 @@
+{
+ "nets_changed": {
+  "DI1": {
+   "tracks_added": 36,
+   "tracks_removed": 0,
+   "vias_added": 7,
+   "vias_removed": 0
+  },
+  "DI1_A": {
+   "tracks_added": 10,
+   "tracks_removed": 0,
+   "vias_added": 2,
+   "vias_removed": 0
+  },
+  "DI1_C": {
+   "tracks_added": 20,
+   "tracks_removed": 0,
+   "vias_added": 2,
+   "vias_removed": 0
+  },
+  "DI1_S": {
+   "tracks_added": 2,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  },
+  "DI1_T": {
+   "tracks_added": 5,
+   "tracks_removed": 0,
+   "vias_added": 2,
+   "vias_removed": 0
+  },
+  "GND": {
+   "tracks_added": 23,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0
+  }
+ },
+ "unauthorized_nets": [],
+ "removed_tracks": [],
+ "removed_vias": [],
+ "footprints_changed": {},
+ "pad_net_changes": {},
+ "zones_changed": {}
+}

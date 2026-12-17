@@ -1,0 +1,16 @@
+{
+  "hardware/kicad/svc100_din_main_evt/svc100_din_main_evt.kicad_pcb": "d999a8e2493ffb1e1928288ea14e3ad68dbbe56b3786098057abd3c7a61b5917",
+  "copper-diff.json": "90c91eefb0ac5d96cead4dabb891cb6100f3251e24922541c3691d1ad4489bca",
+  "fresh.net": "a87ed90df32c17d334fbc8380755f9ad2b6cb90393cbff404d8585aecfacead1",
+  "fresh-strict-netlist.json": "914b5779012eca2861a2d983379e1ef4a03d3d89524642496bdda63cc604d449",
+  "native-drc.json": "1c96059df668c57e9e764edd340e5fd8a5334e4620e77e0856e92bf216423550",
+  "placement-before.png": "e838c2d8267a630e33b38bb37a5ea4fb65c8d6bdd15610044d462116d8c6fecf",
+  "planes.txt": "62fd4f90a6f1a105ec3d9f4098d7e438afaf49a6ede40fb9059a621b7757f697",
+  "strict-netlist.txt": "914b5779012eca2861a2d983379e1ef4a03d3d89524642496bdda63cc604d449",
+  "placement-after.png": "d75a7178a4bd3cca1a3e9445568afe2d00b44354611fa8b503cf2c871447404c",
+  "native-identity.txt": "da1d54c485d7a6504264917b102db6c3fc0516b58ef34c364f60822731661207",
+  "copper-diff.txt": "0555a417646521a944ca7af5d84cdedad4fef18d85399286ca56fe7c96af6dce",
+  "connectivity.json": "d97992effa29262db68e424da9da07f104a991e50541d54f3d926150db51a764",
+  "REVIEW.md": "82bd3b8e6e71279a8705ed517452d17e2f5c85cf7308b4f2c38059882007e232",
+  "insulation.json": "ee74f7a9b95372e3286ea4dbe9efbde808f4c7ac170e8b1e851e9e8781a45988"
+}

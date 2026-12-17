@@ -1,0 +1,19 @@
+{
+  "baseline_missing": 185,
+  "candidate_missing": 174,
+  "per_net_regressions": {},
+  "completed_nets": [
+    "DI1",
+    "DI1_T",
+    "DI1_C",
+    "DI1_S",
+    "DI1_A"
+  ],
+  "violations": {
+    "error:starved_thermal": 1,
+    "warning:silk_edge_clearance": 3,
+    "warning:lib_footprint_mismatch": 127,
+    "warning:silk_overlap": 135,
+    "warning:silk_over_copper": 130
+  }
+}

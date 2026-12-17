@@ -1,0 +1,8 @@
+{
+  "schematic_groups": 127,
+  "pcb_groups": 127,
+  "schematic_only": [],
+  "pcb_only": [],
+  "named_mismatches": {},
+  "result": "PASS"
+}

@@ -1,0 +1,12 @@
+{
+  "new_objects": 109,
+  "MAINS_ISO_unchanged": true,
+  "new_copper_inside_MAINS_ISO": [],
+  "minimum_new_copper_to_mains_mm": 17.849989314162265,
+  "added_copper_bounds_mm": [
+    71.425,
+    86.875,
+    107.35,
+    120.125
+  ]
+}
