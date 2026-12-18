@@ -1,6 +1,21 @@
 # SVC-100 EVT-R6 — RD-106..112 engineering report (Claude, C4-partial)
 
-Status: **NOT routing complete. NOT natively verified. No PASS claimed.**
+Status: **NOT routing complete. Native DRC FAILS (9 errors, 26 unconnected). No PASS claimed.**
+
+## UPDATE 2026-12-18 19:32: native verification ran (KiCad 10.0.4, Mac)
+
+Root cause of the earlier "SWIG proxy dehydrated" failures: it was not the MCP. My movefp.py wrote footprint `(point (at x y 0))` with an angle, and KiCad 10 refuses that, so LoadBoard failed. movefp.py is fixed: (point) anchors are left untouched. The I3 board was rebuilt from the C3b non-routing text plus the I3 routing. Footprints moved 0, MAINS 103/103, buck 9/9, zones identical.
+
+| Native check on I3 (refill + save + DRC) | Result |
+|---|---|
+| Errors | **9**: 2 clearance (GND fanout vias at (81.75,109.65) and (83.43,110.38) are 0.20/0.275 mm from D21 pad 1 RS_A, FIELD 0.3 mm required) + 7 starved_thermal (J5 GND/shell, J6.6, R132.2 on isolated GND F.Cu islands) |
+| Unconnected | **26** (C3b: 28). +3V3: 11 links, +5V 4, +5V_PSU 4, RLY_5V 2, GND 2, ARM_Q 1, ETH_MISO 1, ETH_SCLK 1 |
+| Warnings | 395 (silk / lib_footprint_mismatch, same kind as C3b) |
+
+**Key finding (RD-109): the 368 In2 low-speed segments fragment the In2 +3V3 plane.** The buck output L1.2 is now cut off from U2, U3, U17, J6, C21, C25 and others. The container router treated +3V3 as connected (its pins were merged into GND for routing), so this only showed up natively. **I3 in its current form is rejected**: it breaks the "continuous +3V3 plane" requirement and is worse than C3b on errors (9 vs 0). C3b remains the best verified checkpoint.
+
+Native board SHA-256 (after refill): see SHA256-I3.txt (`boards/I3_native.kicad_pcb`).
+
 PCB fabrication: NO-GO. 230 VAC operation: NO-GO. Physical energization: NO-GO.
 No production-release tag. No new product features. SVC-200 / RoomBus untouched.
 
@@ -77,15 +92,20 @@ Notes:
 | MAINS identity vs C3b | 103/103 IDENTICAL |
 | Container clearance screen | 0 |
 | Container open links | **17**: NOT zero |
-| Native refill + DRC | **NOT RUN**: the KiCad MCP on the Mac is in a broken state ("SWIG proxy is dehydrated… restart the MCP server") |
-| Isolated copper / plane continuity | NOT RUN (needs native refill) |
+| Native refill + DRC | RUN: 9 errors, 26 unconnected (see UPDATE) |
+| Isolated copper / plane continuity | **FAIL**: +3V3 In2 fragmented; isolated GND F.Cu islands at J5/J6/R132 |
 
 ## RD-112 Handoff
 
 - C3b (bd15d28) unchanged on the branch. The I3 candidate and evidence are committed only under `docs/svc100_din_evt_r6/engineering/rd106_claude/`. The canonical branch (f2e5add) and the Codex EVT-R6-ENG lock were not touched.
 - Reproduction (container): `route_candidate_in2.sh`, then `winroute.py … --global_ --in2 --shuffle 7 --passes 25`, then add the CIN segment. Scripts are in `scripts/`. Freerouting 1.9.0 runs under xvfb.
 
-## Next steps (in order)
+## Next steps (in order) — revised after native DRC
+
+1. Do not use unrestricted In2 routing. Either (a) let In2 tracks only in short hops that leave a continuous +3V3 corridor L1→U2/U3/U17/J6 (keepout corridors on In2), or (b) return to C3b routing and close the P0 links by hand on F/B.
+2. Move/remove the 2 GND vias near D21 (FIELD 0.3 mm). Add GND stitching to the J5/J6/R132 islands.
+
+Earlier list (still applies):
 
 1. Restart the Claude desktop app / KiCad MCP. Then run native open, refill, save and DRC on `I3`, plus plane_audit for In2 +3V3.
 2. Hand-route the P0 power links (+5V, +5V_PSU, RLY_5V, ARM_Q) at 0.8 mm / via rule.

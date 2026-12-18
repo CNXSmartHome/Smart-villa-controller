@@ -1,1 +1,2 @@
-e7de991c422433a16dadd6f0a18643cb936ae74c121934ba1834fbb3ad6157aa  boards/I3.kicad_pcb
+e7de991c… superseded (point-at bug). boards/I3.kicad_pcb sha256: 2896734d08dc89731337df0b3b5a8405efe2309686175b9fa0225a61ce431dff
+boards/I3_native.kicad_pcb (after native refill/save) sha256: 2ad895fcb81f0ef9f570ee4659a4307c362fe6da8a51669f5bea720260775179

@@ -16,6 +16,9 @@ for spec in sys.argv[3:]:
     at = re.search(r'\n\t\t\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)', fp); r0 = float(at.group(3) or 0); d = r - r0
     fp = fp[:at.start()] + '\n\t\t(at %g %g %g)' % (x, y, r) + fp[at.end():]
     def rot_child(mm):
+        # (point (at x y)) anchors take no angle in KiCad 10; leave them unchanged
+        if fp[:mm.start()].rstrip().endswith('(point'):
+            return mm.group(0)
         ang = float(mm.group(3) or 0) + d
         ang = (ang + 180) % 360 - 180
         return '%s(at %s %s %g)' % (mm.group(0)[:mm.group(0).index('(at')], mm.group(1), mm.group(2), ang)
