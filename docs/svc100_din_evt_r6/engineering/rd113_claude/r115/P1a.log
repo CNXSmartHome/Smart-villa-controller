@@ -1,0 +1,2 @@
+unfix 38 ['+5V', '+5V_PSU', 'BTN_SET', 'BUCK_EN', 'COIL1', 'COIL2', 'DI1', 'DI1_T', 'DI2_A', 'DI4', 'DTR', 'EN', 'ETH_CS', 'ETH_MOSI', 'ETH_RST', 'ETH_SCLK', 'GATE1', 'GATE2', 'ILIM', 'IO0', 'LAN_3V3', 'LAN_MOSI_B', 'LAN_SCLK_B', 'PLS_N', 'PLS_S', 'PSU_OK', 'PSU_SENSE', 'PULSE', 'Q5B', 'RLY_5V', 'RLY_INH', 'RS485_TX', 'RS_A', 'RS_B', 'USB_DM', 'USB_DP', 'USB_EN', 'VBUS']
+removed 900 added 567 -> r115/P1a.kicad_pcb

@@ -1,0 +1,9 @@
+pre-rip violators 0
+0 +5V routed segs 32 vias 2 ripped 9 ['ETH_CS', 'ETH_RST', 'PSU_OK', 'PSU_SENSE']
+1 +5V routed segs 39 vias 4 ripped 5 ['+5V_FIELD', 'BTN_SET', 'USB_DM', 'USB_EN']
+2 +5V_PSU routed segs 38 vias 1 ripped 2 ['VBUS']
+3 +5V_PSU FAIL
+4 RLY_5V routed segs 12 vias 1 ripped 5 ['COIL2', 'DTR', 'GATE1']
+5 RLY_5V routed segs 16 vias 2 ripped 5 ['COIL2', 'EN']
+6 PSU_SENSE routed segs 43 vias 3 ripped 13 ['DI3', 'DI4', 'DI4_C', 'DTR', 'ETH_MOSI', 'ETH_RST', 'ETH_SCLK', 'PLS_C', 'RS485_RX', 'USB_DP']
+remaining opens 45 ['+5V', '+5V_FIELD', 'ARM_Q', 'BTN_SET', 'COIL2', 'COIL3', 'DI1', 'DI3', 'DI4', 'DI4_C', 'DTR', 'EN', 'ETH_CS', 'ETH_INT', 'ETH_MISO', 'ETH_MOSI', 'ETH_RST', 'ETH_SCLK', 'GATE1', 'GATE3', 'IO0', 'LED_STAT', 'PLS_C', 'PSU_OK', 'PSU_SENSE', 'PULSE', 'RLY_INH_A', 'RS485_RX', 'RS485_TX', 'RTS', 'SDA', 'U0RXD', 'USB_DM', 'USB_DP', 'USB_EN', 'VBUS']

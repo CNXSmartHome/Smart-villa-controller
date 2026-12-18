@@ -1,0 +1,91 @@
+[
+{
+"it": 0,
+"net": "+5V",
+"segs": 32,
+"vias": 2,
+"ripped": 9,
+"ripped_nets": [
+"ETH_CS",
+"ETH_RST",
+"PSU_OK",
+"PSU_SENSE"
+],
+"w": 0.8
+},
+{
+"it": 1,
+"net": "+5V",
+"segs": 39,
+"vias": 4,
+"ripped": 5,
+"ripped_nets": [
+"+5V_FIELD",
+"BTN_SET",
+"USB_DM",
+"USB_EN"
+],
+"w": 0.8
+},
+{
+"it": 2,
+"net": "+5V_PSU",
+"segs": 38,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"VBUS"
+],
+"w": 0.8
+},
+{
+"it": 3,
+"net": "+5V_PSU",
+"result": "FAIL"
+},
+{
+"it": 4,
+"net": "RLY_5V",
+"segs": 12,
+"vias": 1,
+"ripped": 5,
+"ripped_nets": [
+"COIL2",
+"DTR",
+"GATE1"
+],
+"w": 0.8
+},
+{
+"it": 5,
+"net": "RLY_5V",
+"segs": 16,
+"vias": 2,
+"ripped": 5,
+"ripped_nets": [
+"COIL2",
+"EN"
+],
+"w": 0.8
+},
+{
+"it": 6,
+"net": "PSU_SENSE",
+"segs": 43,
+"vias": 3,
+"ripped": 13,
+"ripped_nets": [
+"DI3",
+"DI4",
+"DI4_C",
+"DTR",
+"ETH_MOSI",
+"ETH_RST",
+"ETH_SCLK",
+"PLS_C",
+"RS485_RX",
+"USB_DP"
+],
+"w": 0.2
+}
+]

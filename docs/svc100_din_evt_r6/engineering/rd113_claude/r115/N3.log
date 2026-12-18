@@ -1,0 +1,6 @@
+pre-rip violators 0
+0 +5V routed segs 24 vias 0 ripped 0 []
+1 +5V_PSU FAIL
+2 PSU_SENSE routed segs 33 vias 2 ripped 7 ['+5V', 'GATE3', 'IO0', 'LAN_CT', 'PLS_N', 'PULSE']
+3 +5V routed segs 11 vias 0 ripped 0 []
+remaining opens 48 ['+5V_FIELD', 'ARM_Q', 'BTN_SET', 'COIL2', 'COIL3', 'DI1', 'DI3', 'DI4', 'DI4_C', 'DTR', 'EN', 'ETH_CS', 'ETH_INT', 'ETH_MISO', 'ETH_MOSI', 'ETH_RST', 'ETH_SCLK', 'GATE1', 'GATE3', 'IO0', 'LAN_CT', 'LED_STAT', 'PLS_C', 'PLS_N', 'PSU_OK', 'PULSE', 'RLY_INH_A', 'RS485_RX', 'RS485_TX', 'RTS', 'SDA', 'U0RXD', 'USB_DM', 'USB_DP', 'USB_EN', 'VBUS']

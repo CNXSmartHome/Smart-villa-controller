@@ -1,0 +1,508 @@
+[
+{
+"it": 0,
+"net": "+5V",
+"segs": 32,
+"vias": 2,
+"ripped": 9,
+"ripped_nets": [
+"ETH_CS",
+"ETH_RST",
+"PSU_OK",
+"PSU_SENSE"
+],
+"w": 0.8
+},
+{
+"it": 1,
+"net": "+5V",
+"segs": 39,
+"vias": 4,
+"ripped": 5,
+"ripped_nets": [
+"+5V_FIELD",
+"BTN_SET",
+"USB_DM",
+"USB_EN"
+],
+"w": 0.8
+},
+{
+"it": 2,
+"net": "+5V_PSU",
+"segs": 38,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"VBUS"
+],
+"w": 0.8
+},
+{
+"it": 3,
+"net": "+5V_PSU",
+"result": "FAIL"
+},
+{
+"it": 4,
+"net": "RLY_5V",
+"segs": 12,
+"vias": 1,
+"ripped": 5,
+"ripped_nets": [
+"COIL2",
+"DTR",
+"GATE1"
+],
+"w": 0.8
+},
+{
+"it": 5,
+"net": "RLY_5V",
+"segs": 16,
+"vias": 2,
+"ripped": 5,
+"ripped_nets": [
+"COIL2",
+"EN"
+],
+"w": 0.8
+},
+{
+"it": 6,
+"net": "PSU_SENSE",
+"segs": 43,
+"vias": 3,
+"ripped": 13,
+"ripped_nets": [
+"DI3",
+"DI4",
+"DI4_C",
+"DTR",
+"ETH_MOSI",
+"ETH_RST",
+"ETH_SCLK",
+"PLS_C",
+"RS485_RX",
+"USB_DP"
+],
+"w": 0.2
+},
+{
+"it": 7,
+"net": "PSU_SENSE",
+"segs": 13,
+"vias": 3,
+"ripped": 18,
+"ripped_nets": [
+"+5V",
+"ETH_MOSI",
+"ETH_SCLK",
+"USB_DM"
+],
+"w": 0.2
+},
+{
+"it": 8,
+"net": "PSU_OK",
+"segs": 3,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"ETH_MOSI"
+],
+"w": 0.2
+},
+{
+"it": 9,
+"net": "PSU_OK",
+"segs": 4,
+"vias": 0,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.2
+},
+{
+"it": 10,
+"net": "RLY_INH_A",
+"segs": 21,
+"vias": 1,
+"ripped": 3,
+"ripped_nets": [
+"DI4",
+"U0TXD"
+],
+"w": 0.2
+},
+{
+"it": 11,
+"net": "ARM_Q",
+"segs": 76,
+"vias": 6,
+"ripped": 17,
+"ripped_nets": [
+"ARM_CX",
+"ARM_RC",
+"COIL3",
+"DI4_S",
+"DTR",
+"GATE2",
+"PSU_SENSE",
+"SDA"
+],
+"w": 0.2
+},
+{
+"it": 12,
+"net": "GATE3",
+"segs": 15,
+"vias": 4,
+"ripped": 14,
+"ripped_nets": [
+"COIL4",
+"DI4_A",
+"ETH_RST",
+"GATE4",
+"IO0",
+"SCL",
+"SDA",
+"U0TXD"
+],
+"w": 0.2
+},
+{
+"it": 13,
+"net": "COIL3",
+"segs": 6,
+"vias": 0,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.2
+},
+{
+"it": 14,
+"net": "COIL3",
+"segs": 35,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"GATE3",
+"SCL"
+],
+"w": 0.2
+},
+{
+"it": 15,
+"net": "GATE3",
+"segs": 0,
+"vias": 1,
+"ripped": 5,
+"ripped_nets": [
+"COIL3"
+],
+"w": 0.2
+},
+{
+"it": 16,
+"net": "+5V_FIELD",
+"segs": 10,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"VBAT"
+],
+"w": 0.3
+},
+{
+"it": 17,
+"net": "ARM_CX",
+"segs": 16,
+"vias": 0,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.2
+},
+{
+"it": 18,
+"net": "ARM_RC",
+"segs": 17,
+"vias": 2,
+"ripped": 3,
+"ripped_nets": [
+"ARM_CX",
+"U0TXD"
+],
+"w": 0.2
+},
+{
+"it": 19,
+"net": "BTN_SET",
+"segs": 27,
+"vias": 3,
+"ripped": 12,
+"ripped_nets": [
+"+5V",
+"DI3",
+"PLS_N",
+"PSU_OK",
+"PSU_SENSE",
+"USB_DM"
+],
+"w": 0.2
+},
+{
+"it": 20,
+"net": "COIL2",
+"segs": 1,
+"vias": 0,
+"ripped": 1,
+"ripped_nets": [
+"RLY_5V"
+],
+"w": 0.2
+},
+{
+"it": 21,
+"net": "COIL4",
+"segs": 9,
+"vias": 0,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.2
+},
+{
+"it": 22,
+"net": "DI1",
+"segs": 12,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"DI2_C",
+"DI3_C"
+],
+"w": 0.2
+},
+{
+"it": 23,
+"net": "DI2_C",
+"segs": 4,
+"vias": 0,
+"ripped": 1,
+"ripped_nets": [
+"DI1"
+],
+"w": 0.2
+},
+{
+"it": 24,
+"net": "DI3",
+"segs": 11,
+"vias": 1,
+"ripped": 5,
+"ripped_nets": [
+"DI3_C",
+"ETH_MOSI",
+"PSU_SENSE"
+],
+"w": 0.2
+},
+{
+"it": 25,
+"net": "DI3_C",
+"segs": 4,
+"vias": 0,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.2
+},
+{
+"it": 26,
+"net": "DI4",
+"segs": 4,
+"vias": 0,
+"ripped": 1,
+"ripped_nets": [
+"RLY_INH_A"
+],
+"w": 0.2
+},
+{
+"it": 27,
+"net": "RLY_INH_A",
+"segs": 0,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"DI4"
+],
+"w": 0.2
+},
+{
+"it": 28,
+"net": "DI4_A",
+"segs": 25,
+"vias": 2,
+"ripped": 7,
+"ripped_nets": [
+"COIL3",
+"GATE3",
+"GATE4",
+"Q6B",
+"U0TXD"
+],
+"w": 0.2
+},
+{
+"it": 29,
+"net": "DI4_C",
+"segs": 14,
+"vias": 2,
+"ripped": 5,
+"ripped_nets": [
+"DI3",
+"DTR",
+"PSU_SENSE"
+],
+"w": 0.2
+},
+{
+"it": 30,
+"net": "DI4_S",
+"segs": 2,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"ARM_Q",
+"U0TXD"
+],
+"w": 0.2
+},
+{
+"it": 31,
+"net": "ARM_Q",
+"segs": 0,
+"vias": 1,
+"ripped": 2,
+"ripped_nets": [
+"DI4_S"
+],
+"w": 0.2
+},
+{
+"it": 32,
+"net": "DTR",
+"segs": 44,
+"vias": 7,
+"ripped": 14,
+"ripped_nets": [
+"BTN_SET",
+"DI3_A",
+"DI4_A",
+"DI4_C",
+"ETH_MOSI",
+"ETH_RST",
+"Q6B",
+"RLY1_CTRL",
+"RLY4_CTRL",
+"SCL"
+],
+"w": 0.2
+},
+{
+"it": 33,
+"net": "DI3_A",
+"segs": 26,
+"vias": 0,
+"ripped": 1,
+"ripped_nets": [
+"RLY2_CTRL"
+],
+"w": 0.2
+},
+{
+"it": 34,
+"net": "EN",
+"segs": 3,
+"vias": 1,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.2
+},
+{
+"it": 35,
+"net": "ETH_CS",
+"segs": 24,
+"vias": 2,
+"ripped": 5,
+"ripped_nets": [
+"ETH_RST",
+"PSU_SENSE",
+"PULSE",
+"RLY3_CTRL"
+],
+"w": 0.2
+},
+{
+"it": 36,
+"net": "ETH_INT",
+"segs": 96,
+"vias": 6,
+"ripped": 24,
+"ripped_nets": [
+"ARM_Q",
+"BTN_SET",
+"DI3_A",
+"DI3_S",
+"DI4_C",
+"DTR",
+"ETH_RST",
+"GATE2",
+"GATE4",
+"IO0",
+"LAN_3V3",
+"LAN_CT",
+"U0RXD"
+],
+"w": 0.2
+},
+{
+"it": 37,
+"net": "DI3_S",
+"segs": 0,
+"vias": 1,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.2
+},
+{
+"it": 38,
+"net": "ETH_MISO",
+"segs": 39,
+"vias": 4,
+"ripped": 16,
+"ripped_nets": [
+"ETH_INT",
+"LAN_3V3",
+"LAN_MOSI_B",
+"LAN_SCLK_B",
+"PSU_OK",
+"USB_EN"
+],
+"w": 0.2
+},
+{
+"it": 39,
+"net": "ETH_MOSI",
+"segs": 68,
+"vias": 2,
+"ripped": 11,
+"ripped_nets": [
+"DI3",
+"DTR",
+"ETH_SCLK",
+"PSU_OK",
+"PSU_SENSE"
+],
+"w": 0.2
+}
+]

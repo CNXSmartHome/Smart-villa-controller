@@ -1,0 +1,41 @@
+[
+{
+"it": 0,
+"net": "+5V",
+"segs": 24,
+"vias": 0,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.8
+},
+{
+"it": 1,
+"net": "+5V_PSU",
+"result": "FAIL"
+},
+{
+"it": 2,
+"net": "PSU_SENSE",
+"segs": 33,
+"vias": 2,
+"ripped": 7,
+"ripped_nets": [
+"+5V",
+"GATE3",
+"IO0",
+"LAN_CT",
+"PLS_N",
+"PULSE"
+],
+"w": 0.2
+},
+{
+"it": 3,
+"net": "+5V",
+"segs": 11,
+"vias": 0,
+"ripped": 0,
+"ripped_nets": [],
+"w": 0.8
+}
+]

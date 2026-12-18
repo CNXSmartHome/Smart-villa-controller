@@ -1,0 +1,14 @@
+MAINS copper objects base 103 new 103 -> IDENTICAL
+buck SW/BST copper base 9 new 9 -> IDENTICAL
+footprints base 202 new 202; moved 0 []
+pad net assignment changes: 0 []
+zone definitions (fills ignored): IDENTICAL
+RESULT PASS 0
+violations {} via hole pairs <0.25 0 npth <0.15 0
+MAINS copper objects base 103 new 103 -> IDENTICAL
+buck SW/BST copper base 9 new 9 -> IDENTICAL
+footprints base 202 new 202; moved 0 []
+pad net assignment changes: 0 []
+zone definitions (fills ignored): IDENTICAL
+RESULT PASS 0
+violations {} via hole pairs <0.25 0 npth <0.15 1
