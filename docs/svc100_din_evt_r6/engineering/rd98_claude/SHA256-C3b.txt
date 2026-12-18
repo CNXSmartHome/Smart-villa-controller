@@ -1,0 +1,1 @@
+d542e4e260a8e50623fbfa1284c65a5812758eb32326ff8a6e830ba32420f512  .worktrees/c2-claude/hardware/kicad/svc100_din_main_evt/svc100_din_main_evt.kicad_pcb
