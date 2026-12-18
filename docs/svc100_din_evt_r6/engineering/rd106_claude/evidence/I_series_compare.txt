@@ -1,0 +1,4 @@
+I2 OPEN 25 violations {} via hole pairs <0.25 0
+I3 OPEN 17 violations {} via hole pairs <0.25 0
+I4 OPEN 18 violations {} via hole pairs <0.25 0
+I5 OPEN 20 violations {} via hole pairs <0.25 0

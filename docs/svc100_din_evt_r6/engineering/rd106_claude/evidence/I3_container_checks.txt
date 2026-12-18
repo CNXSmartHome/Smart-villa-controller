@@ -1,0 +1,35 @@
+MAINS copper objects base 103 new 103 -> IDENTICAL
+buck SW/BST copper base 9 new 9 -> IDENTICAL
+footprints base 202 new 202; moved 117 ['C8', 'R126', 'R12', 'R114', 'R10', 'U3', 'D13', 'D14', 'U7', 'R125', 'C35', 'R123', 'R122', 'C63', 'R57', 'R5', 'R124', 'C1', 'U4', 'C61']
+pad net assignment changes: 0 []
+zone definitions (fills ignored): IDENTICAL
+
+violations {} via hole pairs <0.25 0
+
+OPEN 17
+ +5V        C3.1,U1.3                    (86.55, 107.09) -> (84.35, 114.24)  7.48 mm
+ +5V        R100.1,R111.1                (133.89, 101.76) -> (127.99, 97.59)  7.23 mm
+ +5V        R90.1                        (127.99, 97.59) -> (133.89, 101.76)  7.23 mm
+ +5V        U8.6                         (125.36, 112.94) -> (132.18, 104.72)  10.69 mm
+ +5V_PSU    C11.1,R5.1                   (127.06, 112.34) -> (130.37, 109.56)  4.33 mm
+ +5V_PSU    F5.1,U9.3                    (130.37, 109.56) -> (127.06, 112.34)  4.33 mm
+ +5V_PSU    Q8.2                         (96.46, 93.79) -> (93.61, 92.65)  3.07 mm
+ +5V_PSU    R6.1                         (93.61, 92.65) -> (96.46, 93.79)  3.07 mm
+ ARM_Q      TP30.1                       (133.87, 73.28) -> (104.83, 98.57)  38.51 mm
+ ETH_MISO   R132.1                       (129.69, 115.76) -> (140.48, 101.29)  18.05 mm
+ ETH_SCLK   U18.2                        (129.41, 108.56) -> (102.0, 100.23)  28.65 mm
+ GND        C30.2                        (85.7, 107.38) -> (85.7, 107.38)  0.00 mm
+ GND        J5.A1,J5.B12                 (119.55, 118.04) -> (119.55, 118.04)  0.00 mm
+ GND        J5.A12,J5.B1                 (125.95, 118.04) -> (125.95, 118.04)  0.00 mm
+ GND        J6.6                         (122.79, 99.63) -> (122.78, 99.63)  0.01 mm
+ RLY_5V     D13.1,D14.1,K3.A1,K4.A1      (102.25, 87.53) -> (97.35, 87.53)  4.90 mm
+ RLY_5V     Q8.3                         (95.93, 92.75) -> (96.63, 88.5)  4.31 mm
+
+[]
+
+netlist pins 542, board pads 549
+named-net mismatches 0 []
+auto-named nets split/merged on board 0 []
+netlist pins without a board pad 0 []
+board pads with a net but not in netlist 0 []
+RESULT: PASS

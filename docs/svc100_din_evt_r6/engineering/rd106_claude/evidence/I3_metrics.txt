@@ -1,0 +1,15 @@
+segments 1931 vias 305
+USB_DP        67.1 mm {'B.Cu': 23, 'F.Cu': 15} vias 6
+USB_DM        71.9 mm {'B.Cu': 20, 'F.Cu': 21} vias 4
+ETH_SCLK       0.0 mm {} vias 0
+ETH_MOSI      34.9 mm {'F.Cu': 16, 'B.Cu': 2} vias 2
+ETH_MISO      56.8 mm {'F.Cu': 14, 'B.Cu': 6} vias 1
+ETH_CS        54.4 mm {'F.Cu': 20} vias 0
+LAN_SCLK      21.8 mm {'F.Cu': 5} vias 0
+LAN_MOSI      32.1 mm {'F.Cu': 15} vias 0
+LAN_SCLK_B     6.7 mm {'F.Cu': 3} vias 0
+LAN_MOSI_B     6.4 mm {'F.Cu': 4} vias 0
+LAN_CS        20.1 mm {'F.Cu': 8, 'B.Cu': 2} vias 2
+In2 nets 32 ['BTN_SET', 'DI1', 'DI3', 'DI4', 'DTR', 'EN', 'ETH_INT', 'ETH_RST', 'GATE1', 'GATE2', 'GATE3', 'GATE4', 'IO0', 'LAN_RST', 'LED_STAT', 'PSU_OK', 'PSU_SENSE', 'PULSE', 'Q5B', 'RLY1_CTRL', 'RLY2_CTRL', 'RLY4_CTRL', 'RLY_ARM', 'RLY_INH', 'RS485_RX', 'RS485_TX', 'RTS', 'SCL', 'SDA', 'U0RXD', 'U0TXD', 'VBAT']
+In2 segments 368
+USB skew 4.8

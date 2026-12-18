@@ -1,0 +1,23 @@
+# Load budget (A = assumption from datasheet nominal; M = to be measured)
+  Relay coils G5NB-1A4-EL DC5, 4 x 200 mW (A)           5.0 V  0.160 A
+  ESP32-WROOM-32UE 3.3 V, Wi-Fi TX peak 0.50 A (A)      3.3 V  0.500 A
+  WIZ850io / W5500 via TPS22918, 0.16 A max (A)         3.3 V  0.160 A
+  CH340C + 74LVC + TLV803 + LEDs, 0.04 A (A)            3.3 V  0.040 A
+  +5V_FIELD via PTC 0.1 A (hold) (A)                    5.0 V  0.100 A
+  3V3 peak 0.70 A (AP63203 rated 2 A); buck input at 5 V, eff 85 %: 0.54 A
+  +5V total peak 0.80 A; IRM-10-5 rated 2.0 A -> margin 60 %
+
+# Conductors (dT = 10 C)
+  +5V / +5V_PSU / RLY_5V outer track               capacity 2.03 A @dT10 ; peak load 0.80 A ; worst-case 2.00 A -> OK
+  relay coil COILx outer 0.2 mm (per relay)        capacity 0.74 A @dT10 ; peak load 0.04 A ; worst-case 0.04 A -> OK
+  LAN_3V3 / VBUS outer 0.4 mm                      capacity 1.23 A @dT10 ; peak load 0.50 A ; worst-case 0.50 A -> OK
+  In2 +3V3 plane narrowest neck 1.6 mm (L1->U17)   capacity 1.02 A @dT10 ; peak load 0.70 A ; worst-case 0.70 A -> OK
+  In2 +3V3 plane neck 2.1 mm (L1->U2)              capacity 1.24 A @dT10 ; peak load 0.70 A ; worst-case 0.70 A -> OK
+
+# Voltage drop examples (60 C)
+  +5V 0.8 mm x 60 mm outer: 42.7 mohm -> 34.3 mV at 0.80 A
+  In2 neck 1.6 mm x 4 mm: 2.84 mohm -> 1.99 mV at 0.70 A
+  via drill 0.3 mm, 20 um plating: 1.37 mohm; IPC-2221 as barrel ~0.8 A @dT10
+  via drill 0.4 mm, 20 um plating: 1.04 mohm; IPC-2221 as barrel ~0.9 A @dT10
+
+Rule adopted: power transitions use >= 2 vias 0.6/0.3 or 1 via 0.8/0.4 per 1 A; no neck-down below 0.8 mm on +5V group.
