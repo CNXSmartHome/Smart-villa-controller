@@ -1,0 +1,25 @@
+RD-141 USB_P / USB_N (renamed from USB_DP / USB_DM) - JLC06161H-3313 6-layer candidate
+Schematic rename: global labels only (sheets/03_MCU_USB.kicad_sch); pin groupings identical (evidence_usb_rename_check.txt)
+Net class USB: track 0.16 mm, diff-pair width 0.16 mm, gap 0.20 mm, via 0.6/0.3
+Impedance (FD 2-D solver, 4 um grid):
+  L3 In2 stripline (L4 +3V3 plane 0.1088 mm 2116 Er 4.16 below, L2 GND 0.55 mm core Er 4.41 above, 0.5 oz): W0.16/S0.20 -> 90.0 ohm
+  L1 microstrip over 3313 0.0994 mm Er 4.1, 1 oz: W0.16/S0.20 bare 100.3, LPI mask 15 um 89.8, 25 um 88.9 ohm (used only for the uncoupled F.Cu breakouts kept from S6: J5 pad joins incl. a 4.1 mm USB_P run to its via, and the U3 pin stubs; 0.2 mm wide; F.Cu totals below)
+  Manufacturer requirement: order impedance control 90 ohm +/-10 % on L3 USB_P/USB_N; JLCPCB adjusts final W/S; 6L min trace/space 0.09/0.09 mm met.
+Main coupled pair (In2, J5 breakout vias -> U3 vias): USB_P 27.026 mm, USB_N 27.145 mm, intra-pair skew 0.119 mm (~0.82 ps at 6.9 ps/mm)
+  reference In1.Cu (GND): pair copper not over plane 0.340 of 8.706 mm2
+     void [95.07, 110.1, 95.61, 110.26] 0.083 mm2
+     void [112.19, 119.3, 112.35, 120.7] 0.153 mm2
+     void [94.84, 110.87, 95.47, 111.19] 0.103 mm2
+  reference In3.Cu (+3V3): pair copper not over plane 0.190 of 8.706 mm2
+     void [95.07, 110.1, 95.61, 110.26] 0.083 mm2
+     void [94.84, 110.87, 95.47, 111.19] 0.103 mm2
+     void [112.19, 119.82, 112.2, 120.18] 0.003 mm2
+Copper per net/layer/width (mm):
+   ('USB_N', 'B.Cu', 0.16) 16.02
+   ('USB_N', 'F.Cu', 0.2) 5.12
+   ('USB_N', 'In2.Cu', 0.16) 35.81
+   ('USB_P', 'B.Cu', 0.16) 14.81
+   ('USB_P', 'F.Cu', 0.2) 10.36
+   ('USB_P', 'In2.Cu', 0.16) 37.3
+D20 (ESD) is connected as a branch: USB_N from the J5 breakout via on B.Cu (~13 mm), USB_P from a tap on the In2 pair on In2+B.Cu (~20 mm); branches are single-ended 0.16 mm. D20 could not be placed nearer J5: no legal site found (spot search, all signal nets freed).
+Method note: the KiCad interactive diff-pair router was started in the GUI (pair recognised: USB_P/USB_N, netclass USB, W0.16 G0.20), but remote cursor selection of track ends was unreliable; the coupled pair was then entered by exact coordinates (parallel offset of one centreline, 45-degree corners) and verified with native KiCad DRC. Not a router output.

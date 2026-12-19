@@ -1,0 +1,72 @@
+{
+ "source": "JLCPCB online instant quote, cart.jlcpcb.com/quote, retrieved 2026-12-18 ~20:55 ICT, no gerber uploaded (dimension-based), bare PCB only, USD, excl. shipping/tax/PCBA",
+ "common": {
+  "size_mm": "100 x 85",
+  "material": "FR-4 TG135",
+  "thickness": "1.6 mm nominal",
+  "finish": "ENIG 1u\"",
+  "outer_cu": "1 oz",
+  "inner_cu": "0.5 oz",
+  "color": "green",
+  "impedance_control": "+/-10%",
+  "min_via": "0.3/(0.4-0.45) mm",
+  "designs": 1
+ },
+ "4L": {
+  "stackup": "JLC04161H-7628",
+  "via_covering": "Plugged (default)",
+  "prices": {
+   "5": 59.73,
+   "50": 138.03,
+   "100": 190.63,
+   "500": 637.43,
+   "1000": 1196.03
+  },
+  "build_time": {
+   "5": "3-4 days",
+   "50": "3-4 days",
+   "100": "7-8 days",
+   "500": "7-8 days",
+   "1000": "7-8 days"
+  }
+ },
+ "6L": {
+  "stackup": "JLC06161H-7628 (actual 1.5544 mm; JLC flags it 'special stackup, not supported for economic PCBA'; stackup fee 33.08)",
+  "via_covering": "Epoxy Filled & Capped (default for 6L)",
+  "prices": {
+   "5": 116.81,
+   "50": 181.51,
+   "100": 262.51,
+   "500": 763.01,
+   "1000": 1388.71
+  },
+  "build_time": {
+   "5": "7-8 days",
+   "50": "7-8 days",
+   "100": "10-11 days",
+   "500": "10-11 days",
+   "1000": "10-11 days"
+  },
+  "label": "special stack-up JLC06161H-7628 (stack-up fee 33.08 included)"
+ },
+ "6L_standard": {
+  "stackup": "JLC06161H-3313 (JLCPCB standard; actual 1.5384 mm; no stack-up fee)",
+  "via_covering": "Epoxy Filled & Capped",
+  "retrieved": "2026-12-19 ~10:55 ICT",
+  "prices": {
+   "5": 83.73,
+   "50": 148.43,
+   "100": 229.43,
+   "500": 729.93,
+   "1000": 1355.63
+  },
+  "build_time": {
+   "5": "7-8 days",
+   "50": "7-8 days",
+   "100": "10-11 days",
+   "500": "10-11 days",
+   "1000": "10-11 days"
+  },
+  "note": "L1-L2 prepreg 3313 0.0994 mm Er 4.1 -> USB pair geometry must be re-derived (much narrower than W0.36/S0.20)"
+ }
+}

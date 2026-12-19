@@ -1,0 +1,5 @@
+nets 127 127
+identical pin groupings: True
+USB_DP -> USB_P same pins: True [('D20', '1'), ('D20', '6'), ('J5', 'A6'), ('J5', 'B6'), ('U3', '5')]
+USB_DM -> USB_N same pins: True [('D20', '3'), ('D20', '4'), ('J5', 'A7'), ('J5', 'B7'), ('U3', '6')]
+all other nets unchanged: True

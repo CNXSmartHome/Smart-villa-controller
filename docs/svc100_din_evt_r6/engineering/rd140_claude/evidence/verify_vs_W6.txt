@@ -1,0 +1,5 @@
+MAINS copper objects base 103 new 103 -> IDENTICAL
+buck SW/BST copper base 9 new 9 -> IDENTICAL
+footprints base 202 new 202; moved 2 ['R122', 'R56']
+pad net assignment changes: 3 ['J5', 'U3', 'D20']
+zone definitions (fills ignored): IDENTICAL

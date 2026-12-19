@@ -1,0 +1,11 @@
+RD-143 inner +5V (In2, 0.5 oz): 9 segments, widths [1.2], length 37.7 mm
+Centreline: [(89.8677, 106.65), (93.2, 106.65), (95.75, 109.2), (110.368, 109.2), (111.168, 110.0), (118.368, 110.0), (119.318, 110.95), (122.018, 110.95), (123.868, 112.8), (125.068, 112.8)]
+Clearance screen of the 1.2 mm line vs all other In2 copper (0.2 mm): none
+Vias moved to make room (old -> new): ETH_RST (115.522,110.963)->(115.68,111.121); RS485_RX (116.988,111.028)->(116.988,111.12); BTN_SET (112.743,111.076)->(112.787,111.12); GND/C10.2 (119.575,110.025)->(118.5,111.72); +3V3/U3.4 (92.1,106.9)->(92.25,107.85); USB_P (95.1523,110.176)->(95.06,110.176)
+Estimated capacity (IPC-2152 basis used in RD-130 note): 0.5 oz inner 0.8 mm = 0.56 A @ dT10; 1.2 mm approx. 0.75 A @ dT10 (scaled) > U8 TPS2553 limit (~0.40-0.5 A). To be confirmed by independent review.
+
+Starved thermals (3 errors in S6/W6, 4th from relocated R56.2): pad zone connection set to SOLID for J5 shield pads (4), J6 pad 6, R56 pad 2.
+  J6.6: its F/B thermal spokes landed on GND fill fragments that only touch J6.6; solid connection makes them part of the pad copper.
+  Manufacturing note: solid-connected THT shield/GND pins need adequate wave/selective soldering heat; review by assembler.
+Dangling copper: native Cleanup Tracks & Vias (tracks unconnected at one end) on S6 removed 5.42 mm of dangling RLY_INH/COIL3 stubs (connectivity unchanged);
+  LAN_3V3 branch that only fed the old R122.1 position removed (F 2 segs, In2 3 segs, B 3 segs, 2 vias); J9 LAN_3V3 stays connected through the remaining LAN_3V3 network.

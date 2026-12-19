@@ -1,0 +1,6 @@
+Courtyard overlaps (F1): 0
+Relay drive / inhibit / watchdog nets ['ARM_B', 'ARM_CX', 'ARM_Q', 'ARM_RC', 'COIL1', 'COIL2', 'COIL3', 'COIL4', 'GATE1', 'GATE2', 'GATE3', 'GATE4', 'RLY1_CTRL', 'RLY2_CTRL', 'RLY3_CTRL', 'RLY4_CTRL', 'RLY_5V', 'RLY_ARM', 'RLY_INH', 'RLY_INH_A']
+  copper S6 (native cleanup) vs F1: IDENTICAL 721 721
+  W6 -> S6: only native removal of dangling RLY_INH (20) and COIL3 (12) stub segments, 5.42 mm; all these nets have no unconnected items in F1.
+Mechanical-interface / MAINS-side footprints checked (connectors, holes, PSU, fuses, relays, MOV, battery, switches): 22 moved: none
+Board thickness in file: 1.5384

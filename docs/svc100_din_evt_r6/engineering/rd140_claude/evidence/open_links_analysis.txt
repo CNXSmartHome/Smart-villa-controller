@@ -1,0 +1,24 @@
+Open links in F1 (native DRC: 4 unconnected): ETH_SCLK U2.8-U18.2, ETH_MOSI U2.9-U18.5, ETH_MISO U2.7-(R132.1/J9.7 net), RTS U3.14-(Q5.2/R60.1 net)
+
+1) J6 (1x10 THT, x 123.1-124.9, y 88.9-108.1) forms a wall on all six layers between U2 (west) and U18 (east).
+   Inter-pin gaps (0.8 mm, one 0.2 mm track each) and their current use at x = 124:
+   F.Cu    90.5:SDA | 92.5:GATE2 | 94.5:U0TXD | 96.5:U0RXD | 98.5:ETH_INT | 100.5:PLS_C | 102.5:RLY2_CTRL | 104.5:PLS_A | 106.5:RLY4_CTRL
+   In2.Cu  90.5:FREE | 92.5:GATE3 | 94.5:BTN_SET | 96.5:DI4_C | 98.5:PULSE | 100.5:PSU_SENSE | 102.5:ETH_CS | 104.5:RLY3_CTRL | 106.5:RLY4_CTRL
+   B.Cu    90.5:DI4_A | 92.5:GATE4 | 94.5:FREE | 96.5:FREE | 98.5:DI3_A | 100.5:FREE | 102.5:DI3_C | 104.5:IO0 | 106.5:USB_P
+   Below J6 (y 108.1-116, x = 124) free spans >= 0.2 mm from other copper:
+     F.Cu    [(108.74, 109.0), (109.6, 110.28), (111.62, 112.78)]
+     In2.Cu  [(109.95, 111.8), (113.6, 114.48), (115.3, 116.0)]
+     B.Cu    [(108.3, 108.7), (109.5, 109.72), (112.31, 113.5), (114.65, 115.15)]
+
+2) U18 left pins 2 (ETH_SCLK) and 5 (ETH_MOSI) are boxed on F.Cu by the U18 GND/PSU_OK vias at x 128.3-128.9 and the +5V via 129.0/107.4;
+   a through via west of the pins is blocked on B.Cu by the +5V B.Cu link (via 125.1/113.0 -> via 129.0/107.4), D20 and its USB stubs, and U9 under U18.
+3) U2 pins 7/8/9 (left column): legal through-via sites only at (97.5,99.85) and (103.8,103.2) (vspot), behind ARM_B (F) and the +5V_PSU In2 trunk.
+4) RTS: every path from U3.14 to the Q5.2/R60.1 copper must cross the DTR In2 run (y 87.7-88.5 and x 92.3, y 90-93.9); A* with rip finds a path
+   only by ripping DTR (and DI2); DTR cannot be re-closed without ripping ARM_RC, DI1, DI2_C, EN, PSU_SENSE, RLY_ARM (relay/watchdog nets are protected).
+
+Attempts this round (all protected nets fixed: power, USB, MAINS, relay drive/inhibit/watchdog, closed links):
+   single-net A* without rip-up (F/In2/B): ETH_SCLK, ETH_MOSI, ETH_MISO, RTS -> no path
+   transactional closure (monotone, rip <= 4, one-level repair): closed ETH_RST and RTS Q5.2-R60.1 leg; others reverted
+   transactional closure with recursive repair (rip <= 6, depth 2 and 3): no commit for ETH_SCLK/MOSI/MISO/RTS
+   negotiated loop (10 rounds): open count rose to 8-9 each round; best board kept = start (4)
+   bounded Freerouting 1.9 (32 signal nets unfixed, protected nets fixed, 12 passes): 20 open -> rejected
