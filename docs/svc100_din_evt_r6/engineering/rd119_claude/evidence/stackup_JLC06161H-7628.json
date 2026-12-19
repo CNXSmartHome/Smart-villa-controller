@@ -1,0 +1,4 @@
+{"source":"JLCPCB impedance-calculator template API (jlcpcb.com/api/jlcTools/impedance/selectPageImpedanceDefaultTemplate), retrieved 2026-12-18; confirmed in the JLCPCB quote page 'Layer Stackup' dialog (actual thickness 1.5544 mm, flagged 'special stackup, not supported for economic PCBA')",
+ "name":"JLC06161H-7628","finished_thickness_mm":"1.55 +/-10%",
+ "layers":[["L1","Cu 1oz",0.035],["PP 7628 RC49%",0.2104,"Er 4.4"],["L2","Cu 0.5oz",0.0152],["core",0.4,"Er 4.36"],["L3","Cu 0.5oz",0.0152],["PP 7628 RC49%",0.2028,"Er 4.4"],["L4","Cu 0.5oz",0.0152],["core",0.4,"Er 4.36"],["L5","Cu 0.5oz",0.0152],["PP 7628 RC49%",0.2104,"Er 4.4"],["L6","Cu 1oz",0.035]],
+ "assignment":{"L1":"F.Cu SIG","L2":"In1 GND","L3":"In2 SIG","L4":"In3 +3V3","L5":"In4 GND","L6":"B.Cu SIG"}}

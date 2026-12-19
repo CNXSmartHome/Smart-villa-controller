@@ -1,0 +1,12 @@
+# RD-124 power-integrity check of the six-layer P0 routing (S9). IPC-2221 (internal k=0.024, external k=0.048).
+# In2.Cu = 0.5 oz finished 15.2 um (JLC06161H-7628); outer 1 oz 35 um.
++5V      In2.Cu total  38.4 mm, min width 0.80 mm | capacity dT10 0.56 A, dT20 0.75 A | assumed worst load 0.45 A | R(60C) 62.9 mOhm -> drop 28.3 mV (if whole length in series)
++5V      F.Cu   total  52.4 mm, min width 0.80 mm | capacity dT10 2.03 A, dT20 2.76 A | assumed worst load 0.45 A | R(60C) 37.2 mOhm -> drop 16.8 mV (if whole length in series)
++5V      B.Cu   total 143.2 mm, min width 0.80 mm | capacity dT10 2.03 A, dT20 2.76 A | assumed worst load 0.45 A | R(60C) 101.8 mOhm -> drop 45.8 mV (if whole length in series)
++5V_PSU  In2.Cu total  40.0 mm, min width 0.80 mm | capacity dT10 0.56 A, dT20 0.75 A | assumed worst load 0.26 A | R(60C) 65.5 mOhm -> drop 17.0 mV (if whole length in series)
++5V_PSU  F.Cu   total   9.0 mm, min width 0.80 mm | capacity dT10 2.03 A, dT20 2.76 A | assumed worst load 0.26 A | R(60C) 6.4 mOhm -> drop 1.7 mV (if whole length in series)
++5V_PSU  B.Cu   total  76.2 mm, min width 0.80 mm | capacity dT10 2.03 A, dT20 2.76 A | assumed worst load 0.26 A | R(60C) 54.2 mOhm -> drop 14.1 mV (if whole length in series)
+RLY_5V   F.Cu   total  49.2 mm, min width 0.80 mm | capacity dT10 2.03 A, dT20 2.76 A | assumed worst load 0.16 A | R(60C) 35.0 mOhm -> drop 5.6 mV (if whole length in series)
+RLY_5V   B.Cu   total  16.0 mm, min width 0.80 mm | capacity dT10 2.03 A, dT20 2.76 A | assumed worst load 0.16 A | R(60C) 11.3 mOhm -> drop 1.8 mV (if whole length in series)
+# loads: +5V In2 link carries the U8 (TPS2553, R_ILIM 59k) USB-to-+5V path: worst case = U8 current limit, taken as 0.45 A (to be confirmed from the TPS2553 datasheet curve).
+#        +5V_PSU In2 links feed Q8 (relay supply 4 x 40 mA = 0.16 A) and F5 (+5V_FIELD PTC 0.1 A hold): 0.26 A.

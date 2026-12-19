@@ -1,0 +1,3 @@
+closed +5V_PSU ['C11.1', 'F5.1', 'R5.1', 'U9.3'] segs 40 vias 1 w 0.8 ripped []
+closed +5V ['R100.1', 'R111.1', 'R90.1', 'U8.6'] segs 33 vias 1 w 0.8 ripped ['DI3']
+victims ['DI3']

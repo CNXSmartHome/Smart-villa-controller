@@ -1,0 +1,12 @@
+closed EN ['U7.2'] segs 5 vias 0 w 0.2 ripped ['RLY_INH']
+closed EN ['C22.1', 'Q7.1', 'U16.3', 'U2.3'] segs 5 vias 0 w 0.2 ripped ['RLY_INH']
+victims ['RLY_INH']
+closed RLY_INH ['R6.2'] segs 5 vias 1 w 0.2 ripped []
+closed RLY_INH ['R6.2', 'TP16.1'] segs 18 vias 1 w 0.2 ripped []
+victims []
+closed COIL3 ['TP23.1'] segs 28 vias 3 w 0.2 ripped ['COIL4', 'U0TXD']
+closed GATE2 ['TP18.1'] segs 24 vias 1 w 0.2 ripped []
+closed DI4_S ['D54.2'] segs 5 vias 1 w 0.2 ripped ['U0TXD']
+closed COIL4 ['TP24.1'] segs 6 vias 0 w 0.2 ripped []
+victims ['COIL4', 'U0TXD']
+CHAIN1-DONE

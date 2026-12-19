@@ -1,0 +1,11 @@
+copper layers: ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu']
+MAINS_ISO layers: ['F.Cu', 'B.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu'] -> missing none
+F.Cu    MAINS objects  73 | min distance to non-MAINS copper 8.500 mm (fill GND GND_FCu) OK
+In1.Cu  MAINS objects  19 | min distance to non-MAINS copper 8.500 mm (fill GND GND_In1Cu) OK
+In2.Cu  MAINS objects  19 | min distance to non-MAINS copper 9.094 mm (via +3V3 via@91.9,83.475) OK
+In3.Cu  MAINS objects  19 | min distance to non-MAINS copper 8.500 mm (fill +3V3 3V3_In3Cu) OK
+In4.Cu  MAINS objects  19 | min distance to non-MAINS copper 8.500 mm (fill GND GND_In4Cu) OK
+B.Cu    MAINS objects  68 | min distance to non-MAINS copper 8.500 mm (fill GND GND_BCu) OK
+non-MAINS tracks/vias/fills inside MAINS_ISO: none
+MAINS copper to nearest NPTH edge: 9.007 mm
+RESULT PASS-SCREEN

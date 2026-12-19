@@ -1,0 +1,6 @@
+FAILED RLY_INH_A [['Q7.2'], ['Q10.3']]
+closed RLY_INH ['Q7.3'] segs 17 vias 0 w 0.2 ripped ['EN']
+closed RLY_INH ['R6.2', 'TP16.1'] segs 15 vias 1 w 0.2 ripped ['EN']
+FAILED GATE3 [['Q3.1', 'R31.1'], ['R30.2', 'TP19.1']]
+FAILED ARM_Q [['TP30.1'], ['Q10.1', 'R9.1', 'U16.5']]
+victims ['EN']
