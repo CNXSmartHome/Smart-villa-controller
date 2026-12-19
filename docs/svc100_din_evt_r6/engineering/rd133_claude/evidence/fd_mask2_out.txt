@@ -1,0 +1,3 @@
+JLC06161H-3313 L1/L2 W 0.15 S 0.20 | bare 104.3 | mask 15um 93.0 | mask 25um 92.0 ohm
+JLC06161H-3313 L1/L2 W 0.16 S 0.20 | bare 100.3 | mask 15um 89.8 | mask 25um 88.9 ohm
+JLC06161H-3313 L1/L2 W 0.16 S 0.18 | bare 100.3 | mask 15um 89.5 | mask 25um 88.5 ohm
