@@ -1,0 +1,7 @@
+closed USB_DP ['D20.1'] segs 1 vias 0 w 0.36 ripped []
+FAILED USB_DP [['J5.A6'], ['J5.B6'], ['U3.5'], ['D20.1', 'D20.6']]
+victims []
+closed USB_DM ['U3.6'] segs 148 vias 5 w 0.36 ripped ['+5V_FIELD', 'BTN_SET', 'CH_TX', 'DI2_T', 'DI4_T', 'LAN_3V3', 'PLS_C', 'PLS_T', 'U0TXD', 'VBAT']
+closed USB_DM ['D20.3'] segs 1 vias 0 w 0.36 ripped []
+FAILED USB_DM [['J5.A7'], ['J5.B7'], ['D20.3', 'D20.4', 'U3.6']]
+victims ['+5V_FIELD', 'BTN_SET', 'CH_TX', 'DI2_T', 'DI4_T', 'LAN_3V3', 'PLS_C', 'PLS_T', 'U0TXD', 'VBAT']

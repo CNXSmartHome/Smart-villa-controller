@@ -1,0 +1,36 @@
+closed ARM_RC ['U16.7'] segs 23 vias 0 w 0.2 ripped ['ARM_CX']
+victims ['ARM_CX']
+closed DI2 ['U2.12'] segs 20 vias 1 w 0.2 ripped ['DI2_C', 'DI4_C', 'RS485_RX']
+victims ['DI2_C', 'DI4_C', 'RS485_RX']
+closed DI2_A ['D52.1'] segs 29 vias 3 w 0.2 ripped ['COIL1', 'DI4', 'GATE1', 'RS485_TX']
+victims ['COIL1', 'DI4', 'GATE1', 'RS485_TX']
+closed ETH_INT ['R122.2'] segs 35 vias 3 w 0.2 ripped ['PLS_A', 'PLS_C', 'PLS_N']
+victims ['PLS_A', 'PLS_C', 'PLS_N']
+closed ILIM ['U8.5'] segs 8 vias 1 w 0.2 ripped ['USB_EN']
+victims ['USB_EN']
+closed LAN_3V3 ['C63.1'] segs 19 vias 0 w 0.4 ripped []
+closed LAN_3V3 ['J9.13', 'U18.14'] segs 4 vias 0 w 0.4 ripped ['BTN_SET']
+FAILED LAN_3V3 [['R126.1'], ['R122.1'], ['C61.1', 'C63.1', 'J9.1', 'J9.13']]
+victims ['BTN_SET']
+FAILED PULSE [['U2.6'], ['C35.1', 'R112.2', 'TP27.1']]
+victims []
+closer stage -> r6l/K1c7.kicad_pcb ; victims: ARM_CX,BTN_SET,COIL1,DI2_C,DI4,DI4_C,GATE1,LAN_3V3,PLS_A,PLS_C,PLS_N,PULSE,RS485_RX,RS485_TX,USB_EN
+removed 1016 added 772 -> r6l/K1F.kicad_pcb
+OPEN 25
+ ARM_B      U16.2                        (103.13, 95.37) -> (99.64, 100.56)  6.26 mm
+ ARM_CX     U16.6                        (104.18, 98.57) -> (106.51, 95.37)  3.95 mm
+ BTN_SET    C23.1                        (124.09, 110.49) -> (115.99, 100.95)  12.52 mm
+ DI3_S      D53.2                        (127.08, 95.42) -> (127.08, 95.42)  0.00 mm
+ DTR        Q6.2                         (126.34, 84.77) -> (98.37, 83.73)  27.99 mm
+ IO0        Q6.3                         (125.9, 87.96) -> (130.05, 96.4)  9.40 mm
+ IO0        SW1.1,TP8.1                  (130.05, 96.4) -> (125.9, 87.96)  9.40 mm
+ LAN_3V3    R122.1                       (129.72, 115.02) -> (132.43, 117.38)  3.60 mm
+ LAN_3V3    R126.1                       (132.43, 117.38) -> (129.72, 115.02)  3.60 mm
+ LED_STAT   J6.5                         (123.39, 98.0) -> (116.17, 107.9)  12.26 mm
+ PLS_A      U15.1                        (118.68, 104.19) -> (127.05, 103.37)  8.41 mm
+ PLS_N      R112.1                       (126.86, 107.64) -> (118.65, 113.63)  10.16 mm
+ PULSE      U2.6                         (102.0, 97.69) -> (126.84, 105.4)  26.01 mm
+ RS485_RX   U2.27                        (118.0, 105.27) -> (90.28, 105.27)  27.72 mm
+ U0RXD      TP10.1                       (130.51, 94.25) -> (119.5, 95.52)  11.08 mm
+ U0RXD      U2.34                        (119.5, 95.52) -> (130.51, 94.25)  11.08 mm
+ VBAT       U5.6                         (130.21, 82.18) -> (64.35, 82.35)  65.86 mm

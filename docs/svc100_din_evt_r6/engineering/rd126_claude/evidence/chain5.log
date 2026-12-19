@@ -1,0 +1,7 @@
+closed ETH_MISO ['U2.7'] segs 47 vias 3 w 0.2 ripped ['PLS_C', 'PULSE', 'RS485_RX', 'U0TXD', 'USB_EN']
+victims ['PLS_C', 'PULSE', 'RS485_RX', 'U0TXD', 'USB_EN']
+closed CC2 ['J5.B5'] segs 36 vias 1 w 0.2 ripped ['LAN_3V3', 'VBUS']
+victims ['LAN_3V3', 'VBUS']
+closed VBUS ['C9.1', 'R4.1', 'TP6.1'] segs 17 vias 0 w 0.4 ripped ['+5V_FIELD']
+victims ['+5V_FIELD']
+CHAIN5

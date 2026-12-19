@@ -1,0 +1,2 @@
+7220b843e82b8a8d5b26f37f296a1909c8065da8482a86d79fb5c35e132809b9  rd126_claude/boards/K1F_cycle.kicad_pcb
+568f005afc8f0129504be835b8331934ca2d617aee2c76be005a2dd01ad324f5  rd126_claude/boards/V12_W6links_closed.kicad_pcb
