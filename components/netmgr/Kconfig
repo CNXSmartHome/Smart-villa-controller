@@ -12,4 +12,22 @@ config SVC_ETH_SPI_CLOCK_HZ
         (docs/svc100_din_evt_r7/engineering/r7_claude/RD-153). Do not raise the
         ceiling without timing and reliability validation and review.
 
+config SVC_WIFI_COUNTRY
+    string "Wi-Fi regulatory country code (RD-177)"
+    default "TH"
+    help
+        Applied with WIFI_COUNTRY_POLICY_MANUAL (channels 1-13) after every
+        esp_wifi_start()/set_mode() via netmgr_rf_apply(). Thailand (NBTC):
+        2.4 GHz WLAN 100 mW e.i.r.p.
+
+config SVC_WIFI_MAX_TX_POWER_DBM
+    int "Wi-Fi TX power ceiling (dBm, conducted)"
+    range 2 15
+    default 15
+    help
+        Engineering target 15 dBm (RD-177): with an assumed 3.0 dBi antenna this is
+        about 17.7 dBm e.i.r.p. (to be measured). Hard ceiling 15 dBm, enforced by this range, a
+        _Static_assert and a runtime clamp. Keep CONFIG_ESP_PHY_MAX_WIFI_TX_POWER
+        at the same value. Checked by tools/check_rf_ceiling.sh (RG-RF1).
+
 endmenu

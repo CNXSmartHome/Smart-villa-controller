@@ -24,7 +24,10 @@ static void publish(svc_event_type_t t, uint8_t iface)
     (void)eventbus_post(&ev, 20);
 }
 
-/* TODO(net): esp_netif + esp_event loop + esp_wifi STA bring-up. */
+/* TODO(net): esp_netif + esp_event loop + esp_wifi STA bring-up.
+ * RD-177: after EVERY esp_wifi_start() and esp_wifi_set_mode() (STA, SoftAP
+ * provisioning, reconnect after a mode change) call netmgr_rf_apply() and stop
+ * the radio if it fails. Do not add any config field that raises TX power. */
 static svc_err_t netmgr_wifi_bringup(const svc_config_t *cfg)
 {
     (void)cfg;

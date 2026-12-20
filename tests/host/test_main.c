@@ -34,6 +34,10 @@
 #include "mqtt_payloads.h"          /* real MQTT telemetry JSON builders (P1) */
 #include "mqtt_command.h"           /* real MQTT command parser + gate (P2) */
 #include "netmgr_eth_spi.h"         /* real Ethernet SPI clock policy (EVT-R7) */
+#include "netmgr_rf_policy.h"        /* real Wi-Fi regulatory policy (RD-177) */
+#include "svc100din_arm.h"          /* real DIN relay keep-alive policy (RD-176) */
+#include "svc100din_board.h"        /* DIN EVT pin map (RD-176) */
+#include "svc100din_profile.h"      /* DIN EVT board profile (RD-176) */
 
 static int g_fail = 0;
 #define CHECK(cond, msg) do { \
@@ -1010,6 +1014,83 @@ static void test_eth_spi_clock(void)
     CHECK(netmgr_eth_spi_clock_hz(500000u) == 1000000u, "eth spi: below floor raised to 1 MHz");
 }
 
+static void test_din_arm_policy(void)
+{
+    /* RD-176: keep-alive only while not safe-latched, some relay ON, beat fresh. */
+    CHECK(!svc100din_arm_should_kick(true, 0x1u, 0u), "arm: safe latch wins");
+    CHECK(!svc100din_arm_should_kick(false, 0x0u, 0u), "arm: no relay on -> disarm");
+    CHECK(!svc100din_arm_should_kick(false, 0x10u, 0u), "arm: bits above relay 4 ignored");
+    CHECK(svc100din_arm_should_kick(false, 0x8u, 0u), "arm: relay 4 on + fresh beat -> kick");
+    CHECK(svc100din_arm_should_kick(false, 0x1u, SVC100DIN_ARM_MAX_BEAT_AGE_MS), "arm: age at limit ok");
+    CHECK(!svc100din_arm_should_kick(false, 0x1u, SVC100DIN_ARM_MAX_BEAT_AGE_MS + 1u), "arm: stale beat -> disarm");
+    CHECK(!svc100din_arm_should_kick(false, 0xFu, 0xFFFFFFFFu), "arm: never beaten -> disarm");
+    CHECK(2u * SVC100DIN_ARM_TOGGLE_MS < 100u / 3u, "arm: edge interval < 1/3 of ~100 ms monostable");
+}
+
+static void test_hal_heartbeat(void)
+{
+    /* Fresh process: never beaten -> UINT32_MAX (fail closed). */
+    CHECK(hal_board_control_heartbeat_age_ms(5u) == 0xFFFFFFFFu, "beat: none -> max age");
+    hal_board_control_heartbeat(1000u);
+    CHECK(hal_board_control_heartbeat_age_ms(1500u) == 500u, "beat: age 500 ms");
+    hal_board_control_heartbeat(0xFFFFFF00u);
+    CHECK(hal_board_control_heartbeat_age_ms(0x00000100u) == 0x200u, "beat: 32-bit wrap handled");
+}
+
+static void test_rf_policy(void)
+{
+    CHECK(NETMGR_RF_CEILING_DBM == 15, "rf: ceiling 15 dBm");
+    CHECK(netmgr_rf_tx_power_qdbm(0) == 60, "rf: default = ceiling (60 qdBm)");
+    CHECK(netmgr_rf_tx_power_qdbm(-3) == 60, "rf: negative -> ceiling");
+    CHECK(netmgr_rf_tx_power_qdbm(20) == 60, "rf: 20 dBm clamped to 15");
+    CHECK(netmgr_rf_tx_power_qdbm(127) == 60, "rf: absurd request clamped");
+    CHECK(netmgr_rf_tx_power_qdbm(10) == 40, "rf: 10 dBm kept");
+    CHECK(netmgr_rf_tx_power_qdbm(1) == 8, "rf: below floor raised to 2 dBm");
+    CHECK(netmgr_rf_country_ok("TH") == 1, "rf: TH accepted");
+    CHECK(netmgr_rf_country_ok("US") == 0, "rf: other country rejected");
+    CHECK(netmgr_rf_country_ok("THX") == 0, "rf: wrong length rejected");
+    CHECK(netmgr_rf_country_ok(NULL) == 0, "rf: NULL rejected");
+}
+
+static void test_din_profile(void)
+{
+    const board_profile_t *p = &SVC100DIN_EVT_PROFILE;
+    CHECK(strcmp(p->board_id, "svc100_din_evt") == 0, "din: board_id");
+    CHECK(p->relay_count == DIN_RELAY_COUNT && p->din_count == DIN_DINPUT_COUNT &&
+          p->rs485_count == DIN_RS485_COUNT, "din: counts match pin map");
+    CHECK((p->caps & HAL_CAP_RTC) == 0u, "din: RTC not advertised (DNP in EVT)");
+    CHECK((p->caps & (HAL_CAP_BUZZER | HAL_CAP_RGB_LED | HAL_CAP_NATIVE_USB)) == 0u,
+          "din: no buzzer / RGB / native USB");
+    CHECK((p->caps & HAL_CAP_ETHERNET) == 0u, "din: Wi-Fi-only build has no ETH cap");
+    CHECK(p->safe_state == SAFE_STATE_DEENERGIZED && p->relay_polarity == RELAY_ACTIVE_HIGH,
+          "din: de-energized safe state, active-high");
+    const int outs[] = { DIN_GPIO_RELAY_0, DIN_GPIO_RELAY_1, DIN_GPIO_RELAY_2,
+                         DIN_GPIO_RELAY_3, DIN_GPIO_RLY_ARM, DIN_GPIO_LED_STAT,
+                         DIN_GPIO_RS485_TX, DIN_GPIO_ETH_SCLK, DIN_GPIO_ETH_MOSI,
+                         DIN_GPIO_ETH_CS, DIN_GPIO_ETH_RST };
+    const int ins[] = { DIN_GPIO_DIN_0, DIN_GPIO_DIN_1, DIN_GPIO_DIN_2, DIN_GPIO_DIN_3,
+                        DIN_GPIO_DIN_4, DIN_GPIO_RS485_RX, DIN_GPIO_BTN_SET,
+                        DIN_GPIO_PSU_SENSE, DIN_GPIO_ETH_MISO, DIN_GPIO_ETH_INT,
+                        DIN_GPIO_I2C_SDA, DIN_GPIO_I2C_SCL };
+    int all[32]; int n = 0, dup = 0, out_input_only = 0, relay_strap = 0;
+    for (size_t i = 0; i < sizeof outs / sizeof outs[0]; ++i) {
+        all[n++] = outs[i];
+        if (outs[i] >= 34 && outs[i] <= 39) out_input_only++;
+    }
+    for (size_t i = 0; i < sizeof ins / sizeof ins[0]; ++i) all[n++] = ins[i];
+    for (int i = 0; i < n; ++i) for (int j = i + 1; j < n; ++j) if (all[i] == all[j]) dup++;
+    const int relays[] = { DIN_GPIO_RELAY_0, DIN_GPIO_RELAY_1, DIN_GPIO_RELAY_2, DIN_GPIO_RELAY_3 };
+    for (int i = 0; i < 4; ++i) {
+        int g = relays[i];
+        if (g == 0 || g == 2 || g == 5 || g == 12 || g == 15) relay_strap++;
+        if (g >= 6 && g <= 11) relay_strap++;   /* SPI flash pins */
+    }
+    CHECK(dup == 0, "din: no GPIO used twice");
+    CHECK(out_input_only == 0, "din: no output on input-only GPIO34-39");
+    CHECK(relay_strap == 0, "din: relay gates avoid strapping and flash pins");
+    CHECK(DIN_GPIO_RLY_ARM == 12, "din: RLY_ARM on IO12 (strap, 10k pull-down on board)");
+}
+
 int main(void)
 {
     printf("=== SVC-100 host tests ===\n");
@@ -1038,6 +1119,10 @@ int main(void)
     test_mqtt_payloads();
     test_mqtt_command();
     test_eth_spi_clock();
+    test_din_arm_policy();
+    test_hal_heartbeat();
+    test_rf_policy();
+    test_din_profile();
     printf("=== %s ===\n", g_fail == 0 ? "ALL PASS" : "FAILURES PRESENT");
     return g_fail == 0 ? 0 : 1;
 }
