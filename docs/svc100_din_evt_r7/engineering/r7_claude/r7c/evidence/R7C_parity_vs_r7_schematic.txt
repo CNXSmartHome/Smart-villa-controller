@@ -1,0 +1,4 @@
+schematic nodes 542 pcb pads 549 footprints pcb 202 sch comps 199
+footprints only on PCB: ['H1', 'H2', 'H3']
+components only in schematic: []
+RESULT PASS 0

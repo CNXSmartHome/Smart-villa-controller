@@ -1,0 +1,2 @@
+dict ['board', 'timestamp', 'total_violations', 'violation_counts', 'severity_counts', 'violations']
+total 129 Counter({('lib_footprint_mismatch', 'warning'): 129})

@@ -1,0 +1,7 @@
+LAN_3V3 F.Cu   copper area before 14.7142 after 14.7142 symmetric difference 0.000000 mm2
+LAN_3V3 B.Cu   copper area before 0.8642 after 0.8642 symmetric difference 0.000000 mm2
+LAN_3V3 In1.Cu copper area before 0.5646 after 0.5646 symmetric difference 0.000000 mm2
+LAN_3V3 In2.Cu copper area before 8.5270 after 8.5270 symmetric difference 0.000000 mm2
+LAN_3V3 In3.Cu copper area before 0.5646 after 0.5646 symmetric difference 0.000000 mm2
+LAN_3V3 In4.Cu copper area before 0.5646 after 0.5646 symmetric difference 0.000000 mm2
+segments LAN_3V3 before 30 after 29

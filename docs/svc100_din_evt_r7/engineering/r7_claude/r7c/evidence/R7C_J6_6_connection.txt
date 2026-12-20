@@ -1,0 +1,20 @@
+Zone-fill contact around J6.6 and J5 shell stakes (GND), before (a3885905) and after R7C (508c0e4a)
+perimeter contact = share of a ring 0.05 mm outside the pad touched by GND fill; solid ~70-100 %, thermal spokes ~20-30 %
+== r8_base.kicad_pcb
+  J6.6   F.Cu    perimeter contact 100%
+  J6.6   In1.Cu  perimeter contact 100%
+  J6.6   In4.Cu  perimeter contact 100%
+  J6.6   B.Cu    perimeter contact  71%
+  J5.SH  F.Cu    perimeter contact  89%
+  J5.SH  In1.Cu  perimeter contact  97%
+  J5.SH  In4.Cu  perimeter contact  97%
+  J5.SH  B.Cu    perimeter contact  97%
+== r7c_saved.kicad_pcb
+  J6.6   F.Cu    perimeter contact 100%
+  J6.6   In1.Cu  perimeter contact  21%
+  J6.6   In4.Cu  perimeter contact  21%
+  J6.6   B.Cu    perimeter contact  71%
+  J5.SH  F.Cu    perimeter contact  89%
+  J5.SH  In1.Cu  perimeter contact  97%
+  J5.SH  In4.Cu  perimeter contact  97%
+  J5.SH  B.Cu    perimeter contact  97%

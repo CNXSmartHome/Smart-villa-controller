@@ -1,0 +1,512 @@
+[
+ {
+  "ref": "J5",
+  "value": "USB4105",
+  "lib": "svc_din:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+  "pad": "SH",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.6,
+  "pad_size": [
+   1.0,
+   2.1
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 2464.4
+   },
+   {
+    "zone": "GND_BCu",
+    "layer": "B.Cu",
+    "plane_area_mm2": 1749.5
+   },
+   {
+    "zone": "GND_In1Cu",
+    "layer": "In1.Cu",
+    "plane_area_mm2": 4311.0
+   },
+   {
+    "zone": "GND_In4Cu",
+    "layer": "In4.Cu",
+    "plane_area_mm2": 4311.0
+   }
+  ],
+  "xy": [
+   127.22,
+   123.38
+  ]
+ },
+ {
+  "ref": "J5",
+  "value": "USB4105",
+  "lib": "svc_din:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+  "pad": "SH",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.6,
+  "pad_size": [
+   1.0,
+   1.8
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 2464.4
+   },
+   {
+    "zone": "GND_BCu",
+    "layer": "B.Cu",
+    "plane_area_mm2": 1749.5
+   },
+   {
+    "zone": "GND_In1Cu",
+    "layer": "In1.Cu",
+    "plane_area_mm2": 4311.0
+   },
+   {
+    "zone": "GND_In4Cu",
+    "layer": "In4.Cu",
+    "plane_area_mm2": 4311.0
+   }
+  ],
+  "xy": [
+   127.22,
+   123.38
+  ]
+ },
+ {
+  "ref": "J5",
+  "value": "USB4105",
+  "lib": "svc_din:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+  "pad": "SH",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.6,
+  "pad_size": [
+   1.0,
+   2.1
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 2464.4
+   },
+   {
+    "zone": "GND_BCu",
+    "layer": "B.Cu",
+    "plane_area_mm2": 1749.5
+   },
+   {
+    "zone": "GND_In1Cu",
+    "layer": "In1.Cu",
+    "plane_area_mm2": 4311.0
+   },
+   {
+    "zone": "GND_In4Cu",
+    "layer": "In4.Cu",
+    "plane_area_mm2": 4311.0
+   }
+  ],
+  "xy": [
+   127.22,
+   123.38
+  ]
+ },
+ {
+  "ref": "J5",
+  "value": "USB4105",
+  "lib": "svc_din:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+  "pad": "SH",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.6,
+  "pad_size": [
+   1.0,
+   1.8
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 2464.4
+   },
+   {
+    "zone": "GND_BCu",
+    "layer": "B.Cu",
+    "plane_area_mm2": 1749.5
+   },
+   {
+    "zone": "GND_In1Cu",
+    "layer": "In1.Cu",
+    "plane_area_mm2": 4311.0
+   },
+   {
+    "zone": "GND_In4Cu",
+    "layer": "In4.Cu",
+    "plane_area_mm2": 4311.0
+   }
+  ],
+  "xy": [
+   127.22,
+   123.38
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "smd",
+  "net": "GND",
+  "drill": null,
+  "pad_size": [
+   3.8,
+   3.8
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "U2",
+  "value": "ESP32-WROOM-32UE-N4",
+  "lib": "svc_din:ESP32-WROOM-32UE",
+  "pad": "39",
+  "kind": "thru_hole",
+  "net": "GND",
+  "drill": 0.2,
+  "pad_size": [
+   0.6,
+   0.6
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_FCu",
+    "layer": "F.Cu",
+    "plane_area_mm2": 108.6
+   }
+  ],
+  "xy": [
+   109.9,
+   99.63
+  ]
+ },
+ {
+  "ref": "R56",
+  "value": "5.1k",
+  "lib": "svc_din:R_0603_1608Metric",
+  "pad": "2",
+  "kind": "smd",
+  "net": "GND",
+  "drill": null,
+  "pad_size": [
+   0.8,
+   0.95
+  ],
+  "level": "pad",
+  "zones": [
+   {
+    "zone": "GND_BCu",
+    "layer": "B.Cu",
+    "plane_area_mm2": 10.7
+   }
+  ],
+  "xy": [
+   123.43,
+   118.5
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+J5    SH   thr  GND       pad      drill 0.6  pad [1.0, 2.1]  planes F.Cu 2464, B.Cu 1750, In1.Cu 4311, In4.Cu 4311
+J5    SH   thr  GND       pad      drill 0.6  pad [1.0, 1.8]  planes F.Cu 2464, B.Cu 1750, In1.Cu 4311, In4.Cu 4311
+J5    SH   thr  GND       pad      drill 0.6  pad [1.0, 2.1]  planes F.Cu 2464, B.Cu 1750, In1.Cu 4311, In4.Cu 4311
+J5    SH   thr  GND       pad      drill 0.6  pad [1.0, 1.8]  planes F.Cu 2464, B.Cu 1750, In1.Cu 4311, In4.Cu 4311
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   smd  GND       pad      drill None pad [3.8, 3.8]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+U2    39   thr  GND       pad      drill 0.2  pad [0.6, 0.6]  planes F.Cu 109
+R56   2    smd  GND       pad      drill None pad [0.8, 0.95] planes B.Cu 11

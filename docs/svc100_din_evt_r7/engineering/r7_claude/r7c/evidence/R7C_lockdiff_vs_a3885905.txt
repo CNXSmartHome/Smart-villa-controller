@@ -1,0 +1,6 @@
+nets with changed track/via copper: ['LAN_3V3']
+locked nets changed: ['LAN_3V3']
+MAINS-type nets changed: NONE
+footprint placements identical: True 202
+zone definitions/outlines identical: True 11
++5V In2: 9 segs, widths [1.2], length 37.75 mm

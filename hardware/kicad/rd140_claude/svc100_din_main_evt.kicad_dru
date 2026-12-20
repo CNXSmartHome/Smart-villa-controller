@@ -42,3 +42,15 @@
 (rule "No SELV tracks or vias inside the MAINS isolation map"
   (condition "A.intersectsArea('MAINS_ISO') && (A.Type == 'Track' || A.Type == 'Via') && !(A.NetClass == 'MAINS_L' || A.NetClass == 'MAINS_N' || A.NetClass == 'MAINS_SW')")
   (constraint disallow track via))
+# R7C C7 (reviewer 2026-12-20): J6.6 GND solderability. The pad-level solid override (RD-140 starved-thermal fix) is
+#    replaced by per-layer zone connection: thermal reliefs on the inner GND planes In1/In4 (4315 mm2 each, the heat sink),
+#    solid on F.Cu/B.Cu where the GND copper next to J6.6 is a small island (12 / 6 mm2) that starved the spokes.
+#    Zone-connection only; no clearance, width or creepage value is changed. J5 shield stakes stay solid (ESD return path).
+(rule "R7C C7: J6.6 thermal reliefs on inner planes"
+  (layer inner)
+  (condition "A.memberOfFootprint('J6') && A.Pad_Number == '6'")
+  (constraint zone_connection thermal_reliefs))
+(rule "R7C C7: J6.6 solid on outer layers"
+  (layer outer)
+  (condition "A.memberOfFootprint('J6') && A.Pad_Number == '6'")
+  (constraint zone_connection solid))
