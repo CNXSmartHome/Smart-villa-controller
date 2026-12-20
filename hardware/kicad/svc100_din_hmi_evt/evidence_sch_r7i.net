@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/Users/taweesakaon/Documents/Claude/Projects/svc-100/.worktrees/r7-claude/hardware/kicad/svc100_din_hmi_evt/svc100_din_hmi_evt.kicad_sch</source>
+    <date>2026-12-21T00:42:15</date>
+    <tool>Eeschema 10.0.4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>SVC-100 DIN R1.3b</title>
+        <company>CNX Smart Solutions Co., Ltd.</company>
+        <rev>EVT-R4 MODULAR TRIAL</rev>
+        <date>2026-12-15</date>
+        <source>svc100_din_hmi_evt.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/">
+      <title_block>
+        <title>SVC-100 DIN EVT-R4 MODULAR TRIAL - 06_HMI_BOARD</title>
+        <company>CNX Smart Solutions Co., Ltd.</company>
+        <rev>EVT-R4 MODULAR TRIAL</rev>
+        <date>2026-12-15</date>
+        <source>06_HMI_BOARD.kicad_sch</source>
+        <comment number="1" value="Front panel LED / button - separate small PCB"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="D40">
+      <value>PWR green</value>
+      <footprint>svc_din:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Wurth 150080VS75000</field>
+        <field name="Footprint">svc_din:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="LED" description=""/>
+      <property name="MPN" value="Wurth 150080VS75000"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>043a9583-7736-588c-90ee-f0725edb6398</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D41">
+      <value>NET blue</value>
+      <footprint>svc_din:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Wurth 150080BS75000</field>
+        <field name="Footprint">svc_din:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="LED" description=""/>
+      <property name="MPN" value="Wurth 150080BS75000"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>72cb334e-2d91-50a6-bb68-cf029372807b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D42">
+      <value>R1 amber</value>
+      <footprint>svc_din:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Wurth 150080AS75000</field>
+        <field name="Footprint">svc_din:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="LED" description=""/>
+      <property name="MPN" value="Wurth 150080AS75000"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>1a605124-aa47-5b2a-a821-8f221b928f53</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D43">
+      <value>R2 amber</value>
+      <footprint>svc_din:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Wurth 150080AS75000</field>
+        <field name="Footprint">svc_din:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="LED" description=""/>
+      <property name="MPN" value="Wurth 150080AS75000"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>aad8bd21-67de-5523-ad4d-ec7290413052</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D44">
+      <value>R3 amber</value>
+      <footprint>svc_din:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Wurth 150080AS75000</field>
+        <field name="Footprint">svc_din:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="LED" description=""/>
+      <property name="MPN" value="Wurth 150080AS75000"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>1f5548a5-95e2-5bc2-b8f0-cc952a342a14</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D45">
+      <value>R4 amber</value>
+      <footprint>svc_din:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">Wurth 150080AS75000</field>
+        <field name="Footprint">svc_din:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="LED" description=""/>
+      <property name="MPN" value="Wurth 150080AS75000"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>3afedd17-ce08-517c-af14-b8030de3265b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>HMI cable</value>
+      <footprint>svc_din:JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">JST B10B-PH-K-S</field>
+        <field name="Footprint">svc_din:JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="J10" description=""/>
+      <property name="MPN" value="JST B10B-PH-K-S"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>da9e45b6-2217-5f60-b0ac-167450392845</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J8">
+      <value>OLED SDA/SCL pads</value>
+      <footprint>svc_din:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">Wurth 61300211121</field>
+        <field name="Footprint">svc_din:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="SW" description=""/>
+      <property name="MPN" value="Wurth 61300211121"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>f3e1c290-7774-515f-962d-83f86e34e93f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R140">
+      <value>1k</value>
+      <footprint>svc_din:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">Yageo RC0603FR-071KL</field>
+        <field name="Footprint">svc_din:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="R" description=""/>
+      <property name="MPN" value="Yageo RC0603FR-071KL"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>abf256f6-88fd-56d4-9f7d-eb663dae1ade</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R141">
+      <value>1k</value>
+      <footprint>svc_din:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">Yageo RC0603FR-071KL</field>
+        <field name="Footprint">svc_din:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="R" description=""/>
+      <property name="MPN" value="Yageo RC0603FR-071KL"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>fbc391e4-13bf-53ed-a47c-ec34503a6f9f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R142">
+      <value>1k</value>
+      <footprint>svc_din:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">Yageo RC0603FR-071KL</field>
+        <field name="Footprint">svc_din:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="R" description=""/>
+      <property name="MPN" value="Yageo RC0603FR-071KL"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>f288d6ff-6c52-50cc-8a32-a96c21a413aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R143">
+      <value>1k</value>
+      <footprint>svc_din:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">Yageo RC0603FR-071KL</field>
+        <field name="Footprint">svc_din:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="R" description=""/>
+      <property name="MPN" value="Yageo RC0603FR-071KL"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>3d52ba48-8ae9-5adf-9def-4cdff1571ec1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R144">
+      <value>1k</value>
+      <footprint>svc_din:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">Yageo RC0603FR-071KL</field>
+        <field name="Footprint">svc_din:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="R" description=""/>
+      <property name="MPN" value="Yageo RC0603FR-071KL"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>25445864-e6c2-5b51-9a1a-364a5a425296</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R145">
+      <value>1k</value>
+      <footprint>svc_din:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">Yageo RC0603FR-071KL</field>
+        <field name="Footprint">svc_din:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="R" description=""/>
+      <property name="MPN" value="Yageo RC0603FR-071KL"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <property name="dnp"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>169a2e19-500c-587a-ab09-594a7d53e2ac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW2">
+      <value>SET</value>
+      <footprint>svc_din:SW_SPST_B3U-1000P</footprint>
+      <fields>
+        <field name="MPN">Omron B3U-1000P</field>
+        <field name="Footprint">svc_din:SW_SPST_B3U-1000P</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="svc_din" part="SW" description=""/>
+      <property name="MPN" value="Omron B3U-1000P"/>
+      <property name="Sheetname" value="06_HMI_BOARD"/>
+      <property name="Sheetfile" value="sheets/06_HMI_BOARD.kicad_sch"/>
+      <sheetpath names="/06_HMI_BOARD/" tstamps="/b801edc2-468d-549f-8f8a-42ee213ab7bd/"/>
+      <tstamps>cca82b54-c0e5-5279-9841-1e09551d2e8e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="svc_din" part="J10">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">J10</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="svc_din" part="LED">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="svc_din" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="svc_din" part="SW">
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="svc_din">
+      <uri>${KIPRJMOD}/svc_din.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="H_3V3" class="Default">
+      <node ref="J7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R140" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="H_BTN" class="Default">
+      <node ref="J7" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="SW2" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="H_GND" class="Default">
+      <node ref="D40" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D41" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D42" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D43" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D44" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D45" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J7" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="SW2" pin="2" pintype="passive"/>
+    </net>
+    <net code="4" name="H_LED0" class="Default">
+      <node ref="D40" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R140" pin="2" pintype="passive"/>
+    </net>
+    <net code="5" name="H_LED1" class="Default">
+      <node ref="D41" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R141" pin="2" pintype="passive"/>
+    </net>
+    <net code="6" name="H_LED2" class="Default">
+      <node ref="D42" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R142" pin="2" pintype="passive"/>
+    </net>
+    <net code="7" name="H_LED3" class="Default">
+      <node ref="D43" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R143" pin="2" pintype="passive"/>
+    </net>
+    <net code="8" name="H_LED4" class="Default">
+      <node ref="D44" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R144" pin="2" pintype="passive"/>
+    </net>
+    <net code="9" name="H_LED5" class="Default">
+      <node ref="D45" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R145" pin="2" pintype="passive"/>
+    </net>
+    <net code="10" name="H_R1" class="Default">
+      <node ref="J7" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="R142" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="H_R2" class="Default">
+      <node ref="J7" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="R143" pin="1" pintype="passive"/>
+    </net>
+    <net code="12" name="H_R3" class="Default">
+      <node ref="J7" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="R144" pin="1" pintype="passive"/>
+    </net>
+    <net code="13" name="H_R4" class="Default">
+      <node ref="J7" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="R145" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="H_SCL" class="Default">
+      <node ref="J7" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J8" pin="2" pintype="passive"/>
+    </net>
+    <net code="15" name="H_SDA" class="Default">
+      <node ref="J7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J8" pin="1" pintype="passive"/>
+    </net>
+    <net code="16" name="H_STAT" class="Default">
+      <node ref="J7" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="R141" pin="1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

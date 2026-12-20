@@ -750,6 +750,92 @@
 			)
 		)
 	)
+	(footprint "svc_din:Fiducial_1mm_Mask2mm"
+		(layer "F.Cu")
+		(uuid "2202f799-78d5-47d5-a002-2141b2c482f5")
+		(at 127 91)
+		(descr "Circular fiducial, 1 mm copper, 2 mm solder-mask opening, 1.5 mm copper-free radius (PCBA global fiducial). No net, board only.")
+		(tags "fiducial")
+		(property "Reference" "FID3"
+			(at 0 -1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7af5eac-04ea-41d2-a147-3a2359152449")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "Fiducial_1mm_Mask2mm"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc1f24f6-c36f-4cbc-b2d0-11c5cdea5664")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2c9ecb69-84a3-4a1e-9f01-e8932ebe975b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "97d58438-1a9e-4dc7-a50a-632088968887")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.5 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "257ddccf-f394-4a18-8e36-112e740bf898")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "0c15d287-2cd2-4bfa-b7ae-b6d7ea6f224a")
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(solder_mask_margin 0.5)
+			(clearance 0.5)
+			(uuid "4a4097a0-472d-46bb-b7a6-e8572689046c")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "svc_din:LED_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "3386e148-2170-46bd-abeb-a13508aace48")
@@ -812,7 +898,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.685 -0.96)
@@ -1234,7 +1320,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -1318,6 +1404,92 @@
 			)
 		)
 	)
+	(footprint "svc_din:Fiducial_1mm_Mask2mm"
+		(layer "F.Cu")
+		(uuid "4508e0cb-a0c0-4184-922e-44b2b9d1f6e8")
+		(at 60.5 84.75)
+		(descr "Circular fiducial, 1 mm copper, 2 mm solder-mask opening, 1.5 mm copper-free radius (PCBA global fiducial). No net, board only.")
+		(tags "fiducial")
+		(property "Reference" "FID1"
+			(at 0 -1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7d820fc-34f5-4328-9e09-06480dcbb851")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "Fiducial_1mm_Mask2mm"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c557157c-87b2-4d98-9485-0823ce6346af")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "03a8625b-d1b2-4e25-9f8e-1dcd8e1b3e7a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ca44f79e-64a6-4694-a54f-e5f4add6e4e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.5 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "21cf3063-24ea-41e9-99b0-1ac96c8dc3e5")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d60fa390-46e5-4f3c-8bb6-223b7d4b6124")
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(solder_mask_margin 0.5)
+			(clearance 0.5)
+			(uuid "d07ee190-b12a-43ed-82ec-7c82369f06f5")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "svc_din:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "6649d660-ef2b-48cf-8b94-82b4a2de4878")
@@ -1380,7 +1552,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -1883,7 +2055,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.685 -0.96)
@@ -2078,7 +2250,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -2224,7 +2396,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.685 -0.96)
@@ -2419,7 +2591,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.685 -0.96)
@@ -2698,6 +2870,92 @@
 			)
 		)
 	)
+	(footprint "svc_din:Fiducial_1mm_Mask2mm"
+		(layer "F.Cu")
+		(uuid "ca74217e-be37-458c-a1a0-6859eb4b3fc9")
+		(at 125.5 74.5)
+		(descr "Circular fiducial, 1 mm copper, 2 mm solder-mask opening, 1.5 mm copper-free radius (PCBA global fiducial). No net, board only.")
+		(tags "fiducial")
+		(property "Reference" "FID2"
+			(at 0 -1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e2fb17d-7d39-461f-94f1-a0d980957ff4")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "Fiducial_1mm_Mask2mm"
+			(at 0 1.8 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c93429b-b94c-459f-a826-eeac7dbc46a2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c91f7c7-57c5-4609-bd5a-c7c004172704")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "704b8be9-3561-419e-8e5d-bc3268b390da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 1.5 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a90a4df5-cdd4-45f9-8865-1425bfebd3d6")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "70a314c6-51a3-49fe-969b-36a47519f8bf")
+		)
+		(pad "" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(solder_mask_margin 0.5)
+			(clearance 0.5)
+			(uuid "0f620b75-1c72-4287-836f-aa52fe2ff0cc")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "svc_din:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "cf560e10-f706-4165-a177-7809ecae99fd")
@@ -2841,7 +3099,7 @@
 				)
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.237258 -0.5225)

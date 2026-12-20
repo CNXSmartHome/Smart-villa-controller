@@ -1,0 +1,42 @@
+** Drc report for svc100_din_hmi_evt.kicad_pcb **
+** Created on 2026-12-21T00:42:06 **
+** Report includes: Errors, Warnings **
+
+** Found 8 DRC violations **
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'
+    Local override; warning
+    @(132.5000 mm, 91.5000 mm): Footprint H4
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'
+    Local override; warning
+    @(132.5000 mm, 73.5000 mm): Footprint H2
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'
+    Local override; warning
+    @(59.5000 mm, 73.5000 mm): Footprint H1
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.2mm_M2' does not match copy in library 'svc_din'
+    Local override; warning
+    @(59.5000 mm, 91.5000 mm): Footprint H3
+[lib_footprint_mismatch]: Footprint 'JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical' does not match copy in library 'svc_din'
+    Local override; warning
+    @(91.0000 mm, 76.0000 mm): Footprint J7
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(100.0000 mm, 73.1000 mm): Reference field of J7
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(100.0000 mm, 80.0000 mm): Value field of J7 (HMI cable)
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(100.0000 mm, 77.5000 mm): Footprint text of J7 (J7)
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
