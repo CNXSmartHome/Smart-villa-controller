@@ -1,0 +1,6 @@
+copper/pad items R7E 3798 R7F 3804 | removed 36 added 42
+pads changed by ref: {'J6': 8}
+non-pad changes: 70
+117a97489e53f5086f110dda424df26108a824428bb3789fbe0e180e8a58f38c  hardware/kicad/rd140_claude/svc100_din_main_evt.kicad_pcb
+f328c32b960486b477c2787d833738375edba3dfa29477e104db61c75f17c274  hardware/kicad/candidates/R7H_RD191_optC_HMI_I2C/svc100_din_main_evt.kicad_pcb
+a9078152c61b8410e8261385446c40d948a7d297d93bbaee1c20b9bedf1beea0  hardware/kicad/candidates/R7H_RD191_optC_HMI_I2C/sheets/03_MCU_USB.kicad_sch

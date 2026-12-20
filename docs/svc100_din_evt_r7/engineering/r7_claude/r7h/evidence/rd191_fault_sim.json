@@ -1,0 +1,578 @@
+[
+ {
+  "option": "current",
+  "fault": "none",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "none",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "none",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "none",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "adjacent_short",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 1.607,
+  "Igpio_mA": 55.3,
+  "verdict": "COMMANDED ON MAY FAIL (fail-safe direction)"
+ },
+ {
+  "option": "current",
+  "fault": "adjacent_short",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 1.604,
+  "Igpio_mA": -54.6,
+  "verdict": "UNINTENDED ON LIKELY"
+ },
+ {
+  "option": "current",
+  "fault": "adjacent_short",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 1.604,
+  "Igpio_mA": -54.6,
+  "verdict": "UNINTENDED ON LIKELY"
+ },
+ {
+  "option": "current",
+  "fault": "adjacent_short",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 1.607,
+  "Igpio_mA": 55.3,
+  "verdict": "COMMANDED ON MAY FAIL (fail-safe direction)"
+ },
+ {
+  "option": "current",
+  "fault": "short_to_3V3",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "short_to_3V3",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 3.226,
+  "Igpio_mA": -109.8,
+  "verdict": "UNINTENDED ON LIKELY"
+ },
+ {
+  "option": "current",
+  "fault": "short_to_3V3",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "short_to_3V3",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.231,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "short_to_GND",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "short_to_GND",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "short_to_GND",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "current",
+  "fault": "short_to_GND",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 0.005,
+  "Igpio_mA": 109.8,
+  "verdict": "COMMANDED ON MAY FAIL (fail-safe direction)"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "none",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "none",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "none",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "none",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "adjacent_short",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.165,
+  "Igpio_mA": 2.3,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "adjacent_short",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.046,
+  "Igpio_mA": -1.6,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "adjacent_short",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.046,
+  "Igpio_mA": -1.6,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "adjacent_short",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.165,
+  "Igpio_mA": 2.3,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "short_to_3V3",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "short_to_3V3",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.094,
+  "Igpio_mA": -3.2,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "short_to_3V3",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "short_to_3V3",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.212,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "short_to_GND",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "short_to_GND",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "short_to_GND",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "A_series_1k",
+  "fault": "short_to_GND",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.118,
+  "Igpio_mA": 3.8,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "none",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "none",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "none",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "none",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "adjacent_short",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "adjacent_short",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "adjacent_short",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "adjacent_short",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "short_to_3V3",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "short_to_3V3",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "short_to_3V3",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "short_to_3V3",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "short_to_GND",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "short_to_GND",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "short_to_GND",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "B_buffer",
+  "fault": "short_to_GND",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "none",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "none",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "none",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "none",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "adjacent_short",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "adjacent_short",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "adjacent_short",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "adjacent_short",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "short_to_3V3",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "short_to_3V3",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "short_to_3V3",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "short_to_3V3",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "short_to_GND",
+  "ch": 1,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "short_to_GND",
+  "ch": 2,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "short_to_GND",
+  "ch": 1,
+  "cmd": 0,
+  "Vgate": 0.0,
+  "Igpio_mA": 0.0,
+  "verdict": "OK"
+ },
+ {
+  "option": "C_NC",
+  "fault": "short_to_GND",
+  "ch": 2,
+  "cmd": 1,
+  "Vgate": 3.211,
+  "Igpio_mA": 0.7,
+  "verdict": "OK"
+ }
+]

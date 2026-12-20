@@ -1,0 +1,68 @@
+option       fault           ch cmd  Vgate  Igpio_mA verdict
+current      none            1  1   3.211      0.7 OK
+current      none            2  0   0.000      0.0 OK
+current      none            1  0   0.000      0.0 OK
+current      none            2  1   3.211      0.7 OK
+current      adjacent_short  1  1   1.607     55.3 COMMANDED ON MAY FAIL (fail-safe direction)
+current      adjacent_short  2  0   1.604    -54.6 UNINTENDED ON LIKELY
+current      adjacent_short  1  0   1.604    -54.6 UNINTENDED ON LIKELY
+current      adjacent_short  2  1   1.607     55.3 COMMANDED ON MAY FAIL (fail-safe direction)
+current      short_to_3V3    1  1   3.211      0.7 OK
+current      short_to_3V3    2  0   3.226   -109.8 UNINTENDED ON LIKELY
+current      short_to_3V3    1  0   0.000      0.0 OK
+current      short_to_3V3    2  1   3.231      0.0 OK
+current      short_to_GND    1  1   3.211      0.7 OK
+current      short_to_GND    2  0   0.000      0.0 OK
+current      short_to_GND    1  0   0.000      0.0 OK
+current      short_to_GND    2  1   0.005    109.8 COMMANDED ON MAY FAIL (fail-safe direction)
+A_series_1k  none            1  1   3.211      0.7 OK
+A_series_1k  none            2  0   0.000      0.0 OK
+A_series_1k  none            1  0   0.000      0.0 OK
+A_series_1k  none            2  1   3.211      0.7 OK
+A_series_1k  adjacent_short  1  1   3.165      2.3 OK
+A_series_1k  adjacent_short  2  0   0.046     -1.6 OK
+A_series_1k  adjacent_short  1  0   0.046     -1.6 OK
+A_series_1k  adjacent_short  2  1   3.165      2.3 OK
+A_series_1k  short_to_3V3    1  1   3.211      0.7 OK
+A_series_1k  short_to_3V3    2  0   0.094     -3.2 OK
+A_series_1k  short_to_3V3    1  0   0.000      0.0 OK
+A_series_1k  short_to_3V3    2  1   3.212      0.7 OK
+A_series_1k  short_to_GND    1  1   3.211      0.7 OK
+A_series_1k  short_to_GND    2  0   0.000      0.0 OK
+A_series_1k  short_to_GND    1  0   0.000      0.0 OK
+A_series_1k  short_to_GND    2  1   3.118      3.8 OK
+B_buffer     none            1  1   3.211      0.7 OK
+B_buffer     none            2  0   0.000      0.0 OK
+B_buffer     none            1  0   0.000      0.0 OK
+B_buffer     none            2  1   3.211      0.7 OK
+B_buffer     adjacent_short  1  1   3.211      0.7 OK
+B_buffer     adjacent_short  2  0   0.000      0.0 OK
+B_buffer     adjacent_short  1  0   0.000      0.0 OK
+B_buffer     adjacent_short  2  1   3.211      0.7 OK
+B_buffer     short_to_3V3    1  1   3.211      0.7 OK
+B_buffer     short_to_3V3    2  0   0.000      0.0 OK
+B_buffer     short_to_3V3    1  0   0.000      0.0 OK
+B_buffer     short_to_3V3    2  1   3.211      0.7 OK
+B_buffer     short_to_GND    1  1   3.211      0.7 OK
+B_buffer     short_to_GND    2  0   0.000      0.0 OK
+B_buffer     short_to_GND    1  0   0.000      0.0 OK
+B_buffer     short_to_GND    2  1   3.211      0.7 OK
+C_NC         none            1  1   3.211      0.7 OK
+C_NC         none            2  0   0.000      0.0 OK
+C_NC         none            1  0   0.000      0.0 OK
+C_NC         none            2  1   3.211      0.7 OK
+C_NC         adjacent_short  1  1   3.211      0.7 OK
+C_NC         adjacent_short  2  0   0.000      0.0 OK
+C_NC         adjacent_short  1  0   0.000      0.0 OK
+C_NC         adjacent_short  2  1   3.211      0.7 OK
+C_NC         short_to_3V3    1  1   3.211      0.7 OK
+C_NC         short_to_3V3    2  0   0.000      0.0 OK
+C_NC         short_to_3V3    1  0   0.000      0.0 OK
+C_NC         short_to_3V3    2  1   3.211      0.7 OK
+C_NC         short_to_GND    1  1   3.211      0.7 OK
+C_NC         short_to_GND    2  0   0.000      0.0 OK
+C_NC         short_to_GND    1  0   0.000      0.0 OK
+C_NC         short_to_GND    2  1   3.211      0.7 OK
+
+Unintended-ON cases by option: {'current': 3, 'A_series_1k': 0, 'B_buffer': 0, 'C_NC': 0}
+GPIO >28 mA (ESP32 sink abs-max class) cases by option: {'current': 6, 'A_series_1k': 0, 'B_buffer': 0, 'C_NC': 0}
