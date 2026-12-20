@@ -39,7 +39,7 @@ In a flat ribbon conductors run 1,2,3…16, so SCLK, MOSI, MISO and CS are each 
 | Check | Basis | Result |
 |---|---|---|
 | Current rating | Minitek127 1 A/contact (Amphenol); LAN_3V3 on 2 contacts; WIZ850io/W5500 supply ≈ 132 mA typ, ≤ 200 mA design value | 0.1 A/contact; even with one contact open 0.2 A ≤ 1 A → margin ≥ 5× |
-| Voltage drop | ~67 mm ribbon, AWG30 ≈ 0.34 Ω/m: 3V3 2 conductors ≈ 11 mΩ, GND 6 conductors ≈ 4 mΩ; contact resistance **assumed** ≤ 20 mΩ per interface (to be confirmed from datasheet), 2 interfaces per end | ≈ 42 mΩ total loop → ≈ 8.4 mV at 200 mA (< 0.3 % of 3.3 V). PCB traces add < 2 mV |
+| Voltage drop | ~65 mm ribbon, AWG30 ≈ 0.34 Ω/m: 3V3 2 conductors ≈ 11 mΩ, GND 6 conductors ≈ 4 mΩ. Contact resistance **50 mΩ per contact** (distributor data for the 20021444 IDC receptacle; header-side value to confirm), 2 mating interfaces: 3V3 2 × 25 mΩ, GND 2 × 8.3 mΩ | ≈ 82 mΩ total loop → ≈ 16 mV at 200 mA (≈ 0.5 % of 3.3 V). PCB traces add < 2 mV. *(R7E rev: the first RD-166 issue assumed 20 mΩ per contact → 8.4 mV)* |
 | SPI SI | 33 Ω series R124/R125 on SCLK/MOSI at source; 74LVC125 (IOFF) buffer U18; signal/GND interleave in ribbon; total path ≈ 67 mm cable + < 40 mm PCB | Electrically short for 10 MHz default / 20 MHz ceiling. **Ringing/overshoot must be measured on EVT (scope at WIZ850io pins)** — not claimed as PASS |
 | Pin mapping | Netlist parity, both PCBs | 0 mismatches |
 | Keying | Shroud centre slot + polarised IDC socket; pin-1 marks on silk/fab both boards | Reverse insertion mechanically blocked **if** the socket P/N has the polarisation key — confirm on sample |

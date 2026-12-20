@@ -1,0 +1,75 @@
+{
+  "board": "/Users/taweesakaon/Documents/Claude/Projects/svc-100/.worktrees/r7-claude/hardware/kicad/rd140_claude/svc100_din_main_evt.kicad_pcb",
+  "timestamp": "2026-12-20T22:03:00",
+  "total_violations": 6,
+  "violation_counts": {
+    "lib_footprint_mismatch": 6
+  },
+  "severity_counts": {
+    "error": 0,
+    "warning": 6,
+    "info": 0
+  },
+  "violations": [
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 77.5,
+        "y": 120.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 97.04,
+        "y": 44.8,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 89.75,
+        "y": 120.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 146.0,
+        "y": 121.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 55.0,
+        "y": 118.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'",
+      "location": {
+        "x": 146.0,
+        "y": 44.2,
+        "unit": "mm"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+ "R3_commit": "e376d57",
+ "board_R7E_sha256": "6e21f6ff6731a99cadaae5b9b940dfa3e1f0fdd17cea87dd522b3d8937a5f626",
+ "mains_copper": {
+  "B.Cu": {
+   "R3": 172.92,
+   "R7E": 172.92,
+   "symdiff": 0.0
+  },
+  "F.Cu": {
+   "R3": 329.52,
+   "R7E": 329.52,
+   "symdiff": 0.0
+  },
+  "In1.Cu": {
+   "R3": 77.32,
+   "R7E": 77.32,
+   "symdiff": 0.0
+  },
+  "In2.Cu": {
+   "R3": 77.32,
+   "R7E": 77.32,
+   "symdiff": 0.0
+  },
+  "In3.Cu": {
+   "R3": 0.0,
+   "R7E": 77.32,
+   "symdiff": 77.324
+  },
+  "In4.Cu": {
+   "R3": 0.0,
+   "R7E": 77.32,
+   "symdiff": 77.324
+  }
+ },
+ "mains_footprints": [
+  "F1",
+  "F2",
+  "J1",
+  "K1",
+  "K2",
+  "K3",
+  "K4",
+  "PS1",
+  "RV1"
+ ],
+ "mains_footprints_moved": {},
+ "note": "In3/In4 exist only in the later 6-layer stack; their MAINS copper = THT pad rings (equal to In1/In2)"
+}
