@@ -1,0 +1,15 @@
+menu "SVC-100 Networking"
+
+config SVC_ETH_SPI_CLOCK_HZ
+    int "SPI clock for the optional SPI Ethernet controller (Hz)"
+    range 1000000 20000000
+    default 10000000
+    help
+        SPI clock used for the W5500 Ethernet module on the SVC-100 DIN LAN
+        header (J9). EVT default 10 MHz. Hard ceiling 20 MHz: the board routes
+        SCLK/MOSI/MISO on GPIO32/33/35 (GPIO matrix, not IO_MUX) through a
+        74LVC125A buffer, which limits full-duplex reads to about 20 MHz
+        (docs/svc100_din_evt_r7/engineering/r7_claude/RD-153). Do not raise the
+        ceiling without timing and reliability validation and review.
+
+endmenu

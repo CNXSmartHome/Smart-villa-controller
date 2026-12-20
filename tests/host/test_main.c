@@ -33,6 +33,7 @@
 #include "webui_settings.h"         /* real settings-write whitelist/apply */
 #include "mqtt_payloads.h"          /* real MQTT telemetry JSON builders (P1) */
 #include "mqtt_command.h"           /* real MQTT command parser + gate (P2) */
+#include "netmgr_eth_spi.h"         /* real Ethernet SPI clock policy (EVT-R7) */
 
 static int g_fail = 0;
 #define CHECK(cond, msg) do { \
@@ -995,6 +996,20 @@ static void test_mqtt_command(void)
     CHECK(mqtt_cmd_build_ack(tiny, sizeof(tiny), "id", true, "", 0) == -1, "ack -1 on truncation");
 }
 
+static void test_eth_spi_clock(void)
+{
+    /* EVT-R7: default 10 MHz, hard ceiling 20 MHz, floor 1 MHz. */
+    CHECK(NETMGR_ETH_SPI_DEFAULT_HZ == 10000000u, "eth spi: EVT default is 10 MHz");
+    CHECK(NETMGR_ETH_SPI_MAX_HZ == 20000000u, "eth spi: ceiling is 20 MHz");
+    CHECK(netmgr_eth_spi_clock_hz(0) == 10000000u, "eth spi: 0 selects the default");
+    CHECK(netmgr_eth_spi_clock_hz(16000000u) == 16000000u, "eth spi: in-range request kept");
+    CHECK(netmgr_eth_spi_clock_hz(20000000u) == 20000000u, "eth spi: ceiling itself allowed");
+    CHECK(netmgr_eth_spi_clock_hz(20000001u) == 20000000u, "eth spi: above ceiling clamped");
+    CHECK(netmgr_eth_spi_clock_hz(40000000u) == 20000000u, "eth spi: 40 MHz clamped to 20 MHz");
+    CHECK(netmgr_eth_spi_clock_hz(0xFFFFFFFFu) == 20000000u, "eth spi: max uint32 clamped");
+    CHECK(netmgr_eth_spi_clock_hz(500000u) == 1000000u, "eth spi: below floor raised to 1 MHz");
+}
+
 int main(void)
 {
     printf("=== SVC-100 host tests ===\n");
@@ -1022,6 +1037,7 @@ int main(void)
     test_mqtt_config();
     test_mqtt_payloads();
     test_mqtt_command();
+    test_eth_spi_clock();
     printf("=== %s ===\n", g_fail == 0 ? "ALL PASS" : "FAILURES PRESENT");
     return g_fail == 0 ? 0 : 1;
 }

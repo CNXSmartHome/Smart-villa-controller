@@ -38,6 +38,7 @@ SOURCES=(
     "$root/components/presence_fusion/presence_fusion.c"
     "$root/components/mqtt_bridge/mqtt_payloads.c"
     "$root/components/mqtt_bridge/mqtt_command.c"
+    "$root/components/netmgr/netmgr_eth_spi.c"
 )
 INCLUDES=(
     -I "$here/shims"

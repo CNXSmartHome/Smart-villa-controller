@@ -12,6 +12,7 @@
 #include "netmgr.h"
 #include "eventbus.h"
 #include "health.h"
+#include "netmgr_eth_spi.h"
 
 static const char *TAG = "netmgr";
 
@@ -31,11 +32,14 @@ static svc_err_t netmgr_wifi_bringup(const svc_config_t *cfg)
     return SVC_ERR_NOT_IMPLEMENTED;
 }
 
-/* TODO(net): esp_eth (RMII/SPI PHY) bring-up for the optional Ethernet build. */
+/* TODO(net): esp_eth (RMII/SPI PHY) bring-up for the optional Ethernet build.
+ * The SPI device must be created with clock_speed_hz = netmgr_eth_spi_clock_hz(0)
+ * (EVT default 10 MHz, hard ceiling 20 MHz; see netmgr_eth_spi.h). */
 static svc_err_t netmgr_eth_bringup(const svc_config_t *cfg)
 {
     (void)cfg;
-    ESP_LOGW(TAG, "eth bring-up not implemented yet");
+    ESP_LOGW(TAG, "eth bring-up not implemented yet (SPI clock policy %u Hz, max %u Hz)",
+             (unsigned)netmgr_eth_spi_clock_hz(0), (unsigned)NETMGR_ETH_SPI_MAX_HZ);
     return SVC_ERR_NOT_IMPLEMENTED;
 }
 

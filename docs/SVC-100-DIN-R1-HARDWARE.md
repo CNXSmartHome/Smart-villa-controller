@@ -26,6 +26,7 @@
 - HAL profile ใหม่ `svc100_din_r1` (board_id แยก) + LED GPIO2 + pulse GPIO34
 - เปิด RS485/Modbus สำหรับมิเตอร์ (ตอนนี้ `app_main` เปิดเฉพาะบอร์ดที่มี Modbus presence)
 - `netmgr_eth_bringup()` ยังเป็น TODO ต้องเขียนก่อนขายรุ่น LAN
+- SPI clock ของ W5500 (EVT-R7): ค่าเริ่มต้น 10 MHz ผ่าน Kconfig `SVC_ETH_SPI_CLOCK_HZ` และเพดาน 20 MHz ที่บังคับทั้งตอน build (Kconfig range และ `_Static_assert`) และตอนรัน (`netmgr_eth_spi_clock_hz()` ใน `components/netmgr/netmgr_eth_spi.c`) เหตุผลคือขา 32/33/35 ผ่าน GPIO matrix และมี 74LVC125A คั่น ดู `docs/svc100_din_evt_r7/engineering/r7_claude/RD-153/RD-153-notes.md` ห้ามเพิ่มเพดานจนกว่าจะมีผลทดสอบ timing และ reliability
 
 ## ขั้วต่อ
 - ด้านบน 220V: `L`, `N`, `C` (COM), `1-4` (ออกไป A1 ของ contactor) สาย L จากเบรกเกอร์ F5 เข้าทั้ง `L` และ `C`; A2 ของ contactor ลง N
