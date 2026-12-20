@@ -1,0 +1,36 @@
+item,qty/unit,group,variant,source,ext USD @10,ext USD @100,ext USD @500,ext USD @1000
+ESP32-WROOM-32UE-N4 (U2),1,main,both,D,3.69,3.4,3.2,3.08
+Omron G5NB-1A4-EL-HA DC5 (K1-K4),4,main,both,E (EL-HA price not found; G5NB-1A4 ~1.9-2.1),12.0,10.0,8.8,8.0
+Mean Well IRM-10-5 (PS1),1,main,both,D 10/100; E 500/1000,6.7,6.6,5.5,4.8
+Littelfuse TMOV14RP300E (RV1),1,main,both,D,0.95,0.75,0.71,0.7
+"Schurter 3403.0279.11 UMT-H (F1,F2)",2,main,both,D,2.8,2.4,2.2,2.1
+"Phoenix MKDS 1,5/9-5,08 (J1)",1,main,both,E,3.2,2.8,2.5,2.3
+"Phoenix PT 1,5/3-3,5-H (J2)",1,main,both,E,1.3,1.1,1.0,0.95
+"Phoenix PT 1,5/8-3,5-H (J3)",1,main,both,E,3.0,2.6,2.4,2.2
+GCT USB4105-GF-A (J5),1,main,both,E,0.75,0.6,0.5,0.45
+JST B10B-PH-K-S (J6),1,main,both,E,0.3,0.22,0.18,0.15
+Amphenol 20021511-00016T4LF (J9),1,main,lan,E,1.0,0.85,0.75,0.7
+JP1 header + shunt,1,main,both,E,0.15,0.1,0.08,0.07
+"ICs: CH340C, THVD1406, AP63203, TPS2553, 2x TLV803, 74LVC1G123",1,main,both,E,3.6,3.0,2.7,2.5
+"LAN-side ICs on main: TPS22918, 74LVC125",1,main,lan,E,0.7,0.55,0.48,0.45
+Optocouplers LTV-817S (U11-U15),5,main,both,E,0.6,0.45,0.4,0.35
+Discretes: FETs/BJTs/diodes/TVS/PTC (~40 parts),1,main,both,E,3.2,2.4,2.0,1.8
+Inductor XAL4030-472,1,main,both,E,1.1,0.9,0.8,0.75
+Electrolytics FK 470u + 100u,1,main,both,E,0.7,0.55,0.45,0.4
+MLCC + resistors (~110 parts incl. 1 W 2512),1,main,both,E,2.2,1.4,1.1,0.95
+Main PCB 6L 100x85 (fab),1,main,both,E (panelised),8.0,3.5,2.6,2.3
+"Main PCB assembly SMT 2 sides + selective THT, setup amortised",1,main,both,E,25.0,7.0,4.0,3.2
+"HMI PCB 2L + parts (6 LED, 6 R, B3U, PH header)",1,hmi,both,E,3.5,1.6,1.2,1.0
+HMI assembly + 10-way PH cable assembly,1,hmi,both,E,6.0,2.2,1.5,1.3
+"LAN adapter PCB 2L + parts (Amphenol, 2x socket, 2 caps)",1,lan,lan,E,4.5,2.6,2.1,1.9
+WIZnet WIZ850io,1,lan,lan,D 10/100/500; E 1000,17.46,15.21,14.38,14.0
+16-way 1.27 mm IDC ribbon assembly,1,lan,lan,E,2.5,1.6,1.3,1.1
+Antenna FPC + 1.13 mm U.FL cable,1,mech,both,E (part per BOM to confirm),2.5,1.8,1.5,1.3
+"Enclosure set (base, cover, foot, button) - print 10/100, moulded 500/1000 incl. tooling USD 15k amortised over 1000",1,mech,both,E,25.0,15.0,16.5,16.5
+"LAN bracket (print 10/100, moulded later)",1,mech,lan,E,3.0,2.0,1.8,1.5
+LAN blank insert,1,mech,wifi,E,1.5,0.8,0.3,0.25
+"Screws M3x14 x3, inserts, Formex barrier, label",1,mech,both,E,1.5,1.0,0.8,0.7
+"Functional test (SELV jig) + hi-pot (lab station), jig USD 1.5k amortised",1,test,both,E,20.0,4.0,2.0,1.5
+Packaging + manual,1,pack,both,E,1.5,1.0,0.8,0.7
+TOTAL WIFI per unit,,,,,140.74,77.17,65.72,60.3
+TOTAL LAN per unit,,,,,168.4,99.18,86.23,79.7
