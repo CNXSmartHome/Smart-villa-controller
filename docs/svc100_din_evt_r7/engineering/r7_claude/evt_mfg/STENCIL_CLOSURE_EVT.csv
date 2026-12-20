@@ -1,0 +1,24 @@
+board,ref,value,side,reason,paste_apertures_to_close
+main,R126,10k,top,Wi-Fi variant,2
+main,C62,1nF,top,Wi-Fi variant,2
+main,R125,33R,top,Wi-Fi variant,2
+main,R122,10k,top,Wi-Fi variant,2
+main,C63,100nF,top,Wi-Fi variant,2
+main,R124,33R,top,Wi-Fi variant,2
+main,C61,1uF,top,Wi-Fi variant,2
+main,R132,100k,top,Wi-Fi variant,2
+main,U18,74LVC125APW (IOFF),top,Wi-Fi variant,14
+main,U17,TPS22918DBVR,top,Wi-Fi variant,6
+main,U5,DS3231MZ,top,DNP,8
+main,BT1,CR1220,bottom,DNP,2
+main,C25,100nF,bottom,DNP,2
+main,F5,PTC 0.1A 60V,bottom,DNP,2
+main,D39,"DNP rail clamp Schottky (RD-30, pa",bottom,DNP,2
+hmi,D43,R2 amber,top,DNP,2
+hmi,R144,1k,top,DNP,2
+hmi,R143,1k,top,DNP,2
+hmi,D42,R1 amber,top,DNP,2
+hmi,R142,1k,top,DNP,2
+hmi,D44,R3 amber,top,DNP,2
+hmi,D45,R4 amber,top,DNP,2
+hmi,R145,1k,top,DNP,2

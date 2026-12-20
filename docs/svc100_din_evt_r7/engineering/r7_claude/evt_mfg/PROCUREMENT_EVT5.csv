@@ -1,0 +1,66 @@
+board,refs,per_unit,evt5_qty,spares,order_qty,value,footprint,manufacturer,mpn,supply,safety_critical,status
+main,C1,1,5,1,6,470uF 10V 105C,CP_Elec_8x10.5,Panasonic,EEE-FK1A471P,turnkey (assembler) — no substitution without approval,,to quote
+main,"C2,C5,C6,C20",4,20,10,30,22uF 10V,C_1206_3216Metric,Murata,GRM31CR71A226KE15L,turnkey (assembler) — no substitution without approval,,to quote
+main,C3,1,5,10,15,10uF 25V,C_1206_3216Metric,Murata,GRM31CR71E106KA12L,turnkey (assembler) — no substitution without approval,,to quote
+main,"C4,C7,C10,C11,C12,C15,C17,C21,C23,C24,C30,C31,C32,C33,C34,C35",16,80,16,96,100nF,C_0603_1608Metric,Murata,GRM188R71H104KA93D,turnkey (assembler) — no substitution without approval,,to quote
+main,C8,1,5,1,6,100uF 16V 105C,CP_Elec_6.3x5.8,Panasonic,EEE-FK1C101P,turnkey (assembler) — no substitution without approval,,to quote
+main,"C9,C13",2,10,10,20,1uF 25V,C_0603_1608Metric,Murata,GRM188R61E105KA12D,turnkey (assembler) — no substitution without approval,,to quote
+main,C16,1,5,10,15,4.7uF,C_0603_1608Metric,Murata,GRM188R61A475KE15D,turnkey (assembler) — no substitution without approval,,to quote
+main,"C22,C60",2,10,10,20,1uF,C_0603_1608Metric,Murata,GRM188R61E105KA12D,turnkey (assembler) — no substitution without approval,,to quote
+main,D1,1,5,10,15,B340A,D_SMA,Diodes,B340A-13-F,turnkey (assembler) — no substitution without approval,,to quote
+main,"D3,D36",2,10,10,20,SMAJ5.0A,D_SMA,Littelfuse,SMAJ5.0A,turnkey (assembler) — no substitution without approval,,to quote
+main,"D11,D12,D13,D14,D51,D52,D53,D54,D55",9,45,10,55,1N4148W,D_SOD-123,Diodes,1N4148W-7-F,turnkey (assembler) — no substitution without approval,,to quote
+main,D20,1,5,10,15,USBLC6-2SC6,SOT-23-6,ST,USBLC6-2SC6,turnkey (assembler) — no substitution without approval,,to quote
+main,D21,1,5,10,15,SM712,SOT-23,Semtech,SM712.TCT,turnkey (assembler) — no substitution without approval,,to quote
+main,"D31,D32,D33,D34,D35",5,25,10,35,SMF28CA,D_SOD-123F,Littelfuse,SMF28CA,turnkey (assembler) — no substitution without approval,YES,to quote
+main,"D61,D62,D63,D64,D65",5,25,10,35,PMEG6010CEJ,D_SOD-323F,Nexperia,"PMEG6010CEJ,115",turnkey (assembler) — no substitution without approval,,to quote
+main,"F1,F2",2,10,2,12,T3.15A 277VAC 1500A,Fuse_Schurter_UMT-H_5.3x16.0mm,Schurter,3403.0279.11,"consign (mains, authorised distributor)",YES,to quote
+main,"F3,F4",2,10,10,20,PTC 0.1A 60V,Fuse_1206_3216Metric,Littelfuse,1206L010/60WR,turnkey (assembler) — no substitution without approval,YES,to quote
+main,J1,1,5,1,6,OUT4 3 2 1 COM - N - L,"TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal",Phoenix Contact,"MKDS 1,5/ 9-5,08",turnkey (assembler) — no substitution without approval,YES,to quote
+main,J2,1,5,1,6,A B GND,"TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",Phoenix Contact,"PT 1,5/ 3-3,5-H",turnkey (assembler) — no substitution without approval,,to quote
+main,J3,1,5,1,6,DI1-4 PLS GND GND 5V,"TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal",Phoenix Contact,"PT 1,5/ 8-3,5-H",turnkey (assembler) — no substitution without approval,,to quote
+main,J5,1,5,1,6,USB4105,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,GCT,USB4105-GF-A,turnkey (assembler) — no substitution without approval,,to quote
+main,J6,1,5,1,6,HMI cable,JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical,JST,B10B-PH-K-S,turnkey (assembler) — no substitution without approval,,to quote
+main,JP1,1,5,1,6,TERM jumper,PinHeader_1x02_P2.54mm_Vertical,Wurth,61300211121,turnkey (assembler) — no substitution without approval,,to quote
+main,"K1,K2,K3,K4",4,20,4,24,G5NB-1A4-EL-HA DC5,Relay_SPST_Omron_G5NB,Omron,G5NB-1A4-EL-HA DC5,"consign (CNX buys, authorised distributor)",YES,to quote
+main,L1,1,5,1,6,4.7uH XAL4030,L_Coilcraft_XAL4030-XXX,Coilcraft,XAL4030-472MEC,turnkey (assembler) — no substitution without approval,,to quote
+main,PS1,1,5,2,7,IRM-10-5,Converter_ACDC_MeanWell_IRM-10-xx_THT,Mean Well,IRM-10-5,"consign (CNX buys, label check)",YES,to quote
+main,"Q1,Q2,Q3,Q4,Q7,Q9,Q10",7,35,10,45,AO3400A,SOT-23,AOS,AO3400A,turnkey (assembler) — no substitution without approval,,to quote
+main,"Q5,Q6",2,10,10,20,MMBT3904,SOT-23,Diodes,MMBT3904-7-F,turnkey (assembler) — no substitution without approval,,to quote
+main,Q8,1,5,10,15,AO3401A,SOT-23,AOS,AO3401A,turnkey (assembler) — no substitution without approval,,to quote
+main,"R1,R4,R9,R13",4,20,10,30,100k,R_0603_1608Metric,Yageo,RC0603FR-07100KL,turnkey (assembler) — no substitution without approval,,to quote
+main,"R2,R7,R112",3,15,10,25,1k,R_0603_1608Metric,Yageo,RC0603FR-071KL,turnkey (assembler) — no substitution without approval,,to quote
+main,R3,1,5,10,15,59.0k 1%,R_0603_1608Metric,Yageo,RC0603FR-0759KL,turnkey (assembler) — no substitution without approval,,to quote
+main,"R5,R6,R8,R50,R51,R52,R59,R60,R61,R62,R63,R121,R127",13,65,13,78,10k,R_0603_1608Metric,Yageo,RC0603FR-0710KL,turnkey (assembler) — no substitution without approval,,to quote
+main,"R10,R20,R30,R40,R57,R58",6,30,10,40,100R,R_0603_1608Metric,Yageo,RC0603FR-07100RL,turnkey (assembler) — no substitution without approval,,to quote
+main,"R11,R21,R31,R41,R53,R54,R72,R82,R92,R102,R113,R123",12,60,12,72,4.7k,R_0603_1608Metric,Yageo,RC0603FR-074K7L,turnkey (assembler) — no substitution without approval,,to quote
+main,R12,1,5,10,15,56k,R_0603_1608Metric,Yageo,RC0603FR-0756KL,turnkey (assembler) — no substitution without approval,,to quote
+main,R15,1,5,10,15,1R,R_0603_1608Metric,Yageo,RC0603FR-071RL,turnkey (assembler) — no substitution without approval,,to quote
+main,R16,1,5,10,15,100k 1%,R_0603_1608Metric,Yageo,RC0603FR-07100KL,turnkey (assembler) — no substitution without approval,,to quote
+main,"R55,R56",2,10,10,20,5.1k,R_0603_1608Metric,Yageo,RC0603FR-075K1L,turnkey (assembler) — no substitution without approval,,to quote
+main,R64,1,5,10,15,120R 1%,R_1206_3216Metric,Yageo,RC1206FR-07120RL,turnkey (assembler) — no substitution without approval,,to quote
+main,"R70,R80,R90,R100,R111",5,25,10,35,330R,R_0603_1608Metric,Yageo,RC0603FR-07330RL,turnkey (assembler) — no substitution without approval,,to quote
+main,"R71,R81,R91,R101,R110",5,25,10,35,47k,R_0603_1608Metric,Yageo,RC0603FR-0747KL,turnkey (assembler) — no substitution without approval,,to quote
+main,"R73,R83,R93,R103,R114",5,25,10,35,2.2k 1% 1W,R_2512_6332Metric,Yageo,RC2512FK-072K2L,turnkey (assembler) — no substitution without approval,YES,to quote
+main,RV1,1,5,1,6,TMOV 300VAC thermal,RV_Disc_D15.5mm_W11mm_P7.5mm_Drill1.1_TMOV14,Littelfuse,TMOV14RP300E,"consign (mains, authorised distributor)",YES,to quote
+main,SW1,1,5,1,6,BOOT,SW_SPST_B3U-1000P,Omron,B3U-1000P,turnkey (assembler) — no substitution without approval,,to quote
+main,U1,1,5,10,15,AP63203WU-7,TSOT-23-6,Diodes,AP63203WU-7,turnkey (assembler) — no substitution without approval,,to quote
+main,U2,1,5,1,6,ESP32-WROOM-32UE-N4,ESP32-WROOM-32UE,Espressif,ESP32-WROOM-32UE-N4,turnkey or consign (authorised only),,to quote
+main,U3,1,5,1,6,CH340C,SOIC-16_3.9x9.9mm_P1.27mm,WCH,CH340C,turnkey (assembler) — no substitution without approval,,to quote
+main,U4,1,5,1,6,THVD1406D,SOIC-8_3.9x4.9mm_P1.27mm,TI,THVD1406DR,turnkey (assembler) — no substitution without approval,,to quote
+main,U7,1,5,10,15,TLV803S 2.93V,SOT-23,TI,TLV803SDBZR,turnkey (assembler) — no substitution without approval,,to quote
+main,U8,1,5,10,15,TPS2553DBVR,SOT-23-6,TI,TPS2553DBVR,turnkey (assembler) — no substitution without approval,,to quote
+main,U9,1,5,10,15,TLV803M 4.38V,SOT-23,TI,TLV803MDBZR,turnkey (assembler) — no substitution without approval,,to quote
+main,"U11,U12,U13,U14,U15",5,25,5,30,LTV-817S-B,SMDIP-4_W9.53mm,Lite-On,LTV-817S-TA1-B,turnkey (assembler) — no substitution without approval,YES,to quote
+main,U16,1,5,1,6,74LVC1G123DP,TSSOP-8_3x3mm_P0.65mm,Nexperia,"74LVC1G123DP,125",turnkey (assembler) — no substitution without approval,,to quote
+hmi,D40,1,5,10,15,PWR green,LED_0805_2012Metric,Wurth,150080VS75000,turnkey (assembler) — no substitution without approval,,to quote
+hmi,D41,1,5,10,15,NET blue,LED_0805_2012Metric,Wurth,150080BS75000,turnkey (assembler) — no substitution without approval,,to quote
+hmi,J7,1,5,1,6,HMI cable,JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical,JST,B10B-PH-K-S,turnkey (assembler) — no substitution without approval,,to quote
+hmi,"R140,R141",2,10,10,20,1k,R_0603_1608Metric,Yageo,RC0603FR-071KL,turnkey (assembler) — no substitution without approval,,to quote
+hmi,SW2,1,5,1,6,SET,SW_SPST_B3U-1000P,Omron,B3U-1000P,turnkey (assembler) — no substitution without approval,,to quote
+mech,—,1,5,1,6,FPC antenna 100 mm U.FL,—,Molex,146153-0100,consign / CNX,,to quote
+mech,HMI cable,1,5,1,6,"10-way PH cable, 1:1, ~100 mm (2× PHR-10 + 10 conductors)",—,JST,PHR-10 ×2 + SPH-002T-P0.5S ×20 (or pre-made 1:1 assembly),CNX build + pinout check,,to quote
+mech,JP1,1,5,1,6,2.54 mm jumper shunt,—,Wurth,to select (2.54 mm shunt),turnkey,,to quote
+mech,enclosure,1,5,1,6,"printed enclosure set R7G T2 FPC (base, cover, button, foot, LAN blank insert)",—,print,_review_export/R7G_mfg_pkg/mech/*_T2_FPC.step,CNX / print service,,to quote
+mech,screws,1,5,4,9,"board + HMI screws (M3 ×3 main, M2 ×4 HMI) per R7G mech",—,—,—,CNX,,to quote
+label,—,1,5,1,6,"""ENGINEERING PROTOTYPE – NOT FOR SALE"" + serial label",—,—,—,CNX,,to make
