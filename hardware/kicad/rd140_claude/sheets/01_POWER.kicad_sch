@@ -254,7 +254,7 @@
 (symbol (lib_id "svc_din:MOV") (at 86.36 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e52c2080-d8e8-5c55-94be-1624df6a5410")
  (property "Reference" "RV1" (at 88.96 54.78 0) (effects (font (size 1.27 1.27)) (justify left)))
  (property "Value" "TMOV 300VAC thermal" (at 88.96 56.98 0) (effects (font (size 1.27 1.27)) (justify left)))
- (property "Footprint" "svc_din:RV_Disc_D15.5mm_W11mm_P7.5mm" (at 86.36 55.88 0) (effects (font (size 1.27 1.27)) hide))
+ (property "Footprint" "svc_din:RV_Disc_D15.5mm_W11mm_P7.5mm_Drill1.1_TMOV14" (at 86.36 55.88 0) (effects (font (size 1.27 1.27)) hide))
  (property "Datasheet" "" (at 86.36 55.88 0) (effects (font (size 1.27 1.27)) hide))
  (property "MPN" "Littelfuse TMOV14RP300E" (at 86.36 55.88 0) (effects (font (size 1.27 1.27)) hide))
  (pin "1" (uuid "28eb3cd8-61a9-5249-b068-b7d1605b2646"))

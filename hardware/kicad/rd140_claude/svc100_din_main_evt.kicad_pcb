@@ -3216,7 +3216,7 @@
 			)
 		)
 	)
-	(footprint "svc_din:RV_Disc_D15.5mm_W11mm_P7.5mm"
+	(footprint "svc_din:RV_Disc_D15.5mm_W11mm_P7.5mm_Drill1.1_TMOV14"
 		(layer "F.Cu")
 		(uuid "190b6dba-e3b5-4fd2-9bcf-206d4f2e161c")
 		(at 75.2 54.2)
@@ -3406,7 +3406,7 @@
 		(pad "1" thru_hole circle
 			(at 0 0)
 			(size 1.8 1.8)
-			(drill 0.8)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AC_LF")
@@ -3415,7 +3415,7 @@
 		(pad "2" thru_hole circle
 			(at 7.5 6.7)
 			(size 1.8 1.8)
-			(drill 0.8)
+			(drill 1.1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net "AC_N")

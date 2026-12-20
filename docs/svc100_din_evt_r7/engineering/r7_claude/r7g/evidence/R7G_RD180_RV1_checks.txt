@@ -1,0 +1,26 @@
+== RV1 pad-to-copper distances (pad Ø1.8 on all 6 layers; other pads modelled as circles of their max dimension = conservative)
+RV1 pads [(75.2, 54.2, 'AC_LF', 1.1), (82.7, 60.900000000000006, 'AC_N', 1.1)]
+('F.Cu', 'AC_LF') {'SELV/other': (7.653, None), 'MAINS': (5.9, 'OUT1')}
+('F.Cu', 'AC_N') {'SELV/other': (8.845, 'GND'), 'MAINS': (3.65, 'OUT1')}
+('In1.Cu', 'AC_LF') {'SELV/other': (7.653, None), 'MAINS': (7.124, 'COM')}
+('In1.Cu', 'AC_N') {'SELV/other': (8.845, 'GND'), 'MAINS': (7.565, 'OUT1')}
+('In2.Cu', 'AC_LF') {'SELV/other': (7.653, None), 'MAINS': (7.124, 'COM')}
+('In2.Cu', 'AC_N') {'SELV/other': (17.133, None), 'MAINS': (7.565, 'OUT1')}
+('In3.Cu', 'AC_LF') {'SELV/other': (7.653, None), 'MAINS': (7.124, 'COM')}
+('In3.Cu', 'AC_N') {'SELV/other': (8.845, '+3V3'), 'MAINS': (7.565, 'OUT1')}
+('In4.Cu', 'AC_LF') {'SELV/other': (7.653, None), 'MAINS': (7.124, 'COM')}
+('In4.Cu', 'AC_N') {'SELV/other': (8.845, 'GND'), 'MAINS': (7.565, 'OUT1')}
+('B.Cu', 'AC_LF') {'SELV/other': (7.653, None), 'MAINS': (4.142, 'COM')}
+('B.Cu', 'AC_N') {'SELV/other': (9.29, '+5V'), 'MAINS': (3.693, 'OUT1')}
+note: net None at 7.653 mm = J1 unused MKDS terminal (MAINS terminal block, no net) at (71.64,44.8), 10.05 mm centre-centre
+== copper/pad diff R7F(4ced635) -> R7G
+copper/pad items R7E 3798 R7F 3798 | removed 2 added 2
+pads changed by ref: {'RV1': 4}
+non-pad changes: 0
+== MAINS identity R7F -> R7G
+MAINS items R7E: 126  R7F: 126
+only in R7E: 2  only in R7F: 2
+ - PAD RV1 @75.2 54.2 1 (at 0 0) (size 1.8 1.8) (drill 0.8) (layers "*.Cu" "*.Mask") AC_LF
+ - PAD RV1 @75.2 54.2 2 (at 7.5 6.7) (size 1.8 1.8) (drill 0.8) (layers "*.Cu" "*.Mask") AC_N
+ + PAD RV1 @75.2 54.2 1 (at 0 0) (size 1.8 1.8) (drill 1.1) (layers "*.Cu" "*.Mask") AC_LF
+ + PAD RV1 @75.2 54.2 2 (at 7.5 6.7) (size 1.8 1.8) (drill 1.1) (layers "*.Cu" "*.Mask") AC_N
