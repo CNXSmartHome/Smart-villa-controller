@@ -1,0 +1,108 @@
+{
+ "connectivity": {
+  "nets_with_pads": 110,
+  "unconnected_links": 0,
+  "unconnected_nets": {},
+  "isolated_copper_items": {}
+ },
+ "parity": {
+  "schematic_nodes": 542,
+  "pcb_netted_pads": 525,
+  "mismatches": [],
+  "mismatch_count": 0,
+  "only_pcb": [
+   "H1",
+   "H2",
+   "H3"
+  ],
+  "only_sch": []
+ },
+ "mains_identity_vs_ref": {
+  "symmetric_difference_mm2": {
+   "F.Cu": 0.0,
+   "In1.Cu": 0.0,
+   "In2.Cu": 0.0,
+   "In3.Cu": 0.0,
+   "In4.Cu": 0.0,
+   "B.Cu": 0.0
+  },
+  "identical": true
+ },
+ "track_via_copper_diff_vs_ref": {
+  "ETH_INT": 3.6613,
+  "ETH_MISO": 3.2538,
+  "GND": 2.2104,
+  "LAN_3V3": 8.2731,
+  "LAN_CS": 3.3536,
+  "LAN_MOSI": 2.956,
+  "LAN_RST": 3.8548,
+  "LAN_SCLK": 2.8508
+ },
+ "placement_diff_vs_ref": {
+  "J9": [
+   [
+    141.0,
+    93.0,
+    0.0,
+    "F.Cu"
+   ],
+   [
+    146.6,
+    92.4,
+    0.0,
+    "F.Cu"
+   ]
+  ]
+ },
+ "zone_fill_area_change_mm2": {
+  "+3V3@In3.Cu": 28.345,
+  "GND@In4.Cu": 28.711,
+  "GND@B.Cu": -8.986,
+  "GND@F.Cu": 6.088,
+  "GND@In1.Cu": 28.711
+ },
+ "drc_warnings": {
+  "total": 129,
+  "by_type": {
+   "lib_footprint_mismatch": 129
+  },
+  "by_library": {
+   "?": 129
+  },
+  "by_prefix": {
+   "?": 129
+  },
+  "examples": [
+   {
+    "type": "lib_footprint_mismatch",
+    "severity": "warning",
+    "message": "Footprint 'TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal' does not match copy in library 'svc_din'",
+    "location": {
+     "x": 77.5,
+     "y": 120.0,
+     "unit": "mm"
+    }
+   },
+   {
+    "type": "lib_footprint_mismatch",
+    "severity": "warning",
+    "message": "Footprint 'TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal' does not match copy in library 'svc_din'",
+    "location": {
+     "x": 97.04,
+     "y": 44.8,
+     "unit": "mm"
+    }
+   },
+   {
+    "type": "lib_footprint_mismatch",
+    "severity": "warning",
+    "message": "Footprint 'TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal' does not match copy in library 'svc_din'",
+    "location": {
+     "x": 89.75,
+     "y": 120.0,
+     "unit": "mm"
+    }
+   }
+  ]
+ }
+}
