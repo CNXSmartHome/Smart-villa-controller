@@ -121,3 +121,5 @@ git status
 Send the output to ChatGPT for CTO review.
 
 EVT-R7F RD-176/RD-177 — Claude, 2026-12-20, branch hardware/svc100din-evt-r7f-claude. SVC-100 DIN EVT HAL target (hal_svc100din, relay keep-alive gated on control heartbeat, RTC disabled) and Wi-Fi regulatory policy (TH, 15 dBm ceiling, RG-RF1). Status: host tests pass; ESP-IDF build, Codex relay-control review, bench and RF measurement PENDING. Decision for CTO: DIN presence health policy (require_presence).
+
+EVT-R7G — Claude (hardware/mech/DFM/BOM/safety prep), 2026-12-20, branch hardware/svc100-din-evt-r7g-claude. Firmware is owned by Codex. HANDOFF TO CODEX: docs/SVC100-HARDWARE-INTERFACE.md is the hardware-firmware interface reference; section 13 lists findings F1-F15 for firmware (not changed by Claude), section 14 lists hardware items H1-H3 awaiting decision.

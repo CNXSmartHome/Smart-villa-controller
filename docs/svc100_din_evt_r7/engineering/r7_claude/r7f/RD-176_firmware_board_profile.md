@@ -74,3 +74,8 @@ Existing mechanism unchanged: `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`, health ga
 
 ## 11. What is NOT claimed
 No ESP-IDF build, no flash, no bench run, no relay switching, no 230 VAC. Host tests only (`tests/host/run.sh`: ALL PASS, includes the new tests).
+
+## Errata (EVT-R7G, 2026-12-20)
+- §4/§8: software reset, panic, Task/Interrupt/RTC watchdog and the internal brown-out detector do **not** pull the EN pin low. On those resets the relays drop because the GPIOs return to input (gate pull-downs) and IO12 is pulled low so U16 times out. EN only covers power-on, +3V3 < 2.93 V (U7), CH340 auto-program and manual EN.
+- §10 item 1: the board health policy is not used by the OTA gate (`board_health_ota_ok()` is never called); a stale presence sensor does not cause a rollback.
+- The governing interface reference is now `docs/SVC100-HARDWARE-INTERFACE.md`.
