@@ -1,0 +1,75 @@
+fault,where,relay effect,effect,action
+open,J6.1 (+3V3),none,PWR LED off (NET LED is driven by GPIO2 and still works); SET pull-up is on the main board so SET still works,-
+open,J6.2 (SDA),none,"no effect (OLED DNP, RTC DNP)",-
+open,J6.3 (SCL),none,no effect,-
+open,J6.4 (BTN_SET),none,"SET inoperative (reads released, main-board pull-up)",-
+open,J6.5 (LED_STAT),none,NET LED off,-
+open,J6.6 (GND),none,"HMI loses ground: LEDs off, SET inoperative (reads released)",-
+open,J6.7 (NC),none,no effect,-
+open,J6.8 (NC),none,no effect,-
+open,J6.9 (NC),none,no effect,-
+open,J6.10 (NC),none,no effect,-
+short,J6.1-2 (+3V3-SDA) adjacent,none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+short,J6.1-3 (+3V3-SCL),none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+short,J6.1-4 (+3V3-BTN_SET),none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+short,J6.1-5 (+3V3-LED_STAT),none,"LED_STAT (GPIO2) fights the rail when driven to the opposite level: ~110 mA into the pin (over abs. max). Risk of GPIO2/U2 damage; if U2 fails, keep-alive stops -> relays off. NET LED wrong. At reset: strap affected only together with IO0 low",robustness: Future (series R on LED_STAT) unless assessor requires
+short,J6.1-6 (+3V3-GND),none (safe),"+3V3 shorted: rail collapses, U7 drops EN, U2 reset, gates pulled low, keep-alive stops -> relays off. Buck in current limit until fault removed; available power limited (IRM-10 LPS)",assessor: cable/connector rating under rail short (PS1/LPS)
+short,J6.1-7 (+3V3-NC),none,NC conductor tied to +3V3: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.1-8 (+3V3-NC),none,NC conductor tied to +3V3: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.1-9 (+3V3-NC),none,NC conductor tied to +3V3: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.1-10 (+3V3-NC),none,NC conductor tied to +3V3: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.2-3 (SDA-SCL) adjacent,none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+short,J6.2-4 (SDA-BTN_SET),none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+short,J6.2-5 (SDA-LED_STAT),none,"LED_STAT drives SDA: I2C errors or false SET press (SET = beep / long press -> provisioning, no relay command). GPIO current limited by 4.7k/10k pull-up",Codex: provisioning timeout (FW-05)
+short,J6.2-6 (SDA-GND),none,"SDA held low: I2C bus stuck (RTC DNP, OLED DNP) or SET reads pressed -> long press enters provisioning. No relay command",Codex: provisioning timeout (FW-05)
+short,J6.2-7 (SDA-NC),none,NC conductor tied to SDA: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.2-8 (SDA-NC),none,NC conductor tied to SDA: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.2-9 (SDA-NC),none,NC conductor tied to SDA: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.2-10 (SDA-NC),none,NC conductor tied to SDA: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.3-4 (SCL-BTN_SET) adjacent,none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+short,J6.3-5 (SCL-LED_STAT),none,"LED_STAT drives SCL: I2C errors or false SET press (SET = beep / long press -> provisioning, no relay command). GPIO current limited by 4.7k/10k pull-up",Codex: provisioning timeout (FW-05)
+short,J6.3-6 (SCL-GND),none,"SCL held low: I2C bus stuck (RTC DNP, OLED DNP) or SET reads pressed -> long press enters provisioning. No relay command",Codex: provisioning timeout (FW-05)
+short,J6.3-7 (SCL-NC),none,NC conductor tied to SCL: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.3-8 (SCL-NC),none,NC conductor tied to SCL: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.3-9 (SCL-NC),none,NC conductor tied to SCL: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.3-10 (SCL-NC),none,NC conductor tied to SCL: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.4-5 (BTN_SET-LED_STAT) adjacent,none,"LED_STAT drives BTN_SET: I2C errors or false SET press (SET = beep / long press -> provisioning, no relay command). GPIO current limited by 4.7k/10k pull-up",Codex: provisioning timeout (FW-05)
+short,J6.4-6 (BTN_SET-GND),none,"BTN_SET held low: I2C bus stuck (RTC DNP, OLED DNP) or SET reads pressed -> long press enters provisioning. No relay command",Codex: provisioning timeout (FW-05)
+short,J6.4-7 (BTN_SET-NC),none,NC conductor tied to BTN_SET: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.4-8 (BTN_SET-NC),none,NC conductor tied to BTN_SET: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.4-9 (BTN_SET-NC),none,NC conductor tied to BTN_SET: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.4-10 (BTN_SET-NC),none,NC conductor tied to BTN_SET: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.5-6 (LED_STAT-GND) adjacent,none,"LED_STAT (GPIO2) fights the rail when driven to the opposite level: ~110 mA into the pin (over abs. max). Risk of GPIO2/U2 damage; if U2 fails, keep-alive stops -> relays off. NET LED wrong. At reset: strap affected only together with IO0 low",robustness: Future (series R on LED_STAT) unless assessor requires
+short,J6.5-7 (LED_STAT-NC),none,NC conductor tied to LED_STAT: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.5-8 (LED_STAT-NC),none,NC conductor tied to LED_STAT: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.5-9 (LED_STAT-NC),none,NC conductor tied to LED_STAT: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.5-10 (LED_STAT-NC),none,NC conductor tied to LED_STAT: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.6-7 (GND-NC) adjacent,none,NC conductor tied to GND: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.6-8 (GND-NC),none,NC conductor tied to GND: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.6-9 (GND-NC),none,NC conductor tied to GND: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.6-10 (GND-NC),none,NC conductor tied to GND: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.7-8 (NC-NC) adjacent,none,NC conductor tied to NC: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.7-9 (NC-NC),none,NC conductor tied to NC: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.7-10 (NC-NC),none,NC conductor tied to NC: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.8-9 (NC-NC) adjacent,none,NC conductor tied to NC: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.8-10 (NC-NC),none,NC conductor tied to NC: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+short,J6.9-10 (NC-NC) adjacent,none,NC conductor tied to NC: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+to GND,J6.1 (+3V3) -> GND,none (safe),"+3V3 shorted: rail collapses, U7 drops EN, U2 reset, gates pulled low, keep-alive stops -> relays off. Buck in current limit until fault removed; available power limited (IRM-10 LPS)",assessor: cable/connector rating under rail short (PS1/LPS)
+to +3V3,J6.2 (SDA) -> +3V3,none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+to GND,J6.2 (SDA) -> GND,none,"SDA held low: I2C bus stuck (RTC DNP, OLED DNP) or SET reads pressed -> long press enters provisioning. No relay command",Codex: provisioning timeout (FW-05)
+to +3V3,J6.3 (SCL) -> +3V3,none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+to GND,J6.3 (SCL) -> GND,none,"SCL held low: I2C bus stuck (RTC DNP, OLED DNP) or SET reads pressed -> long press enters provisioning. No relay command",Codex: provisioning timeout (FW-05)
+to +3V3,J6.4 (BTN_SET) -> +3V3,none,pull-up line tied high: I2C stuck/idle or SET reads released. No effect on relays,-
+to GND,J6.4 (BTN_SET) -> GND,none,"BTN_SET held low: I2C bus stuck (RTC DNP, OLED DNP) or SET reads pressed -> long press enters provisioning. No relay command",Codex: provisioning timeout (FW-05)
+to +3V3,J6.5 (LED_STAT) -> +3V3,none,"LED_STAT (GPIO2) fights the rail when driven to the opposite level: ~110 mA into the pin (over abs. max). Risk of GPIO2/U2 damage; if U2 fails, keep-alive stops -> relays off. NET LED wrong. At reset: strap affected only together with IO0 low",robustness: Future (series R on LED_STAT) unless assessor requires
+to GND,J6.5 (LED_STAT) -> GND,none,"LED_STAT (GPIO2) fights the rail when driven to the opposite level: ~110 mA into the pin (over abs. max). Risk of GPIO2/U2 damage; if U2 fails, keep-alive stops -> relays off. NET LED wrong. At reset: strap affected only together with IO0 low",robustness: Future (series R on LED_STAT) unless assessor requires
+to +3V3,J6.6 (GND) -> +3V3,none (safe),"+3V3 shorted: rail collapses, U7 drops EN, U2 reset, gates pulled low, keep-alive stops -> relays off. Buck in current limit until fault removed; available power limited (IRM-10 LPS)",assessor: cable/connector rating under rail short (PS1/LPS)
+to +3V3,J6.7 (NC) -> +3V3,none,NC conductor tied to +3V3: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+to GND,J6.7 (NC) -> GND,none,NC conductor tied to GND: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+to +3V3,J6.8 (NC) -> +3V3,none,NC conductor tied to +3V3: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+to GND,J6.8 (NC) -> GND,none,NC conductor tied to GND: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+to +3V3,J6.9 (NC) -> +3V3,none,NC conductor tied to +3V3: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+to GND,J6.9 (NC) -> GND,none,NC conductor tied to GND: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+to +3V3,J6.10 (NC) -> +3V3,none,NC conductor tied to +3V3: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+to GND,J6.10 (NC) -> GND,none,NC conductor tied to GND: HMI side H_Rx goes only to DNP pads (floating copper). No effect,-
+reversed cable,J6.i -> J7.(11-i),none,"J6.1 +3V3 -> J7.10 (H_R4, DNP pads); J6.6 GND -> J7.5 H_STAT; J6.5 LED_STAT -> J7.6 H_GND; J6.7-10 (NC) -> J7.1-4. HMI unpowered, LED_STAT drives the HMI ground through the LEDs (few mA). PH housing is keyed; only a wrongly crimped cable can do this",incoming check of cable pinout

@@ -1,0 +1,29 @@
+== main (EVT Wi-Fi)
+  R126   10k                                F.Cu  Wi-Fi variant | 2 paste apertures
+  C62    1nF                                F.Cu  Wi-Fi variant | 2 paste apertures
+  R125   33R                                F.Cu  Wi-Fi variant | 2 paste apertures
+  R122   10k                                F.Cu  Wi-Fi variant | 2 paste apertures
+  C63    100nF                              F.Cu  Wi-Fi variant | 2 paste apertures
+  R124   33R                                F.Cu  Wi-Fi variant | 2 paste apertures
+  C61    1uF                                F.Cu  Wi-Fi variant | 2 paste apertures
+  R132   100k                               F.Cu  Wi-Fi variant | 2 paste apertures
+  U18    74LVC125APW (IOFF)                 F.Cu  Wi-Fi variant | 14 paste apertures
+  U17    TPS22918DBVR                       F.Cu  Wi-Fi variant | 6 paste apertures
+  U5     DS3231MZ                           F.Cu  DNP | 8 paste apertures
+  J9     LAN EXP 2x8 1.27mm keyed           F.Cu  Wi-Fi variant | THT/no paste
+  BT1    CR1220                             B.Cu  DNP | 2 paste apertures
+  C25    100nF                              B.Cu  DNP | 2 paste apertures
+  F5     PTC 0.1A 60V                       B.Cu  DNP | 2 paste apertures
+  D39    DNP rail clamp Schottky (RD-30, pa B.Cu  DNP | 2 paste apertures
+  total paste apertures on unfitted parts: 52
+== hmi
+  D43    R2 amber                           F.Cu  DNP | 2 paste apertures
+  J8     OLED SDA/SCL pads                  F.Cu  DNP | THT/no paste
+  R144   1k                                 F.Cu  DNP | 2 paste apertures
+  R143   1k                                 F.Cu  DNP | 2 paste apertures
+  D42    R1 amber                           F.Cu  DNP | 2 paste apertures
+  R142   1k                                 F.Cu  DNP | 2 paste apertures
+  D44    R3 amber                           F.Cu  DNP | 2 paste apertures
+  D45    R4 amber                           F.Cu  DNP | 2 paste apertures
+  R145   1k                                 F.Cu  DNP | 2 paste apertures
+  total paste apertures on unfitted parts: 16

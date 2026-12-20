@@ -23,10 +23,10 @@ Values come from CAD and datasheets. Timing values marked **(bench)** have not b
 ## 2. GPIO map (verified 39/39 against the board netlist)
 | GPIO | Net | Dir | Active | Pull (on board) | Function / notes |
 |---:|---|---|---|---|---|
-| 23 | RLY1_CTRL | out | high | 4.7 k pull-down at the FET gate (behind 100 Ω) | Relay 1 gate (Q1). **Same net goes to HMI J6-7 (R1 LED)** |
-| 19 | RLY2_CTRL | out | high | idem | Relay 2 gate (Q2), HMI J6-8 |
-| 18 | RLY3_CTRL | out | high | idem | Relay 3 gate (Q3), HMI J6-9 |
-| 4 | RLY4_CTRL | out | high | idem | Relay 4 gate (Q4), HMI J6-10. Strap pin (don't care) |
+| 23 | RLY1_CTRL | out | high | 4.7 k pull-down at the FET gate (behind 100 Ω) | Relay 1 gate (Q1). **R7I: no longer on the HMI cable (J6-7 = NC)** |
+| 19 | RLY2_CTRL | out | high | idem | Relay 2 gate (Q2). R7I: J6-8 = NC |
+| 18 | RLY3_CTRL | out | high | idem | Relay 3 gate (Q3). R7I: J6-9 = NC |
+| 4 | RLY4_CTRL | out | high | idem | Relay 4 gate (Q4). R7I: J6-10 = NC. Strap pin (don't care) |
 | 12 | RLY_ARM | out | edges | **R8 10 k pull-down** | Relay coil-supply keep-alive (§4). **MTDI strap: must be LOW at reset** (VDD_SDIO 3.3 V) |
 | 14 | DI1 | in | **low** = contact closed | R71 47 k to +3V3, C31 100 nF | opto U11 |
 | 27 | DI2 | in | low | 47 k, 100 nF | opto U12 |
@@ -55,7 +55,7 @@ Not used, not connected: module pads 17–22 and 32 (NC on WROOM-32UE).
 ## 3. Power domains
 | Rail | Source | Notes |
 |---|---|---|
-| +5V_PSU | PS1 IRM-10-5 (mains) | present only with mains. Feeds the **relay coils (via Q8)** and the field 5 V (J3-8 via F5 PTC 0.1 A) |
+| +5V_PSU | PS1 IRM-10-5 (mains) | present only with mains. Feeds the **relay coils (via Q8)**. Field 5 V (J3-8 via F5 PTC 0.1 A) is **not powered in EVT: F5 = DNP (R7I)** |
 | +5V | +5V_PSU via D1 (B340A), **or** USB VBUS via U8 TPS2553 | U8 is **disabled when PSU_OK is high** (Q9 pulls USB_EN low) |
 | +3V3 | U1 AP63203 buck from +5V | EN supervised by U7 (2.93 V) |
 | LAN_3V3 | U17 TPS22918 from +3V3, ON = PSU_SENSE | **LAN is unpowered on USB-only power** |
@@ -68,8 +68,7 @@ Not used, not connected: module pads 17–22 and 32 (NC on WROOM-32UE).
 
 ## 4. Relay drive and the hardware inhibit
 ```
-GPIOx ─┬─ J6 (HMI LED, 1 k → LED → GND on HMI)
-       └─ 100 Ω ─ Qn gate (AO3400A, 4.7 k to GND) ─ coil ─ RLY_5V
+GPIOx ─── 100 Ω ─ Qn gate (AO3400A, 4.7 k to GND) ─ coil ─ RLY_5V
 IO12 ─ 1 k ─ U16 74LVC1G123 B   (nA = GND, nCLR = EN, Rext 100 k 1 %, Cext 1 µF X5R)
 U16 Q (ARM_Q, 100 k pull-down) ─ Q10 ─┐
 EN ─────────────────────────────── Q7 ─┴─ RLY_INH (10 k pull-up to +5V_PSU) ─ Q8 gate → RLY_5V
@@ -91,7 +90,7 @@ Each relay energises only if its gate is also high.
 | Firmware rule | rising-edge period ≤ **30 ms** (= toggle every 15 ms), and always < t_W,min / 2 | |
 | De-energise after the last edge | ≤ t_W + RLY_5V decay + relay release (G5NB release plus diode flyback) — budget **≤ 200 ms** | **(bench)** |
 | Coil | 5 V, 125 Ω (≈ 40 mA each, 160 mA for all four), flyback 1N4148W | |
-| Relay LEDs on HMI | show the **commanded gate** level, not the coil state | if RLY_5V is off, an LED can be lit while the relay is open |
+| Relay LEDs on HMI | **not fitted in EVT (R7I)** | — |
 
 **Reset behaviour (important correction to R7F RD-176 §4 and §8)**
 
@@ -118,7 +117,7 @@ Each relay energises only if its gate is also high.
 - SET (IO13): active-low, 10 k pull-up, 100 nF. There is **no reset/factory button on the DIN board**. Any factory-reset gesture must use SET, for example long-hold at boot. That is a firmware decision.
 - NET LED (IO2): active-high, about 0.3–1 mA. It must stay low at reset (strap).
 - HMI PWR LED: on +3V3 (not controllable).
-- HMI R1–R4 LEDs: driven by the relay gate GPIOs (§4).
+- HMI R1–R4 LEDs: **removed for EVT (R7I: D42–45/R142–145 DNP, J6-7…10 NC)**. Firmware must not assume any relay indication on the HMI.
 
 ## 7. RS485 (bus A)
 | Item | Value |
@@ -201,14 +200,14 @@ These came from the hardware-side review of the R7F firmware. Codex owns the cod
 ## 14. Hardware items found (report before any change)
 | # | Item | Proposal (not implemented) |
 |---|---|---|
-| H1 | Relay gate nets RLY1–4_CTRL run unbuffered to the HMI cable (J6-7…10). In the 1×10 PH cable, R1–R4 are adjacent conductors. A short between two of them while one relay is on can raise the other gate to mid-level, while the keep-alive is armed. Shorts to GND (J6-6) are safe | next revision: series resistor (for example 1 k) or a buffer for the HMI LED lines on the main board. Assessor FMEA item |
+| H1 | **CLOSED in R7I (J6-7…10 NC).** Was: relay gate nets RLY1–4_CTRL run unbuffered to the HMI cable (J6-7…10). In the 1×10 PH cable, R1–R4 are adjacent conductors. A short between two of them while one relay is on can raise the other gate to mid-level, while the keep-alive is armed. Shorts to GND (J6-6) are safe | next revision: series resistor (for example 1 k) or a buffer for the HMI LED lines on the main board. Assessor FMEA item |
 | H2 | HMI relay LEDs show the commanded gate, not RLY_5V | optional RLY_5V indication |
 | H3 | Keep-alive timing capacitor C13 is X5R | C0G/film or a tighter tolerance if the bench shows too much spread |
 
 ### 14a. R7H update (2026-12-21)
 - **F16 (new, Medium):** `SVC_TARGET_SVC100_DIN_EVT` has no `depends on IDF_TARGET_ESP32` and no compile-time guard, while the common `sdkconfig.defaults` defaults to `esp32s3`. See `docs/svc100_din_evt_r7/engineering/r7_claude/r7h/RD-193_firmware_handoff.md`.
 - **Release blockers:** F1, F2, F3. F4 is split into F4a–F4f (OTA transport / signed images / Secure Boot / flash encryption / NVS / physical reflash).
-- **H1:** single-fault simulation + candidate C (J6.7–10 NC) in `r7h/RD-191_HMI_relay_safety.md`. **Not merged**; the J6 interface is unchanged until approved.
+- **H1:** single-fault simulation + candidate C (J6.7–10 NC) in `r7h/RD-191_HMI_relay_safety.md` — **merged in R7I (§14b)**.
 - **J3 pin 8 (+5V_FIELD) is an output.** Do not back-feed PS1 (RD-192).
 
 ### 14b. R7I baseline change (2026-12-21, merged)

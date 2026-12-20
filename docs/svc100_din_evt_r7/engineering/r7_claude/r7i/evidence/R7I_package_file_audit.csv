@@ -1,0 +1,72 @@
+file,bytes,sha256,content_check,manifest
+R7I_SHA256SUMS.txt,7400,14f1c4fb5f4326477b1975f7949b66eef033b627e973d01962a5431e0f977e21,,self
+R7I_bom_integrity.txt,410,71fde4205d9bdae2e4656b721bc594758050152d0adc5f4adf748b39adbe1260,,MATCH
+R7I_checks.json,8656,84acdefa9dc1fb02982470d212716a3435ccf7f896ada14a31a6ff191ed66b68,,MATCH
+README.md,356,4669bfcf5c1686bbe3fdb88f5912345c3f8050f709bec029f1b361fde378bafe,,MATCH
+README_R7I.md,8243,9c3c7d19714e44fd2c9d5a338d2835c1fbee1d41da1f28fd5ab90c72fb4fb039,,MATCH
+hmi_drc.rpt,1841,8a9cc0f59747ce3f8f50c705d28b0379d2107ec0eb35d938537c4373bb0762ad,,MATCH
+lan_adapter_drc.rpt,501,4214402b6f3045137bc8784ba14112d363c4faed6a3e7188692bf0d0d06c4331,,MATCH
+main_drc.rpt,1664,3ce70af610e2569cfe0a98bf8887a99c5e751f1631a69a68ce46a8791dcf1e06,,MATCH
+hmi/hmi_assembly_drawing.pdf,65813,d5686f9cb5fa4160c84eae2010a437e741f2f7195f51f5bb48ca0ec7227e5146,PDF,MATCH
+hmi/hmi_bom.csv,727,a93e0abe87e8a1eed302af0e653ce6ef9797475ab0998eda4428ff253339e34b,rows=11,MATCH
+hmi/hmi_bom_raw.csv,930,99856d650a032f49e6dd8a4342232383aacdb4929a988fb523458bba659a8b65,rows=11,MATCH
+hmi/hmi_cpl_all.csv,1132,b3d209562e2e4897759eb7a389d083dc5c6b84f32fcb34b193f94dd8e7f17a8a,rows=15,MATCH
+hmi/hmi_cpl_assembly.csv,447,e2fafd7c0bcd4fef416fc5a2be6602941eea95d462f4dd30c6598040892ba015,rows=6,MATCH
+hmi/gerber/svc100_din_hmi_evt-B_Cu.gbr,30133,f01bb447712dcfd61ada33f1c779e533e6aabccf7e0e4092196bbd2e1cec64f7,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-B_Mask.gbr,2140,ea7aa9364f8d7963d0b5acf9848d2d2ebcaa7fa2027fdd07ed4693bd90bfeefa,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-B_Paste.gbr,463,257b9a46db7010fb3c757713a6b01bb5f5522f14d7f1e0f6a4220a7a41fb95bb,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-B_Silkscreen.gbr,3533,5bf872bf46f4afab1440420d9f375494b50c86eec5dfdcc919e5e56f40bdf230,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-Edge_Cuts.gbr,615,115776db4aca9816941b2be148ecad0ca3def7941da407accced387d87ba41b1,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-F_Cu.gbr,9056,4d3c84bef1ce988baffa256ffc0296e16a8057ce768af6575c953c95f4cd5cf7,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-F_Mask.gbr,3486,22271fe2913b593f8d8f1473a638325577ee86fd2fb9c7306ead5fdfe057c13f,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-F_Paste.gbr,2164,8e2693a8f27ad0c8620e1aae4c52586c48e81e02b17005c834b44ce9145e1bdb,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-F_Silkscreen.gbr,24710,3d94de303c157c213c8186e1c11047d2b9113a84e635fb75f335e33df4ddc4f0,X2; M02 end; mm,MATCH
+hmi/gerber/svc100_din_hmi_evt-NPTH-drl_map.pdf,11978,c5197b4656ea67d668165bebb4b9d530d2beeac050dcfb52973ebfd7c19eb86c,PDF,MATCH
+hmi/gerber/svc100_din_hmi_evt-NPTH.drl,378,f8aa2b32cde9647725d9a87d1e4b2f0f0b4df9a3c31c2cee55d116e7747d464c,METRIC; tools=1; M30 end,MATCH
+hmi/gerber/svc100_din_hmi_evt-PTH-drl_map.pdf,12913,1a6114d01ea8dd34a94c82e85cfbb06cf82d131c7e8cba5b865e4e9c2497adf2,PDF,MATCH
+hmi/gerber/svc100_din_hmi_evt-PTH.drl,741,a93e29755a7a66c00434ffd8fd2e375df872354fa3dd172b4e623abe9e4e920e,METRIC; tools=3; M30 end,MATCH
+hmi/gerber/svc100_din_hmi_evt-job.gbrjob,2788,601db18312bfb6ba8cc08d4bdf1532730c8b9c5b489badca37918771d2617d16,"layers=2 thk=1.6 size={'X': 80.2, 'Y': 24.1}",MATCH
+lan_adapter/lan_adapter_assembly_drawing.pdf,38358,7f11f95439646b52283dea2a1086bb27b0844c2b77ed03b4af8c7675562d3d20,PDF,MATCH
+lan_adapter/lan_adapter_bom.csv,431,c2f057fe17f70e9f97df61cb6bc8b7ef2c712dbfa178b909b985f1fbecf65e22,rows=5,MATCH
+lan_adapter/lan_adapter_bom_raw.csv,534,542b86851cc3fc506d3ac673d658058f40d6f48a19399ad027dce3250dad0f02,rows=5,MATCH
+lan_adapter/lan_adapter_cpl.csv,498,3196fcc1ea8bf6bc20aa66823a985bf03f516b0c2d1bfa8edb339e18cbbce621,rows=5,MATCH
+lan_adapter/gerber/svc100_lan_adapter-B_Cu.gbr,42483,3d70c4d3e4fe9b56c57d61a87226b7e5ab72981b08592aa8147ed3642a2bf52b,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-B_Mask.gbr,2123,d539824efd9b7d46a824c352fd4c021e1ac5db2650f3716ec417a10ef7aaa038,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-B_Paste.gbr,463,b5732c5d7f8f63f15c726e3e4d8bf4cb1074acd825842d67e841d292fedbe200,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-B_Silkscreen.gbr,1389,c9693dfe04169936df4d36110c9a9e62995cf121f5b5c67f01d3f7649d5d05af,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-Edge_Cuts.gbr,701,1c2e1c1a1537192adb524b8feba3738540dbcaa16e78693ef37394553053b065,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-F_Cu.gbr,48945,74202ddc50f0615939507ddd9b006cf57a05b961a46292a8ad281b68396fd65b,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-F_Mask.gbr,3026,2b7780a6b424f8ec82696a956489372ee8deae48ad70cfa899efac638d5a1beb,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-F_Paste.gbr,1366,619c64e099729b670875ca48a571cb2edf6bd981d929bf48026456928ea36cbc,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-F_Silkscreen.gbr,5450,5471969cf96836ac3506955541dd42af0fb622f429f69108e0b5bcbb7c014f42,X2; M02 end; mm,MATCH
+lan_adapter/gerber/svc100_lan_adapter-NPTH-drl_map.pdf,6112,3dbab1742de42d05fe4d77de35d11fe4977ff927221d720d0c2fb1b04f3b6d85,PDF,MATCH
+lan_adapter/gerber/svc100_lan_adapter-NPTH.drl,264,4ee498d3f4a4ea6d52f5df55d677c64e4b7cbaff444f86630aca49f626bfd2b1,METRIC; tools=0; M30 end,MATCH
+lan_adapter/gerber/svc100_lan_adapter-PTH-drl_map.pdf,12590,0b9c93eaffed30ffb026e49eecc14170b1b09670b07bdad05f6f565ee5d53d3e,PDF,MATCH
+lan_adapter/gerber/svc100_lan_adapter-PTH.drl,856,66795207b11c2dab5d89cbcfe18c561966ee71a3b9c987d2cd3755a4f2e3dbdb,METRIC; tools=2; M30 end,MATCH
+lan_adapter/gerber/svc100_lan_adapter-job.gbrjob,2788,9593dc0dad9f197bd3f37809f2fde1129c612f34836e8a3b49659228deec2bbf,"layers=2 thk=1.6 size={'X': 32.1, 'Y': 19.3}",MATCH
+main/main_assembly_drawing.pdf,374073,abaaad6463829105b8cf00f59b87b3e737dab6d4b80c054e73de0fe163b7c3de,PDF,MATCH
+main/main_bom.csv,5543,329e506ca282e94b11db5bf152fc0d79bd0e8cc9c41b56efd319389b558ee942,rows=93,MATCH
+main/main_bom_lan.csv,5543,329e506ca282e94b11db5bf152fc0d79bd0e8cc9c41b56efd319389b558ee942,rows=93,MATCH
+main/main_bom_raw.csv,7114,5fe6fc9209dea8e19e87606520ee440a452bef736f47ce34c572bc2c2d1e11f5,rows=93,MATCH
+main/main_bom_wifi.csv,5920,638f34e30f9a04078e89848b5fea798b9550aa128193e08fda68f958e41a852d,rows=97,MATCH
+main/main_cpl_all.csv,12592,612e9082622eaee3f37550289cd5e31039e9768f3ed8ecf9cde1b8b9ac2f3117,rows=169,MATCH
+main/main_cpl_lan.csv,11352,16fde6b7a86908fadb4cba583f09b627d134fd2d9f8db3e5c73c231ad9e97723,rows=164,MATCH
+main/main_cpl_wifi.csv,10563,8b7ea16659b35043dc149357755c0936eb554573bfefc5337fbdcef9701ae61c,rows=153,MATCH
+main/gerber/svc100_din_main_evt-B_Cu.gbr,528735,01d7afe211a894a4d507796cf431787da4341cf41aec96c3d34818d5e4187598,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-B_Mask.gbr,17615,e05be2ad71f247c8fe9b6501fdb2b119ff8e99f10445e0faa3827f2793ed1ef6,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-B_Paste.gbr,10847,6379401eacc93758cdf5a783db0be84d7d5e7845724b12fd945bafb05539de46,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-B_Silkscreen.gbr,239676,1e7eb072668585bd590e5cd5d9c511e822bf70ab2997365f6994c2b37d74f31d,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-Edge_Cuts.gbr,618,56c5d8d8acc106163faef2ba1d046739e7259c7c1e960a33050d500bad540dc2,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-F_Cu.gbr,503964,ef5b1aa785c4d06eadb85fa3398daf199b2b990abb8564f137056d20fb03df3f,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-F_Mask.gbr,16964,855c9e09ab7a23dcb3b60ee252306840c42add687484a125fa851cb60ef3c4f0,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-F_Paste.gbr,11587,6538d7725ac75e4435a3522067d7063c5e81acdc2b362359e5ed57aa1b819331,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-F_Silkscreen.gbr,214483,c7265f12ef83a2cd96c1608c32a4a50df8dd8e2645ba387e47d86927568124fa,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-In1_GND.gbr,367844,428d010394d59b87d4f4c57d6a89de1806a3fa9d64ce20ecb93aa28ccd170644,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-In2_SIG.gbr,64540,245496de99f652eaee2bfe1f93383c77fa3980c5fad10392c78b0f2e0cccec36,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-In3_PWR.gbr,436689,a231b8d3db6e6b70d2c2fe8db6b47fc01b9b66b3b8abd9e156fc4f37fd0d6acb,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-In4_GND.gbr,367665,903b630dceca248ba8d1759d1d0d6f2630ae63d9d558b551f9b2a28885d8f19c,X2; M02 end; mm,MATCH
+main/gerber/svc100_din_main_evt-NPTH-drl_map.pdf,12539,92e77334b88fb56d1aebb3a1ef53fab227b1f0a7adf871c6ebe1400ca14ae28a,PDF,MATCH
+main/gerber/svc100_din_main_evt-NPTH.drl,466,c9803a67a9d6010ddd34fbf3211e8fb079163ee7fafd46fd46e50338a9f87e48,METRIC; tools=2; M30 end,MATCH
+main/gerber/svc100_din_main_evt-PTH-drl_map.pdf,37392,56cc0150da0f8fa3bf30f13e26e52eb6dfda40ed312b8b1086e44d23fc18cc95,PDF,MATCH
+main/gerber/svc100_din_main_evt-PTH.drl,7871,0b5d2fc1444c102553712217ad4540b48ac8ce7fe65c3c49110e2a4c48268b4e,METRIC; tools=13; M30 end,MATCH
+main/gerber/svc100_din_main_evt-job.gbrjob,4671,297b6bd906780d7fad5f1e011f6086cef96a249e2b9c3233f29050407142495f,"layers=6 thk=1.5384 size={'X': 100.1, 'Y': 85.1}",MATCH
