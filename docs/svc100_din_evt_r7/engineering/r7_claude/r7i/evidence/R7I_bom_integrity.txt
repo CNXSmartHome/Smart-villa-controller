@@ -1,0 +1,11 @@
+### R7I bom_integrity run 2026-12-20T17:46:15Z
+OK
+INFO main-lan: DNP (schematic) = BT1,C25,D39,F5,U5
+RESULT PASS
+INFO main-wifi: DNP (schematic) = BT1,C25,D39,F5,U5
+INFO main-wifi: CPL checked against variant DNP set +C61,C62,C63,J9,R122,R124,R125,R126,R132,U17,U18
+RESULT PASS
+INFO lan_adapter: DNP (schematic) = none
+RESULT PASS
+INFO hmi: DNP (schematic) = D42,D43,D44,D45,J8,R142,R143,R144,R145
+RESULT PASS

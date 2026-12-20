@@ -1,0 +1,7 @@
+copper/pad items R7E 3798 R7F 3780 | removed 36 added 18
+pads changed by ref: {'J6': 8, 'FID3': 1, 'FID1': 1, 'FID2': 1, 'FID4': 1, 'FID5': 1, 'FID6': 1}
+non-pad changes: 40
+track/via changes by net: {('-', 'segment', 'RLY1_CTRL'): 10, ('-', 'segment', 'RLY4_CTRL'): 5, ('-', 'segment', 'RLY3_CTRL'): 8, ('-', 'segment', 'RLY2_CTRL'): 7, ('-', 'via', 'RLY1_CTRL'): 1, ('-', 'via', 'RLY3_CTRL'): 1, ('+', 'segment', 'RLY4_CTRL'): 3, ('+', 'segment', 'RLY3_CTRL'): 4, ('+', 'via', 'RLY4_CTRL'): 1}
+MAINS track/via changed: False
+zone fill point changes: {('GND', 'GND_FCu'): (15635, 15980), ('+3V3', '3V3_In3Cu'): (16324, 16242), ('GND', 'GND_In1Cu'): (13603, 13521), ('GND', 'GND_In4Cu'): (13603, 13521), ('GND', 'GND_BCu'): (16592, 16784)}
+MAINS zone changed: False
