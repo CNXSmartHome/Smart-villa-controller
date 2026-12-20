@@ -1,0 +1,17 @@
+CPL rows 169 | board footprints 202 | footprints not in CPL: ['H1', 'H2', 'H3', 'TP1', 'TP10', 'TP11', 'TP12', 'TP13', 'TP14', 'TP15', 'TP16', 'TP17', 'TP18', 'TP19', 'TP2', 'TP20', 'TP21', 'TP22', 'TP23', 'TP24', 'TP25', 'TP26', 'TP27', 'TP28', 'TP29', 'TP3', 'TP30', 'TP4', 'TP5', 'TP6', 'TP7', 'TP8', 'TP9']
+position/side/rotation mismatches: NONE
+origin vs SMD-pad bbox centre > 0.05 mm (14):
+  20.320 mm  J1  TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal  F.Cu
+  19.986 mm  PS1  Converter_ACDC_MeanWell_IRM-10-xx_THT  F.Cu
+  12.250 mm  J3  TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal  F.Cu
+  9.544 mm  K4  Relay_SPST_Omron_G5NB  F.Cu
+  9.544 mm  K3  Relay_SPST_Omron_G5NB  F.Cu
+  9.544 mm  K2  Relay_SPST_Omron_G5NB  F.Cu
+  9.544 mm  K1  Relay_SPST_Omron_G5NB  F.Cu
+  9.000 mm  J6  JST_PH_B10B-PH-K_1x10_P2.00mm_Vertical  F.Cu
+  8.980 mm  J9  IDC-Header_2x08_P2.54mm_Vertical  F.Cu
+  5.028 mm  RV1  RV_Disc_D15.5mm_W11mm_P7.5mm  F.Cu
+  3.680 mm  J5  USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal  F.Cu
+  3.500 mm  J2  TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal  F.Cu
+  1.270 mm  JP1  PinHeader_1x02_P2.54mm_Vertical  F.Cu
+  0.620 mm  U2  ESP32-WROOM-32UE  F.Cu

@@ -1,0 +1,4 @@
+footprints 202 Counter({'OK': 110, 'DIFF': 92})
+B.Cu at 180: 0  all B.Cu: 123
+pads with true geometric rotation vs library: []
+[('pad * pos lib (#,#) board (#,#)', 212)]

@@ -1,0 +1,1 @@
+B.Cu footprints: 123  graphics identical to the mirrored library footprint (arc start/end order ignored): 123  different: []

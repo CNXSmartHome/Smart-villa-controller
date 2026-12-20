@@ -1,0 +1,4 @@
+by type REF {'silk_edge_clearance': 3, 'lib_footprint_mismatch': 127, 'silk_overlap': 135, 'silk_over_copper': 125} 
+by type NEW {'silk_edge_clearance': 3, 'lib_footprint_mismatch': 126, 'silk_overlap': 135, 'silk_over_copper': 125}
+ONLY IN REF: [lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din' | Local override; warning | @(130.2000 mm, 96.0000 mm): Footprint C62
+DIFFERENT: 1 only-in-REF, 0 only-in-NEW
