@@ -1,0 +1,20 @@
+INFO main: DNP (schematic) = BT1,C25,D39,U5
+RESULT PASS
+INFO r7f-control: DNP (schematic) = BT1,C25,D39,U5
+FAIL r7f-control: R7F_RD179_main_bom.csv:6: MIXED GROUP marked DNP but fitted refs C4,C7,C10,C11,C12,C15,C17,C21,C23,C24,C30,C31,C32,C33,C34,C35,C63
+RESULT FAIL (1)
+INFO adapter: DNP (schematic) = none
+RESULT PASS
+INFO hmi: DNP (schematic) = J8
+RESULT PASS
+test_correct_grouping_passes (tests.hw.test_bom_integrity.T) ... ok
+test_fit_group_containing_dnp_is_flagged (tests.hw.test_bom_integrity.T) ... ok
+test_missing_ref_and_range_expansion (tests.hw.test_bom_integrity.T) ... ok
+test_must_fit_bootstrap (tests.hw.test_bom_integrity.T) ... ok
+test_r7f_artifact_one_dnp_marks_whole_group (tests.hw.test_bom_integrity.T) ... ok
+test_schematic_pcb_dnp_mismatch (tests.hw.test_bom_integrity.T) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK

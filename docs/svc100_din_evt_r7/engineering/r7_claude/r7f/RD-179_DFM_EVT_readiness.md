@@ -1,5 +1,8 @@
 # RD-179 — Final DFM and EVT readiness (R7F)
 
+> **SUPERSEDED / DO NOT USE for BOM or DNP (EVT-R7H RD-190):** the DNP list in §2 is wrong (grouped-BOM artifact). Real DNP = BT1, U5, C25, D39. See `evidence/SUPERSEDED_DO_NOT_USE.md`.
+
+
 **All results below are CAD/file checks run locally on the Mac (KiCad 10.0.4). Nothing was uploaded, nothing was ordered, nothing was powered.**
 Physical results: **none exist yet.** Fabrication and 230 VAC: **NO-GO.**
 
