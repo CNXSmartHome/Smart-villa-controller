@@ -1,0 +1,429 @@
+{
+ "insulation": [
+  {
+   "item": "SMA bulkhead",
+   "to_live_pins": 43.83,
+   "to_live_region": 40.43,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 30.36,
+   "housing": "K4"
+  },
+  {
+   "item": "antenna coax 1.37",
+   "to_live_pins": 17.64,
+   "to_live_region": 15.85,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 5.6,
+   "housing": "K4"
+  },
+  {
+   "item": "LAN WIZ850io",
+   "to_live_pins": 26.74,
+   "to_live_region": 15.94,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 16.04,
+   "housing": "K4"
+  },
+  {
+   "item": "LAN adapter",
+   "to_live_pins": 14.8,
+   "to_live_region": 1.0,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 1.04,
+   "housing": "K4"
+  },
+  {
+   "item": "LAN adapter J1",
+   "to_live_pins": 15.12,
+   "to_live_region": 1.32,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 1.32,
+   "housing": "K4"
+  },
+  {
+   "item": "LAN bracket",
+   "to_live_pins": 22.6,
+   "to_live_region": 12.22,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 12.22,
+   "housing": "K4"
+  },
+  {
+   "item": "LAN ribbon",
+   "to_live_pins": 20.96,
+   "to_live_region": 8.25,
+   "live_region": "K3 contact half",
+   "to_mains_housing": 4.96,
+   "housing": "K3"
+  },
+  {
+   "item": "J1 IDC socket",
+   "to_live_pins": 14.62,
+   "to_live_region": 0.82,
+   "live_region": "K3 contact half",
+   "to_mains_housing": 0.82,
+   "housing": "K3"
+  },
+  {
+   "item": "J9",
+   "to_live_pins": 21.73,
+   "to_live_region": 20.39,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 16.45,
+   "housing": "K4"
+  },
+  {
+   "item": "J9 IDC socket",
+   "to_live_pins": 22.94,
+   "to_live_region": 20.35,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 16.53,
+   "housing": "K4"
+  },
+  {
+   "item": "HMI harness",
+   "to_live_pins": 13.95,
+   "to_live_region": 11.85,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 1.64,
+   "housing": "K4"
+  },
+  {
+   "item": "J6",
+   "to_live_pins": 13.18,
+   "to_live_region": 11.9,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 1.65,
+   "housing": "K4"
+  },
+  {
+   "item": "J5",
+   "to_live_pins": 43.79,
+   "to_live_region": 42.54,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 32.29,
+   "housing": "K4"
+  },
+  {
+   "item": "plug USB-C overmold",
+   "to_live_pins": 52.2,
+   "to_live_region": 50.95,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 40.7,
+   "housing": "K4"
+  },
+  {
+   "item": "BT1",
+   "to_live_pins": 12.6,
+   "to_live_region": 1.7,
+   "live_region": "PS1 input half",
+   "to_mains_housing": 1.7,
+   "housing": "PS1"
+  },
+  {
+   "item": "screw1 M3x14",
+   "to_live_pins": 10.27,
+   "to_live_region": 9.78,
+   "live_region": "F2 body",
+   "to_mains_housing": 9.78,
+   "housing": "F2"
+  },
+  {
+   "item": "screw2 M3x14",
+   "to_live_pins": 45.55,
+   "to_live_region": 27.97,
+   "live_region": "PS1 input half",
+   "to_mains_housing": 5.75,
+   "housing": "PS1"
+  },
+  {
+   "item": "screw3 M3x14",
+   "to_live_pins": 50.33,
+   "to_live_region": 49.08,
+   "live_region": "K4 contact half",
+   "to_mains_housing": 40.51,
+   "housing": "K4"
+  },
+  {
+   "item": "U2",
+   "to_live_pins": 15.3,
+   "to_live_region": 14.05,
+   "live_region": "K2 contact half",
+   "to_mains_housing": 3.8,
+   "housing": "K2"
+  },
+  {
+   "item": "hmi",
+   "to_live_pins": 43.8,
+   "to_live_region": 23.8,
+   "live_region": "PS1 input half",
+   "to_mains_housing": 23.8,
+   "housing": "PS1"
+  },
+  {
+   "item": "J7 header on HMI",
+   "to_live_pins": 37.8,
+   "to_live_region": 19.16,
+   "live_region": "PS1 input half",
+   "to_mains_housing": 19.16,
+   "housing": "PS1"
+  }
+ ],
+ "coax_envelope": {
+  "to_live_pins": 23.32,
+  "to_live_region": [
+   21.32,
+   "K4 contact half"
+  ],
+  "to_mains_housing": [
+   11.07,
+   "K4"
+  ]
+ },
+ "coax_envelope_6mm": {
+  "to_live_pins": 23.32,
+  "to_live_region": [
+   20.92,
+   "K4 contact half"
+  ],
+  "to_mains_housing": [
+   10.67,
+   "K4"
+  ]
+ },
+ "tolerance": [
+  {
+   "pair": "J1 / cover",
+   "nominal": 1.1,
+   "min_shift": 0.83,
+   "worst_case": 0.33
+  },
+  {
+   "pair": "J1 IDC socket / K3",
+   "nominal": 0.82,
+   "min_shift": 0.62,
+   "worst_case": 0.32
+  },
+  {
+   "pair": "LAN adapter / K3",
+   "nominal": 10.13,
+   "min_shift": 9.93,
+   "worst_case": 9.63
+  },
+  {
+   "pair": "LAN ribbon / K3",
+   "nominal": 4.96,
+   "min_shift": 4.76,
+   "worst_case": 4.46
+  },
+  {
+   "pair": "LAN WIZ850io / cover",
+   "nominal": 0.92,
+   "min_shift": 0.92,
+   "worst_case": 0.42
+  },
+  {
+   "pair": "LAN RJ45 plug / cover",
+   "nominal": 1.1,
+   "min_shift": 1.1,
+   "worst_case": 0.6
+  },
+  {
+   "pair": "LAN adapter / K4",
+   "nominal": 1.04,
+   "min_shift": 0.84,
+   "worst_case": 0.54
+  },
+  {
+   "pair": "LAN adapter J1 / K4",
+   "nominal": 1.32,
+   "min_shift": 1.12,
+   "worst_case": 0.82
+  },
+  {
+   "pair": "J1 IDC socket / K4",
+   "nominal": 2.02,
+   "min_shift": 1.84,
+   "worst_case": 1.54
+  },
+  {
+   "pair": "HMI harness / K4",
+   "nominal": 1.64,
+   "min_shift": 1.64,
+   "worst_case": 1.34
+  },
+  {
+   "pair": "J6 / K4",
+   "nominal": 1.65,
+   "min_shift": 1.65,
+   "worst_case": 1.35
+  },
+  {
+   "pair": "BT1 / PS1",
+   "nominal": 1.7,
+   "min_shift": 1.7,
+   "worst_case": 1.4
+  },
+  {
+   "pair": "antenna coax 1.37 / K4",
+   "nominal": 5.6,
+   "min_shift": 5.6,
+   "worst_case": 5.3
+  },
+  {
+   "pair": "antenna coax 1.37 / PS1",
+   "nominal": 36.6,
+   "min_shift": 36.6,
+   "worst_case": 36.3
+  },
+  {
+   "pair": "SMA bulkhead / PS1",
+   "nominal": 48.8,
+   "min_shift": 48.59,
+   "worst_case": 48.29
+  },
+  {
+   "pair": "antenna coax 1.37 / cover",
+   "nominal": 6.0,
+   "min_shift": 5.8,
+   "worst_case": 5.6
+  },
+  {
+   "pair": "SMA insulating boot / J9 IDC socket",
+   "nominal": 2.15,
+   "min_shift": 1.96,
+   "worst_case": 1.66
+  },
+  {
+   "pair": "antenna coax 1.37 / J6",
+   "nominal": 4.02,
+   "min_shift": 4.02,
+   "worst_case": 3.72
+  },
+  {
+   "pair": "antenna coax 1.37 / HMI harness",
+   "nominal": 4.18,
+   "min_shift": 4.18,
+   "worst_case": 4.18
+  },
+  {
+   "pair": "plug USB-C overmold / base",
+   "nominal": 0.75,
+   "min_shift": 0.55,
+   "worst_case": 0.05
+  },
+  {
+   "pair": "plug USB-C overmold / cover",
+   "nominal": 0.77,
+   "min_shift": 0.57,
+   "worst_case": 0.07
+  },
+  {
+   "pair": "RV1 / cover",
+   "nominal": 1.9,
+   "min_shift": 1.7,
+   "worst_case": 1.2
+  },
+  {
+   "pair": "PS1 / cover",
+   "nominal": 2.4,
+   "min_shift": 2.2,
+   "worst_case": 1.7
+  }
+ ],
+ "shifts": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   -0.2,
+   0,
+   0
+  ],
+  [
+   0.2,
+   0,
+   0
+  ],
+  [
+   0,
+   -0.2,
+   0
+  ],
+  [
+   0,
+   0.2,
+   0
+  ],
+  [
+   0,
+   0,
+   -0.2
+  ],
+  [
+   0,
+   0,
+   0.2
+  ],
+  [
+   -0.2,
+   -0.2,
+   0
+  ],
+  [
+   -0.2,
+   0.2,
+   0
+  ],
+  [
+   0.2,
+   -0.2,
+   0
+  ],
+  [
+   0.2,
+   0.2,
+   0
+  ]
+ ],
+ "coax": [
+  [
+   16,
+   -9,
+   13.8
+  ],
+  [
+   16,
+   -15,
+   13.8
+  ],
+  [
+   16,
+   -24,
+   15.0
+  ],
+  [
+   17,
+   -30,
+   19.0
+  ],
+  [
+   22,
+   -32.5,
+   23.5
+  ],
+  [
+   27,
+   -33.6,
+   26.0
+  ],
+  [
+   31.0,
+   -33.6,
+   26.0
+  ]
+ ],
+ "coax_len": 39.233475320034756
+}

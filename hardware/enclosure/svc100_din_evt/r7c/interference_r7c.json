@@ -1,0 +1,520 @@
+{
+ "bottom": [
+  "BT1",
+  "U11",
+  "U12",
+  "U13",
+  "U14"
+ ],
+ "interference": [],
+ "gaps": [
+  [
+   "RV1 (TMOV max height) to cover",
+   1.8999999999999986
+  ],
+  [
+   "PS1 to cover",
+   2.3999999999999986
+  ],
+  [
+   "J1 to cover",
+   1.0999999999999872
+  ],
+  [
+   "C1 to cover",
+   15.378027038705415
+  ],
+  [
+   "HMI harness to K4 (relay body)",
+   1.6427493230747692
+  ],
+  [
+   "HMI harness to LAN bracket",
+   1.3000000000000007
+  ],
+  [
+   "HMI harness to LAN adapter",
+   1.3000000000000007
+  ],
+  [
+   "HMI harness to LAN adapter J1",
+   3.954759747124509
+  ],
+  [
+   "RV1 to J1",
+   2.0500000000000007
+  ],
+  [
+   "RV1 to F1",
+   2.049999999999997
+  ],
+  [
+   "RV1 barrier to PS1",
+   1.9499999999999993
+  ],
+  [
+   "LAN RJ45 to cover (side wall)",
+   0.921954445729281
+  ],
+  [
+   "LAN module to HMI",
+   1.1900000000000048
+  ],
+  [
+   "LAN adapter to HMI",
+   1.2000000000000028
+  ],
+  [
+   "LAN bracket to HMI",
+   2.200000000000003
+  ],
+  [
+   "LAN RJ45 plug to cover",
+   1.0999999999999943
+  ],
+  [
+   "LAN bracket to K4",
+   12.219999999999999
+  ],
+  [
+   "LAN adapter J1 to K4",
+   1.3199999999999967
+  ],
+  [
+   "J1 IDC socket to K4",
+   2.0182372009999314
+  ],
+  [
+   "J1 IDC socket to HMI",
+   18.28
+  ],
+  [
+   "LAN ribbon to HMI harness",
+   3.299999999999997
+  ],
+  [
+   "LAN ribbon to K4",
+   9.231471126781239
+  ],
+  [
+   "LAN keying bar to module (correct orientation)",
+   1.3999999999999986
+  ],
+  [
+   "LAN adapter to F2 (mains)",
+   13.427606823257817
+  ],
+  [
+   "J9 IDC socket to cover",
+   1.25
+  ],
+  [
+   "screw3 (new H3) to J9",
+   3.6199999999999974
+  ],
+  [
+   "screw3 to J5",
+   16.71431425232904
+  ],
+  [
+   "LAN module to screw1",
+   32.05423520938238
+  ],
+  [
+   "antenna coax 1.37 to PS1",
+   36.599999999999994
+  ],
+  [
+   "SMA bulkhead to PS1",
+   48.803304191417205
+  ],
+  [
+   "antenna coax 1.37 to cover",
+   6.0
+  ],
+  [
+   "antenna coax 1.37 to HMI harness",
+   4.178568100118756
+  ],
+  [
+   "antenna coax 1.37 to K4",
+   5.6000000000000005
+  ],
+  [
+   "antenna coax 1.37 to J6",
+   4.020487438252093
+  ],
+  [
+   "antenna coax 1.37 to J5",
+   8.34731038976259
+  ],
+  [
+   "SMA boot to J9 IDC socket",
+   2.1499999999999986
+  ],
+  [
+   "antenna coax 1.37 to J9 IDC socket",
+   7.1390360091691845
+  ],
+  [
+   "antenna coax 1.37 to USB plug",
+   13.778114395765778
+  ]
+ ],
+ "metal": [
+  [
+   "screw1 M3x14",
+   "F2",
+   9.78
+  ],
+  [
+   "screw2 M3x14",
+   "PS1",
+   5.75
+  ],
+  [
+   "screw3 M3x14",
+   "K4",
+   40.51
+  ],
+  [
+   "LAN WIZ850io",
+   "K4",
+   16.04
+  ],
+  [
+   "LAN adapter",
+   "K4",
+   1.04
+  ],
+  [
+   "LAN bracket",
+   "K4",
+   12.22
+  ],
+  [
+   "LAN ribbon",
+   "K3",
+   4.96
+  ],
+  [
+   "J9",
+   "K4",
+   16.45
+  ],
+  [
+   "SMA bulkhead",
+   "K4",
+   30.36
+  ],
+  [
+   "SMA insulating boot",
+   "K4",
+   28.76
+  ],
+  [
+   "antenna coax 1.37",
+   "K4",
+   5.6
+  ],
+  [
+   "HMI harness",
+   "K4",
+   1.64
+  ],
+  [
+   "J5",
+   "K4",
+   32.29
+  ],
+  [
+   "J6",
+   "K4",
+   1.65
+  ],
+  [
+   "BT1",
+   "PS1",
+   1.7
+  ],
+  [
+   "hmi",
+   "PS1",
+   23.8
+  ]
+ ],
+ "rf_to_mains": [
+  [
+   "antenna coax 1.37",
+   "PS1",
+   36.6
+  ],
+  [
+   "antenna coax 1.37",
+   "J1",
+   44.27
+  ],
+  [
+   "antenna coax 1.37",
+   "F1",
+   57.41
+  ],
+  [
+   "antenna coax 1.37",
+   "F2",
+   33.49
+  ],
+  [
+   "antenna coax 1.37",
+   "RV1",
+   39.6
+  ],
+  [
+   "antenna coax 1.37",
+   "K1",
+   24.11
+  ],
+  [
+   "antenna coax 1.37",
+   "K2",
+   14.6
+  ],
+  [
+   "antenna coax 1.37",
+   "K3",
+   6.65
+  ],
+  [
+   "antenna coax 1.37",
+   "K4",
+   5.6
+  ],
+  [
+   "SMA bulkhead",
+   "PS1",
+   48.8
+  ],
+  [
+   "SMA bulkhead",
+   "J1",
+   72.12
+  ],
+  [
+   "SMA bulkhead",
+   "F1",
+   83.01
+  ],
+  [
+   "SMA bulkhead",
+   "F2",
+   57.42
+  ],
+  [
+   "SMA bulkhead",
+   "RV1",
+   65.85
+  ],
+  [
+   "SMA bulkhead",
+   "K1",
+   46.41
+  ],
+  [
+   "SMA bulkhead",
+   "K2",
+   39.3
+  ],
+  [
+   "SMA bulkhead",
+   "K3",
+   33.67
+  ],
+  [
+   "SMA bulkhead",
+   "K4",
+   30.36
+  ],
+  [
+   "SMA insulating boot",
+   "PS1",
+   47.45
+  ],
+  [
+   "SMA insulating boot",
+   "J1",
+   70.33
+  ],
+  [
+   "SMA insulating boot",
+   "F1",
+   81.14
+  ],
+  [
+   "SMA insulating boot",
+   "F2",
+   55.88
+  ],
+  [
+   "SMA insulating boot",
+   "RV1",
+   63.98
+  ],
+  [
+   "SMA insulating boot",
+   "K1",
+   44.55
+  ],
+  [
+   "SMA insulating boot",
+   "K2",
+   37.42
+  ],
+  [
+   "SMA insulating boot",
+   "K3",
+   31.85
+  ],
+  [
+   "SMA insulating boot",
+   "K4",
+   28.76
+  ]
+ ],
+ "source": {
+  "J1": "STEP",
+  "F1": "DIM",
+  "F2": "DIM",
+  "RV1": "DIM",
+  "PS1": "DIM",
+  "K1": "STEP",
+  "K2": "STEP",
+  "K3": "STEP",
+  "K4": "STEP",
+  "J2": "STEP",
+  "J3": "STEP",
+  "J5": "STEP",
+  "J6": "STEP",
+  "U2": "DIM",
+  "U3": "STEP",
+  "U4": "STEP",
+  "U8": "STEP",
+  "U11": "STEP",
+  "U12": "STEP",
+  "U13": "STEP",
+  "U14": "STEP",
+  "C1": "STEP",
+  "C8": "STEP",
+  "BT1": "STEP",
+  "J9": "DIM"
+ },
+ "accessories": [
+  "LAN WIZ850io",
+  "LAN adapter",
+  "LAN adapter J1",
+  "LAN bracket",
+  "LAN RJ45 plug",
+  "J9 IDC socket",
+  "J1 IDC socket",
+  "LAN ribbon",
+  "screw1 M3x14",
+  "screw2 M3x14",
+  "screw3 M3x14",
+  "antenna coax 1.37",
+  "SMA bulkhead",
+  "SMA insulating boot",
+  "coax clip (cover)",
+  "HMI harness",
+  "J7 header on HMI",
+  "plug USB-C overmold",
+  "wire J1.9 2.5mm2",
+  "wire J1.7 2.5mm2",
+  "wire J1.5 2.5mm2",
+  "wire J1.4 2.5mm2",
+  "wire J1.3 2.5mm2",
+  "wire J1.2 2.5mm2",
+  "wire J1.1 2.5mm2",
+  "wire SELV 1 1mm2",
+  "wire SELV 2 1mm2",
+  "wire SELV 3 1mm2",
+  "wire SELV 4 1mm2",
+  "wire SELV 5 1mm2",
+  "wire SELV 6 1mm2",
+  "wire SELV 7 1mm2",
+  "wire SELV 8 1mm2",
+  "wire SELV 9 1mm2",
+  "wire SELV 10 1mm2",
+  "wire SELV 11 1mm2",
+  "screwdriver J1",
+  "screwdriver J3",
+  "RV1 barrier Formex 0.43"
+ ],
+ "lan": {
+  "RJ45_x": [
+   35.89,
+   49.5
+  ],
+  "module_pcb_x": [
+   34.29,
+   35.89
+  ],
+  "adapter_x": [
+   21.65,
+   23.25
+  ],
+  "adapter_z": [
+   25.399999999999995,
+   53.199999999999996
+  ],
+  "opening": [
+   34.99,
+   50.4,
+   -8.95,
+   8.95
+  ],
+  "hmi_right": 33.1,
+  "key_z": 31.85,
+  "ribbon_len": 65.58305334092636,
+  "coax": [
+   [
+    16,
+    -9,
+    13.8
+   ],
+   [
+    16,
+    -15,
+    13.8
+   ],
+   [
+    16,
+    -24,
+    15.0
+   ],
+   [
+    17,
+    -30,
+    19.0
+   ],
+   [
+    22,
+    -32.5,
+    23.5
+   ],
+   [
+    27,
+    -33.6,
+    26.0
+   ],
+   [
+    31.0,
+    -33.6,
+    26.0
+   ]
+  ],
+  "coax_len": 39.233475320034756,
+  "sma": [
+   31.0,
+   26.0
+  ]
+ }
+}

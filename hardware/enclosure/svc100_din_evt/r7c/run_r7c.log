@@ -1,0 +1,95 @@
+base solids 1 valid True vol cm3 33.3
+cover solids 1 valid True vol cm3 51.8
+foot solids 1 valid True vol cm3 2.1
+button solids 1 valid True vol cm3 0.1
+RF coax/SMA to MAINS-side bodies: [('antenna coax 1.37', 'K4', 5.6), ('antenna coax 1.37', 'K3', 6.65), ('antenna coax 1.37', 'K2', 14.6), ('antenna coax 1.37', 'K1', 24.11), ('SMA insulating boot', 'K4', 28.76), ('SMA bulkhead', 'K4', 30.36), ('SMA insulating boot', 'K3', 31.85), ('antenna coax 1.37', 'F2', 33.49)]
+BOTTOM parts modelled: ['BT1', 'U11', 'U12', 'U13', 'U14']
+INTERFERENCE: none
+mains bodies to metal/SELV accessories: [('screw1 M3x14', 'F2', 9.78), ('screw2 M3x14', 'PS1', 5.75), ('screw3 M3x14', 'K4', 40.51), ('LAN WIZ850io', 'K4', 16.04), ('LAN adapter', 'K4', 1.04), ('LAN bracket', 'K4', 12.22), ('LAN ribbon', 'K3', 4.96), ('J9', 'K4', 16.45), ('SMA bulkhead', 'K4', 30.36), ('SMA insulating boot', 'K4', 28.76), ('antenna coax 1.37', 'K4', 5.6), ('HMI harness', 'K4', 1.64), ('J5', 'K4', 32.29), ('J6', 'K4', 1.65), ('BT1', 'PS1', 1.7), ('hmi', 'PS1', 23.8)]
+  gap RV1 (TMOV max height) to cover   1.90 mm
+  gap PS1 to cover                     2.40 mm
+  gap J1 to cover                      1.10 mm
+  gap C1 to cover                      15.38 mm
+  gap HMI harness to K4 (relay body)   1.64 mm
+  gap HMI harness to LAN bracket       1.30 mm
+  gap HMI harness to LAN adapter       1.30 mm
+  gap HMI harness to LAN adapter J1    3.95 mm
+  gap RV1 to J1                        2.05 mm
+  gap RV1 to F1                        2.05 mm
+  gap RV1 barrier to PS1               1.95 mm
+  gap LAN RJ45 to cover (side wall)    0.92 mm
+  gap LAN module to HMI                1.19 mm
+  gap LAN adapter to HMI               1.20 mm
+  gap LAN bracket to HMI               2.20 mm
+  gap LAN RJ45 plug to cover           1.10 mm
+  gap LAN bracket to K4                12.22 mm
+  gap LAN adapter J1 to K4             1.32 mm
+  gap J1 IDC socket to K4              2.02 mm
+  gap J1 IDC socket to HMI             18.28 mm
+  gap LAN ribbon to HMI harness        3.30 mm
+  gap LAN ribbon to K4                 9.23 mm
+  gap LAN keying bar to module (correct orientation) 1.40 mm
+  gap LAN adapter to F2 (mains)        13.43 mm
+  gap J9 IDC socket to cover           1.25 mm
+  gap screw3 (new H3) to J9            3.62 mm
+  gap screw3 to J5                     16.71 mm
+  gap LAN module to screw1             32.05 mm
+  gap antenna coax 1.37 to PS1         36.60 mm
+  gap SMA bulkhead to PS1              48.80 mm
+  gap antenna coax 1.37 to cover       6.00 mm
+  gap antenna coax 1.37 to HMI harness 4.18 mm
+  gap antenna coax 1.37 to K4          5.60 mm
+  gap antenna coax 1.37 to J6          4.02 mm
+  gap antenna coax 1.37 to J5          8.35 mm
+  gap SMA boot to J9 IDC socket        2.15 mm
+  gap antenna coax 1.37 to J9 IDC socket 7.14 mm
+  gap antenna coax 1.37 to USB plug    13.78 mm
+base bbox 105.0 x 90.0 x 14.2 z -5.1..9.1
+cover bbox 105.0 x 90.0 x 52.9 z 9.1..62.0
+INSULATION (SELV metal -> MAINS):
+  SMA bulkhead           pins  43.83 | live region  40.43 (K4 contact half) | housing  30.36 (K4)
+  antenna coax 1.37      pins  17.64 | live region  15.85 (K4 contact half) | housing   5.60 (K4)
+  LAN WIZ850io           pins  26.74 | live region  15.94 (K4 contact half) | housing  16.04 (K4)
+  LAN adapter            pins  14.80 | live region   1.00 (K4 contact half) | housing   1.04 (K4)
+  LAN adapter J1         pins  15.12 | live region   1.32 (K4 contact half) | housing   1.32 (K4)
+  LAN bracket            pins  22.60 | live region  12.22 (K4 contact half) | housing  12.22 (K4)
+  LAN ribbon             pins  20.96 | live region   8.25 (K3 contact half) | housing   4.96 (K3)
+  J1 IDC socket          pins  14.62 | live region   0.82 (K3 contact half) | housing   0.82 (K3)
+  J9                     pins  21.73 | live region  20.39 (K4 contact half) | housing  16.45 (K4)
+  J9 IDC socket          pins  22.94 | live region  20.35 (K4 contact half) | housing  16.53 (K4)
+  HMI harness            pins  13.95 | live region  11.85 (K4 contact half) | housing   1.64 (K4)
+  J6                     pins  13.18 | live region  11.90 (K4 contact half) | housing   1.65 (K4)
+  J5                     pins  43.79 | live region  42.54 (K4 contact half) | housing  32.29 (K4)
+  plug USB-C overmold    pins  52.20 | live region  50.95 (K4 contact half) | housing  40.70 (K4)
+  BT1                    pins  12.60 | live region   1.70 (PS1 input half) | housing   1.70 (PS1)
+  screw1 M3x14           pins  10.27 | live region   9.78 (F2 body) | housing   9.78 (F2)
+  screw2 M3x14           pins  45.55 | live region  27.97 (PS1 input half) | housing   5.75 (PS1)
+  screw3 M3x14           pins  50.33 | live region  49.08 (K4 contact half) | housing  40.51 (K4)
+  U2                     pins  15.30 | live region  14.05 (K2 contact half) | housing   3.80 (K2)
+  hmi                    pins  43.80 | live region  23.80 (PS1 input half) | housing  23.80 (PS1)
+  J7 header on HMI       pins  37.80 | live region  19.16 (PS1 input half) | housing  19.16 (PS1)
+COAX MOVEMENT ENVELOPE (+-3 mm): {'to_live_pins': 23.32, 'to_live_region': (21.32, 'K4 contact half'), 'to_mains_housing': (11.07, 'K4')}
+COAX MOVEMENT ENVELOPE (+-6 mm, longer service loop): {'to_live_pins': 23.32, 'to_live_region': (20.92, 'K4 contact half'), 'to_mains_housing': (10.67, 'K4')}
+  TOL J1 / cover                               nom  1.10  shift-min  0.83  worst  0.33 
+  TOL J1 IDC socket / K3                       nom  0.82  shift-min  0.62  worst  0.32 
+  TOL LAN adapter / K3                         nom 10.13  shift-min  9.93  worst  9.63 
+  TOL LAN ribbon / K3                          nom  4.96  shift-min  4.76  worst  4.46 
+  TOL LAN WIZ850io / cover                     nom  0.92  shift-min  0.92  worst  0.42 
+  TOL LAN RJ45 plug / cover                    nom  1.10  shift-min  1.10  worst  0.60 
+  TOL LAN adapter / K4                         nom  1.04  shift-min  0.84  worst  0.54 
+  TOL LAN adapter J1 / K4                      nom  1.32  shift-min  1.12  worst  0.82 
+  TOL J1 IDC socket / K4                       nom  2.02  shift-min  1.84  worst  1.54 
+  TOL HMI harness / K4                         nom  1.64  shift-min  1.64  worst  1.34 
+  TOL J6 / K4                                  nom  1.65  shift-min  1.65  worst  1.35 
+  TOL BT1 / PS1                                nom  1.70  shift-min  1.70  worst  1.40 
+  TOL antenna coax 1.37 / K4                   nom  5.60  shift-min  5.60  worst  5.30 
+  TOL antenna coax 1.37 / PS1                  nom 36.60  shift-min 36.60  worst 36.30 
+  TOL SMA bulkhead / PS1                       nom 48.80  shift-min 48.59  worst 48.29 
+  TOL antenna coax 1.37 / cover                nom  6.00  shift-min  5.80  worst  5.60 
+  TOL SMA insulating boot / J9 IDC socket      nom  2.15  shift-min  1.96  worst  1.66 
+  TOL antenna coax 1.37 / J6                   nom  4.02  shift-min  4.02  worst  3.72 
+  TOL antenna coax 1.37 / HMI harness          nom  4.18  shift-min  4.18  worst  4.18 
+  TOL plug USB-C overmold / base               nom  0.75  shift-min  0.55  worst  0.05 <0.3 TIGHT
+  TOL plug USB-C overmold / cover              nom  0.77  shift-min  0.57  worst  0.07 <0.3 TIGHT
+  TOL RV1 / cover                              nom  1.90  shift-min  1.70  worst  1.20 
+  TOL PS1 / cover                              nom  2.40  shift-min  2.20  worst  1.70 
