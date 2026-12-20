@@ -1,0 +1,42 @@
+probe,net,x_mm,y_mm,hole_mm,probe_type,signal
+TP1,PSU_SENSE,84.0,29.95,1.67,P75-E2 (cup/crown per pad) in R75-2W,PSU_SENSE
+TP2,GND,32.35,42.35,1.67,P75-E2 (cup/crown per pad) in R75-2W,GND
+TP3,+5V_PSU,31.55,37.8,1.67,P75-E2 (cup/crown per pad) in R75-2W,+5V_PSU
+TP4,+5V,30.0,53.5,1.67,P75-E2 (cup/crown per pad) in R75-2W,+5V
+TP5,+3V3,30.0,50.0,1.67,P75-E2 (cup/crown per pad) in R75-2W,+3V3
+TP6,VBUS,84.55,2.45,1.67,P75-E2 (cup/crown per pad) in R75-2W,VBUS
+TP7,EN,28.921,41.912,1.67,P75-E2 (cup/crown per pad) in R75-2W,EN
+TP8,IO0,80.5,22.15,1.67,P75-E2 (cup/crown per pad) in R75-2W,IO0
+TP9,U0TXD,79.756,45.671,1.67,P75-E2 (cup/crown per pad) in R75-2W,U0TXD
+TP10,U0RXD,81.25,30.85,1.67,P75-E2 (cup/crown per pad) in R75-2W,U0RXD
+TP11,RS485_TX,25.526,30.098,1.67,P75-E2 (cup/crown per pad) in R75-2W,RS485_TX
+TP12,RS485_RX,24.175,41.002,1.67,P75-E2 (cup/crown per pad) in R75-2W,RS485_RX
+TP13,RS_A,24.4,11.45,1.67,P75-E2 (cup/crown per pad) in R75-2W,RS_A
+TP14,RS_B,23.75,8.75,1.67,P75-E2 (cup/crown per pad) in R75-2W,RS_B
+TP15,RLY_5V,28.0,46.5,1.67,P75-E2 (cup/crown per pad) in R75-2W,RLY_5V
+TP16,RLY_INH,24.889,46.753,1.67,P75-E2 (cup/crown per pad) in R75-2W,RLY_INH
+TP17,GATE1,23.388,37.59,1.67,P75-E2 (cup/crown per pad) in R75-2W,GATE1
+TP18,GATE2,85.0,38.4,1.67,P75-E2 (cup/crown per pad) in R75-2W,GATE2
+TP19,GATE3,87.6,40.8,1.67,P75-E2 (cup/crown per pad) in R75-2W,GATE3
+TP20,GATE4,82.25,39.55,1.67,P75-E2 (cup/crown per pad) in R75-2W,GATE4
+TP21,COIL1,22.183,30.179,1.67,P75-E2 (cup/crown per pad) in R75-2W,COIL1
+TP22,COIL2,21.683,45.179,1.67,P75-E2 (cup/crown per pad) in R75-2W,COIL2
+TP23,COIL3,82.25,42.3,1.67,P75-E2 (cup/crown per pad) in R75-2W,COIL3
+TP24,COIL4,79.55,40.0,1.67,P75-E2 (cup/crown per pad) in R75-2W,COIL4
+TP25,PSU_OK,83.45,12.05,1.67,P75-E2 (cup/crown per pad) in R75-2W,PSU_OK
+TP26,USB_EN,80.75,10.75,1.67,P75-E2 (cup/crown per pad) in R75-2W,USB_EN
+TP27,PULSE,81.25,19.4,1.67,P75-E2 (cup/crown per pad) in R75-2W,PULSE
+TP28,GND,13.6,10.65,1.67,P75-E2 (cup/crown per pad) in R75-2W,GND
+TP29,RLY_ARM,19.9,12.05,1.67,P75-E2 (cup/crown per pad) in R75-2W,RLY_ARM
+TP30,ARM_Q,84.436,52.216,1.67,P75-E2 (cup/crown per pad) in R75-2W,ARM_Q
+H1,locating pin,96.0,80.8,3.2,Ø2.9 pin + Ø6 post,
+H2,locating pin,5.0,6.5,3.2,Ø2.9 pin + Ø6 post,
+H3,locating pin,96.0,4.0,3.2,Ø2.9 pin + Ø6 post,
+pusher,,81.0,32.5,,Ø5 POM pusher,
+pusher,,32.5,47.0,,Ø5 POM pusher,
+pusher,,87.0,3.0,,Ø5 POM pusher,
+pusher,,85.0,22.5,,Ø5 POM pusher,
+pusher,,80.0,48.5,,Ø5 POM pusher,
+pusher,,24.0,11.5,,Ø5 POM pusher,
+pusher,,87.5,41.0,,Ø5 POM pusher,
+pusher,,13.5,10.5,,Ø5 POM pusher,
