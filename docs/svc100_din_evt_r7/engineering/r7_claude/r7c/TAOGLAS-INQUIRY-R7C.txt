@@ -1,0 +1,24 @@
+To: Taoglas Engineering Support (web form: https://taoglas.com/contact/engineering-support)
+From: CNX Smart Solutions Co., Ltd. (Chiang Mai, Thailand)
+Subject: Written confirmation of peak gain - GW.15.2113 and GW.11.A113
+
+Hello Taoglas Engineering team,
+
+We are evaluating your 2.4 GHz terminal-mount dipole antennas for a DIN-rail controller that uses an Espressif
+ESP32-WROOM-32UE module. The module certification limits the external antenna to a peak gain of 2.33 dBi
+(50 ohm), so we need the gain confirmed in writing before we freeze our BOM.
+
+1. GW.15.2113: datasheet SPE-13-8-034-H gives a peak gain of 2 dBi, but the product page on taoglas.com shows
+   "Gain (Max) 4.64" and one distributor lists 6 dBi. Which value is correct for the current production part,
+   and under which measurement conditions (free space / ground plane, 2400-2483.5 MHz)?
+2. GW.11.A113: datasheet SPE-18-8-019/A gives 2.3 dBi peak. Please confirm this applies to current production,
+   and the peak gain at 2412-2472 MHz.
+3. For whichever part meets <= 2.33 dBi peak, please send the current datasheet revision and, if available,
+   a gain/pattern report we can reference in our regulatory file (NBTC SDoC, Thailand).
+
+No design files are attached to this inquiry.
+
+Thank you,
+Taweesak Sritib
+CNX Smart Solutions Co., Ltd.
+support@cnxsmartsolution.com
