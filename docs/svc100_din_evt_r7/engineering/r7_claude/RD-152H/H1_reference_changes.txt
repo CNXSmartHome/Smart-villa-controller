@@ -1,0 +1,125 @@
+Reference fields changed G1 -> H1 (local coordinates):
+C1     moved 5.28 mm
+C10    moved 2.93 mm
+C11    moved 3.60 mm, angle 0->90
+C12    moved 6.94 mm, angle 90->0
+C13    moved 5.52 mm, angle 0->90
+C15    moved 4.57 mm, angle 90->0
+C17    moved 2.81 mm, angle 0->90
+C21    moved 2.81 mm, angle 90->0
+C22    moved 2.56 mm, angle 0->90
+C24    moved 0.74 mm
+C25    moved 0.58 mm
+C3     moved 3.67 mm
+C30    moved 4.63 mm
+C31    moved 4.35 mm
+C32    moved 2.45 mm, angle 0->90
+C33    moved 1.06 mm, angle 0->90
+C34    moved 3.62 mm, angle 0->90
+C35    moved 2.36 mm, angle 0->90
+C4     moved 1.19 mm, angle 90->0
+C6     moved 3.28 mm, angle 90->0
+C61    moved 4.52 mm, angle 0->90
+C62    moved 3.06 mm
+C63    moved 3.43 mm
+C7     moved 2.87 mm
+D11    moved 4.00 mm
+D12    moved 5.84 mm
+D13    moved 3.89 mm, angle 0->90
+D14    moved 3.78 mm, angle 0->90
+D20    moved 3.52 mm, angle 90->0
+D32    moved 1.90 mm
+D33    moved 3.98 mm, angle 90->0
+D34    moved 3.82 mm
+D35    moved 3.47 mm, angle 90->0
+D51    moved 3.92 mm
+D54    moved 0.99 mm
+D55    moved 0.77 mm, angle 0->90
+D61    moved 4.64 mm
+D62    moved 4.83 mm
+D63    moved 3.80 mm
+D64    moved 1.94 mm, angle 0->90
+D65    moved 7.05 mm, angle 0->90
+F3     moved 3.65 mm
+J3     moved 6.17 mm
+J6     moved 4.73 mm
+JP1    moved 5.01 mm, angle 180->90
+PS1    moved 31.47 mm, angle 270->0
+Q10    moved 6.72 mm, size 1.0->0.8
+Q2     moved 1.93 mm, angle 90->0
+Q3     moved 3.55 mm, angle 0->90
+Q7     moved 4.27 mm
+Q8     moved 1.06 mm
+Q9     moved 4.29 mm
+R1     moved 2.67 mm, angle 0->90
+R101   moved 2.67 mm, angle 90->0
+R102   moved 2.10 mm, angle 0->90
+R103   moved 7.77 mm
+R11    moved 3.86 mm, angle 90->0
+R110   moved 2.22 mm, angle 90->0
+R111   moved 4.17 mm, angle 90->0
+R112   moved 3.60 mm
+R113   moved 4.36 mm, size 1.0->0.8
+R114   moved 2.63 mm
+R12    moved 3.22 mm, angle 0->90
+R121   moved 3.43 mm
+R122   moved 5.22 mm, angle 90->0
+R123   moved 3.50 mm
+R124   moved 3.04 mm, angle 0->90
+R125   moved 4.84 mm, angle 0->90
+R126   moved 5.55 mm
+R127   moved 5.55 mm
+R13    moved 3.63 mm, angle 90->0
+R15    moved 2.93 mm
+R16    moved 0.58 mm
+R2     moved 1.31 mm
+R20    moved 2.93 mm
+R21    moved 5.38 mm, angle 90->0
+R31    moved 2.93 mm
+R4     moved 3.01 mm
+R41    moved 4.66 mm
+R5     moved 0.54 mm, angle 0->90
+R50    moved 6.93 mm, size 1.0->0.8
+R52    moved 4.38 mm
+R53    moved 2.67 mm, angle 90->0
+R57    moved 2.67 mm, angle 0->90
+R58    moved 4.37 mm
+R59    moved 2.16 mm, angle 90->0
+R6     moved 5.73 mm, angle 0->90
+R60    moved 2.67 mm, angle 90->0
+R61    moved 2.87 mm
+R63    moved 0.58 mm
+R64    moved 3.81 mm
+R7     moved 2.95 mm
+R70    moved 4.10 mm
+R73    moved 3.20 mm
+R8     moved 1.13 mm
+R81    moved 6.26 mm, angle 0->90
+R82    moved 5.14 mm
+R83    moved 5.29 mm, angle 90->0
+R9     moved 2.57 mm, angle 0->90
+R90    moved 3.55 mm
+R91    moved 2.94 mm, size 1.0->0.8
+TP14   moved 1.95 mm, angle 0->90
+TP15   moved 4.33 mm
+TP16   moved 0.26 mm
+TP18   moved 3.12 mm, angle 0->90
+TP2    moved 2.06 mm, angle 0->90
+TP20   moved 2.67 mm, angle 0->90
+TP24   moved 4.93 mm, angle 0->90
+TP25   moved 2.52 mm, angle 0->90
+TP27   moved 2.37 mm
+TP29   moved 2.59 mm, angle 0->90
+TP6    moved 2.52 mm, angle 0->90
+TP8    moved 2.33 mm, angle 0->90
+U12    moved 0.68 mm, angle 0->90
+U13    moved 3.60 mm
+U15    moved 3.60 mm
+U16    moved 2.51 mm, size 1.0->0.8
+U17    moved 3.28 mm, angle 0->90
+U18    moved 2.91 mm
+U4     moved 3.37 mm
+U5     moved 3.37 mm
+U7     moved 3.49 mm, angle 0->90
+U8     moved 5.16 mm
+U9     moved 2.13 mm

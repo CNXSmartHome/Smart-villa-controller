@@ -1,0 +1,7 @@
+board texts (gr_text: terminal labels, MAINS warnings, channel numbers, revision): 0 identical
+footprint properties other than Reference: 731 identical
+footprint graphics & fp_text items: 2118  changed: 3
+  before:  (fp_poly (pts (xy 0 4.62) (xy 0.44 5.23) (xy -0.44 5.23) ) (stroke (width 0.12) (type solid) ) (fill yes) (layer "F.SilkS") )
+  before:  (fp_poly (pts (xy 0 4.72) (xy 0.44 5.33) (xy -0.44 5.33) ) (stroke (width 0.12) (type solid) ) (fill yes) (layer "F.SilkS") )
+  after :  (fp_poly (pts (xy 0 3.82) (xy 0.44 4.43) (xy -0.44 4.43) ) (stroke (width 0.12) (type solid) ) (fill yes) (layer "F.SilkS") )
+  after :  (fp_poly (pts (xy 0 3.92) (xy 0.44 4.53) (xy -0.44 4.53) ) (stroke (width 0.12) (type solid) ) (fill yes) (layer "F.SilkS") )
