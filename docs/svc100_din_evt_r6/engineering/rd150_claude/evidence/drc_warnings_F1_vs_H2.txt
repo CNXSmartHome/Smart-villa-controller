@@ -1,0 +1,4 @@
+REF ../c9pkg/rd140_claude/evidence/F1-native-drc.rpt 390 violations; NEW H2-native-drc.rpt 390 violations
+by type REF {'silk_edge_clearance': 3, 'lib_footprint_mismatch': 127, 'silk_overlap': 135, 'silk_over_copper': 125} 
+by type NEW {'silk_edge_clearance': 3, 'lib_footprint_mismatch': 127, 'silk_overlap': 135, 'silk_over_copper': 125}
+IDENTICAL (type, rule, positions, references)
