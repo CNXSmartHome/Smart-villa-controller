@@ -1,0 +1,12 @@
+{
+  "board": "/Users/taweesakaon/Documents/Claude/Projects/svc-100/.worktrees/r7-claude/hardware/kicad/svc100_lan_adapter/svc100_lan_adapter.kicad_pcb",
+  "timestamp": "2026-12-20T22:19:02",
+  "total_violations": 0,
+  "violation_counts": {},
+  "severity_counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  },
+  "violations": []
+}
