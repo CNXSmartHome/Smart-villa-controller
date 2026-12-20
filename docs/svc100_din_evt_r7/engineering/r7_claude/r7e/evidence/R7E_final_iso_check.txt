@@ -1,0 +1,4 @@
+B.Cu    MAINS objects  68 | min distance to non-MAINS copper 8.500 mm (fill GND GND_BCu) OK
+non-MAINS tracks/vias/fills inside MAINS_ISO: none
+MAINS copper to nearest NPTH edge: 9.007 mm
+RESULT PASS-SCREEN

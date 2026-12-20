@@ -1,0 +1,8076 @@
+[
+ {
+  "ref": "J2",
+  "footprint": "TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",
+  "side": "F",
+  "at": [
+   77.5,
+   120.0,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal.step"
+  ],
+  "attr_board": [
+   "through_hole"
+  ],
+  "attr_lib": [
+   "through_hole"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "no difference isolated by this script"
+  ]
+ },
+ {
+  "ref": "J1",
+  "footprint": "TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal",
+  "side": "F",
+  "at": [
+   97.04,
+   44.8,
+   180.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {
+   "extra": 1
+  },
+  "pad_examples": [
+   [
+    "board",
+    [
+     "1",
+     "thru_hole",
+     "oval",
+     "0.0",
+     "0.0",
+     "0.0",
+     "1.7",
+     "3.0",
+     "('1.3',)",
+     "('*.Cu', '*.Mask')",
+     "(('remove_unused_layers', 'no'),)"
+    ]
+   ],
+   [
+    "lib",
+    [
+     "1",
+     "thru_hole",
+     "oval",
+     "0.0",
+     "0.0",
+     "0.0",
+     "1.7",
+     "3.0",
+     "('1.3',)",
+     "('*.Cu', '*.Mask')",
+     "(('remove_unused_layers', 'no'), ('roundrect_rratio', '0.096154'))"
+    ]
+   ]
+  ],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal.step"
+  ],
+  "attr_board": [
+   "through_hole"
+  ],
+  "attr_lib": [
+   "through_hole"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "pad fields differ: extra"
+  ]
+ },
+ {
+  "ref": "J3",
+  "footprint": "TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal",
+  "side": "F",
+  "at": [
+   89.75,
+   120.0,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal.step"
+  ],
+  "attr_board": [
+   "through_hole"
+  ],
+  "attr_lib": [
+   "through_hole"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "no difference isolated by this script"
+  ]
+ },
+ {
+  "ref": "H3",
+  "footprint": "MountingHole_3.2mm_M3",
+  "side": "F",
+  "at": [
+   146.0,
+   121.0,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 4,
+  "graphics_layers_board": [
+   "B.CrtYd",
+   "F.CrtYd"
+  ],
+  "graphics_layers_lib": [
+   "Cmts.User",
+   "F.CrtYd"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "board_only",
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "graphics differ (4 items)",
+   "attributes differ ['board_only', 'exclude_from_bom', 'exclude_from_pos_files'] vs ['exclude_from_bom', 'exclude_from_pos_files']",
+   "fp_text differs"
+  ]
+ },
+ {
+  "ref": "H2",
+  "footprint": "MountingHole_3.2mm_M3",
+  "side": "F",
+  "at": [
+   55.0,
+   118.5,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 4,
+  "graphics_layers_board": [
+   "B.CrtYd",
+   "F.CrtYd"
+  ],
+  "graphics_layers_lib": [
+   "Cmts.User",
+   "F.CrtYd"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "board_only",
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "graphics differ (4 items)",
+   "attributes differ ['board_only', 'exclude_from_bom', 'exclude_from_pos_files'] vs ['exclude_from_bom', 'exclude_from_pos_files']",
+   "fp_text differs"
+  ]
+ },
+ {
+  "ref": "H1",
+  "footprint": "MountingHole_3.2mm_M3",
+  "side": "F",
+  "at": [
+   146.0,
+   44.2,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 4,
+  "graphics_layers_board": [
+   "B.CrtYd",
+   "F.CrtYd"
+  ],
+  "graphics_layers_lib": [
+   "Cmts.User",
+   "F.CrtYd"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "board_only",
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "graphics differ (4 items)",
+   "attributes differ ['board_only', 'exclude_from_bom', 'exclude_from_pos_files'] vs ['exclude_from_bom', 'exclude_from_pos_files']",
+   "fp_text differs"
+  ]
+ },
+ {
+  "ref": "TP19",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   137.6,
+   84.2,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C12",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   99.15,
+   88.05,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C9",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   131.45,
+   122.05,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP24",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   129.55,
+   85.0,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "Q3",
+  "footprint": "SOT-23",
+  "side": "B",
+  "at": [
+   106.85,
+   88.3,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D32",
+  "footprint": "D_SOD-123F",
+  "side": "B",
+  "at": [
+   100.25,
+   110.0,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R20",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   118.217,
+   92.672,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP22",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   71.683,
+   79.821,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "F4",
+  "footprint": "Fuse_1206_3216Metric",
+  "side": "B",
+  "at": [
+   77.466,
+   105.77,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "SW1",
+  "footprint": "SW_SPST_B3U-1000P",
+  "side": "B",
+  "at": [
+   130.9,
+   98.55,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_B3U-1000P.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_B3U-1000P.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP26",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   130.75,
+   114.25,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D3",
+  "footprint": "D_SMA",
+  "side": "B",
+  "at": [
+   83.95,
+   92.35,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP27",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   131.25,
+   105.6,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "U12",
+  "footprint": "SMDIP-4_W9.53mm",
+  "side": "B",
+  "at": [
+   94.75,
+   99.766,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 2,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)",
+   "graphics differ (2 items)"
+  ]
+ },
+ {
+  "ref": "C24",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   93.45,
+   103.65,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C15",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   106.544,
+   102.142,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP18",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   135.0,
+   86.6,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R31",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   117.817,
+   87.571,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R4",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   131.3,
+   116.45,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "U13",
+  "footprint": "SMDIP-4_W9.53mm",
+  "side": "B",
+  "at": [
+   112.938,
+   109.53,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 2,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)",
+   "graphics differ (2 items)"
+  ]
+ },
+ {
+  "ref": "C23",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   123.7,
+   110.9,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D61",
+  "footprint": "D_SOD-323F",
+  "side": "B",
+  "at": [
+   88.7,
+   111.45,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C2",
+  "footprint": "C_1206_3216Metric",
+  "side": "B",
+  "at": [
+   72.2,
+   119.95,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "Q8",
+  "footprint": "SOT-23",
+  "side": "B",
+  "at": [
+   96.25,
+   93.05,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP28",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   63.6,
+   114.35,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP7",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   78.921,
+   83.088,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "BT1",
+  "footprint": "BatteryHolder_Keystone_3000_1x12mm",
+  "side": "B",
+  "at": [
+   62.7,
+   92.0,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 22,
+  "graphics_layers_board": [
+   "Dwgs.User",
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "Dwgs.User",
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_Keystone_3000_1x12mm.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Battery.3dshapes/BatteryHolder_Keystone_3000_1x12mm.step"
+  ],
+  "attr_board": [
+   "dnp",
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)",
+   "graphics differ (22 items)"
+  ]
+ },
+ {
+  "ref": "R91",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   111.459,
+   116.943,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D21",
+  "footprint": "SOT-23",
+  "side": "B",
+  "at": [
+   82.05,
+   110.45,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R71",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   95.75,
+   106.1,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C20",
+  "footprint": "C_1206_3216Metric",
+  "side": "B",
+  "at": [
+   101.25,
+   92.16,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C34",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   89.15,
+   92.2,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C22",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   96.8,
+   95.95,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C33",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   115.35,
+   117.109,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "U9",
+  "footprint": "SOT-23",
+  "side": "B",
+  "at": [
+   132.0,
+   109.3,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R82",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   92.55,
+   96.0,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C30",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   86.25,
+   107.85,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R63",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   89.95,
+   109.45,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R2",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   80.65,
+   95.15,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R70",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   81.55,
+   89.4,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R101",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   92.875,
+   84.346,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "Q6",
+  "footprint": "SOT-23",
+  "side": "B",
+  "at": [
+   125.691,
+   86.299,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP30",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   134.436,
+   72.784,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C31",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   85.95,
+   109.55,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R73",
+  "footprint": "R_2512_6332Metric",
+  "side": "B",
+  "at": [
+   89.75,
+   115.0,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "F3",
+  "footprint": "Fuse_1206_3216Metric",
+  "side": "B",
+  "at": [
+   81.0,
+   113.85,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP8",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   130.5,
+   102.85,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R16",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   105.93,
+   92.578,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D36",
+  "footprint": "D_SMA",
+  "side": "B",
+  "at": [
+   69.733,
+   107.767,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "Q5",
+  "footprint": "SOT-23",
+  "side": "B",
+  "at": [
+   90.55,
+   89.2,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "U15",
+  "footprint": "SMDIP-4_W9.53mm",
+  "side": "B",
+  "at": [
+   119.069,
+   109.75,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 2,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)",
+   "graphics differ (2 items)"
+  ]
+ },
+ {
+  "ref": "R53",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   107.822,
+   84.525,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C25",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   133.45,
+   102.3,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "dnp",
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R40",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   121.679,
+   98.46,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R56",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   124.25,
+   118.5,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {
+   "extra": 1
+  },
+  "pad_examples": [
+   [
+    "board",
+    [
+     "2",
+     "smd",
+     "roundrect",
+     "0.825",
+     "0.0",
+     "0.0",
+     "0.8",
+     "0.95",
+     "None",
+     "('F.Cu', 'F.Mask', 'F.Paste')",
+     "(('roundrect_rratio', '0.25'), ('zone_connect', '2'))"
+    ]
+   ],
+   [
+    "lib",
+    [
+     "2",
+     "smd",
+     "roundrect",
+     "0.825",
+     "0.0",
+     "0.0",
+     "0.8",
+     "0.95",
+     "None",
+     "('F.Cu', 'F.Mask', 'F.Paste')",
+     "(('roundrect_rratio', '0.25'),)"
+    ]
+   ]
+  ],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)",
+   "pad fields differ: extra"
+  ]
+ },
+ {
+  "ref": "D65",
+  "footprint": "D_SOD-323F",
+  "side": "B",
+  "at": [
+   99.75,
+   106.0,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP10",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   131.25,
+   94.15,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R6",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   92.4,
+   92.3,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R41",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   130.8,
+   88.55,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP12",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   74.175,
+   83.998,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C13",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   107.64,
+   94.937,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D35",
+  "footprint": "D_SOD-123F",
+  "side": "B",
+  "at": [
+   108.25,
+   114.5,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R13",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   108.711,
+   103.083,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D63",
+  "footprint": "D_SOD-323F",
+  "side": "B",
+  "at": [
+   92.4,
+   107.45,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R51",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   111.9,
+   87.65,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R93",
+  "footprint": "R_2512_6332Metric",
+  "side": "B",
+  "at": [
+   102.75,
+   115.0,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP2",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   82.35,
+   82.65,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D1",
+  "footprint": "D_SMA",
+  "side": "B",
+  "at": [
+   75.717,
+   99.883,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D54",
+  "footprint": "D_SOD-123",
+  "side": "B",
+  "at": [
+   128.001,
+   82.342,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP21",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   72.183,
+   94.821,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R102",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   130.5,
+   91.2,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "F5",
+  "footprint": "Fuse_1206_3216Metric",
+  "side": "B",
+  "at": [
+   134.2,
+   118.5,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP6",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   134.55,
+   122.55,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R81",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   91.05,
+   94.3,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP17",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   73.388,
+   87.41,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP9",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   129.756,
+   79.329,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R55",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   122.65,
+   122.12,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "Q10",
+  "footprint": "SOT-23",
+  "side": "B",
+  "at": [
+   102.974,
+   102.389,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R64",
+  "footprint": "R_1206_3216Metric",
+  "side": "B",
+  "at": [
+   77.015,
+   115.55,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R11",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   103.2,
+   85.9,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP1",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   134.0,
+   95.05,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D12",
+  "footprint": "D_SOD-123",
+  "side": "B",
+  "at": [
+   95.25,
+   87.9,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP23",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   132.25,
+   82.7,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP4",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   80.0,
+   71.5,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP11",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   75.526,
+   94.902,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R21",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   109.058,
+   92.118,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R54",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   128.7,
+   88.65,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP20",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   132.25,
+   85.45,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D20",
+  "footprint": "SOT-23-6",
+  "side": "B",
+  "at": [
+   127.127,
+   106.225,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "U14",
+  "footprint": "SMDIP-4_W9.53mm",
+  "side": "B",
+  "at": [
+   113.771,
+   94.607,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 2,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)",
+   "graphics differ (2 items)"
+  ]
+ },
+ {
+  "ref": "R8",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   103.608,
+   105.754,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D62",
+  "footprint": "D_SOD-323F",
+  "side": "B",
+  "at": [
+   92.8,
+   110.2,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R52",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   115.2,
+   87.6,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP5",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   80.0,
+   75.0,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP15",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   78.0,
+   78.5,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R60",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   112.758,
+   84.064,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R103",
+  "footprint": "R_2512_6332Metric",
+  "side": "B",
+  "at": [
+   105.75,
+   109.5,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "Q9",
+  "footprint": "SOT-23",
+  "side": "B",
+  "at": [
+   127.35,
+   114.0,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP29",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   69.9,
+   112.95,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R3",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   124.4,
+   114.9,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R92",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   127.15,
+   98.35,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R83",
+  "footprint": "R_2512_6332Metric",
+  "side": "B",
+  "at": [
+   96.25,
+   112.0,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R72",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   81.55,
+   97.8,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "U16",
+  "footprint": "TSSOP-8_3x3mm_P0.65mm",
+  "side": "B",
+  "at": [
+   103.657,
+   96.967,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-8_3x3mm_P0.65mm.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-8_3x3mm_P0.65mm.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "clearance": [
+    "0.2"
+   ],
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "clearance": [
+    "0.2"
+   ],
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D64",
+  "footprint": "D_SOD-323F",
+  "side": "B",
+  "at": [
+   98.35,
+   103.85,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323F.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R9",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   107.328,
+   106.284,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D39",
+  "footprint": "D_SMA",
+  "side": "B",
+  "at": [
+   67.35,
+   120.1,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+  ],
+  "attr_board": [
+   "dnp",
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "C17",
+  "footprint": "C_0603_1608Metric",
+  "side": "B",
+  "at": [
+   102.15,
+   88.4,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D51",
+  "footprint": "D_SOD-123",
+  "side": "B",
+  "at": [
+   76.501,
+   88.612,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP3",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   81.55,
+   87.2,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R30",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   127.15,
+   101.75,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP16",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   74.889,
+   78.247,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R59",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   97.891,
+   84.354,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R62",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   90.7,
+   105.55,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "D11",
+  "footprint": "D_SOD-123",
+  "side": "B",
+  "at": [
+   85.8,
+   87.5,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP14",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   73.75,
+   116.25,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP25",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   133.45,
+   112.95,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R110",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   116.799,
+   120.015,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "U11",
+  "footprint": "SMDIP-4_W9.53mm",
+  "side": "B",
+  "at": [
+   85.271,
+   100.877,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 2,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/SMDIP-4_W9.53mm.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)",
+   "graphics differ (2 items)"
+  ]
+ },
+ {
+  "ref": "D53",
+  "footprint": "D_SOD-123",
+  "side": "B",
+  "at": [
+   127.6,
+   94.05,
+   90.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R80",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   81.515,
+   80.346,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "R50",
+  "footprint": "R_0603_1608Metric",
+  "side": "B",
+  "at": [
+   94.85,
+   90.15,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+  ],
+  "attr_board": [
+   "smd"
+  ],
+  "attr_lib": [
+   "smd"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ },
+ {
+  "ref": "TP13",
+  "footprint": "TestPoint_Pad_D1.5mm",
+  "side": "B",
+  "at": [
+   74.4,
+   113.55,
+   0.0
+  ],
+  "frame": "XMIRROR",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.SilkS"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "B-side stored X-mirrored (non-KiCad flip; = KiCad flip + 180 deg)"
+  ]
+ }
+]

@@ -1,0 +1,394 @@
+[
+ {
+  "ref": "J2",
+  "footprint": "TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",
+  "side": "F",
+  "at": [
+   77.5,
+   120.0,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal.step"
+  ],
+  "attr_board": [
+   "through_hole"
+  ],
+  "attr_lib": [
+   "through_hole"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "no difference isolated by this script"
+  ]
+ },
+ {
+  "ref": "J1",
+  "footprint": "TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal",
+  "side": "F",
+  "at": [
+   97.04,
+   44.8,
+   180.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {
+   "extra": 1
+  },
+  "pad_examples": [
+   [
+    "board",
+    [
+     "1",
+     "thru_hole",
+     "oval",
+     "0.0",
+     "0.0",
+     "0.0",
+     "1.7",
+     "3.0",
+     "('1.3',)",
+     "('*.Cu', '*.Mask')",
+     "(('remove_unused_layers', 'no'),)"
+    ]
+   ],
+   [
+    "lib",
+    [
+     "1",
+     "thru_hole",
+     "oval",
+     "0.0",
+     "0.0",
+     "0.0",
+     "1.7",
+     "3.0",
+     "('1.3',)",
+     "('*.Cu', '*.Mask')",
+     "(('remove_unused_layers', 'no'), ('roundrect_rratio', '0.096154'))"
+    ]
+   ]
+  ],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal.step"
+  ],
+  "attr_board": [
+   "through_hole"
+  ],
+  "attr_lib": [
+   "through_hole"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "pad fields differ: extra"
+  ]
+ },
+ {
+  "ref": "J3",
+  "footprint": "TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal",
+  "side": "F",
+  "at": [
+   89.75,
+   120.0,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 0,
+  "graphics_layers_board": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "graphics_layers_lib": [
+   "F.CrtYd",
+   "F.Fab",
+   "F.SilkS"
+  ],
+  "models_board": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal.step"
+  ],
+  "models_lib": [
+   "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal.step"
+  ],
+  "attr_board": [
+   "through_hole"
+  ],
+  "attr_lib": [
+   "through_hole"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "no difference isolated by this script"
+  ]
+ },
+ {
+  "ref": "H3",
+  "footprint": "MountingHole_3.2mm_M3",
+  "side": "F",
+  "at": [
+   146.0,
+   121.0,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 4,
+  "graphics_layers_board": [
+   "B.CrtYd",
+   "F.CrtYd"
+  ],
+  "graphics_layers_lib": [
+   "Cmts.User",
+   "F.CrtYd"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "board_only",
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "graphics differ (4 items)",
+   "attributes differ ['board_only', 'exclude_from_bom', 'exclude_from_pos_files'] vs ['exclude_from_bom', 'exclude_from_pos_files']",
+   "fp_text differs"
+  ]
+ },
+ {
+  "ref": "H2",
+  "footprint": "MountingHole_3.2mm_M3",
+  "side": "F",
+  "at": [
+   55.0,
+   118.5,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 4,
+  "graphics_layers_board": [
+   "B.CrtYd",
+   "F.CrtYd"
+  ],
+  "graphics_layers_lib": [
+   "Cmts.User",
+   "F.CrtYd"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "board_only",
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "graphics differ (4 items)",
+   "attributes differ ['board_only', 'exclude_from_bom', 'exclude_from_pos_files'] vs ['exclude_from_bom', 'exclude_from_pos_files']",
+   "fp_text differs"
+  ]
+ },
+ {
+  "ref": "H1",
+  "footprint": "MountingHole_3.2mm_M3",
+  "side": "F",
+  "at": [
+   146.0,
+   44.2,
+   0.0
+  ],
+  "frame": "TOP",
+  "pad_field_diffs": {},
+  "pad_examples": [],
+  "graphics_diff": 4,
+  "graphics_layers_board": [
+   "B.CrtYd",
+   "F.CrtYd"
+  ],
+  "graphics_layers_lib": [
+   "Cmts.User",
+   "F.CrtYd"
+  ],
+  "models_board": [],
+  "models_lib": [],
+  "attr_board": [
+   "board_only",
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "attr_lib": [
+   "exclude_from_bom",
+   "exclude_from_pos_files"
+  ],
+  "fp_props_board": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "fp_props_lib": {
+   "duplicate_pad_numbers_are_jumpers": [
+    "no"
+   ]
+  },
+  "usertext_board": [],
+  "usertext_lib": [
+   [
+    "user",
+    "${REFERENCE}",
+    "F.Fab"
+   ]
+  ],
+  "causes": [
+   "graphics differ (4 items)",
+   "attributes differ ['board_only', 'exclude_from_bom', 'exclude_from_pos_files'] vs ['exclude_from_bom', 'exclude_from_pos_files']",
+   "fp_text differs"
+  ]
+ }
+]
