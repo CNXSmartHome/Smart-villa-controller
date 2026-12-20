@@ -78,5 +78,15 @@ class T(unittest.TestCase):
         e = bi.check(bi.read_schematic(self.sch), bi.read_pcb(self.pcb))[0]
         self.assertTrue(any('C25: DNP schematic=True PCB=False' in x for x in e), e)
 
+    def test_variant_cpl(self):
+        # RD-194: Wi-Fi CPL without the variant's extra-DNP parts must pass only when checked against that variant.
+        S, P = bi.read_schematic(self.sch), bi.read_pcb(self.pcb)
+        cpl = {'C4': 1}
+        e = bi.check(S, P, cpl)[0]
+        self.assertTrue(any('C7: fitted, missing in CPL' in x for x in e), e)
+        self.assertEqual(bi.check(S, P, cpl, cpl_extra_dnp=['C7'])[0], [])
+        e = bi.check(S, P, {'C4': 1, 'C7': 1}, cpl_extra_dnp=['C7'])[0]
+        self.assertTrue(any('C7: in CPL but DNP' in x for x in e), e)
+
 if __name__ == '__main__':
     unittest.main()

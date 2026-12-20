@@ -12,7 +12,7 @@ whose DNP flag does not hold for EVERY member is itself an error ("mixed group")
 
 Usage:
   bom_integrity.py --sch <dir|file> --pcb <file> [--cpl <csv>] [--bom <csv> ...]
-                   [--variant name=REF,REF,...] [--must-fit REF,...] [--json out.json]
+                   [--variant name=REF,REF,...] [--cpl-variant name] [--must-fit REF,...] [--json out.json]
 """
 import argparse, csv, glob, json, os, re, sys
 
@@ -135,7 +135,7 @@ def read_cpl(path):
     k = 'Ref' if rows and 'Ref' in rows[0] else list(rows[0].keys())[0]
     return {r[k]: r for r in rows}
 
-def check(sch, pcb, cpl=None, boms=(), variants=None, must_fit=(), label=''):
+def check(sch, pcb, cpl=None, boms=(), variants=None, must_fit=(), label='', cpl_extra_dnp=()):
     err, info = [], []
     S, P = sch, pcb
     real = {r for r, v in P.items() if not v['board_only']}
@@ -152,7 +152,9 @@ def check(sch, pcb, cpl=None, boms=(), variants=None, must_fit=(), label=''):
     dnp = {r for r in S if S[r]['dnp']}
     info.append(f'{label}DNP (schematic) = {",".join(sorted(dnp, key=_rk)) or "none"}')
     if cpl is not None:
-        exp = {r for r in real if not (P[r]['dnp'] or P[r]['exclude_from_pos'])}
+        exp = {r for r in real if not (P[r]['dnp'] or P[r]['exclude_from_pos'])} - set(cpl_extra_dnp)
+        if cpl_extra_dnp:
+            info.append(f'{label}CPL checked against variant DNP set +{",".join(sorted(cpl_extra_dnp, key=_rk))}')
         for r in sorted(exp - set(cpl)):
             err.append(f'{label}{r}: fitted, missing in CPL')
         for r in sorted(set(cpl) - exp):
@@ -203,6 +205,7 @@ def main(argv=None):
     ap.add_argument('--variant', action='append', default=[], help='name=REF,REF[@bom.csv]')
     ap.add_argument('--must-fit', default=''); ap.add_argument('--label', default='')
     ap.add_argument('--json')
+    ap.add_argument('--cpl-variant', default='', help='check the CPL against this --variant (its extra DNP refs must be absent)')
     a = ap.parse_args(argv)
     S, P = read_schematic(a.sch), read_pcb(a.pcb)
     C = read_cpl(a.cpl) if a.cpl else None
@@ -213,7 +216,8 @@ def main(argv=None):
         refs, _, vb = rest.partition('@')
         variants[name] = ([x for x in refs.split(',') if x], read_bom(vb) if vb else None)
     mf = [x for x in a.must_fit.split(',') if x]
-    err, info = check(S, P, C, boms, variants, mf, a.label + ': ' if a.label else '')
+    cx = variants[a.cpl_variant][0] if a.cpl_variant else ()
+    err, info = check(S, P, C, boms, variants, mf, a.label + ': ' if a.label else '', cx)
     for i in info:
         print('INFO', i)
     for e in err:
