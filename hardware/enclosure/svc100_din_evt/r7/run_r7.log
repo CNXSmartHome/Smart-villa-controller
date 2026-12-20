@@ -1,0 +1,43 @@
+base solids 1 valid True vol cm3 33.5
+cover solids 1 valid True vol cm3 52.1
+foot solids 1 valid True vol cm3 2.1
+button solids 1 valid True vol cm3 0.1
+RF coax/SMA to MAINS-side bodies: [('antenna coax 1.37', 'PS1', 2.0), ('SMA bulkhead', 'PS1', 4.25), ('antenna coax 1.37', 'K4', 4.85), ('antenna coax 1.37', 'K3', 6.47), ('antenna coax 1.37', 'K2', 14.77), ('antenna coax 1.37', 'K1', 24.33), ('SMA bulkhead', 'K1', 32.57), ('antenna coax 1.37', 'F2', 32.96)]
+BOTTOM parts modelled: ['BT1', 'U11', 'U12', 'U13', 'U14']
+INTERFERENCE: none
+mains bodies to metal/SELV accessories: [('screw1 M3x14', 'F2', 9.78), ('screw2 M3x14', 'PS1', 5.75), ('screw3 M3x14', 'K4', 40.51), ('LAN WIZ850io', 'K4', 16.04), ('LAN adapter', 'K4', 1.04), ('LAN bracket', 'K4', 12.22), ('LAN ribbon', 'K3', 4.96), ('J9', 'K4', 16.45), ('SMA bulkhead', 'PS1', 4.25), ('antenna coax 1.37', 'PS1', 2.0), ('HMI harness', 'K4', 1.64), ('J5', 'K4', 32.29), ('J6', 'K4', 1.65), ('BT1', 'PS1', 1.7), ('hmi', 'PS1', 23.8)]
+  gap RV1 (TMOV max height) to cover   1.90 mm
+  gap PS1 to cover                     2.40 mm
+  gap J1 to cover                      0.70 mm
+  gap C1 to cover                      15.38 mm
+  gap HMI harness to K4 (relay body)   1.64 mm
+  gap HMI harness to LAN bracket       1.30 mm
+  gap HMI harness to LAN adapter       1.30 mm
+  gap HMI harness to LAN adapter J1    3.95 mm
+  gap RV1 to J1                        2.05 mm
+  gap RV1 to F1                        2.05 mm
+  gap RV1 barrier to PS1               1.95 mm
+  gap LAN RJ45 to cover (side wall)    0.63 mm
+  gap LAN module to HMI                1.19 mm
+  gap LAN adapter to HMI               1.20 mm
+  gap LAN bracket to HMI               2.20 mm
+  gap LAN RJ45 plug to cover           0.80 mm
+  gap LAN bracket to K4                12.22 mm
+  gap LAN adapter J1 to K4             1.32 mm
+  gap J1 IDC socket to K4              2.02 mm
+  gap J1 IDC socket to HMI             18.28 mm
+  gap LAN ribbon to HMI harness        3.30 mm
+  gap LAN ribbon to K4                 9.23 mm
+  gap LAN keying bar to module (correct orientation) 1.40 mm
+  gap LAN adapter to F2 (mains)        13.43 mm
+  gap J9 IDC socket to cover           1.25 mm
+  gap screw3 (new H3) to J9            3.62 mm
+  gap screw3 to J5                     16.71 mm
+  gap LAN module to screw1             32.05 mm
+  gap antenna coax 1.37 to PS1         2.00 mm
+  gap SMA bulkhead to PS1              4.25 mm
+  gap antenna coax 1.37 to cover       7.75 mm
+  gap antenna coax 1.37 to HMI harness 4.82 mm
+base bbox 105.0 x 90.0 x 14.2 z -5.1..9.1
+cover bbox 105.0 x 90.0 x 52.9 z 9.1..62.0
+EXIT 0
