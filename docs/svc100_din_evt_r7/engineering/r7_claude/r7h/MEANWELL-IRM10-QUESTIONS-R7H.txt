@@ -1,0 +1,16 @@
+To: MEAN WELL (technical support / regional sales) — DRAFT, NOT SENT
+Subject: IRM-10-5 — CB certificate DE 2-043198, test report CN244P0C 001, OVC III applicability and output back-feed
+
+Dear MEAN WELL team,
+
+We use IRM-10-5 (PS1) in a DIN-rail room controller supplied from 230 VAC (permanent installation in a consumer unit, OVC III, PD2 inside the enclosure).
+For our independent safety assessment, please provide or confirm:
+
+1. CB Test Certificate DE 2-043198 and Test Report CN244P0C 001: cover page, model list, factory list, critical-component list and conditions of acceptability.
+2. Is IRM-10-5 approved to IEC/EN 61558-1 / 61558-2-16 at overvoltage category III (up to 2000 m) for all production factories, or only for units from the Suzhou plant whose label carries the TUV EN61558 mark? Which date code / serial range is the first covered one?
+3. Output back-feed: what is the maximum DC voltage and current that may be applied to the +V/-V output (a) with the AC input unpowered and (b) with the AC input powered? Is there any internal blocking element? Can back-feed damage the OVP zener or the controller?
+4. May an external, current-limited 5.1 V source be applied to the output for SELV production testing with no AC on the input? If yes, under which limits?
+5. Is continuous reverse leakage from a Schottky OR-diode (micro-amps up to about 1 mA at 85 °C) into the output acceptable?
+6. Requirements for input fusing (we use T3.15 A) and a 300 VAC MOV ahead of the module, and for PCB creepage/clearance around the input pins.
+
+CNX Smart Solutions Co., Ltd.

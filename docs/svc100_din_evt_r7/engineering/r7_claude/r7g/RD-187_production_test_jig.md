@@ -18,15 +18,15 @@
 - J1 (MAINS terminal) is never probed;
 - the supply into TP3 (+5V_PSU) is limited to 5.2 V / 0.6 A.
 
-**Open:** back-feeding the PS1 output (TP3) with PS1 fitted is to be confirmed with Mean Well.
-The alternative is to test the SELV section before fitting PS1/RV1/F1/F2 (staged assembly).
+**Amended R7H RD-192:** no external supply on TP3 / +5V_PSU while PS1 is fitted (no back-feed into the PS1 output) until Mean Well evidence supports it. T3 is split: T3a runs before PS1 is fitted (staged assembly); T3b checks D1 blocking with PS1 fitted, measuring TP3 only. The TP3 probe is measure-only in the PS1-fitted program. See `../r7h/RD-192_certification_evidence.md` §4.
 
 ## 2. Test sequence (one board, about 90 s target)
 | # | Step | Stimulus | Measurement (TP / interface) | Limit |
 |---|---|---|---|---|
 | T1 | Short check | none | resistance TP3–TP2, TP4–TP2, TP5–TP2, TP6–TP2 | > 100 Ω (no short) |
 | T2 | USB power | USB 5 V on J5 (current-limited 0.5 A) | TP6 VBUS, TP26 USB_EN high, TP4 +5V, TP5 +3V3, TP7 EN | 4.75–5.25 V / 3.20–3.40 V; EN high after about 200 ms |
-| T3 | PSU path | 5.1 V into TP3 (+5V_PSU), USB connected | TP25 PSU_OK high, TP26 USB_EN **low**, TP1 PSU_SENSE about 3.2 V | as interface spec §3 |
+| T3a | PSU path (**PS1 NOT fitted** — staged, R7H RD-192) | 5.1 V / 0.6 A into TP3 (+5V_PSU), USB connected | TP25 PSU_OK high, TP26 USB_EN **low**, TP1 PSU_SENSE about 3.2 V | as interface spec §3 |
+| T3b | D1 blocking (**PS1 fitted, no supply on TP3**, R7H RD-192) | USB on J5 only | TP3 voltage **measure only** | < 0.2 V (record) |
 | T4 | Programming | CH340 auto-program via J5 | flash test firmware, read MAC/flash ID | pass/fail |
 | T5 | Strap / boot | reset | TP8 IO0 high at run; boot log on TP9/TP10 | — |
 | T6 | Relay drive (inhibit OFF) | test FW: gates on, **no** RLY_ARM toggling | TP17–20 GATE high; TP15 RLY_5V **0 V**; TP16 RLY_INH high | keep-alive barrier works |

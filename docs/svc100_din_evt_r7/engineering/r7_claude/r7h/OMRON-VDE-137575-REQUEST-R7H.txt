@@ -1,0 +1,16 @@
+To: Omron Electronic Components (technical support) — DRAFT, NOT SENT (supersedes the R7E draft)
+Subject: Request for VDE certificate 137575 and conditions — G5NB-1A4-EL-HA DC5
+
+Dear Omron team,
+
+We use the G5NB-1A4-EL-HA DC5 (fully sealed) relay in a DIN-rail controller for 230 VAC (OVC III installation), with a 5 V SELV coil circuit.
+For our independent safety assessment, please send or confirm:
+
+1. VDE certificate 137575 (current revision) with all annexes, and confirm that G5NB-1A4-EL-HA DC5 is in the covered model list.
+2. The standards and editions certified (EN 61810-1, EN 60335-1, EN 61010-1) and the conditions of acceptability.
+3. Whether the reinforced coil-contact insulation (6.0 mm creepage / 6.0 mm clearance) applies to the sealed -1A4 version at pollution degree 3, overvoltage category III, 250 V rated.
+4. Whether any insulation between the contact circuit and the outer surface of the relay case is certified (basic / reinforced / none).
+5. The UL E41515 conditions of acceptability for G5NB-EL.
+6. Recommended PCB creepage/clearance between the coil and contact pins to keep the reinforced rating on the application PCB.
+
+CNX Smart Solutions Co., Ltd.
