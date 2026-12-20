@@ -1,0 +1,4 @@
+REF H1-drc.rpt 129 violations; NEW L1-drc.rpt 129 violations
+by type REF {'lib_footprint_mismatch': 129} 
+by type NEW {'lib_footprint_mismatch': 129}
+IDENTICAL (type, rule, positions, references)

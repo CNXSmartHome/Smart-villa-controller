@@ -41742,6 +41742,415 @@
 		(layer "Edge.Cuts")
 		(uuid "921425a2-9ef8-49b8-9f30-6347e16af918")
 	)
+	(gr_text "DANGER 230V~ MAINS"
+		(at 64 59 0)
+		(layer "F.SilkS")
+		(uuid "c78095d8-1e40-4705-88a0-f0f7edf90cc1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "COM"
+		(at 77.02 52.8 0)
+		(layer "F.SilkS")
+		(uuid "84fb88c8-ad21-4328-9ef3-ebc55afd6fd8")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 84.9 116 0)
+		(layer "F.SilkS")
+		(uuid "5e2d7555-35b4-4bb8-8336-b38e2eaab870")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "DI2"
+		(at 93.65 116 0)
+		(layer "F.SilkS")
+		(uuid "53dbf674-7e84-4709-b88c-cfc33b02443e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "HMI"
+		(at 127.5 91.5 0)
+		(layer "F.SilkS")
+		(uuid "d0fef037-297b-49c4-a268-26b2c80f026d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "BOOT"
+		(at 130.4 91.55 0)
+		(layer "F.SilkS")
+		(uuid "0cfdcdc1-b779-425f-8dfd-854dfa0fe335")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "REV EVT-R7"
+		(at 141 117 0)
+		(layer "F.SilkS")
+		(uuid "9a0aa34d-eb4a-45b3-9782-718bd6b527be")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "LAN"
+		(at 148.27 94.89 0)
+		(layer "F.SilkS")
+		(uuid "42ac678c-6743-400b-90a8-cacfe67c4238")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "DI4"
+		(at 99.45 115.4 90)
+		(layer "F.SilkS")
+		(uuid "bb12d599-0a22-4e9a-abaa-ab83c190d066")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "L"
+		(at 56.4 51 0)
+		(layer "F.SilkS")
+		(uuid "dc7e466d-07db-4fa4-b657-30fbeb3df5de")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "N"
+		(at 66.56 51 0)
+		(layer "F.SilkS")
+		(uuid "b3c0b63f-0f2f-4dc6-919d-ecad97e7f0a0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "RS-485"
+		(at 73 107 0)
+		(layer "F.SilkS")
+		(uuid "71103beb-920e-43e4-b5eb-4a3cc9763328")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "TERM"
+		(at 74.975 97.095 0)
+		(layer "F.SilkS")
+		(uuid "c5f5a4f0-374d-4ce9-acc9-281c0415014b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "A"
+		(at 77.5 115.8 0)
+		(layer "F.SilkS")
+		(uuid "964a2640-b4ee-4bc9-9c3d-3e9ae28090be")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "B"
+		(at 81 114.4 0)
+		(layer "F.SilkS")
+		(uuid "ed866aab-1825-403f-acdb-64a08d27d840")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "OUT1"
+		(at 81.8 51 0)
+		(layer "F.SilkS")
+		(uuid "2ff26599-12dd-4f49-92b4-70979e2f03fb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "OUT2"
+		(at 86.88 51 0)
+		(layer "F.SilkS")
+		(uuid "9f51a1e1-1445-4a4e-a117-a58d5104eec1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "OUT3"
+		(at 91.96 51 0)
+		(layer "F.SilkS")
+		(uuid "4fa8c956-0460-467c-b860-efc4603c3a18")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "230V~ OUTPUTS"
+		(at 93.4 53.5 0)
+		(layer "F.SilkS")
+		(uuid "437bbeec-c9c3-422f-ac87-d7888697afad")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "OUT4"
+		(at 97.04 51 0)
+		(layer "F.SilkS")
+		(uuid "356125d2-7368-49ff-bff6-3d02f68abd6d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "DISCONNECT SUPPLY BEFORE SERVICE"
+		(at 101.5 55 0)
+		(layer "F.SilkS")
+		(uuid "566343ef-d478-4eb4-b49b-3823c4d33e0f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "PLS"
+		(at 104.15 115.8 0)
+		(layer "F.SilkS")
+		(uuid "fabffa97-38a0-44d9-a8a7-45a57d5e5d7c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "INPUTS"
+		(at 105 107 0)
+		(layer "F.SilkS")
+		(uuid "cd7b83af-a66d-4830-a8e5-3c2d98f875fe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 107.25 115.8 0)
+		(layer "F.SilkS")
+		(uuid "1b34c5d2-dfe9-47f5-a1d2-5d6451ec8a15")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 110.75 115.8 0)
+		(layer "F.SilkS")
+		(uuid "5bbaaf25-abc4-4465-98b5-ddfe050fd1e4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "5V"
+		(at 114.25 115.8 0)
+		(layer "F.SilkS")
+		(uuid "06efa1d8-529c-4a59-938a-e4a841cb9199")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "USB"
+		(at 122.154 120.4 0)
+		(layer "F.SilkS")
+		(uuid "88531f35-5d9e-4821-b93d-f89467f0e3aa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "DI1"
+		(at 90.95 111.8 90)
+		(layer "F.SilkS")
+		(uuid "aa67aa8c-cf13-4fbf-b995-88e8e1222daf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "DI3"
+		(at 96.35 111.4 90)
+		(layer "F.SilkS")
+		(uuid "4219aee5-e000-457c-95c5-8a474a9e121f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CH1"
+		(at 88 75.3 0)
+		(layer "F.SilkS")
+		(uuid "c14564cb-81ff-4190-b5e9-4c8a434ec5cc")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CH2"
+		(at 98 75.3 0)
+		(layer "F.SilkS")
+		(uuid "46643061-3cb9-4d6a-87fc-465cfea8be78")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CH3"
+		(at 108 75.3 0)
+		(layer "F.SilkS")
+		(uuid "2421b03b-e06e-4ac9-b084-c012372df9d6")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CNX Smart Solutions"
+		(at 111 42 0)
+		(layer "F.SilkS")
+		(uuid "91fdc327-f297-4d9c-a136-80c037570369")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "CH4"
+		(at 118 75.3 0)
+		(layer "F.SilkS")
+		(uuid "7f2d22a5-3f5f-4682-9a63-498bb7a336be")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "SVC-100 DIN"
+		(at 142.5 123.5 0)
+		(layer "F.SilkS")
+		(uuid "80d982d7-d8ff-4d41-b433-a8f35bd494ee")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "RTC BAT"
+		(at 56.7 81.05 0)
+		(layer "B.SilkS")
+		(uuid "5e822fd6-aee1-407f-a2c8-9a49be635e04")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "DANGER 230V~"
+		(at 90 55 0)
+		(layer "B.SilkS")
+		(uuid "376e82c0-93c4-4e5e-8e6e-52edba688f0f")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
 	(segment
 		(start 119.25 72.25)
 		(end 111.5 72.25)

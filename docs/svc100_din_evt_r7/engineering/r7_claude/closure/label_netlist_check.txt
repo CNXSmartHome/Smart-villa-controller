@@ -1,0 +1,24 @@
+Connector label check (label position -> nearest pad of the same connector -> net in the fresh schematic netlist):
+  J1.1   label OUT4  at x=97.04 -> nearest pin 1 (x=97.04) net OUT4       OK
+  J1.2   label OUT3  at x=91.96 -> nearest pin 2 (x=91.96) net OUT3       OK
+  J1.3   label OUT2  at x=86.88 -> nearest pin 3 (x=86.88) net OUT2       OK
+  J1.4   label OUT1  at x=81.80 -> nearest pin 4 (x=81.80) net OUT1       OK
+  J1.5   label COM   at x=77.02 -> nearest pin 5 (x=76.72) net COM        OK
+  J1.7   label N     at x=66.56 -> nearest pin 7 (x=66.56) net AC_N       OK
+  J1.9   label L     at x=56.40 -> nearest pin 9 (x=56.40) net AC_L       OK
+  J2.1   label A     at x=77.50 -> nearest pin 1 (x=77.50) net 485A       OK
+  J2.2   label B     at x=81.00 -> nearest pin 2 (x=81.00) net 485B       OK
+  J2.3   label GND   at x=84.90 -> nearest pin 3 (x=84.50) net GND        OK
+  J3.1   label DI1   at x=90.95 -> nearest pin 1 (x=89.75) net DI1_T      OK
+  J3.2   label DI2   at x=93.65 -> nearest pin 2 (x=93.25) net DI2_T      OK
+  J3.3   label DI3   at x=96.35 -> nearest pin 3 (x=96.75) net DI3_T      OK
+  J3.4   label DI4   at x=99.45 -> nearest pin 4 (x=100.25) net DI4_T      OK
+  J3.5   label PLS   at x=104.15 -> nearest pin 5 (x=103.75) net PLS_T      OK
+  J3.6   label GND   at x=107.25 -> nearest pin 6 (x=107.25) net GND        OK
+  J3.7   label GND   at x=110.75 -> nearest pin 7 (x=110.75) net GND        OK
+  J3.8   label 5V    at x=114.25 -> nearest pin 8 (x=114.25) net +5V_FIELD  OK
+  K1 label CH1 : K1.14 net OUT1, K1.A2 net COIL1
+  K2 label CH2 : K2.14 net OUT2, K2.A2 net COIL2
+  K3 label CH3 : K3.14 net OUT3, K3.A2 net COIL3
+  K4 label CH4 : K4.14 net OUT4, K4.A2 net COIL4
+ALL CONNECTOR LABELS MATCH NETLIST: True

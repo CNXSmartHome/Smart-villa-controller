@@ -1,0 +1,405 @@
+** Drc report for svc100_din_main_evt.kicad_pcb **
+** Created on 2026-12-20T10:30:54 **
+** Report includes: Errors, Warnings **
+
+** Found 129 DRC violations **
+[lib_footprint_mismatch]: Footprint 'TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal' does not match copy in library 'svc_din'
+    Local override; warning
+    @(77.5000 mm, 120.0000 mm): Footprint J2
+[lib_footprint_mismatch]: Footprint 'TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal' does not match copy in library 'svc_din'
+    Local override; warning
+    @(97.0400 mm, 44.8000 mm): Footprint J1
+[lib_footprint_mismatch]: Footprint 'TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal' does not match copy in library 'svc_din'
+    Local override; warning
+    @(89.7500 mm, 120.0000 mm): Footprint J3
+[lib_footprint_mismatch]: Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'
+    Local override; warning
+    @(146.0000 mm, 121.0000 mm): Footprint H3
+[lib_footprint_mismatch]: Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'
+    Local override; warning
+    @(55.0000 mm, 118.5000 mm): Footprint H2
+[lib_footprint_mismatch]: Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'
+    Local override; warning
+    @(146.0000 mm, 44.2000 mm): Footprint H1
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(137.6000 mm, 84.2000 mm): Footprint TP19
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(99.1500 mm, 88.0500 mm): Footprint C12
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(131.4500 mm, 122.0500 mm): Footprint C9
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(129.5500 mm, 85.0000 mm): Footprint TP24
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'svc_din'
+    Local override; warning
+    @(106.8500 mm, 88.3000 mm): Footprint Q3
+[lib_footprint_mismatch]: Footprint 'D_SOD-123F' does not match copy in library 'svc_din'
+    Local override; warning
+    @(100.2500 mm, 110.0000 mm): Footprint D32
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(118.2170 mm, 92.6720 mm): Footprint R20
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(71.6830 mm, 79.8210 mm): Footprint TP22
+[lib_footprint_mismatch]: Footprint 'Fuse_1206_3216Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(77.4660 mm, 105.7700 mm): Footprint F4
+[lib_footprint_mismatch]: Footprint 'SW_SPST_B3U-1000P' does not match copy in library 'svc_din'
+    Local override; warning
+    @(130.9000 mm, 98.5500 mm): Footprint SW1
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(130.7500 mm, 114.2500 mm): Footprint TP26
+[lib_footprint_mismatch]: Footprint 'D_SMA' does not match copy in library 'svc_din'
+    Local override; warning
+    @(83.9500 mm, 92.3500 mm): Footprint D3
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(131.2500 mm, 105.6000 mm): Footprint TP27
+[lib_footprint_mismatch]: Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(94.7500 mm, 99.7660 mm): Footprint U12
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(93.4500 mm, 103.6500 mm): Footprint C24
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(106.5440 mm, 102.1420 mm): Footprint C15
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(135.0000 mm, 86.6000 mm): Footprint TP18
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(117.8170 mm, 87.5710 mm): Footprint R31
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(131.3000 mm, 116.4500 mm): Footprint R4
+[lib_footprint_mismatch]: Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(112.9380 mm, 109.5300 mm): Footprint U13
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(123.7000 mm, 110.9000 mm): Footprint C23
+[lib_footprint_mismatch]: Footprint 'D_SOD-323F' does not match copy in library 'svc_din'
+    Local override; warning
+    @(88.7000 mm, 111.4500 mm): Footprint D61
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(72.2000 mm, 119.9500 mm): Footprint C2
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'svc_din'
+    Local override; warning
+    @(96.2500 mm, 93.0500 mm): Footprint Q8
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(63.6000 mm, 114.3500 mm): Footprint TP28
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(78.9210 mm, 83.0880 mm): Footprint TP7
+[lib_footprint_mismatch]: Footprint 'BatteryHolder_Keystone_3000_1x12mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(62.7000 mm, 92.0000 mm): Footprint BT1
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(111.4590 mm, 116.9430 mm): Footprint R91
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'svc_din'
+    Local override; warning
+    @(82.0500 mm, 110.4500 mm): Footprint D21
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(95.7500 mm, 106.1000 mm): Footprint R71
+[lib_footprint_mismatch]: Footprint 'C_1206_3216Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(101.2500 mm, 92.1600 mm): Footprint C20
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(89.1500 mm, 92.2000 mm): Footprint C34
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(96.8000 mm, 95.9500 mm): Footprint C22
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(115.3500 mm, 117.1090 mm): Footprint C33
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'svc_din'
+    Local override; warning
+    @(132.0000 mm, 109.3000 mm): Footprint U9
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(92.5500 mm, 96.0000 mm): Footprint R82
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(86.2500 mm, 107.8500 mm): Footprint C30
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(89.9500 mm, 109.4500 mm): Footprint R63
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(80.6500 mm, 95.1500 mm): Footprint R2
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(81.5500 mm, 89.4000 mm): Footprint R70
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(92.8750 mm, 84.3460 mm): Footprint R101
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'svc_din'
+    Local override; warning
+    @(125.6910 mm, 86.2990 mm): Footprint Q6
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(134.4360 mm, 72.7840 mm): Footprint TP30
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(85.9500 mm, 109.5500 mm): Footprint C31
+[lib_footprint_mismatch]: Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(89.7500 mm, 115.0000 mm): Footprint R73
+[lib_footprint_mismatch]: Footprint 'Fuse_1206_3216Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(81.0000 mm, 113.8500 mm): Footprint F3
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(130.5000 mm, 102.8500 mm): Footprint TP8
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(105.9300 mm, 92.5780 mm): Footprint R16
+[lib_footprint_mismatch]: Footprint 'D_SMA' does not match copy in library 'svc_din'
+    Local override; warning
+    @(69.7330 mm, 107.7670 mm): Footprint D36
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'svc_din'
+    Local override; warning
+    @(90.5500 mm, 89.2000 mm): Footprint Q5
+[lib_footprint_mismatch]: Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(119.0690 mm, 109.7500 mm): Footprint U15
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(107.8220 mm, 84.5250 mm): Footprint R53
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(133.4500 mm, 102.3000 mm): Footprint C25
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(121.6790 mm, 98.4600 mm): Footprint R40
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(124.2500 mm, 118.5000 mm): Footprint R56
+[lib_footprint_mismatch]: Footprint 'D_SOD-323F' does not match copy in library 'svc_din'
+    Local override; warning
+    @(99.7500 mm, 106.0000 mm): Footprint D65
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(131.2500 mm, 94.1500 mm): Footprint TP10
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(92.4000 mm, 92.3000 mm): Footprint R6
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(130.8000 mm, 88.5500 mm): Footprint R41
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(74.1750 mm, 83.9980 mm): Footprint TP12
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(107.6400 mm, 94.9370 mm): Footprint C13
+[lib_footprint_mismatch]: Footprint 'D_SOD-123F' does not match copy in library 'svc_din'
+    Local override; warning
+    @(108.2500 mm, 114.5000 mm): Footprint D35
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(108.7110 mm, 103.0830 mm): Footprint R13
+[lib_footprint_mismatch]: Footprint 'D_SOD-323F' does not match copy in library 'svc_din'
+    Local override; warning
+    @(92.4000 mm, 107.4500 mm): Footprint D63
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(111.9000 mm, 87.6500 mm): Footprint R51
+[lib_footprint_mismatch]: Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(102.7500 mm, 115.0000 mm): Footprint R93
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(82.3500 mm, 82.6500 mm): Footprint TP2
+[lib_footprint_mismatch]: Footprint 'D_SMA' does not match copy in library 'svc_din'
+    Local override; warning
+    @(75.7170 mm, 99.8830 mm): Footprint D1
+[lib_footprint_mismatch]: Footprint 'D_SOD-123' does not match copy in library 'svc_din'
+    Local override; warning
+    @(128.0010 mm, 82.3420 mm): Footprint D54
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(72.1830 mm, 94.8210 mm): Footprint TP21
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(130.5000 mm, 91.2000 mm): Footprint R102
+[lib_footprint_mismatch]: Footprint 'Fuse_1206_3216Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(134.2000 mm, 118.5000 mm): Footprint F5
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(134.5500 mm, 122.5500 mm): Footprint TP6
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(91.0500 mm, 94.3000 mm): Footprint R81
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(73.3880 mm, 87.4100 mm): Footprint TP17
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(129.7560 mm, 79.3290 mm): Footprint TP9
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(122.6500 mm, 122.1200 mm): Footprint R55
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'svc_din'
+    Local override; warning
+    @(102.9740 mm, 102.3890 mm): Footprint Q10
+[lib_footprint_mismatch]: Footprint 'R_1206_3216Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(77.0150 mm, 115.5500 mm): Footprint R64
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(103.2000 mm, 85.9000 mm): Footprint R11
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(134.0000 mm, 95.0500 mm): Footprint TP1
+[lib_footprint_mismatch]: Footprint 'D_SOD-123' does not match copy in library 'svc_din'
+    Local override; warning
+    @(95.2500 mm, 87.9000 mm): Footprint D12
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(132.2500 mm, 82.7000 mm): Footprint TP23
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(80.0000 mm, 71.5000 mm): Footprint TP4
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(75.5260 mm, 94.9020 mm): Footprint TP11
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(109.0580 mm, 92.1180 mm): Footprint R21
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(128.7000 mm, 88.6500 mm): Footprint R54
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(132.2500 mm, 85.4500 mm): Footprint TP20
+[lib_footprint_mismatch]: Footprint 'SOT-23-6' does not match copy in library 'svc_din'
+    Local override; warning
+    @(127.1270 mm, 106.2250 mm): Footprint D20
+[lib_footprint_mismatch]: Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(113.7710 mm, 94.6070 mm): Footprint U14
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(103.6080 mm, 105.7540 mm): Footprint R8
+[lib_footprint_mismatch]: Footprint 'D_SOD-323F' does not match copy in library 'svc_din'
+    Local override; warning
+    @(92.8000 mm, 110.2000 mm): Footprint D62
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(115.2000 mm, 87.6000 mm): Footprint R52
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(80.0000 mm, 75.0000 mm): Footprint TP5
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(78.0000 mm, 78.5000 mm): Footprint TP15
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(112.7580 mm, 84.0640 mm): Footprint R60
+[lib_footprint_mismatch]: Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(105.7500 mm, 109.5000 mm): Footprint R103
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'svc_din'
+    Local override; warning
+    @(127.3500 mm, 114.0000 mm): Footprint Q9
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(69.9000 mm, 112.9500 mm): Footprint TP29
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(124.4000 mm, 114.9000 mm): Footprint R3
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(127.1500 mm, 98.3500 mm): Footprint R92
+[lib_footprint_mismatch]: Footprint 'R_2512_6332Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(96.2500 mm, 112.0000 mm): Footprint R83
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(81.5500 mm, 97.8000 mm): Footprint R72
+[lib_footprint_mismatch]: Footprint 'TSSOP-8_3x3mm_P0.65mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(103.6570 mm, 96.9670 mm): Footprint U16
+[lib_footprint_mismatch]: Footprint 'D_SOD-323F' does not match copy in library 'svc_din'
+    Local override; warning
+    @(98.3500 mm, 103.8500 mm): Footprint D64
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(107.3280 mm, 106.2840 mm): Footprint R9
+[lib_footprint_mismatch]: Footprint 'D_SMA' does not match copy in library 'svc_din'
+    Local override; warning
+    @(67.3500 mm, 120.1000 mm): Footprint D39
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(102.1500 mm, 88.4000 mm): Footprint C17
+[lib_footprint_mismatch]: Footprint 'D_SOD-123' does not match copy in library 'svc_din'
+    Local override; warning
+    @(76.5010 mm, 88.6120 mm): Footprint D51
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(81.5500 mm, 87.2000 mm): Footprint TP3
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(127.1500 mm, 101.7500 mm): Footprint R30
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(74.8890 mm, 78.2470 mm): Footprint TP16
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(97.8910 mm, 84.3540 mm): Footprint R59
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(90.7000 mm, 105.5500 mm): Footprint R62
+[lib_footprint_mismatch]: Footprint 'D_SOD-123' does not match copy in library 'svc_din'
+    Local override; warning
+    @(85.8000 mm, 87.5000 mm): Footprint D11
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(73.7500 mm, 116.2500 mm): Footprint TP14
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(133.4500 mm, 112.9500 mm): Footprint TP25
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(116.7990 mm, 120.0150 mm): Footprint R110
+[lib_footprint_mismatch]: Footprint 'SMDIP-4_W9.53mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(85.2710 mm, 100.8770 mm): Footprint U11
+[lib_footprint_mismatch]: Footprint 'D_SOD-123' does not match copy in library 'svc_din'
+    Local override; warning
+    @(127.6000 mm, 94.0500 mm): Footprint D53
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(81.5150 mm, 80.3460 mm): Footprint R80
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'svc_din'
+    Local override; warning
+    @(94.8500 mm, 90.1500 mm): Footprint R50
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'svc_din'
+    Local override; warning
+    @(74.4000 mm, 113.5500 mm): Footprint TP13
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
