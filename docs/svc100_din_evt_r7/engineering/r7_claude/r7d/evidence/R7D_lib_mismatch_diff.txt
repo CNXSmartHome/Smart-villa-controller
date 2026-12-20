@@ -1,0 +1,130 @@
+R7D RD-165: board footprint vs svc_din.pretty library copy (script diff, board 508c0e4a)
+READ FIRST - limits of this diff:
+ * Bottom-side footprints are stored mirrored on the board (B.* layers, X negated). This script does not un-mirror them, so for B-side parts
+   the "pad board/pad lib" X-sign and F/B layer differences below are a mirroring ARTEFACT, not the cause KiCad reports. For those parts the
+   real cause of lib_footprint_mismatch is NOT isolated by this diff (OPEN: open each in KiCad "Compare Footprint with Library").
+ * Causes that ARE confirmed by this diff (not mirroring artefacts):
+   - 3D model reference removed on the board copy: C62 and other C/R 0603, U17 (SOT-23-6)  [cosmetic / 3D only]
+   - J5 shell pads: zone_connect 2 (solid) set on the board copy  [RD-140 starved-thermal fix, kept in R7C C7]
+   - J1 MKDS pad 1: roundrect ratio differs from the library copy (board: plain oval)  [pad shape detail; MAINS terminal, not changed in R7D]
+   - H1-H3 mounting holes: attribute "board_only" added, courtyard moved to B.CrtYd, Fab text removed  [no copper]
+ * No difference found in pad count, pad size, drill or pad-to-pad pitch for any top-side footprint other than the items above.
+
+== BatteryHolder_Keystone_3000_1x12mm (1 placed) {'graphics': 1}
+   e.g. BT1:
+     graphics board {('fp_line', 'B.SilkS'): 9, ('fp_line', 'B.CrtYd'): 16, ('fp_line', 'B.Fab'): 7, ('fp_arc', 'B.SilkS'): 4, ('fp_arc', 'B.CrtYd'): 2, ('fp_arc', 'B.Fab'): 5, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 9, (
+== C_0603_1608Metric (25 placed) {'3D': 3, 'pad board': 26, 'pad lib': 26, 'graphics': 13}
+   e.g. C62:
+     3D model board [] lib ['${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step']
+== C_1206_3216Metric (5 placed) {'pad board': 4, 'pad lib': 4, 'graphics': 2}
+   e.g. C2:
+     pad board ('1', 'smd', 'roundrect', 1.475, 0.0, 0.0, 1.15, 1.8, None, None, 0.217391)
+     pad board ('2', 'smd', 'roundrect', -1.475, 0.0, 0.0, 1.15, 1.8, None, None, 0.217391)
+     pad lib   ('1', 'smd', 'roundrect', -1.475, 0.0, 0.0, 1.15, 1.8, None, None, 0.217391)
+     pad lib   ('2', 'smd', 'roundrect', 1.475, 0.0, 0.0, 1.15, 1.8, None, None, 0.217391)
+     graphics board {('fp_line', 'B.SilkS'): 2, ('fp_rect', 'B.CrtYd'): 1, ('fp_rect', 'B.Fab'): 1, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 2, ('fp_rect', 'F.CrtYd'): 1, ('fp_rect', 'F.Fab'): 1, ('fp_text', 'F.Fab'): 1}
+== D_SMA (4 placed) {'pad board': 8, 'pad lib': 8, 'graphics': 4}
+   e.g. D3:
+     pad board ('1', 'smd', 'roundrect', 2.0, 0.0, 0.0, 2.5, 1.8, None, None, 0.1388888889)
+     pad board ('2', 'smd', 'roundrect', -2.0, 0.0, 0.0, 2.5, 1.8, None, None, 0.1388888889)
+     pad lib   ('1', 'smd', 'roundrect', -2.0, 0.0, 0.0, 2.5, 1.8, None, None, 0.1388888889)
+     pad lib   ('2', 'smd', 'roundrect', 2.0, 0.0, 0.0, 2.5, 1.8, None, None, 0.1388888889)
+     graphics board {('fp_line', 'B.SilkS'): 3, ('fp_line', 'B.CrtYd'): 4, ('fp_line', 'B.Fab'): 10, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 3, ('fp_line', 'F.CrtYd'): 4, ('fp_line', 'F.Fab'): 10, ('fp_text', 'F.Fab'): 1}
+== D_SOD-123 (9 placed) {'pad board': 10, 'pad lib': 10, 'graphics': 5}
+   e.g. D54:
+     pad board ('1', 'smd', 'roundrect', 1.65, 0.0, 0.0, 0.9, 1.2, None, None, 0.25)
+     pad board ('2', 'smd', 'roundrect', -1.65, 0.0, 0.0, 0.9, 1.2, None, None, 0.25)
+     pad lib   ('1', 'smd', 'roundrect', -1.65, 0.0, 0.0, 0.9, 1.2, None, None, 0.25)
+     pad lib   ('2', 'smd', 'roundrect', 1.65, 0.0, 0.0, 0.9, 1.2, None, None, 0.25)
+     graphics board {('fp_line', 'B.SilkS'): 3, ('fp_line', 'B.CrtYd'): 4, ('fp_line', 'B.Fab'): 11, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 3, ('fp_line', 'F.CrtYd'): 4, ('fp_line', 'F.Fab'): 11, ('fp_text', 'F.Fab'): 1}
+== D_SOD-123F (5 placed) {'pad board': 4, 'pad lib': 4, 'graphics': 2}
+   e.g. D32:
+     pad board ('1', 'smd', 'roundrect', 1.4, 0.0, 0.0, 1.1, 1.1, None, None, 0.2272727273)
+     pad board ('2', 'smd', 'roundrect', -1.4, 0.0, 0.0, 1.1, 1.1, None, None, 0.2272727273)
+     pad lib   ('1', 'smd', 'roundrect', -1.4, 0.0, 0.0, 1.1, 1.1, None, None, 0.2272727273)
+     pad lib   ('2', 'smd', 'roundrect', 1.4, 0.0, 0.0, 1.1, 1.1, None, None, 0.2272727273)
+     graphics board {('fp_line', 'B.SilkS'): 3, ('fp_line', 'B.CrtYd'): 4, ('fp_line', 'B.Fab'): 11, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 3, ('fp_line', 'F.CrtYd'): 4, ('fp_line', 'F.Fab'): 11, ('fp_text', 'F.Fab'): 1}
+== D_SOD-323F (5 placed) {'pad board': 10, 'pad lib': 10, 'graphics': 5}
+   e.g. D61:
+     pad board ('1', 'smd', 'roundrect', 1.1, 0.0, 0.0, 0.5, 0.5, None, None, 0.25)
+     pad board ('2', 'smd', 'roundrect', -1.1, 0.0, 0.0, 0.5, 0.5, None, None, 0.25)
+     pad lib   ('1', 'smd', 'roundrect', -1.1, 0.0, 0.0, 0.5, 0.5, None, None, 0.25)
+     pad lib   ('2', 'smd', 'roundrect', 1.1, 0.0, 0.0, 0.5, 0.5, None, None, 0.25)
+     graphics board {('fp_line', 'B.SilkS'): 3, ('fp_line', 'B.CrtYd'): 4, ('fp_line', 'B.Fab'): 10, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 3, ('fp_line', 'F.CrtYd'): 4, ('fp_line', 'F.Fab'): 10, ('fp_text', 'F.Fab'): 1}
+== Fuse_1206_3216Metric (3 placed) {'pad board': 6, 'pad lib': 6, 'graphics': 3}
+   e.g. F4:
+     pad board ('1', 'smd', 'roundrect', 1.4, 0.0, 0.0, 1.25, 1.75, None, None, 0.2)
+     pad board ('2', 'smd', 'roundrect', -1.4, 0.0, 0.0, 1.25, 1.75, None, None, 0.2)
+     pad lib   ('1', 'smd', 'roundrect', -1.4, 0.0, 0.0, 1.25, 1.75, None, None, 0.2)
+     pad lib   ('2', 'smd', 'roundrect', 1.4, 0.0, 0.0, 1.25, 1.75, None, None, 0.2)
+     graphics board {('fp_line', 'B.SilkS'): 2, ('fp_rect', 'B.CrtYd'): 1, ('fp_rect', 'B.Fab'): 1, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 2, ('fp_rect', 'F.CrtYd'): 1, ('fp_rect', 'F.Fab'): 1, ('fp_text', 'F.Fab'): 1}
+== MountingHole_3.2mm_M3 (3 placed) {'graphics': 3, 'attr': 3}
+   e.g. H3:
+     graphics board {('fp_circle', 'B.CrtYd'): 1} lib {('fp_circle', 'Cmts.User'): 1, ('fp_text', 'F.Fab'): 1}
+     attr board "board_only exclude_from_pos_files exclude_from_bom" lib "exclude_from_pos_files exclude_from_bom"
+== R_0603_1608Metric (59 placed) {'3D': 4, 'pad board': 74, 'pad lib': 74, 'graphics': 37}
+   e.g. R123:
+     3D model board [] lib ['${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step']
+== R_1206_3216Metric (1 placed) {'pad board': 2, 'pad lib': 2, 'graphics': 1}
+   e.g. R64:
+     pad board ('1', 'smd', 'roundrect', 1.462, 0.0, 0.0, 1.125, 1.75, None, None, 0.222222)
+     pad board ('2', 'smd', 'roundrect', -1.462, 0.0, 0.0, 1.125, 1.75, None, None, 0.222222)
+     pad lib   ('1', 'smd', 'roundrect', -1.462, 0.0, 0.0, 1.125, 1.75, None, None, 0.222222)
+     pad lib   ('2', 'smd', 'roundrect', 1.462, 0.0, 0.0, 1.125, 1.75, None, None, 0.222222)
+     graphics board {('fp_line', 'B.SilkS'): 2, ('fp_rect', 'B.CrtYd'): 1, ('fp_rect', 'B.Fab'): 1, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 2, ('fp_rect', 'F.CrtYd'): 1, ('fp_rect', 'F.Fab'): 1, ('fp_text', 'F.Fab'): 1}
+== R_2512_6332Metric (5 placed) {'pad board': 8, 'pad lib': 8, 'graphics': 4}
+   e.g. R73:
+     pad board ('1', 'smd', 'roundrect', 2.962, 0.0, 0.0, 1.225, 3.35, None, None, 0.204082)
+     pad board ('2', 'smd', 'roundrect', -2.962, 0.0, 0.0, 1.225, 3.35, None, None, 0.204082)
+     pad lib   ('1', 'smd', 'roundrect', -2.962, 0.0, 0.0, 1.225, 3.35, None, None, 0.204082)
+     pad lib   ('2', 'smd', 'roundrect', 2.962, 0.0, 0.0, 1.225, 3.35, None, None, 0.204082)
+     graphics board {('fp_line', 'B.SilkS'): 2, ('fp_rect', 'B.CrtYd'): 1, ('fp_rect', 'B.Fab'): 1, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 2, ('fp_rect', 'F.CrtYd'): 1, ('fp_rect', 'F.Fab'): 1, ('fp_text', 'F.Fab'): 1}
+== SMDIP-4_W9.53mm (5 placed) {'pad board': 15, 'pad lib': 15, 'graphics': 5}
+   e.g. U12:
+     pad board ('1', 'smd', 'roundrect', 4.765, -1.27, 0.0, 2.0, 1.78, None, None, 0.140449)
+     pad board ('2', 'smd', 'roundrect', 4.765, 1.27, 0.0, 2.0, 1.78, None, None, 0.140449)
+     pad board ('3', 'smd', 'roundrect', -4.765, 1.27, 0.0, 2.0, 1.78, None, None, 0.140449)
+     pad lib   ('1', 'smd', 'roundrect', -4.765, -1.27, 0.0, 2.0, 1.78, None, None, 0.140449)
+     pad lib   ('2', 'smd', 'roundrect', -4.765, 1.27, 0.0, 2.0, 1.78, None, None, 0.140449)
+     pad lib   ('3', 'smd', 'roundrect', 4.765, 1.27, 0.0, 2.0, 1.78, None, None, 0.140449)
+== SOT-23 (13 placed) {'pad board': 24, 'pad lib': 24, 'graphics': 8}
+   e.g. Q3:
+     pad board ('1', 'smd', 'roundrect', 0.938, -0.95, 0.0, 1.475, 0.6, None, None, 0.25)
+     pad board ('2', 'smd', 'roundrect', 0.938, 0.95, 0.0, 1.475, 0.6, None, None, 0.25)
+     pad board ('3', 'smd', 'roundrect', -0.938, 0.0, 0.0, 1.475, 0.6, None, None, 0.25)
+     pad lib   ('1', 'smd', 'roundrect', -0.938, -0.95, 0.0, 1.475, 0.6, None, None, 0.25)
+     pad lib   ('2', 'smd', 'roundrect', -0.938, 0.95, 0.0, 1.475, 0.6, None, None, 0.25)
+     pad lib   ('3', 'smd', 'roundrect', 0.938, 0.0, 0.0, 1.475, 0.6, None, None, 0.25)
+== SOT-23-6 (3 placed) {'3D': 1, 'pad board': 3, 'pad lib': 3, 'graphics': 1}
+   e.g. U17:
+     3D model board [] lib ['${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step']
+== SW_SPST_B3U-1000P (1 placed) {'pad board': 2, 'pad lib': 2, 'graphics': 1}
+   e.g. SW1:
+     pad board ('1', 'smd', 'rect', 1.7, 0.0, 0.0, 0.9, 1.7, None, None, None)
+     pad board ('2', 'smd', 'rect', -1.7, 0.0, 0.0, 0.9, 1.7, None, None, None)
+     pad lib   ('1', 'smd', 'rect', -1.7, 0.0, 0.0, 0.9, 1.7, None, None, None)
+     pad lib   ('2', 'smd', 'rect', 1.7, 0.0, 0.0, 0.9, 1.7, None, None, None)
+     graphics board {('fp_line', 'B.SilkS'): 6, ('fp_line', 'B.CrtYd'): 4, ('fp_line', 'B.Fab'): 4, ('fp_circle', 'B.Fab'): 1, ('fp_text', 'B.Fab'): 1} lib {('fp_line', 'F.SilkS'): 6, ('fp_line', 'F.CrtYd'): 4, ('fp_line', 'F.Fab'): 4,
+== TSSOP-8_3x3mm_P0.65mm (1 placed) {'pad board': 3, 'pad lib': 3, 'graphics': 1}
+   e.g. U16:
+     pad board ('1', 'smd', 'rect', 2.15, -0.975, 0.0, 1.1, 0.4, None, None, None)
+     pad board ('2', 'smd', 'rect', 2.15, -0.325, 0.0, 1.1, 0.4, None, None, None)
+     pad board ('3', 'smd', 'rect', 2.15, 0.325, 0.0, 1.1, 0.4, None, None, None)
+     pad lib   ('1', 'smd', 'rect', -2.15, -0.975, 0.0, 1.1, 0.4, None, None, None)
+     pad lib   ('2', 'smd', 'rect', -2.15, -0.325, 0.0, 1.1, 0.4, None, None, None)
+     pad lib   ('3', 'smd', 'rect', -2.15, 0.325, 0.0, 1.1, 0.4, None, None, None)
+== TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal (1 placed) {'pad board': 1, 'pad lib': 1}
+   e.g. J1:
+     pad board ('1', 'thru_hole', 'oval', 0.0, 0.0, 0.0, 1.7, 3.0, 1.3, None, None)
+     pad lib   ('1', 'thru_hole', 'oval', 0.0, 0.0, 0.0, 1.7, 3.0, 1.3, None, 0.096154)
+== TestPoint_Pad_D1.5mm (30 placed) {'graphics': 30}
+   e.g. TP19:
+     graphics board {('fp_circle', 'B.SilkS'): 1, ('fp_circle', 'B.CrtYd'): 1, ('fp_text', 'B.Fab'): 1} lib {('fp_circle', 'F.SilkS'): 1, ('fp_circle', 'F.CrtYd'): 1, ('fp_text', 'F.Fab'): 1}
+== USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal (1 placed) {'pad board': 3, 'pad lib': 3}
+   e.g. J5:
+     pad board ('SH', 'thru_hole', 'oval', -4.32, -3.105, 0.0, 1.0, 2.1, 0.6, '2', None)
+     pad board ('SH', 'thru_hole', 'oval', -4.32, 1.075, 0.0, 1.0, 1.8, 0.6, '2', None)
+     pad board ('SH', 'thru_hole', 'oval', 4.32, -3.105, 0.0, 1.0, 2.1, 0.6, '2', None)
+     pad lib   ('SH', 'thru_hole', 'oval', -4.32, -3.105, 0.0, 1.0, 2.1, 0.6, None, None)
+     pad lib   ('SH', 'thru_hole', 'oval', -4.32, 1.075, 0.0, 1.0, 1.8, 0.6, None, None)
+     pad lib   ('SH', 'thru_hole', 'oval', 4.32, -3.105, 0.0, 1.0, 2.1, 0.6, None, None)

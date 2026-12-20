@@ -1,0 +1,82 @@
+{
+ "connectivity": {
+  "nets_with_pads": 110,
+  "unconnected_links": 0,
+  "unconnected_nets": {},
+  "isolated_copper_items": {}
+ },
+ "parity": {
+  "schematic_nodes": 542,
+  "pcb_netted_pads": 525,
+  "mismatches": [],
+  "mismatch_count": 0,
+  "only_pcb": [
+   "H1",
+   "H2",
+   "H3"
+  ],
+  "only_sch": []
+ },
+ "mains_identity_vs_ref": {
+  "symmetric_difference_mm2": {
+   "F.Cu": 0.0,
+   "In1.Cu": 0.0,
+   "In2.Cu": 0.0,
+   "In3.Cu": 0.0,
+   "In4.Cu": 0.0,
+   "B.Cu": 0.0
+  },
+  "identical": true
+ },
+ "track_via_copper_diff_vs_ref": {},
+ "placement_diff_vs_ref": {},
+ "zone_fill_area_change_mm2": {
+  "GND@In1.Cu": -3.835,
+  "GND@In4.Cu": -3.835,
+  "GND@F.Cu": -0.024
+ },
+ "drc_warnings": {
+  "total": 129,
+  "by_type": {
+   "lib_footprint_mismatch": 129
+  },
+  "by_library": {
+   "?": 129
+  },
+  "by_prefix": {
+   "?": 129
+  },
+  "examples": [
+   {
+    "type": "lib_footprint_mismatch",
+    "severity": "warning",
+    "message": "Footprint 'TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal' does not match copy in library 'svc_din'",
+    "location": {
+     "x": 77.5,
+     "y": 120.0,
+     "unit": "mm"
+    }
+   },
+   {
+    "type": "lib_footprint_mismatch",
+    "severity": "warning",
+    "message": "Footprint 'TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal' does not match copy in library 'svc_din'",
+    "location": {
+     "x": 97.04,
+     "y": 44.8,
+     "unit": "mm"
+    }
+   },
+   {
+    "type": "lib_footprint_mismatch",
+    "severity": "warning",
+    "message": "Footprint 'TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal' does not match copy in library 'svc_din'",
+    "location": {
+     "x": 89.75,
+     "y": 120.0,
+     "unit": "mm"
+    }
+   }
+  ]
+ }
+}
