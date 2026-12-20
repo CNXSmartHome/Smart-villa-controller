@@ -1,0 +1,23 @@
+Worst-case distance (mm) to the nearest MAINS live region (relay contact half / PS1 input half / J1,F1,F2,RV1 bodies) | to any MAINS housing; requirement 8.5
+item                T0_SMA            T1_SMA            T2_SMA            T3_SMA            T2_PIGTAIL        T2_FPC            
+LAN adapter          0.50 |  0.54      6.96 |  6.97      9.10 |  9.10     -                  9.10 |  9.10      9.10 |  9.10     
+LAN adapter J1       0.82 |  0.82      5.46 |  5.46     10.30 | 10.30     -                 10.30 | 10.30     10.30 | 10.30     
+J1 IDC socket        0.32 |  0.32      4.38 |  4.38      9.80 |  9.80     -                  9.80 |  9.80      9.80 |  9.80     
+LAN ribbon           7.80 |  4.46     11.56 |  8.45     14.18 | 11.92     -                 14.18 | 11.92     14.18 | 11.92     
+LAN bracket         11.72 | 11.72     13.41 | 13.50     11.72 | 11.72     -                 11.72 | 11.72     11.72 | 11.72     
+LAN WIZ850io        15.48 | 15.58     15.48 | 15.58     15.48 | 15.58     -                 15.48 | 15.58     15.48 | 15.58     
+J9 IDC socket       20.05 | 16.23     20.05 | 16.23     25.42 | 19.23     -                 25.42 | 19.23     25.42 | 19.23     
+HMI harness         11.55 |  1.34     11.55 |  1.34     11.55 |  1.34     11.55 |  1.34     11.55 |  1.34     11.55 |  1.34     
+antenna coax 1.37   15.55 |  5.30     15.55 |  5.30     15.55 |  5.30     15.55 |  5.30     -                 -                 
+antenna cable 1.13  -                 -                 -                 -                 15.55 |  5.30     15.55 |  5.30     
+SMA bulkhead        39.91 | 29.83     39.91 | 29.83     39.91 | 29.83     39.91 | 29.83     -                 -                 
+FPC antenna 146153  -                 -                 -                 -                 -                 29.05 | 28.60     
+whip (external)     -                 -                 -                 -                 31.70 | 30.90     -                 
+screw2 M3x14        27.48 |  5.25     27.48 |  5.25     27.48 |  5.25     27.48 |  5.25     27.48 |  5.25     27.48 |  5.25     
+J6                  11.60 |  1.35     11.60 |  1.35     11.60 |  1.35     11.60 |  1.35     11.60 |  1.35     11.60 |  1.35     
+U2                  13.75 |  3.50     13.75 |  3.50     13.75 |  3.50     13.75 |  3.50     13.75 |  3.50     13.75 |  3.50     
+BT1                  1.40 |  1.40      1.40 |  1.40      1.40 |  1.40      1.40 |  1.40      1.40 |  1.40      1.40 |  1.40     
+
+solid interference: {'T0_SMA': 'none', 'T1_SMA': [['J1 IDC socket', 'HMI harness', 4.49]], 'T2_SMA': 'none', 'T3_SMA': 'none', 'T2_PIGTAIL': 'none', 'T2_FPC': 'none'}
+LAN info: {'T0_SMA': {}, 'T1_SMA': {'adapter_bottom': 31.86, 'header_rows': [36.0, 33.46], 'raise_mm': 6.460000000000004}, 'T2_SMA': {'adapter_bottom': 34.0, 'header_centre_z': 38.0, 'raise_mm': 8.600000000000005, 'j9_change': '2x8 1.27 mm (main PCB footprint change required)'}, 'T3_SMA': {'note': 'LAN stack removed; Wi-Fi variant with blank insert; Ethernet moved to a separate module'}, 'T2_PIGTAIL': {'adapter_bottom': 34.0, 'header_centre_z': 38.0, 'raise_mm': 8.600000000000005, 'j9_change': '2x8 1.27 mm (main PCB footprint change required)'}, 'T2_FPC': {'adapter_bottom': 34.0, 'header_centre_z': 38.0, 'raise_mm': 8.600000000000005, 'j9_change': '2x8 1.27 mm (main PCB footprint change required)'}}
+assembly slack (cover lifted 30 mm): {'T0_SMA': {'antenna coax 1.37': 16.9, 'LAN ribbon': 12.3, 'HMI harness': 19.5}, 'T1_SMA': {'antenna coax 1.37': 16.9, 'LAN ribbon': 13.6, 'HMI harness': 19.5}, 'T2_SMA': {'antenna coax 1.37': 16.9, 'LAN ribbon': 16.0, 'HMI harness': 19.5}, 'T3_SMA': {'antenna coax 1.37': 16.9, 'HMI harness': 19.5}, 'T2_PIGTAIL': {'antenna cable 1.13': 21.1, 'LAN ribbon': 16.0, 'HMI harness': 19.5}, 'T2_FPC': {'antenna cable 1.13': 20.3, 'LAN ribbon': 16.0, 'HMI harness': 19.5}}

@@ -1,0 +1,59 @@
+base solids 1 valid True vol cm3 33.3
+cover solids 1 valid True vol cm3 51.8
+foot solids 1 valid True vol cm3 2.1
+button solids 1 valid True vol cm3 0.1
+VARIANT r7d_T2_SMA INTERFERENCE: none
+  INS LAN WIZ850io           off-board pins  26.26 | live-half  15.48 (K4 contact half) | housing  15.58 (K4) | strict PASS | level-C PASS
+  INS LAN adapter            off-board pins  22.90 | live-half   9.10 (K4 contact half) | housing   9.10 (K4) | strict PASS | level-C PASS
+  INS LAN adapter J1         off-board pins  24.13 | live-half  10.30 (K4 contact half) | housing  10.30 (K4) | strict PASS | level-C PASS
+  INS J1 IDC socket          off-board pins  23.61 | live-half   9.80 (K3 contact half) | housing   9.80 (K3) | strict PASS | level-C PASS
+  INS LAN bracket            off-board pins  22.12 | live-half  11.72 (K4 contact half) | housing  11.72 (K4) | strict PASS | level-C PASS
+  INS LAN ribbon             off-board pins  27.49 | live-half  14.18 (K3 contact half) | housing  11.92 (K3) | strict PASS | level-C PASS
+  INS J9 IDC socket          off-board pins  27.27 | live-half  25.42 (K4 contact half) | housing  19.23 (K4) | strict PASS | level-C PASS
+  INS HMI harness            off-board pins  13.65 | live-half  11.55 (K4 contact half) | housing   1.34 (K4) | strict FAIL | level-C PASS
+  INS J7 header on HMI       off-board pins  37.30 | live-half  18.68 (PS1 input half) | housing  18.68 (PS1) | strict PASS | level-C PASS
+  INS hmi                    off-board pins  43.30 | live-half  23.30 (PS1 input half) | housing  23.30 (PS1) | strict PASS | level-C PASS
+  INS antenna coax 1.37      off-board pins  17.34 | live-half  15.55 (K4 contact half) | housing   5.30 (K4) | strict FAIL | level-C PASS
+  INS SMA bulkhead           off-board pins  43.30 | live-half  39.91 (K4 contact half) | housing  29.83 (K4) | strict PASS | level-C PASS
+  INS LAN RJ45 plug          off-board pins  43.29 | live-half  30.52 (K4 contact half) | housing  30.61 (K4) | strict PASS | level-C PASS
+  INS plug USB-C overmold    off-board pins  51.90 | live-half  50.65 (K4 contact half) | housing  40.40 (K4) | strict PASS | level-C PASS
+  INS screw1 M3x14           off-board pins   9.70 | live-half   9.21 (F2 body) | housing   9.21 (F2) | strict PASS | level-C PASS
+  INS screw2 M3x14           off-board pins  45.05 | live-half  27.48 (PS1 input half) | housing   5.25 (PS1) | strict FAIL | level-C PASS
+  INS screw3 M3x14           off-board pins  49.76 | live-half  48.51 (K4 contact half) | housing  39.93 (K4) | strict PASS | level-C PASS
+  INS J6                     on-board  pins  12.88 | live-half  11.60 (K4 contact half) | housing   1.35 (K4) | strict FAIL | level-C PASS
+  INS J9                     on-board  pins  27.61 | live-half  26.13 (K4 contact half) | housing  19.91 (K4) | strict PASS | level-C PASS
+  INS J5                     on-board  pins  43.49 | live-half  42.24 (K4 contact half) | housing  31.99 (K4) | strict PASS | level-C PASS
+  INS U2                     on-board  pins  15.00 | live-half  13.75 (K2 contact half) | housing   3.50 (K2) | strict FAIL | level-C PASS
+  INS BT1                    on-board  pins  12.30 | live-half   1.40 (PS1 input half) | housing   1.40 (PS1) | strict FAIL | level-C FAIL
+  ENVELOPES +-3 mm: {'antenna cable': {'live_half': (21.32, 'K4 contact half'), 'housing': (11.07, 'K4'), 'pins': 23.32}, 'LAN ribbon': {'live_half': (20.65, 'K3 contact half'), 'housing': (12.13, 'K3'), 'pins': 30.13}, 'HMI harness': {'live_half': (13.27, 'K2 contact half'), 'housing': (11.13, 'K4'), 'pins': 24.55}}
+  TOL J1 / cover                                 nom   1.10 worst   0.33 
+  TOL LAN WIZ850io / cover                       nom   0.92 worst   0.42 
+  TOL LAN RJ45 plug / cover                      nom   1.10 worst   0.60 
+  TOL LAN adapter / K4                           nom   9.60 worst   9.10 
+  TOL LAN adapter / K3                           nom  14.00 worst  13.56 
+  TOL J1 IDC socket / K3                         nom  10.30 worst   9.80 
+  TOL J1 IDC socket / K4                         nom  10.30 worst   9.80 
+  TOL LAN adapter J1 / K4                        nom  10.80 worst  10.30 
+  TOL LAN adapter J1 / LAN bracket               nom   0.90 worst   0.60 
+  TOL J1 IDC socket / HMI harness                nom   4.18 worst   3.61 
+  TOL LAN ribbon / HMI harness                   nom   2.19 worst   2.00 
+  TOL LAN ribbon / K3                            nom  12.42 worst  11.92 
+  TOL HMI harness / K4                           nom   1.64 worst   1.34 
+  TOL J6 / K4                                    nom   1.65 worst   1.35 
+  TOL BT1 / PS1                                  nom   1.70 worst   1.40 
+  TOL antenna coax 1.37 / K4                     nom   5.60 worst   5.30 
+  TOL antenna coax 1.37 / PS1                    nom  36.60 worst  36.30 
+  TOL antenna coax 1.37 / HMI harness            nom   4.18 worst   4.18 
+  TOL antenna coax 1.37 / LAN ribbon             nom   7.91 worst   7.71 
+  TOL antenna coax 1.37 / cover                  nom   6.00 worst   5.60 
+  TOL antenna coax 1.37 / hmi                    nom  34.68 worst  34.52 
+  TOL plug USB-C overmold / cover                nom   0.77 worst   0.07 <0.3 TIGHT
+  TOL RV1 / cover                                nom   1.90 worst   1.20 
+  TOL PS1 / cover                                nom   2.40 worst   1.70 
+  TOL J9 IDC socket / cover                      nom   5.00 worst   4.30 
+  TOL J9 IDC socket / screw3 M3x14               nom  10.32 worst   9.81 
+  ASSEMBLY (cover lifted 30 mm to mate): {'antenna coax 1.37': {'closed': 39.2, 'lift30': 56.1, 'slack': 16.9}, 'LAN ribbon': {'closed': 67.1, 'lift30': 83.1, 'slack': 16.0}, 'HMI harness': {'closed': 70.3, 'lift30': 89.8, 'slack': 19.5}}
+base valid True
+cover valid True
+foot valid True
+button valid True

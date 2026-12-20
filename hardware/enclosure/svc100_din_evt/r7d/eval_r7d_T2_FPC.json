@@ -1,0 +1,520 @@
+{
+ "variant": "r7d_T2_FPC",
+ "lan": "T2",
+ "antenna": "FPC",
+ "laninfo": {
+  "adapter_bottom": 34.0,
+  "header_centre_z": 38.0,
+  "raise_mm": 8.600000000000005,
+  "j9_change": "2x8 1.27 mm (main PCB footprint change required)"
+ },
+ "interference": [],
+ "insulation": [
+  {
+   "item": "LAN WIZ850io",
+   "kind": "off-board",
+   "pins_wc": 26.26,
+   "live_half_wc": 15.48,
+   "live_half": "K4 contact half",
+   "housing_wc": 15.58,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "LAN adapter",
+   "kind": "off-board",
+   "pins_wc": 22.9,
+   "live_half_wc": 9.1,
+   "live_half": "K4 contact half",
+   "housing_wc": 9.1,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "LAN adapter J1",
+   "kind": "off-board",
+   "pins_wc": 24.13,
+   "live_half_wc": 10.3,
+   "live_half": "K4 contact half",
+   "housing_wc": 10.3,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "J1 IDC socket",
+   "kind": "off-board",
+   "pins_wc": 23.61,
+   "live_half_wc": 9.8,
+   "live_half": "K3 contact half",
+   "housing_wc": 9.8,
+   "housing": "K3",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "LAN bracket",
+   "kind": "off-board",
+   "pins_wc": 22.12,
+   "live_half_wc": 11.72,
+   "live_half": "K4 contact half",
+   "housing_wc": 11.72,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "LAN ribbon",
+   "kind": "off-board",
+   "pins_wc": 27.49,
+   "live_half_wc": 14.18,
+   "live_half": "K3 contact half",
+   "housing_wc": 11.92,
+   "housing": "K3",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "J9 IDC socket",
+   "kind": "off-board",
+   "pins_wc": 27.27,
+   "live_half_wc": 25.42,
+   "live_half": "K4 contact half",
+   "housing_wc": 19.23,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "HMI harness",
+   "kind": "off-board",
+   "pins_wc": 13.65,
+   "live_half_wc": 11.55,
+   "live_half": "K4 contact half",
+   "housing_wc": 1.34,
+   "housing": "K4",
+   "strict": "FAIL",
+   "level_c": "PASS"
+  },
+  {
+   "item": "J7 header on HMI",
+   "kind": "off-board",
+   "pins_wc": 37.3,
+   "live_half_wc": 18.68,
+   "live_half": "PS1 input half",
+   "housing_wc": 18.68,
+   "housing": "PS1",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "hmi",
+   "kind": "off-board",
+   "pins_wc": 43.3,
+   "live_half_wc": 23.3,
+   "live_half": "PS1 input half",
+   "housing_wc": 23.3,
+   "housing": "PS1",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "antenna cable 1.13",
+   "kind": "off-board",
+   "pins_wc": 17.38,
+   "live_half_wc": 15.55,
+   "live_half": "K4 contact half",
+   "housing_wc": 5.3,
+   "housing": "K4",
+   "strict": "FAIL",
+   "level_c": "PASS"
+  },
+  {
+   "item": "FPC antenna 146153",
+   "kind": "off-board",
+   "pins_wc": 52.2,
+   "live_half_wc": 29.05,
+   "live_half": "PS1 input half",
+   "housing_wc": 28.6,
+   "housing": "PS1",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "LAN RJ45 plug",
+   "kind": "off-board",
+   "pins_wc": 43.29,
+   "live_half_wc": 30.52,
+   "live_half": "K4 contact half",
+   "housing_wc": 30.61,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "plug USB-C overmold",
+   "kind": "off-board",
+   "pins_wc": 51.9,
+   "live_half_wc": 50.65,
+   "live_half": "K4 contact half",
+   "housing_wc": 40.4,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "screw1 M3x14",
+   "kind": "off-board",
+   "pins_wc": 9.7,
+   "live_half_wc": 9.21,
+   "live_half": "F2 body",
+   "housing_wc": 9.21,
+   "housing": "F2",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "screw2 M3x14",
+   "kind": "off-board",
+   "pins_wc": 45.05,
+   "live_half_wc": 27.48,
+   "live_half": "PS1 input half",
+   "housing_wc": 5.25,
+   "housing": "PS1",
+   "strict": "FAIL",
+   "level_c": "PASS"
+  },
+  {
+   "item": "screw3 M3x14",
+   "kind": "off-board",
+   "pins_wc": 49.76,
+   "live_half_wc": 48.51,
+   "live_half": "K4 contact half",
+   "housing_wc": 39.93,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "J6",
+   "kind": "on-board",
+   "pins_wc": 12.88,
+   "live_half_wc": 11.6,
+   "live_half": "K4 contact half",
+   "housing_wc": 1.35,
+   "housing": "K4",
+   "strict": "FAIL",
+   "level_c": "PASS"
+  },
+  {
+   "item": "J9",
+   "kind": "on-board",
+   "pins_wc": 27.61,
+   "live_half_wc": 26.13,
+   "live_half": "K4 contact half",
+   "housing_wc": 19.91,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "J5",
+   "kind": "on-board",
+   "pins_wc": 43.49,
+   "live_half_wc": 42.24,
+   "live_half": "K4 contact half",
+   "housing_wc": 31.99,
+   "housing": "K4",
+   "strict": "PASS",
+   "level_c": "PASS"
+  },
+  {
+   "item": "U2",
+   "kind": "on-board",
+   "pins_wc": 15.0,
+   "live_half_wc": 13.75,
+   "live_half": "K2 contact half",
+   "housing_wc": 3.5,
+   "housing": "K2",
+   "strict": "FAIL",
+   "level_c": "PASS"
+  },
+  {
+   "item": "BT1",
+   "kind": "on-board",
+   "pins_wc": 12.3,
+   "live_half_wc": 1.4,
+   "live_half": "PS1 input half",
+   "housing_wc": 1.4,
+   "housing": "PS1",
+   "strict": "FAIL",
+   "level_c": "FAIL"
+  }
+ ],
+ "envelopes": {
+  "antenna cable": {
+   "live_half": [
+    18.91,
+    "K4 contact half"
+   ],
+   "housing": [
+    8.66,
+    "K4"
+   ],
+   "pins": 21.28
+  },
+  "LAN ribbon": {
+   "live_half": [
+    20.65,
+    "K3 contact half"
+   ],
+   "housing": [
+    12.13,
+    "K3"
+   ],
+   "pins": 30.13
+  },
+  "HMI harness": {
+   "live_half": [
+    13.27,
+    "K2 contact half"
+   ],
+   "housing": [
+    11.13,
+    "K4"
+   ],
+   "pins": 24.55
+  }
+ },
+ "tolerance": [
+  {
+   "pair": "J1 / cover",
+   "nominal": 1.1,
+   "worst_case": 0.33
+  },
+  {
+   "pair": "LAN WIZ850io / cover",
+   "nominal": 0.92,
+   "worst_case": 0.42
+  },
+  {
+   "pair": "LAN RJ45 plug / cover",
+   "nominal": 1.1,
+   "worst_case": 0.6
+  },
+  {
+   "pair": "LAN adapter / K4",
+   "nominal": 9.6,
+   "worst_case": 9.1
+  },
+  {
+   "pair": "LAN adapter / K3",
+   "nominal": 14.0,
+   "worst_case": 13.56
+  },
+  {
+   "pair": "J1 IDC socket / K3",
+   "nominal": 10.3,
+   "worst_case": 9.8
+  },
+  {
+   "pair": "J1 IDC socket / K4",
+   "nominal": 10.3,
+   "worst_case": 9.8
+  },
+  {
+   "pair": "LAN adapter J1 / K4",
+   "nominal": 10.8,
+   "worst_case": 10.3
+  },
+  {
+   "pair": "LAN adapter J1 / LAN bracket",
+   "nominal": 0.9,
+   "worst_case": 0.6
+  },
+  {
+   "pair": "J1 IDC socket / HMI harness",
+   "nominal": 4.18,
+   "worst_case": 3.61
+  },
+  {
+   "pair": "LAN ribbon / HMI harness",
+   "nominal": 2.19,
+   "worst_case": 2.0
+  },
+  {
+   "pair": "LAN ribbon / K3",
+   "nominal": 12.42,
+   "worst_case": 11.92
+  },
+  {
+   "pair": "HMI harness / K4",
+   "nominal": 1.64,
+   "worst_case": 1.34
+  },
+  {
+   "pair": "J6 / K4",
+   "nominal": 1.65,
+   "worst_case": 1.35
+  },
+  {
+   "pair": "BT1 / PS1",
+   "nominal": 1.7,
+   "worst_case": 1.4
+  },
+  {
+   "pair": "antenna cable 1.13 / K4",
+   "nominal": 5.6,
+   "worst_case": 5.3
+  },
+  {
+   "pair": "antenna cable 1.13 / PS1",
+   "nominal": 23.92,
+   "worst_case": 23.62
+  },
+  {
+   "pair": "antenna cable 1.13 / HMI harness",
+   "nominal": 3.57,
+   "worst_case": 3.57
+  },
+  {
+   "pair": "antenna cable 1.13 / LAN ribbon",
+   "nominal": 0.69,
+   "worst_case": 0.48
+  },
+  {
+   "pair": "antenna cable 1.13 / cover",
+   "nominal": 1.13,
+   "worst_case": 0.73
+  },
+  {
+   "pair": "antenna cable 1.13 / hmi",
+   "nominal": 3.23,
+   "worst_case": 3.06
+  },
+  {
+   "pair": "FPC antenna 146153 / hmi",
+   "nominal": 3.7,
+   "worst_case": 3.7
+  },
+  {
+   "pair": "FPC antenna 146153 / LAN WIZ850io",
+   "nominal": 41.53,
+   "worst_case": 41.23
+  },
+  {
+   "pair": "plug USB-C overmold / cover",
+   "nominal": 0.77,
+   "worst_case": 0.07
+  },
+  {
+   "pair": "RV1 / cover",
+   "nominal": 1.9,
+   "worst_case": 1.2
+  },
+  {
+   "pair": "PS1 / cover",
+   "nominal": 2.4,
+   "worst_case": 1.7
+  },
+  {
+   "pair": "J9 IDC socket / cover",
+   "nominal": 5.0,
+   "worst_case": 4.3
+  },
+  {
+   "pair": "J9 IDC socket / screw3 M3x14",
+   "nominal": 10.32,
+   "worst_case": 9.81
+  }
+ ],
+ "assembly": {
+  "antenna cable 1.13": {
+   "closed": 75.1,
+   "lift30": 95.4,
+   "slack": 20.3
+  },
+  "LAN ribbon": {
+   "closed": 67.1,
+   "lift30": 83.1,
+   "slack": 16.0
+  },
+  "HMI harness": {
+   "closed": 70.3,
+   "lift30": 89.8,
+   "slack": 19.5
+  }
+ },
+ "coax": [
+  [
+   16,
+   -9,
+   13.8
+  ],
+  [
+   16,
+   -15,
+   13.8
+  ],
+  [
+   14,
+   -21,
+   20.0
+  ],
+  [
+   8,
+   -18.4,
+   32.5
+  ],
+  [
+   2,
+   -17.8,
+   40.0
+  ],
+  [
+   -5,
+   -17.0,
+   50.0
+  ],
+  [
+   -12,
+   -16.5,
+   56.6
+  ],
+  [
+   -26.5,
+   -15.5,
+   58.0
+  ]
+ ],
+ "coax_len": 75.05538516378185,
+ "rib": [
+  [
+   9.649999999999999,
+   0.0,
+   38.0
+  ],
+  [
+   4.0,
+   -14.0,
+   36.0
+  ],
+  [
+   5.0,
+   -24.0,
+   30.0
+  ],
+  [
+   39.0,
+   -24.0,
+   26.0
+  ],
+  [
+   42.25,
+   -26.39,
+   21.6
+  ]
+ ]
+}
