@@ -1,0 +1,36 @@
+** Drc report for svc100_din_main_evt.kicad_pcb **
+** Created on 2026-12-20T22:39:12 **
+** Report includes: Errors, Warnings **
+
+** Found 6 DRC violations **
+[lib_footprint_mismatch]: Footprint 'TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal' does not match copy in library 'svc_din'
+    Local override; warning
+    @(77.5000 mm, 120.0000 mm): Footprint J2
+[lib_footprint_mismatch]: Footprint 'TerminalBlock_Phoenix_MKDS-1,5-9-5.08_1x09_P5.08mm_Horizontal' does not match copy in library 'svc_din'
+    Local override; warning
+    @(97.0400 mm, 44.8000 mm): Footprint J1
+[lib_footprint_mismatch]: Footprint 'TerminalBlock_Phoenix_PT-1,5-8-3.5-H_1x08_P3.50mm_Horizontal' does not match copy in library 'svc_din'
+    Local override; warning
+    @(89.7500 mm, 120.0000 mm): Footprint J3
+[lib_footprint_mismatch]: Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'
+    Local override; warning
+    @(146.0000 mm, 121.0000 mm): Footprint H3
+[lib_footprint_mismatch]: Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'
+    Local override; warning
+    @(55.0000 mm, 118.5000 mm): Footprint H2
+[lib_footprint_mismatch]: Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'svc_din'
+    Local override; warning
+    @(146.0000 mm, 44.2000 mm): Footprint H1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

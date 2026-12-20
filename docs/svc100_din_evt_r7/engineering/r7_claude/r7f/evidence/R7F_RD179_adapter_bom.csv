@@ -1,0 +1,6 @@
+"Reference","Value","Footprint","MPN","DNP","QUANTITY"
+"C1","10uF","svc_din:C_0805_2012Metric","Murata GRM21BR71A106KE51L","","1"
+"C2","100nF","svc_din:C_0603_1608Metric","Murata GRM188R71H104KA93D","","1"
+"J1","LAN EXP 2x8 1.27mm keyed","svc_din:Header_2x08_P1.27mm_Shrouded_Vertical_Amphenol_20021511-00016T4LF","Amphenol 20021511-00016T4LF","","1"
+"J2","WIZ J1 (SPI)","svc_din:PinSocket_1x06_P2.54mm_Vertical","Wurth 61300611821","","1"
+"J3","WIZ J2 (PWR/CTRL)","svc_din:PinSocket_1x06_P2.54mm_Vertical","Wurth 61300611821","","1"

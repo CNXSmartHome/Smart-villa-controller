@@ -1,0 +1,6 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"J1","LAN EXP 2x8 1.27mm keyed","Header_2x08_P1.27mm_Shrouded_Vertical_Amphenol_20021511-00016T4LF",110.955000,-115.565000,-90.000000,bottom
+"C1","10uF","C_0805_2012Metric",121.300000,-106.400000,0.000000,top
+"C2","100nF","C_0603_1608Metric",121.300000,-109.400000,0.000000,top
+"J2","WIZ J1 (SPI)","PinSocket_1x06_P2.54mm_Vertical",105.240000,-103.000000,0.000000,top
+"J3","WIZ J2 (PWR/CTRL)","PinSocket_1x06_P2.54mm_Vertical",125.560000,-103.000000,0.000000,top

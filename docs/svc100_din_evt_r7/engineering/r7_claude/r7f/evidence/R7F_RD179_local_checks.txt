@@ -1,0 +1,56 @@
+== main: drill units metric=True
+ PTH drill file : {0.2: 12, 0.25: 5, 0.3: 323, 0.4: 14, 0.6: 8, 0.7: 16, 0.75: 10, 0.8: 2, 1.0: 2, 1.1: 16, 1.2: 11, 1.3: 9, 1.5: 4}
+ PTH board (round only): {0.2: 12, 0.25: 5, 0.3: 323, 0.4: 14, 0.6: 4, 0.7: 16, 0.75: 10, 0.8: 2, 1.0: 2, 1.1: 16, 1.2: 11, 1.3: 9, 1.5: 4}
+ NPTH drill file: {0.65: 2, 3.2: 3}  board: {0.65: 2, 3.2: 3}
+ round PTH counts match board: False
+ job: size {'X': 100.1, 'Y': 85.1} layers 6 thick 1.5384 files 13
+ edge cuts draw ops: 4
+   svc100_din_main_evt-B_Cu.gbr bytes 524108 ends M02 True
+   svc100_din_main_evt-B_Mask.gbr bytes 17448 ends M02 True
+   svc100_din_main_evt-B_Paste.gbr bytes 10847 ends M02 True
+   svc100_din_main_evt-B_Silkscreen.gbr bytes 239676 ends M02 True
+   svc100_din_main_evt-Edge_Cuts.gbr bytes 618 ends M02 True
+   svc100_din_main_evt-F_Cu.gbr bytes 495578 ends M02 True
+   svc100_din_main_evt-F_Mask.gbr bytes 16797 ends M02 True
+   svc100_din_main_evt-F_Paste.gbr bytes 11587 ends M02 True
+   svc100_din_main_evt-F_Silkscreen.gbr bytes 214483 ends M02 True
+   svc100_din_main_evt-In1_GND.gbr bytes 370106 ends M02 True
+   svc100_din_main_evt-In2_SIG.gbr bytes 65104 ends M02 True
+   svc100_din_main_evt-In3_PWR.gbr bytes 438951 ends M02 True
+   svc100_din_main_evt-In4_GND.gbr bytes 369927 ends M02 True
+== adapter: drill units metric=True
+ PTH drill file : {0.7: 16, 1.0: 12}
+ PTH board (round only): {0.7: 16, 1.0: 12}
+ NPTH drill file: {}  board: {}
+ round PTH counts match board: True
+ job: size {'X': 32.1, 'Y': 19.3} layers 2 thick 1.6 files 9
+ edge cuts draw ops: 4
+   svc100_lan_adapter-B_Cu.gbr bytes 42483 ends M02 True
+   svc100_lan_adapter-B_Mask.gbr bytes 2123 ends M02 True
+   svc100_lan_adapter-B_Paste.gbr bytes 463 ends M02 True
+   svc100_lan_adapter-B_Silkscreen.gbr bytes 1389 ends M02 True
+   svc100_lan_adapter-Edge_Cuts.gbr bytes 701 ends M02 True
+   svc100_lan_adapter-F_Cu.gbr bytes 48945 ends M02 True
+   svc100_lan_adapter-F_Mask.gbr bytes 3026 ends M02 True
+   svc100_lan_adapter-F_Paste.gbr bytes 1366 ends M02 True
+   svc100_lan_adapter-F_Silkscreen.gbr bytes 5450 ends M02 True
+== main: board fps 202 (board_only 3), BOM refs 199, CPL rows 169, bottom 123, DNP 21
+ BOM<->board parity issues: none
+ CPL issues: ['TP19 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP24 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP22 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP26 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP27 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP18 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP28 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP7 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP30 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP8 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP10 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP12 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP2 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP21 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP6 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP17 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP9 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP1 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP23 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP4 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP11 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP20 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP5 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP15 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP29 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP3 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP16 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP14 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP25 missing in CPL (exclude_from_pos_files exclude_from_bom)', 'TP13 missing in CPL (exclude_from_pos_files exclude_from_bom)']
+ fitted parts without MPN: ['TP1', 'TP2', 'TP28', 'TP3', 'TP4', 'TP5', 'TP6', 'TP7', 'TP8', 'TP9', 'TP10', 'TP11', 'TP12', 'TP13', 'TP14', 'TP15', 'TP16', 'TP17', 'TP18', 'TP19', 'TP20', 'TP21', 'TP22', 'TP23', 'TP24', 'TP25', 'TP26', 'TP27', 'TP29', 'TP30']
+ DNP: BT1,C10,C11,C12,C15,C17,C21,C23,C24,C25,C30,C31,C32,C33,C34,C35,C4,C63,C7,D39,U5
+== adapter: board fps 5 (board_only 0), BOM refs 5, CPL rows 5, bottom 1, DNP 0
+ BOM<->board parity issues: none
+ CPL issues: none
+ fitted parts without MPN: none
+ DNP: 
+== MAINS identity vs R7E b22761c
+MAINS items R7E: 126  R7F: 126
+only in R7E: 0  only in R7F: 0
+== all copper/pads vs R7E b22761c (main, adapter)
+copper/pad items R7E 3798 R7F 3798 | removed 16 added 16
+pads changed by ref: {'J9': 32}
+non-pad changes: 0
+copper/pad items R7E 66 R7F 66 | removed 16 added 16
+pads changed by ref: {'J1': 32}
+non-pad changes: 0
