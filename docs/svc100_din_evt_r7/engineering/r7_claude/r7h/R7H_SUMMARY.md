@@ -1,3 +1,5 @@
+> **Scope decision 2026-12-21:** Prototype First / Time to Market — see `R7H_PROTOTYPE_FIRST_PLAN.md` (blockers by gate A–D, future improvements frozen, EVT×5, market trial).
+
 # EVT-R7H summary (Claude — hardware / DFM / BOM / safety prep)
 
 Branch `hardware/svc100-din-evt-r7h-claude`, from `49433c6`. No tag. Nothing uploaded or sent to anyone. No firmware edits. Canonical, SVC-200 and RoomBus untouched. The R7G baseline PCB is unchanged (sha `117a9748…f38c`).
