@@ -123,3 +123,50 @@ Still open from before: the RD-136 deviation (scripted routing), independent ins
 - Physical EVT tests: **NOT done**
 - Safety / RF certification: **NOT claimed**
 - SVC-200 / RoomBus: not modified
+
+---
+
+# EVT-R7C: reviewer corrections (decision of 2026-12-20, "approved for engineering corrections only")
+
+**Checkpoints kept.**
+- Everything up to `04bcdf1` (R7 closure) is unchanged.
+- R7C commits: `66229dc` (C1+C2), `2f5783b` (C3), `ab1ec62` (C4+C5), `247745b` (C7, PCB), `fb5cb0f` (C6), plus this commit (C8).
+- Canonical `43c4f86`, SVC-200 and RoomBus are untouched.
+
+**Board:** `svc100_din_main_evt.kicad_pcb`
+- R7: `a3885905…`
+- R7C: **`508c0e4adb84db66b847a25b6ffbe0a686047ef2ba1e6b873287f0d2e18b4967`**
+
+| # | Item | Result | Status |
+|---|---|---|---|
+| C1 | Antenna cable path | SMA moved to the SELV corner (x +31, z 26). PA66 insulating boot, heat-shrink, cover strain-relief clip. Coax → PS1 2.00 → **36.60 mm**, SMA → PS1 4.25 → **48.80 mm**, coax → nearest live region 15.85 mm, ±3/±6 mm movement envelope ≥ 20.9 mm to live | Trial done; first-article assembly sequence OPEN |
+| C2 | Enclosure assembly + worst case | Rebuilt, no solid interference. ±0.2 mm X/Y/Z shifts with body and print tolerances. Corrections: J1 wall relief pocket (worst case 0.00 → 0.33 mm), RJ45 opening 0.9 mm (0.13 → 0.42 mm). USB-C overmold 0.35/0.37 mm realistic worst case | Model done; physical fit OPEN |
+| C3 | Insulation assessment | All conductive parts, insulation systems, accessible metal, cable movement. All SELV metal ≥ 10.27 mm from MAINS pins. Findings F1–F6 OPEN (F1: LAN adapter / J1 IDC socket 0.82–1.32 mm above relay contact halves) | **Not independent**; independent review OPEN |
+| C4 | Antenna | GW.15.2113 **HOLD**; Taoglas inquiry drafted, **not sent**. GW.11.A113 (2.3 dBi) preferred alternative. Espressif cert antenna TFPD05H08750011 (IPEX, no SMA) evaluated. Monopole vs dipole conflict between Espressif documents OPEN | OPEN |
+| C5 | NBTC / safety / EMC / RF / TISI | Preparation list; TISI classification to confirm with TISI | Desk only |
+| C6 | RD-136 | Scope 249 segments / 21 nets; no MAINS or safety nets; 0 acute junctions after R7C; staircase removed; SPI, USB and under-module consequences bounded | **CLOSED with evidence**; reviewer sign-off requested |
+| C7 | THT solid pads | J5 shield kept solid (ESD return path) with process and inspection criteria. J6.6: thermal reliefs on In1/In4, solid on F/B via zone-connection-only DRU rules; no starved thermal | Done |
+| C8 | Native checks + package | See below | Done (desk) |
+
+## C8: native checks on board 508c0e4a
+- **Native KiCad 10.0.4 DRC** (SWIG backend, after native zone refill):
+  - **0 errors**, 0 unconnected;
+  - 129 warnings, all `lib_footprint_mismatch`, identical to R7 final (`R7C_drcwarn_vs_R7final.txt`).
+  - No clearance, width or creepage rule was changed. The only DRU change is two zone-connection rules for J6.6.
+  - kicad-cli `--schematic-parity` is not reachable from the analysis VM; parity was checked with the netlist script instead.
+- **Netlist parity vs the R7 schematic:** PASS (199 components, 0 differences; H1–H3 are board-only holes).
+- **iso_check:** PASS-SCREEN, ≥ 8.500 mm on all 6 layers; MAINS → NPTH 9.007 mm.
+- **lockdiff vs a3885905:**
+  - placements identical (202);
+  - zone outlines identical (11);
+  - MAINS nets unchanged;
+  - the only track change is LAN_3V3, a redundant overlap segment whose copper is geometrically identical.
+- **Mechanical:** `hardware/enclosure/svc100_din_evt/r7c/` holds the assembly STEP, base/cover/foot/button/LAN bracket/blank STEP, logs and JSON.
+
+## Status (unchanged)
+- PCB fabrication: **NO-GO**
+- 230 VAC / physical energisation: **NO-GO**
+- External design-file upload: **NO-GO**
+- Production / production tag: **NO**
+- Physical EVT tests: **NOT done**
+- Safety, EMC and RF certification: **NOT claimed**
