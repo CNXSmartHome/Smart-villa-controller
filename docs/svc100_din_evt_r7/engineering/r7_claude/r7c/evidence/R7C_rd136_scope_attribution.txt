@@ -1,0 +1,9 @@
+RD-136 scope attribution: segments present now but not in S6_3313_cleanup (7db4692, last board before the scripted RD-140..150 routing)
+pre-RD140 segments 2874 | now 2841 | added or changed 249 (RD-136 scope)
+added by net: [('USB_P', 32), ('USB_N', 28), ('ETH_MOSI', 25), ('PSU_OK', 23), ('RTS', 23), ('PSU_SENSE', 22), ('PLS_N', 20), ('ETH_RST', 13), ('ETH_MISO', 13), ('USB_EN', 12), ('ETH_SCLK', 11), ('+5V', 9), ('LAN_SCLK_B', 3), ('CC2', 3), ('LAN_MOSI_B', 3), ('ETH_INT', 2), ('BTN_SET', 2), ('RS485_RX', 2), ('+3V3', 1), ('LAN_3V3', 1), ('GND', 1)]
+free-angle: RD-136 scope 103 | whole board now 358 | pre-RD140 259 (inherited from earlier imported routing)
+segments < 0.1 mm: RD-136 scope 1 | whole board now 630 | pre-RD140 729
+RD-136 scope short segments: [('ETH_RST', 'F.Cu', 0.1)]
+RD-136 scope widths: [(0.16, 41), (0.2, 196), (0.3, 2), (0.4, 1), (1.2, 9)]
+MAINS nets in RD-136 scope: none
+safety nets (RLY_INH*, ARM_Q, COIL*, EN watchdog) in RD-136 scope: none

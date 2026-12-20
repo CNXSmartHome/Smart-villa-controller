@@ -1,0 +1,14 @@
+segments 2841 {'ortho/45': 2483, 'free': 358} free nets 47 acute junctions 10 min acute 45.0
+short<0.1 630 zero 0 min width 0.16
+free top: [('GND', [145, 87.84]), ('PSU_SENSE', [17, 45.53]), ('PLS_N', [13, 41.3]), ('RTS', [17, 37.62]), ('ETH_MISO', [9, 35.5]), ('ETH_MOSI', [14, 28.78]), ('+3V3', [49, 26.05]), ('PSU_OK', [13, 14.43]), ('COM_F', [8, 14.27]), ('AC_LF', [3, 8.68]), ('USB_EN', [9, 8.33]), ('ETH_RST', [4, 6.91])]
+lengths {'ETH_MISO': 88.0, 'ETH_MOSI': 41.5, 'ETH_SCLK': 31.7, 'LAN_SCLK_B': 7.4, 'LAN_MOSI_B': 7.1, 'PLS_N': 52.2, 'RTS': 51.0, 'ETH_RST': 30.6, 'USB_P': 62.5, 'USB_N': 57.0}
+  acute {'net': 'RLY_5V', 'layer': 'F.Cu', 'at': [115.65, 84.8], 'angle': 45.0, 'widths': [0.8, 0.8]}
+  acute {'net': 'VBUS', 'layer': 'F.Cu', 'at': [119.5, 116.225], 'angle': 45.0, 'widths': [0.4, 0.4]}
+  acute {'net': 'DI2_C', 'layer': 'B.Cu', 'at': [99.515, 101.036], 'angle': 50.19, 'widths': [0.2, 0.2]}
+  acute {'net': 'AC_N', 'layer': 'B.Cu', 'at': [67.2, 69.15], 'angle': 66.2, 'widths': [1.0, 1.0]}
+  acute {'net': 'GND', 'layer': 'B.Cu', 'at': [143.54, 93.0], 'angle': 70.0, 'widths': [0.4, 0.4]}
+  acute {'net': 'DI3_C', 'layer': 'B.Cu', 'at': [111.512, 107.461], 'angle': 89.58, 'widths': [0.2, 0.2]}
+  acute {'net': '+5V', 'layer': 'B.Cu', 'at': [77.9922, 76.5098], 'angle': 89.98, 'widths': [0.8, 0.8]}
+  acute {'net': 'DI4_A', 'layer': 'B.Cu', 'at': [129.651, 82.342], 'angle': 89.99, 'widths': [0.2, 0.2]}
+  acute {'net': '+5V', 'layer': 'B.Cu', 'at': [77.9922, 76.5098], 'angle': 90.0, 'widths': [0.8, 0.8]}
+  acute {'net': '+5V_PSU', 'layer': 'B.Cu', 'at': [79.5885, 93.136], 'angle': 90.0, 'widths': [0.8, 0.8]}
