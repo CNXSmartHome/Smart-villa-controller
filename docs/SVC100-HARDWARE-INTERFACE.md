@@ -204,3 +204,9 @@ These came from the hardware-side review of the R7F firmware. Codex owns the cod
 | H1 | Relay gate nets RLY1–4_CTRL run unbuffered to the HMI cable (J6-7…10). In the 1×10 PH cable, R1–R4 are adjacent conductors. A short between two of them while one relay is on can raise the other gate to mid-level, while the keep-alive is armed. Shorts to GND (J6-6) are safe | next revision: series resistor (for example 1 k) or a buffer for the HMI LED lines on the main board. Assessor FMEA item |
 | H2 | HMI relay LEDs show the commanded gate, not RLY_5V | optional RLY_5V indication |
 | H3 | Keep-alive timing capacitor C13 is X5R | C0G/film or a tighter tolerance if the bench shows too much spread |
+
+### 14a. R7H update (2026-12-21)
+- **F16 (new, Medium):** `SVC_TARGET_SVC100_DIN_EVT` has no `depends on IDF_TARGET_ESP32` and no compile-time guard, while the common `sdkconfig.defaults` defaults to `esp32s3`. See `docs/svc100_din_evt_r7/engineering/r7_claude/r7h/RD-193_firmware_handoff.md`.
+- **Release blockers:** F1, F2, F3. F4 is split into F4a–F4f (OTA transport / signed images / Secure Boot / flash encryption / NVS / physical reflash).
+- **H1:** single-fault simulation + candidate C (J6.7–10 NC) in `r7h/RD-191_HMI_relay_safety.md`. **Not merged**; the J6 interface is unchanged until approved.
+- **J3 pin 8 (+5V_FIELD) is an output.** Do not back-feed PS1 (RD-192).
