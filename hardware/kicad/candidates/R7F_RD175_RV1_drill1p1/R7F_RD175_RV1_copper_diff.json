@@ -1,0 +1,22 @@
+{
+ "baseline": "main_173 sha 9920816f",
+ "candidate": "RV1 drill 0.8->1.1, pad 1.8 unchanged",
+ "mains_copper_symdiff_mm2_per_layer": {
+  "F.Cu": 0.0,
+  "In1.Cu": 0.0,
+  "In2.Cu": 0.0,
+  "In3.Cu": 0.0,
+  "In4.Cu": 0.0,
+  "B.Cu": 0.0
+ },
+ "all_copper_symdiff_mm2_per_layer": {
+  "F.Cu": 0.0,
+  "In1.Cu": 0.0,
+  "In2.Cu": 0.0,
+  "In3.Cu": 0.0,
+  "In4.Cu": 0.0,
+  "B.Cu": 0.0
+ },
+ "pads_changed": [],
+ "expected_per_pad_hole_area_mm2": 0.4477
+}
