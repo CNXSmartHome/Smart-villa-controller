@@ -1,0 +1,13 @@
+id,path,required,provided,evidence_type,status,source
+M1,"MAINS copper <-> SELV copper, 6 layers incl. fills",reinforced 5.5/6.4 mm; layout 8.5 mm,min 8.500 mm all layers; NPTH 9.007 mm,CAD,PASS-SCREEN (CAD only),R7E_final_iso_check.txt
+M2,K1-K4 coil <-> contacts (internal),reinforced 5.5/6.4 mm,6.0/6.0 mm; 4 kV; 10 kV impulse; IIIa; RT III,component rating,ASSESSOR DECISION (creepage 6.0<6.4),Omron K270-E1-05; VDE 137575 (text not retrieved)
+M3,K1-K4 coil pads <-> contact pads (PCB),reinforced; layout 8.5 mm,>=8.5 mm,CAD,PASS-SCREEN,iso_check
+M4,"relay contacts <-> case exterior <-> off-board SELV (J6, HMI harness, U2, U.FL)",reinforced,not rated; air distance only,CAD,ASSESSOR DECISION,RD-167 per-item table
+M5,PS1 IRM-10-5 input <-> output,"reinforced, OVC III",Class II; IEC/UL/EN 62368-1,component rating,ASSESSOR DECISION (OVC II vs III),Mean Well IRM-10 spec
+M6,PS1 input pads <-> output pads (PCB),reinforced; 8.5 mm,>=8.5 mm,CAD,PASS-SCREEN,iso_check
+M7,J1 MAINS terminal <-> J2/J3 SELV terminals (field wiring),segregation,opposite board edges ~75 mm; separate windows,CAD,PASS-SCREEN; instructions OPEN,positions_r7e.json
+M8,MAINS parts <-> accessible enclosure surface/vents/windows,reinforced; IP20 test finger,not measured,none,PHYSICAL TEST REQUIRED,
+M9,"accessible SELV ports (USB-C, RJ45, RS-485, DI) <-> MAINS",reinforced,via M1+M5; RJ45 module 15.48 mm to K4 contact half,CAD+component,depends on M2/M5,eval_r7e_T2_FPC.json
+M10,screws <-> MAINS,reinforced (accessible metal),screw1 9.21 mm (F2 body); screw2 5.25 mm PS1 case / 27.48 mm PS1 input half; screw3 39.9 mm,CAD,screw2 ASSESSOR DECISION,eval_r7e_T2_FPC.json
+M11,materials near MAINS (GWT),GWT 750 C,relays GWT750/GWFI850; others not documented,partial,OPEN,
+M12,"electric strength, finished unit",per final standard (e.g. 3000 VAC reinforced),none,none,PHYSICAL TEST REQUIRED,
