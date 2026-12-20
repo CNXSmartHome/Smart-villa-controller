@@ -832,7 +832,7 @@
  (instances (project "svc100_din_main_evt" (path "/b5613dce-5602-5053-8ead-136d5a2c73bf/da9e45b6-2217-5f60-b0ac-167450392845" (reference "C35") (unit 1)))))
 (global_label "PULSE" (shape passive) (at 53.34 374.65 0) (fields_autoplaced yes) (effects (font (size 1.1 1.1)) (justify left)) (uuid "9584d517-ebc7-564d-9ec1-861ef387642b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1 1)) hide)))
 (global_label "GND" (shape passive) (at 53.34 382.27 0) (fields_autoplaced yes) (effects (font (size 1.1 1.1)) (justify left)) (uuid "99e438ed-a5c3-5ba1-8b46-cf3f3a1ff377") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1 1)) hide)))
-(symbol (lib_id "svc_din:FUSE") (at 81.28 378.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ef54fd8d-e895-5946-906f-7fd93018022f")
+(symbol (lib_id "svc_din:FUSE") (at 81.28 378.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "ef54fd8d-e895-5946-906f-7fd93018022f")
  (property "Reference" "F5" (at 83.88 377.36 0) (effects (font (size 1.27 1.27)) (justify left)))
  (property "Value" "PTC 0.1A 60V" (at 83.88 379.56 0) (effects (font (size 1.27 1.27)) (justify left)))
  (property "Footprint" "svc_din:Fuse_1206_3216Metric" (at 81.28 378.46 0) (effects (font (size 1.27 1.27)) hide))
