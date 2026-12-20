@@ -1,0 +1,2 @@
+# SVC-100 DIN EVT — Wi-Fi + LAN variant overlay (W5500 module on J9).
+CONFIG_SVC_DIN_LAN_FITTED=y

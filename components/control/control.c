@@ -255,6 +255,10 @@ static void control_task(void *arg)
 
     for (;;) {
         esp_task_wdt_reset();
+        /* RD-176: liveness for boards whose relay coil supply depends on a
+           firmware keep-alive (SVC-100 DIN EVT). A hung loop stops the beat
+           and the target de-energizes the coils in hardware. */
+        hal_board_control_heartbeat(svc_now_ms());
 
         svc_event_t ev;
         svc_err_t rc = eventbus_receive(&ev, CONTROL_TICK_MS);

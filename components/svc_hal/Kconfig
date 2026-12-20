@@ -19,13 +19,29 @@ choice SVC_TARGET
         bool "KinCony KC868-A8 (ESP32, PCF8574 IO)"
     config SVC_TARGET_KINCONY_A16
         bool "KinCony KC868-A16 (ESP32, PCF8574 IO)"
+    config SVC_TARGET_SVC100_DIN_EVT
+        bool "SVC-100 DIN EVT (ESP32-WROOM-32UE, native GPIO, relay keep-alive)"
+        help
+            RD-176. Classic ESP32 DIN-rail board (hardware/kicad/rd140_claude).
+            Use sdkconfig.defaults.svc100din (+ _lan for the LAN option).
+            Engineering status: not bench-validated; relay-control review required.
 endchoice
+
+config SVC_DIN_LAN_FITTED
+    bool "SVC-100 DIN: LAN option fitted (W5500 module on J9)"
+    depends on SVC_TARGET_SVC100_DIN_EVT
+    default n
+    help
+        Advertises HAL_CAP_ETHERNET. Wi-Fi-only builds leave the J9/U17/U18 LAN
+        group unpopulated (RD-166 BOM split). Ethernet bring-up itself is still
+        TODO in netmgr.
 
 config SVC_BOARD_ID
     string "Expected board_id (config-target guard)"
     default "kincony_kc868_a8" if SVC_TARGET_KINCONY_A8
     default "kincony_kc868_a16" if SVC_TARGET_KINCONY_A16
     default "svc100_reva" if SVC_TARGET_SVC100_REVA
+    default "svc100_din_evt" if SVC_TARGET_SVC100_DIN_EVT
     help
         Stored configs tagged with a different board_id are rejected and
         factory-defaulted on load (prevents cross-board config/firmware mixups).

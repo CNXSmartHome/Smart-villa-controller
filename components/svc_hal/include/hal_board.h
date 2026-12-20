@@ -142,6 +142,24 @@ uint32_t  hal_din_read_mask(void);
 
 svc_err_t hal_rs485_get_config(uint8_t port, hal_rs485_config_t *config);
 
+/* ----- control-loop liveness (hardware relay-arm keep-alive) ----- */
+
+/**
+ * @brief Record that the control loop completed an iteration at @p now_ms.
+ *
+ * Called by the control task once per loop. Targets with a hardware relay-arm
+ * keep-alive (SVC-100 DIN EVT: RLY_ARM -> 74LVC1G123 monostable -> relay coil
+ * supply) only keep the coils powered while this heartbeat is fresh, so a hung
+ * control loop de-energizes every relay in hardware. Pure; host-tested.
+ */
+void hal_board_control_heartbeat(uint32_t now_ms);
+
+/**
+ * @brief Age of the last control-loop heartbeat in ms at @p now_ms.
+ * @return UINT32_MAX if no heartbeat was ever recorded (fail closed).
+ */
+uint32_t hal_board_control_heartbeat_age_ms(uint32_t now_ms);
+
 /* ----- optional HMI (LED / buzzer / buttons) ----- */
 
 /** @brief Set status LED @p idx to an RGB color. NOT_IMPLEMENTED if no LED. */

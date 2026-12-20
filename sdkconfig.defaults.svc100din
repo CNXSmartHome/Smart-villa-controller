@@ -1,0 +1,28 @@
+# SVC-100 DIN EVT — ESP32-WROOM-32UE-N4 (classic ESP32, 4 MB flash, no PSRAM).
+# Wi-Fi-only variant. Build:
+#   idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.svc100din" \
+#          set-target esp32 build
+# LAN variant: append ";sdkconfig.defaults.svc100din_lan".
+# (sdkconfig.defaults.esp32 = KinCony is merged automatically for esp32; the
+#  target choice below overrides it.)
+
+# --- Board / HAL profile (board_id = svc100_din_evt for the config guard) ---
+CONFIG_SVC_TARGET_SVC100_DIN_EVT=y
+CONFIG_SVC_DIN_LAN_FITTED=n
+
+# --- Flash: 4 MB, DIO @ 40 MHz (WROOM-32UE-N4) ---
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
+CONFIG_SPIRAM=n
+
+# --- Console over UART0 (CH340C on USB-C) ---
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+# --- 4 MB dual-OTA partition table (same layout as the KinCony 4 MB table) ---
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_kincony.csv"
+
+# --- RF regulatory (RD-177): Thailand, 15 dBm engineering ceiling, 3 layers ---
+CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=15
+CONFIG_SVC_WIFI_MAX_TX_POWER_DBM=15
+CONFIG_SVC_WIFI_COUNTRY="TH"

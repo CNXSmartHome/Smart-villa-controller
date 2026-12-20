@@ -15,6 +15,8 @@ static const char *TAG = "hal_board";
 static const hal_driver_t   *s_drv;
 static const board_profile_t *s_profile;
 static atomic_uint           s_relay_shadow;   /* logical energized mask */
+static atomic_uint           s_ctrl_beat_ms;   /* last control-loop heartbeat */
+static atomic_bool           s_ctrl_beat_seen; /* false until the first beat  */
 
 svc_err_t hal_board_register(const hal_driver_t *drv, const board_profile_t *profile)
 {
@@ -214,4 +216,19 @@ bool board_health_ota_ok(const board_health_policy_t *policy,
         return false;
     }
     return true;
+}
+
+void hal_board_control_heartbeat(uint32_t now_ms)
+{
+    atomic_store(&s_ctrl_beat_ms, now_ms);
+    atomic_store(&s_ctrl_beat_seen, true);
+}
+
+uint32_t hal_board_control_heartbeat_age_ms(uint32_t now_ms)
+{
+    if (!atomic_load(&s_ctrl_beat_seen)) {
+        return UINT32_MAX;                  /* never beaten: treat as dead */
+    }
+    /* Unsigned subtraction handles the 32-bit ms wrap (~49.7 days). */
+    return now_ms - (uint32_t)atomic_load(&s_ctrl_beat_ms);
 }

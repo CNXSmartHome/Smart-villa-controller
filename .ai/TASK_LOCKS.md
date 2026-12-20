@@ -29,6 +29,7 @@ when done, to avoid concurrent edits across ChatGPT / Claude / Codex / Gemini.
 | SVC-012 | Claude | control_logic.c (presence_effective), svc_config v3 fallback fields, tests | Released | 2026-06-29 | 2026-06-29 |
 | SVC-010 | Claude | engineering/09_Bench_Test_Procedure.md (draft for CTO/Codex), AI_TASK_QUEUE.md | Released | 2026-06-29 | 2026-06-29 |
 | SVC-021 | Claude | components/hal/* (new interface+skeletons), docs/30_HAL_ARCHITECTURE.md, AI_TASK_QUEUE.md | Released | 2026-06-29 | 2026-06-29 |
+| EVT-R7F-FW | Claude | components/hal_svc100din/* (new), svc_hal/{Kconfig,hal_board.*}, control/control.c (heartbeat call), netmgr/{Kconfig,CMakeLists,netmgr.c,netmgr_rf_*}, main/CMakeLists.txt, sdkconfig.defaults.svc100din*, tools/check_rf_ceiling.sh, tests/host/*, docs/21_PIN_ASSIGNMENT_DIN_EVT.md | Released (Codex review + bench pending) | 2026-12-20 | 2026-12-20 |
 
 Notes (SVC-021): interface + plan only; NO existing module refactored (per task
 "do not rewrite everything yet"). Existing SVC-100 firmware + host tests untouched.

@@ -1,0 +1,41 @@
+board hardware/kicad/rd140_claude/svc100_din_main_evt.kicad_pcb sha256 9920816fa56afd90
+pad   1 -          board=GND          firmware=-            OK
+pad   2 -          board=+3V3         firmware=-            OK
+pad   3 EN         board=EN           firmware=EN           OK
+pad   4 IO36       board=ETH_INT      firmware=ETH_INT      OK
+pad   5 IO39       board=PSU_SENSE    firmware=PSU_SENSE    OK
+pad   6 IO34       board=PULSE        firmware=PULSE        OK
+pad   7 IO35       board=ETH_MISO     firmware=ETH_MISO     OK
+pad   8 IO32       board=ETH_SCLK     firmware=ETH_SCLK     OK
+pad   9 IO33       board=ETH_MOSI     firmware=ETH_MOSI     OK
+pad  10 IO25       board=DI4          firmware=DI4          OK
+pad  11 IO26       board=DI3          firmware=DI3          OK
+pad  12 IO27       board=DI2          firmware=DI2          OK
+pad  13 IO14       board=DI1          firmware=DI1          OK
+pad  14 IO12       board=RLY_ARM      firmware=RLY_ARM      OK
+pad  15 -          board=GND          firmware=-            OK
+pad  16 IO13       board=BTN_SET      firmware=BTN_SET      OK
+pad  17 -          board=(no net)     firmware=-            OK
+pad  18 -          board=(no net)     firmware=-            OK
+pad  19 -          board=(no net)     firmware=-            OK
+pad  20 -          board=(no net)     firmware=-            OK
+pad  21 -          board=(no net)     firmware=-            OK
+pad  22 -          board=(no net)     firmware=-            OK
+pad  23 IO15       board=ETH_RST      firmware=ETH_RST      OK
+pad  24 IO2        board=LED_STAT     firmware=LED_STAT     OK
+pad  25 IO0        board=IO0          firmware=IO0          OK
+pad  26 IO4        board=RLY4_CTRL    firmware=RLY4_CTRL    OK
+pad  27 IO16       board=RS485_RX     firmware=RS485_RX     OK
+pad  28 IO17       board=RS485_TX     firmware=RS485_TX     OK
+pad  29 IO5        board=ETH_CS       firmware=ETH_CS       OK
+pad  30 IO18       board=RLY3_CTRL    firmware=RLY3_CTRL    OK
+pad  31 IO19       board=RLY2_CTRL    firmware=RLY2_CTRL    OK
+pad  32 -          board=(no net)     firmware=-            OK
+pad  33 IO21       board=SDA          firmware=SDA          OK
+pad  34 RXD0(IO3)  board=U0RXD        firmware=U0RXD        OK
+pad  35 TXD0(IO1)  board=U0TXD        firmware=U0TXD        OK
+pad  36 IO22       board=SCL          firmware=SCL          OK
+pad  37 IO23       board=RLY1_CTRL    firmware=RLY1_CTRL    OK
+pad  38 -          board=GND          firmware=-            OK
+pad  39 -          board=GND          firmware=-            OK
+RESULT ALL MATCH
