@@ -1,0 +1,6 @@
+nets with changed track/via copper: ['ETH_MISO', 'ETH_MOSI', 'ETH_RST', 'ETH_SCLK', 'PLS_N', 'PSU_OK', 'PSU_SENSE', 'RTS', 'USB_EN']
+locked nets changed: NONE
+MAINS-type nets changed: NONE
+footprint placements identical: True 202
+zone definitions/outlines identical: True 11
++5V In2: 9 segs, widths [1.2], length 37.75 mm

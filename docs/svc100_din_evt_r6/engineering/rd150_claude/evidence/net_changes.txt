@@ -1,0 +1,9 @@
+ETH_SCLK   track   0.0 ->  31.7 mm   vias 0 -> 2
+ETH_MOSI   track   0.0 ->  41.5 mm   vias 0 -> 2
+ETH_MISO   track  39.6 ->  88.0 mm   vias 2 -> 6
+ETH_RST    track  39.1 ->  30.6 mm   vias 3 -> 4
+PSU_OK     track  18.4 ->  28.3 mm   vias 3 -> 5
+PSU_SENSE  track  59.4 ->  50.7 mm   vias 5 -> 5
+USB_EN     track  11.8 ->  13.3 mm   vias 1 -> 2
+PLS_N      track  21.0 ->  52.2 mm   vias 1 -> 4
+RTS        track  30.5 ->  51.0 mm   vias 0 -> 2

@@ -1,0 +1,8 @@
+140a141,147
+>     if os.environ.get('NEG_VIASOFT'):
+>         # RD-150: via cost uses soft items buffered by the via radius (not the track half-width), so a rip-free search
+>         # cannot place a via touching another net's track/via and only discover it at the exact check
+>         vsoft = np.zeros_like(vsoft)
+>         for x in b.tracks + b.vias:
+>             if x.net == net or x.net in FIXEDNETS or not x.geom.intersects(R): continue
+>             vsoft[shapely.intersects_xy(x.geom.buffer(clr(x) + vs / 2 + .02), xx, yy)] += 1.0 + hist.get(x.net, 0)
