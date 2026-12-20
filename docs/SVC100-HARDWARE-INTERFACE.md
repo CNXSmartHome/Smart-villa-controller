@@ -210,3 +210,9 @@ These came from the hardware-side review of the R7F firmware. Codex owns the cod
 - **Release blockers:** F1, F2, F3. F4 is split into F4a–F4f (OTA transport / signed images / Secure Boot / flash encryption / NVS / physical reflash).
 - **H1:** single-fault simulation + candidate C (J6.7–10 NC) in `r7h/RD-191_HMI_relay_safety.md`. **Not merged**; the J6 interface is unchanged until approved.
 - **J3 pin 8 (+5V_FIELD) is an output.** Do not back-feed PS1 (RD-192).
+
+### 14b. R7I baseline change (2026-12-21, merged)
+- **J6 pins 7–10 = NC.** RLY1–4_CTRL no longer go to the HMI cable (H1 closed in hardware; single-fault check in r7i/evidence/R7I_hmi_cable_check.txt). GPIO23/19/18/4 still drive the relays.
+- **HMI relay LEDs D42–45 / R142–145 = DNP** for EVT. PWR (D40) and NET (D41, LED_STAT) stay.
+- **F5 = DNP:** J3-8 "5V FIELD" carries no power in EVT (no PS1 back-feed path). DI1–4/PLS dry contacts are unaffected.
+- PCBA fiducials added (main 3+3, HMI 3). No electrical effect.
