@@ -1,0 +1,15 @@
+id,path,required,provided,evidence_type,cad_screen,physical_test,independent_approval,r7h_status,source
+M1,"MAINS copper <-> SELV copper, 6 layers incl. fills",reinforced 5.5/6.4 mm; layout 8.5 mm,min 8.500 mm all layers; RV1 pads >= 8.845 mm (R7G),CAD,PASS-SCREEN,not done,not given,OPEN (assessor),R7E iso_check; R7G RD-180
+M2,K1-K4 coil <-> contacts (internal),reinforced 5.5/6.4 mm,6.0/6.0 mm PD3 OVC III 250 V RT III (datasheet),component rating,n/a,n/a,not given,OPEN: creepage 6.0 < 6.4; VDE 137575 certificate NOT HELD (request drafted R7H not sent),Omron G5NB-EL datasheet; RD-192 EV-K-01/02
+M3,K1-K4 coil pads <-> contact pads (PCB),reinforced; 8.5 mm,>= 8.5 mm,CAD,PASS-SCREEN,not done,not given,OPEN,iso_check
+M4,"relay contacts <-> case exterior <-> off-board SELV (J6/HMI harness, U2, U.FL)",reinforced,case not rated; air distance only,CAD,per-item (RD-167/178),required (test finger / hi-pot sample),assessor decision,OPEN - case NOT assumed reinforced,RD-178 s3
+M5,PS1 IRM-10-5 input <-> output,"reinforced, OVC III",datasheet 2025-08-08: 61558 OVC III <=2000 m; 4.2 kVAC; CB DE 2-043198 / report CN244P0C 001 CITED NOT HELD,component rating,n/a,incoming label check,assessor confirmation,OPEN (certificate text + model/factory/label applicability),RD-192 EV-PS1-01..05
+M6,PS1 input pads <-> output pads (PCB),reinforced; 8.5 mm,>= 8.5 mm,CAD,PASS-SCREEN,not done,not given,OPEN,iso_check
+M7,J1 MAINS terminal <-> J2/J3 SELV terminals (field wiring),segregation,opposite edges ~75 mm; separate windows,CAD,PASS-SCREEN,n/a,not given,OPEN (installation instructions),positions
+M8,MAINS parts <-> accessible enclosure surface/vents/windows,reinforced; IP20 test finger,CAD openings only,none,n/a,REQUIRED,not given,OPEN,
+M9,"accessible SELV ports (USB-C, RJ45, RS-485, DI) <-> MAINS",reinforced via M1+M5,RJ45 15.48 mm to K4 contact half,CAD+component,PASS-SCREEN (CAD part),not done,not given,depends on M2/M5,eval T2
+M10,screws <-> MAINS,reinforced (accessible metal),screw2 5.25 mm to PS1 case; 27.48 mm to input half,CAD,screw2 decision,not done,assessor decision,OPEN,eval T2
+M11,materials near MAINS (GWT),GWT 750 C,relays GWT750/GWFI850; others not documented,partial,n/a,glow-wire,not given,OPEN,
+M12,"electric strength, finished unit",per final standard,none,none,n/a,REQUIRED,not given,OPEN,
+M13,"(new R7H, functional) relay gate nets RLY1-4_CTRL on HMI cable (SELV)",no single fault may energise a relay,R7G: adjacent short -> 1.60 V gate (unintended ON likely); candidate C removes coupling,calculation + CAD,candidate C DRC 0 err / ERC 0,not done,decision needed,OPEN - candidate C awaiting approval,RD-191
+M14,"(new R7H) +5V_FIELD (J3.8) -> F5 PTC -> PS1 output back-feed",no back-feed beyond PSU limits,not addressed by datasheet,none,n/a,PS1-isolated test plan,Mean Well answer needed,OPEN,RD-192 s3
