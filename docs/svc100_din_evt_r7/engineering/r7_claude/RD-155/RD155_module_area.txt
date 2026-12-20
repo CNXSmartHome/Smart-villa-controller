@@ -1,0 +1,85 @@
+U2 footprint: svc_din:ESP32-WROOM-32UE (at 110 99.3)
+rule areas / keepouts inside U2 footprint: 0 (13 counted tokens were pad zone_connect settings, not zones)  fab/user text mentioning U.FL/antenna: []
+U2 pad extents [100.5, 90.44, 119.5, 109.4]
+module body box used (18 x 19.2 mm, from pad extents): [100.0, 89.84, 120.0, 109.04]
+In1.Cu GND  fill under module body: 91 %
+In3.Cu +3V3 fill under module body: 84 %
+In4.Cu GND  fill under module body: 91 %
+F.Cu   GND  fill under module body: 28 %
+B.Cu   GND  fill under module body: 35 %
+tracks inside the pad ring (mm, approx):
+   B.Cu    +3V3       11.5
+   B.Cu    ARM_B      3.1
+   B.Cu    ARM_CX     5.8
+   B.Cu    ARM_Q      13.1
+   B.Cu    ARM_RC     12.0
+   B.Cu    DI3_A      8.7
+   B.Cu    DI3_C      12.0
+   B.Cu    DI4        10.8
+   B.Cu    DI4_A      3.4
+   B.Cu    DI4_C      11.1
+   B.Cu    EN         4.8
+   B.Cu    ETH_INT    5.2
+   B.Cu    GATE2      18.2
+   B.Cu    GATE3      0.0
+   B.Cu    GND        34.7
+   B.Cu    IO0        6.6
+   B.Cu    LED_STAT   7.2
+   B.Cu    PLS_A      2.0
+   B.Cu    PLS_C      9.0
+   B.Cu    PSU_SENSE  4.4
+   B.Cu    PULSE      3.6
+   B.Cu    RLY1_CTRL  3.5
+   B.Cu    RLY2_CTRL  2.1
+   B.Cu    RLY_ARM    1.3
+   B.Cu    RS485_RX   1.3
+   B.Cu    RS485_TX   8.0
+   B.Cu    U0TXD      5.5
+   F.Cu    +3V3       3.4
+   F.Cu    BTN_SET    11.6
+   F.Cu    DI1        0.0
+   F.Cu    DI2        0.0
+   F.Cu    DI3        8.2
+   F.Cu    DI4        4.5
+   F.Cu    DI4_C      20.2
+   F.Cu    EN         5.5
+   F.Cu    ETH_CS     0.0
+   F.Cu    ETH_INT    12.0
+   F.Cu    ETH_MOSI   13.6
+   F.Cu    ETH_SCLK   12.6
+   F.Cu    GATE3      0.9
+   F.Cu    GND        43.0
+   F.Cu    IO0        0.0
+   F.Cu    LED_STAT   7.7
+   F.Cu    PSU_SENSE  9.7
+   F.Cu    PULSE      18.4
+   F.Cu    RLY1_CTRL  23.3
+   F.Cu    RLY2_CTRL  2.7
+   F.Cu    RLY3_CTRL  0.0
+   F.Cu    RLY4_CTRL  0.0
+   F.Cu    RLY_ARM    0.0
+   F.Cu    RS485_RX   0.0
+   F.Cu    RS485_TX   2.4
+   F.Cu    SCL        0.0
+   F.Cu    SDA        0.0
+   F.Cu    U0RXD      0.0
+   F.Cu    U0TXD      14.9
+   In2.Cu  +5V        31.6
+   In2.Cu  +5V_PSU    167.1
+   In2.Cu  ARM_Q      11.4
+   In2.Cu  BTN_SET    16.2
+   In2.Cu  DI3_C      10.8
+   In2.Cu  DI4        5.0
+   In2.Cu  DI4_A      4.6
+   In2.Cu  DI4_C      4.9
+   In2.Cu  ETH_INT    3.8
+   In2.Cu  ETH_MISO   10.0
+   In2.Cu  ETH_SCLK   9.0
+   In2.Cu  GATE3      0.1
+   In2.Cu  PLS_A      1.3
+   In2.Cu  PSU_SENSE  16.7
+   In2.Cu  PULSE      1.9
+   In2.Cu  RLY2_CTRL  11.6
+   In2.Cu  RLY_ARM    4.6
+   In2.Cu  RLY_INH_A  5.7
+vias inside the pad ring: Counter({'GND': 24, '+3V3': 4, 'PSU_SENSE': 3, 'PULSE': 2, 'ETH_INT': 2, 'ETH_SCLK': 2, 'RLY2_CTRL': 2, 'DI4_C': 2, 'RLY1_CTRL': 1, 'EN': 1, 'ETH_MISO': 1, 'DI4': 1, 'RLY_ARM': 1, 'BTN_SET': 1, 'LED_STAT': 1, 'RS485_TX': 1, 'U0TXD': 1, 'PLS_A': 1, 'RLY_INH_A': 1, 'GATE3': 1, 'DI3_C': 1, 'ARM_Q': 1, 'DI4_A': 1})

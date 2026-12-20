@@ -1,0 +1,41 @@
+== ETH_SCLK: total 31.7 mm, 2 vias
+   F.Cu      23.2 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 93%
+   In2.Cu     8.6 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 83%, In3.Cu +3V3 83%
+   via (110.40, 103.13): nearest GND via 2.37 mm
+   via (117.05, 107.33): nearest GND via 4.62 mm
+== ETH_MOSI: total 41.5 mm, 2 vias
+   F.Cu      17.8 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 86%
+   In2.Cu    23.7 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 89%, In3.Cu +3V3 84%
+   via (128.80, 110.90): nearest GND via 0.83 mm
+   via (107.15, 111.50): nearest GND via 2.01 mm
+== ETH_MISO: total 88.0 mm, 6 vias
+   F.Cu      24.1 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 88%
+   B.Cu       4.5 mm   reference plane coverage (+/-0.5 mm): In4.Cu GND 33%
+   In2.Cu    59.5 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 91%, In3.Cu +3V3 90%
+   via (144.93, 101.97): nearest GND via 10.34 mm
+   via (137.07, 121.78): nearest GND via 3.58 mm
+   via (125.30, 88.51): nearest GND via 4.86 mm
+   via (101.95, 98.26): nearest GND via 2.49 mm
+   via (118.50, 87.56): nearest GND via 1.87 mm
+   via (137.60, 95.51): nearest GND via 3.40 mm
+== ETH_CS: total 56.5 mm, 2 vias
+   F.Cu      40.9 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 81%
+   In2.Cu    15.6 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 79%, In3.Cu +3V3 77%
+   via (135.46, 101.56): nearest GND via 2.18 mm
+   via (122.38, 102.72): nearest GND via 4.61 mm
+== LAN_SCLK_B: total 7.4 mm, 0 vias
+   F.Cu       7.4 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 91%
+== LAN_MOSI_B: total 7.1 mm, 0 vias
+   F.Cu       7.1 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 94%
+== LAN_SCLK: total 21.8 mm, 1 vias
+   F.Cu       2.4 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 79%
+   In2.Cu    19.4 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 90%, In3.Cu +3V3 88%
+   via (134.58, 112.24): nearest GND via 2.96 mm
+== LAN_MOSI: total 21.3 mm, 1 vias
+   F.Cu       1.0 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 49%
+   In2.Cu    20.3 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 92%, In3.Cu +3V3 92%
+   via (135.33, 116.02): nearest GND via 2.71 mm
+== LAN_CS: total 22.1 mm, 1 vias
+   F.Cu       6.8 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 81%
+   In2.Cu    15.4 mm   reference plane coverage (+/-0.5 mm): In1.Cu GND 86%, In3.Cu +3V3 86%
+   via (136.02, 116.47): nearest GND via 2.40 mm
