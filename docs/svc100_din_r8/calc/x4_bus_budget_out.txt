@@ -1,0 +1,23 @@
+RoomBus room node ~4.86 ms/transaction; X4 keep-alive transaction ~5.47 ms
+rooms nodes | X4 modules | X4 polled every cycle -> cycle ms | X4 every 2nd cycle -> cycle ms | T_COMM (3 x X4 interval) ms
+      8 |   0 |   38.9 |   38.9 |    117 /    233
+      8 |   1 |   44.4 |   41.6 |    133 /    250
+      8 |   2 |   49.8 |   44.4 |    150 /    266
+      8 |   4 |   60.8 |   49.8 |    182 /    299
+      8 |   8 |   82.7 |   60.8 |    248 /    365
+     16 |   0 |   77.8 |   77.8 |    233 /    467
+     16 |   1 |   83.3 |   80.5 |    250 /    483
+     16 |   2 |   88.7 |   83.3 |    266 /    500
+     16 |   4 |   99.7 |   88.7 |    299 /    532
+     16 |   8 |  121.6 |   99.7 |    365 /    598
+Dedicated bus (Field Bus A/B as X4 master), X4 only:
+    1 modules -> cycle   5.5 ms, T_COMM 3x =    16 ms (floor 100 ms)
+    2 modules -> cycle  10.9 ms, T_COMM 3x =    33 ms (floor 100 ms)
+    4 modules -> cycle  21.9 ms, T_COMM 3x =    66 ms (floor 100 ms)
+    8 modules -> cycle  43.8 ms, T_COMM 3x =   131 ms (floor 100 ms)
+   16 modules -> cycle  87.6 ms, T_COMM 3x =   263 ms (floor 100 ms)
+--- X4 node power (logic only, from its own 24 V input) [ESTIMATE]
+  3V3 load 50 mA -> ~0.21 W from 24 V (9 mA)
+  outputs 4 x 0.1 A hold -> X4 24 V input 0.41 A (inrush 1 A/ch, staggered by Sequential Start)
+  outputs 4 x 0.5 A hold -> X4 24 V input 2.01 A (inrush 1 A/ch, staggered by Sequential Start)
+--- RoomBus 24 V pair (eFuse 1.14-1.26 A, nodes already ~0.74 A per RB-04): X4 must NOT be powered from it
