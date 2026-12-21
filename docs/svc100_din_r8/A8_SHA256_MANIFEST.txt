@@ -1,0 +1,56 @@
+# R8-SCH-C6-A8 SHA-256 manifest (files changed since A7 dd2da6a)
+# commits:
+#   39094ee R8 A8 verification record and open-item register (26 items; gates unchanged NO-GO)
+#   854eb74 R8 A8 Codex handoff section 17: output timing after RC filter, seen-gated EN, OV latch power-cycle only, eFuse MODE options, FW-A8-1..4 proposals
+#   1182342 R8 A8 RD-A8-10: BOM and cost at 5/100/500/1000 with KEFA mating plugs; PCB, assembly, enclosure, external PSU and interface relays reported separately; all non-listed prices [ESTIMATE]
+#   df00029 R8 A8 RD-A8-08/09: preliminary placement (dimension-based, no STEP; PCB B depth <= 35.7 mm because KEFA terminals rise above PCB B), top-view SVG, IC exposed-pad check (TPS4H160/TPS26600 KiCad EP mismatch vs TI)
+#   2e92c97 R8 A8 analysis: RD-A8-01 worst-case filter timing + B-16 plan, RD-A8-02 seen-gated EN / no auto re-arm + latch common-cause residual, RD-A8-03 eFuse 3-mode comparison (typical only), RD-A8-04 residual coverage, RD-A8-05 OVP budget/charge sharing/latch supply, RD-A8-06 miswire, RD-A8-11 ECO-3R phantom/nuisance-trip finding, ECO-7, PT-07 backfeed
+#   34a8e87 R8 A8 schematic iteration: RD-A8-01 filter set to 100nF/220R after worst-case timing (>=3x on 30us, 4-ch GND current), +5V_LATCH feed 4.7k, 1R clamp in 1206, LCSC codes for KEFA headers/TPS7B86/TLV431/AO340x/TPS3700; KiCad 10 ERC 0/0, parity 0, B2B 72/72, pad-map; evidence summary
+#   53bc0a7 R8 A8 engineering schematic: RD-A8-01 68nF ON filter + BAT54/100R fast-OFF, RD-A8-02 EN gated by seen-latch Q (no auto re-arm on missed latch), RD-A8-03 R_MODE DNP/0R/402k options, RD-A8-05 option B (5V buck, TPS7B86 LDO, TLV431 clamp, latched crowbar + buck disable, +5V_LATCH), RD-A8-07 KEFA terminals; KiCad 10 ERC 0/0 both sheets, parity 0, B2B 72/72, symbol-pad map, TLV431/TPS7B86 pinouts from TI datasheets
+#   7d0e47b R8 A8 RD-A8-07: KEFA KF2EDGRH two-level THT footprints (5.08 2x2/2x3/2x6, 3.81 2x4) dimension-based from LCSC C577726/C577686 drawings; load-checked with kicad-cli 7 (fp upgrade + SVG export). Mechanical fit NOT claimed; no vendor STEP.
+eb83de816d66f1c857e370a48dede4a6060e295a3a64d18d478f093eb0b33fa3  docs/svc100_din_r8/R8_CODEX_HANDOFF_BUS_MANAGER.md
+c5eac0b97d5382235973a5167f28612e1db4c74dfd23b40d3b803062018416a4  docs/svc100_din_r8/R8_SCH_A8_ANALYSIS.md
+d551819f825a3e7a4f000501295d056a0f2f70eacbe7e6ad74e84085308e0ce0  docs/svc100_din_r8/R8_SCH_A8_BOM.csv
+f5502ab63d5c26a93b8cda9c99b9c1240fd74e6ee17f00680eb468d076dd3998  docs/svc100_din_r8/R8_SCH_A8_OPEN_ITEMS.md
+2d370b91c5d98a13fec4b8772aedaae355bf9329e77352a376e3a82b799af944  docs/svc100_din_r8/R8_SCH_A8_VERIFICATION.md
+da2a5f23fbaf11f5d28de354d90059eaffac1dcf4a40068451abaeff0d9ea341  docs/svc100_din_r8/a8/R8_A8_EP_CHECK.md
+c900ad6ccddd2c988ed6cf634f464768f8a9c3f2e71a71c4d6173e2224f17569  docs/svc100_din_r8/a8/R8_A8_PLACEMENT.md
+a599e087ee5e76641e18e217f675b8d0ef6b63bd4fb8b23a762e275f7a67893d  docs/svc100_din_r8/a8/R8_A8_PLACEMENT_TOP.svg
+a79765f849b71af4dfcc8ea6d85f92b34f7bede6baf00ba93494b9bce3bb9589  docs/svc100_din_r8/calc/a8_drv_filter.py
+1e89893cd737bb870b29c08a31edb9b4919587009b94cb436b617fd0b601c200  docs/svc100_din_r8/calc/a8_drv_filter_out.txt
+92c8555d1baf00da3f1ab408c3300362a3b57b13790b7a069bf74ec384259b4a  docs/svc100_din_r8/calc/bom_a8.py
+324aff271a30861fdb0efc2fbada4f298de0696698b818422979045518293812  docs/svc100_din_r8/calc/bom_a8_out.txt
+d67f74f47e0845afc9e5a38265e1efe87567324d906510dc7d70cfff00b1ffe6  docs/svc100_din_r8/calc/placement_a8.py
+16dd11e4f843063ac8cf8f5f61fde4ce6a9777f7c2d7a27dbdaed75f6a5c57a0  docs/svc100_din_r8/calc/placement_a8_out.txt
+2c264c50366270ce2137bd7655c19ac1dec4c78884a2e86324ca55f8e71b0669  hardware/kicad/r8_claude/CNX.kicad_sym
+de6b059353a4fa1aef8a17de22f0bebb2b5d309cb2a5fd830ace6d4fd30a6020  hardware/kicad/r8_claude/footprints/CNX.pretty/KF2EDGRH-3.81-2x4P.kicad_mod
+d3744ddd8027ebfbbaba9764121b9229c48db70f60bb629ead30da40922df2a7  hardware/kicad/r8_claude/footprints/CNX.pretty/KF2EDGRH-5.08-2x2P.kicad_mod
+4e632dbe2567a96fecfc02161125b5157b5442fb76aadbd9bf13660f0360261c  hardware/kicad/r8_claude/footprints/CNX.pretty/KF2EDGRH-5.08-2x3P.kicad_mod
+8de9abb683c93ac77f39ad0854c8fa287132c00519d780bdc0de9a05ad99ee15  hardware/kicad/r8_claude/footprints/CNX.pretty/KF2EDGRH-5.08-2x6P.kicad_mod
+8eee8b194ccefbeaad2f465191b5f81c9dcd90b3d927e48ca59155d53bd41483  hardware/kicad/r8_claude/footprints/cnx_fp_gen.py
+4e3679de20deba030bf52861f1461e35013f5fce0e098df700e314e34657eb43  hardware/kicad/r8_claude/gen/a8_common.py
+740982c63010ddcc2d29861ebe5e5089b8d4f8ed446a2814f81b25ff2a919b72  hardware/kicad/r8_claude/gen/a8_cpu.py
+06077ae1cb65665efd793963afbb6a382cb610be1fdfa54ddc90fde55e62e99d  hardware/kicad/r8_claude/gen/a8_pwr.py
+03b5ab2e33cd0f09af02efc50a73281a632de5d7c87130a312956f2a712195f0  hardware/kicad/r8_claude/gen/b2b_parity.py
+d4ad96dd246cb8535250d724493e05ec88ce737797fcf54cea0c866b128aeb27  hardware/kicad/r8_claude/gen/check_pad_map.py
+006125053f6a609b1add54d82131253eee4eb4f4e96d4ec5b6830d79669bdbcc  hardware/kicad/r8_claude/gen/partdb.py
+6123aaf9ba851ccc6aeca8fd038ffc3b27834f3058c4f4978cca16aa0b629f3e  hardware/kicad/r8_claude/reports/a8/A8_svc_cpu_bom.csv
+b09e84af21851c7315c1e521aa4ee19e7e2b9696902144e59f42f0ba8dfc08e3  hardware/kicad/r8_claude/reports/a8/A8_svc_pwr_bom.csv
+bf66a3421dcd8026c215a528549b91735fe12308df3b6f5b1254ee62669b1ae6  hardware/kicad/r8_claude/reports/a8/B2B_PARITY_A8.md
+4602efdb4edd939f7cda5261152f35e146a3e2a57510b1e3deadabd90575e837  hardware/kicad/r8_claude/reports/a8/KF2EDGRH-3.81-2x4P.svg
+22392b76f9c55a12a1fe99a7f0d72688731d6d4ec838569fe04f83ae23321e63  hardware/kicad/r8_claude/reports/a8/KF2EDGRH-5.08-2x2P.svg
+65be85d6c02eea62da8baf46c5e3876f1c784e4cd463cc149ef9c262497bc14b  hardware/kicad/r8_claude/reports/a8/KF2EDGRH-5.08-2x3P.svg
+8185de87754e338692c397f9258453ee517ed751e74c1b6c5d69d7fda8b75c17  hardware/kicad/r8_claude/reports/a8/KF2EDGRH-5.08-2x6P.svg
+b9d200ed4410504a930595ed5c7c15d31a1c7358ab62193ba02560b6f05e44cb  hardware/kicad/r8_claude/reports/a8/KICAD_EVIDENCE_A8.md
+9f20a305ccd7f3a06f797d9ee5268afc339eb4090884cf80079555265d09bd87  hardware/kicad/r8_claude/reports/a8/NETLIST_PARITY_A8_cpu.md
+d0641f726f050955f679c8c7dadd34ea64ef03f1dd03e53e53bd4b8da8028f85  hardware/kicad/r8_claude/reports/a8/NETLIST_PARITY_A8_pwr.md
+ea29283269da2af57d1623dbb588007e7ceb805cb0aa8e1e317e4886422ab5dc  hardware/kicad/r8_claude/reports/a8/PAD_MAP_A8_cpu.md
+890342fc7a46d9442b5959f521c751a5fdbdb24862394342877e3d87a121e809  hardware/kicad/r8_claude/reports/a8/PAD_MAP_A8_pwr.md
+ddc0a1d46ddaf21f888b2745c9356ce989f8d16a99fa06eb40cd299f20b3549a  hardware/kicad/r8_claude/reports/a8/R8_SCH_A8_svc_cpu.pdf
+fce336662bc748f72464ff73663cc97927f02f2b7011128187a628319368e913  hardware/kicad/r8_claude/reports/a8/R8_SCH_A8_svc_pwr.pdf
+55a4164f05849888d2b21bdcac538cfa00ef7805894c014e90a5de2123030c33  hardware/kicad/r8_claude/reports/a8/a8_svc_cpu_net.xml
+925e8000296d6d76422fe76b155ae393ae89edee96a2c77e8db67a8dfb5a56a5  hardware/kicad/r8_claude/reports/a8/a8_svc_pwr_net.xml
+b09e84af21851c7315c1e521aa4ee19e7e2b9696902144e59f42f0ba8dfc08e3  hardware/kicad/r8_claude/reports/svc_pwr_bom.csv
+d1bad538691c34355232222ea65dffbf617a825f903f67c4ced74a7eaf123030  hardware/kicad/r8_claude/svc_cpu.kicad_sch
+f93f82582374adec5e56056ba9e5746a555adcf04f9240fa70e68a3512b713a7  hardware/kicad/r8_claude/svc_pwr.kicad_sch
+2b346561cfb069c4dd5215a33c4332c1a50e9a8dd516a25d004bbedb1490d7a6  hardware/kicad/r8_claude/svc_pwr.kicad_sch.intended.json
