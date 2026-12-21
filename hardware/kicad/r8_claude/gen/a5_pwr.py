@@ -104,8 +104,9 @@ y2 = P.bottom()
 
 # ================= 3. OUTPUTS 1-4 (+ IN_ANY digital OR, ECO-2) =================
 P = Placer(s, 20, y2 + 25, 20 + COLW, '3. OUT1-4 (both variants): AND gating, TPS4H160B (THER=HIGH), freewheel, readback; IN_ANY = digital OR (ECO-2)')
-P.put(Q08_, s.ref('U'), '74LVC08APW,118 (INx = OUTx_CMD & KA_EN1)', {'1': 'OUT1_CMD', '2': 'KA_EN1', '3': 'AND_OUT1', '4': 'OUT2_CMD', '5': 'KA_EN1', '6': 'AND_OUT2',
-    '9': 'OUT3_CMD', '10': 'KA_EN1', '8': 'AND_OUT3', '12': 'OUT4_CMD', '13': 'KA_EN1', '11': 'AND_OUT4', '14': '+3V3', '7': 'GND'}, FP['TSSOP14'], {'LCSC': 'C6053'})
+P.put(Q08_, s.ref('U'), '74LVC08APW,118 (INx = OUTx_CMD & EN_A)', {'1': 'OUT1_CMD', '2': 'EN_A', '3': 'AND_OUT1', '4': 'OUT2_CMD', '5': 'EN_A', '6': 'AND_OUT2',
+    '9': 'OUT3_CMD', '10': 'EN_A', '8': 'AND_OUT3', '12': 'OUT4_CMD', '13': 'EN_A', '11': 'AND_OUT4', '14': '+3V3', '7': 'GND'}, FP['TSSOP14'], {'LCSC': 'C6053'})
+P.put(G08_, s.ref('U'), '74LVC1G08DBVR (EN_A = KA_EN1 & RAIL_OK_A: drivers only after rail A settled, ECO-7/SOA)', {'1': 'KA_EN1', '2': 'RAIL_OK_A', '4': 'EN_A', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
 C(P, '100nF', '+3V3', 'GND')
 for k in range(1, 5):
     R(P, '100k', f'OUT{k}_CMD', 'GND'); R(P, '4.7k (TI series R, SLVSCV8E)', f'AND_OUT{k}', f'DRV_IN{k}'); R(P, '100k', f'DRV_IN{k}', 'GND')
@@ -125,7 +126,7 @@ for k in range(1, 5):
     DIO(P, DS_, 'SS110-LTP (freewheel)', f'OUT{k}', 'GND', FP['SMA'], LCSC='C85691')
     R(P, '100k', f'OUT{k}', f'OUT{k}_RB'); R(P, '15k', f'OUT{k}_RB', 'GND')
 P.put(C06, s.ref('J'), 'J_OUT 24V coil outputs 1-4', {'1': 'OUT1', '2': 'OUT2', '3': 'OUT3', '4': 'OUT4', '5': 'GND', '6': 'GND'}, FP['T508_6'])
-for n in ('OUT_FAULT_N', 'IN_ANY'): TPt(P, n)
+for n in ('IN_ANY', 'EN_A'): TPt(P, n)
 y3 = P.bottom()
 
 # ================= 4. OUTPUTS 5-6 (SVC-200 variant) =================
@@ -135,8 +136,9 @@ for k in (5, 6):
     R(P, '100k (populated both variants)', f'OUT{k}_CMD', 'GND'); R(P, '100k (AND_OUT pull-down, populated both)', f'AND_OUT{k}', 'GND')
     R(P, '4.7k (TI series R)', f'AND_OUT{k}', f'DRV_IN{k}', **V200); R(P, '100k', f'DRV_IN{k}', 'GND', **V200)
 u = s.ref('U')
-P.put(G2G08_, u, 'SN74LVC2G08DCTR (IN5/6 = OUTx_CMD & KA_EN1)', {'1': 'OUT5_CMD', '2': 'KA_EN1', '7': 'AND_OUT5'}, FP['SSOP8'], dict(V200), unit=1)
-P.put(G2G08_, u, 'SN74LVC2G08DCTR', {'5': 'OUT6_CMD', '6': 'KA_EN1', '3': 'AND_OUT6'}, FP['SSOP8'], dict(V200), unit=2)
+P.put(G08_, s.ref('U'), '74LVC1G08DBVR (EN_B = KA_EN1 & RAIL_OK_B)', {'1': 'KA_EN1', '2': 'RAIL_OK_B', '4': 'EN_B', '3': 'GND', '5': '+3V3'}, FP['SOT235'], dict(V200))
+P.put(G2G08_, u, 'SN74LVC2G08DCTR (IN5/6 = OUTx_CMD & EN_B)', {'1': 'OUT5_CMD', '2': 'EN_B', '7': 'AND_OUT5'}, FP['SSOP8'], dict(V200), unit=1)
+P.put(G2G08_, u, 'SN74LVC2G08DCTR', {'5': 'OUT6_CMD', '6': 'EN_B', '3': 'AND_OUT6'}, FP['SSOP8'], dict(V200), unit=2)
 P.put(G2G08_, u, 'SN74LVC2G08DCTR', {'4': 'GND', '8': '+3V3'}, FP['SSOP8'], dict(V200), unit=3)
 C(P, '100nF', '+3V3', 'GND', **V200)
 P.put(TPS4H, s.ref('U'), 'TPS4H160BQPWPRQ1 (OUT5-6; IN3/IN4 to GND, OUT3/OUT4 open)', {'3': 'DRV_IN5', '4': 'DRV_IN6', '5': 'DRV_IN_U3', '6': 'DRV_IN_U4', '13': 'DRV_THER_X', '14': 'DRV_DIAG_X', '7': 'GND', '8': 'GND',
