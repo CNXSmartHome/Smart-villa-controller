@@ -1,5 +1,7 @@
 # R8 Building Bus — Requirements record + RS-485 Physical Layer Review (Wired Server Mode)
 
+> **Rev B (2026-12-21) — reviewer ACCEPT WITH CHANGES on `2ddceb3`.** Changes are marked **[Rev B]**. Section 12 records the decisions. C6 safety corrections all stay.
+
 **Status:** 2026-12-21, follows C6 `be2c53d`. Not a new architecture draft (reviewer decision 11): this file records the Building Bus requirements and Claude's physical-layer review for the schematic phase.
 - All C6 safety decisions stay. **No LAN, no RJ45, no extra RS-485 transceiver, no extra UART.**
 - **PCB fabrication: NO-GO. Energizing: NO-GO. No production tag. R7I unchanged.** Not a safety approval.
@@ -28,7 +30,7 @@
 
 - **SVC-100 in Wired Server Mode has no field bus.** Port #2 cannot be a field master (meter, Modbus A/C, RS-485 mmWave, T/RH) and a Building Bus slave at the same time, and a third transceiver/UART is excluded by the brief.
 - Consequence: in Wired-only mode an SVC-100 room has **no energy meter, A/C, T/RH or mmWave**. It still has: 4 outputs, keycard, 4 wall DI, 2 water pulse, RoomBus (wall switches).
-- Options for PO decision (no hardware change proposed here):
+- **[Rev B] Decided:** **W1** for SVC-100 Wired-only (basic room); **W2** supported (SVC-100 with Field Bus + Wi-Fi/MQTT); **Wired-only + Field Bus = SVC-200**. Original options kept below for traceability:
   - **W1** SVC-100 Wired mode = basic room (as above); rooms needing meter/A/C/sensors use SVC-200 (Building Bus on #2, field devices on #3). **Recommended for EVT**: no PCB change.
   - **W2** SVC-100 uses Wi-Fi/MQTT whenever field devices are needed (Wired-only not available for those rooms).
   - **W3** Field devices that HA can poll directly on the Building Bus (meter with its own address) — **not recommended**: puts third-party mains-side devices on the inter-room bus and breaks the room fault boundary.
@@ -72,7 +74,8 @@
 | CM tolerance | ±25 V (THVD2410) | kV-class | kV-class |
 | Risk | ground loops/CM if PSUs are earthed in several rooms → install rules + EVT test | lowest | lowest, more wiring |
 | Where it fits | one floor, one electrical distribution, floating SELV PSUs | different earth systems | special rooms only (another building, outdoor villa) |
-- **Recommendation [PROPOSED]:** **A** for EVT and standard hotel floors: isolation sits **at the floor gateway** (isolated RS-485 port) and on the HA USB adapter (isolated type). **C** for exceptions. **B** only if the EVT ground-potential test fails — decision for the reviewer.
+- **[Rev B] Decided:** Option **A** approved **for controlled EVT only** (isolated gateway + floating SELV PSUs). This is **not** a certification of inter-room isolation. Sites where the ground topology cannot be guaranteed use **B or C at the connection points that need it**.
+- (Original recommendation) **A** for EVT and standard hotel floors: isolation sits **at the floor gateway** (isolated RS-485 port) and on the HA USB adapter (isolated type). **C** for exceptions. **B** only if the EVT ground-potential test fails — decision for the reviewer.
 - Answer to "per node or external?": **external isolation is acceptable** because each floor segment shares one electrical distribution and the SVC nodes are SELV with floating supplies; per-node isolation is not required for EVT. [Reviewer to approve the ground/isolation test plan, §8.]
 ### 5.4 Fault containment
 | Fault | Effect | Containment |
@@ -122,14 +125,17 @@
 ## 8. EVT validation plan (Building Bus)
 | Test | Setup | Pass criteria (proposed) |
 |---|---|---|
-| T1 node count | 10, 20, 32 nodes (5 real SVC + simulated nodes on the same transceiver type) | 0 lost frames in 10 000 polls at 38 400; record max latency |
-| T2 cable length | CAT6 F/UTP 50 / 100 / 200 m (305 m box), also CAT5e 200 m | far-end V_OD ≥ 0.5 V; CRC error rate ≤ 1e-5 |
+| T1 node count | 10, 20, 32 nodes (5 real SVC + simulated nodes on the same transceiver type) | **[Rev B] 10 000 polls = preliminary screening only** (0 lost frames). Reliability target see T4 |
+| T2 cable length [Rev B] | CAT6 F/UTP 50 / 100 / 200 m (305 m box), also CAT5e 200 m | far-end V_ID ≥ 0.5 V DC model check; **waveform captured in both directions** (gateway → last room and last room → gateway): rise time, overshoot/ringing, eye at the far receiver |
 | T3 latency | HA → write coil → output readback | p50/p95/p99 recorded; target p95 ≤ 2 poll cycles |
-| T4 errors | CRC errors, packet loss, timeouts per node | logged per node |
-| T5 failure | node power off, cable disconnect mid-segment, gateway off, A/B short, duplicate address | rest of floor unaffected (except the cut part); rooms keep local control |
+| T4 errors / reliability [Rev B] | CRC errors, packet loss, timeouts per node | **Target frame-error rate ≤ 1e-5, demonstrated statistically:** with 0 failures, n ≥ 3/p = **300 000 frames** per configuration gives 95 % confidence (rule of three); with k failures use the one-sided binomial (Clopper–Pearson) upper bound ≤ 1e-5 at 95 %. At ≈ 30 ms per transaction, 300 000 frames ≈ 2.5 h per configuration (cable length × node count × baud). Failures are classified (CRC / timeout / no reply) |
+| T5 failure [Rev B] | node power off; cable disconnect mid-segment; gateway off; **A/B short; transmitter stuck ON**; duplicate address | node off / disconnect / gateway off: the rest of the floor keeps communicating (except the cut part). **A/B short or a stuck transmitter: the whole floor Building Bus may stop — allowed.** In **every** case RoomBus and local control in every room keep working (wall switches, keycard, outputs per local policy) |
 | T6 local control | Building Bus down | wall switches, keycard, RoomBus work; outputs follow local policy |
-| T7 ground / isolation | ground offset injected between rooms (0, 5, 10, 20 V DC and 50 Hz CM) per reviewer-approved plan; PSU earthed at 1 vs 2 points | no errors ≤ CM limit; current in COM measured |
-| T8 miswire | 24 V on A/B; passive PoE 48 V on A/B (current-limited source) | no damage; PTC trips; recovers |
+| T7a CM immunity [Rev B] | a **galvanically isolated, current-limited** test source applies common-mode voltage between an **isolated** node group and the rest, per the reviewer-approved plan. **Never inject a voltage directly between COM conductors that are connected together** | communication error-free up to the approved CM level; no damage |
+| T7b ground-loop current [Rev B] | PSUs earthed at 1 point vs 2 points; measure COM / shield current with a clamp meter | current recorded; limit set by the reviewer |
+| T7c COM discontinuity [Rev B] | COM wire opened at one room / mid-segment | behaviour recorded (errors allowed); no damage; recovers when COM is restored |
+| T7d unpowered node [Rev B] | 1, 5, 10 rooms unpowered on a live segment | no bus loading beyond the datasheet leakage; no back-powering of the node through A/B; others communicate |
+| T8 miswire [Rev B] | 24 V on A/B; passive PoE 48 V on A/B (current-limited source); 24 V across a terminator | no damage; the selected protection element (§13) trips; TVS within its rating; recovers |
 | T9 Wired-only HA | SVC Wi-Fi OFF; HA via USB-RS485 and via gateway | full control + status via Modbus only |
 | T10 safety parity | Modbus commands vs C6 safety cases (SFL locked, KA dropped, readback mismatch) | Modbus cannot switch an output that MQTT could not; SFL release refused over Modbus |
 
@@ -163,3 +169,50 @@
 | Prototype 5-unit estimate | §9 |
 | Updated BOM | §9 deltas; full BOM is produced from the schematic |
 | KiCad schematic + ERC report | **not started** — next step under the conditional schematic gate (C6 §10), after BB-O1 |
+
+## 12. Rev B — reviewer decisions on `2ddceb3`
+| # | Decision | Where |
+|---|---|---|
+| 1 | W1 for SVC-100 Wired-only; W2 supported; Wired-only + Field Bus = SVC-200 | §2 |
+| 2–3 | Option A for controlled EVT only (not an isolation certification); B/C where ground topology cannot be guaranteed | §5.3 |
+| 4 | T7 split into T7a–T7d; no direct injection between connected COMs; isolated, current-limited test set | §8 |
+| 5 | **Forbidden over Modbus: SFL release, Factory Reset, Safety Configuration, broadcast actions, reserved function codes** | Modbus handoff rev B |
+| 6 | J_BUS = A/B/COM/SHLD and J_AUX = 24V_FIELD/0V approved; **connectors that cannot be swapped** | §14 |
+| 7 | PTC is a candidate only; 10 Ω not frozen; compare PTC / low-R protection / TBU incl. coordination | §13 |
+| 8 | Termination/load recalculated: CAT6 100 Ω, cable R, series element, all nodes; waveform both directions | §15, T2 |
+| 9 | T5 corrected | §8 |
+| 10 | Modbus integration tests: unauthorized writes, broadcast, duplicate address, flooding, Modbus Serial Line timing | handoff rev B |
+| 11 | 10 000 polls = screening; 1e-5 with a statistical sample | §8 T1/T4 |
+| 12 | 20 rooms/bus recommended, 32 design target, 38 400 baud, EVT required | §1 |
+| 13 | Start KiCad schematic now; close [VERIFY] items in schematic review | schematic |
+
+## 13. Series protection element on A/B — comparison [Rev B, PROPOSED, not frozen]
+Element sits in each node's **tap** (between the terminal and the transceiver/TVS/terminator), so it is not in the trunk. The terminator is placed **behind** the element (§15) so a miswire across A/B cannot burn it.
+| | PTC (low-R polymer, SMD) | Low-R fusible / pulse resistor | TBU (Bourns TBU-CA class, bidirectional current limiter) |
+|---|---|---|---|
+| Series R (each line) | ≈ 1–10 Ω (part-dependent) [VERIFY] | 2.2–10 Ω | ≈ 5–10 Ω [VERIFY] |
+| Reaction to sustained miswire (24 V, passive PoE 48–57 V) | trips in 0.1–10 s (I²t), resets | must not open for 24/48 V into TVS unless chosen to fuse → permanent damage | trips in ≈ µs at trigger current, blocks up to its V_imp rating, resets when fault removed |
+| Coordination with SMAJ30CA (V_BR ≈ 33 V) | TVS carries fault current until PTC trips → check TVS average power for the trip time [VERIFY] | TVS current limited only by R: 48 V − 33 V / 10 Ω ≈ 1.5 A continuous → TVS overheats → **not acceptable alone** | TBU limits current within µs → TVS stress minimal ✓ |
+| Coordination with surge (IEC 61000-4-5) | adds R → helps TVS | adds R → helps | needs a primary clamp on the line side if V > TBU rating (GDT/MOV) for high surge levels [VERIFY level] |
+| Effect on signal (§15) | small | small | small |
+| Cost per port (2 lines) [ESTIMATE] | ≈ $0.10–0.20 | ≈ $0.05 | ≈ $1.0–2.0 |
+- **Proposal for schematic:** footprint compatible with PTC (1206) **and** fusible resistor; TBU evaluated on 2 EVT units if PTC trip time vs TVS dissipation fails the calculation [VERIFY at schematic review with the chosen MPNs]. Target series R ≤ 5 Ω per line (reflection, §15).
+
+## 14. Connectors that cannot be swapped [Rev B, APPROVED concept]
+- **J_BUS** (A, B, COM, SHLD): 4-pole pluggable, **3.81 mm pitch**, keyed.
+- **J_AUX** (24V_FIELD, 0V): 2-pole pluggable, **5.08 mm pitch**, different colour.
+- Different pitch → a J_BUS plug cannot enter J_AUX and vice versa. Labels as §6. MPNs at schematic [VERIFY stock].
+
+## 15. Termination and load — recalculated [Rev B]
+Model (`docs/svc100_din_r8/calc/rs485_load.py`, DC): driver Thevenin V_OD = 1.5 V into 54 Ω with R_out = 20 Ω [ASSUMPTION — VERIFY THVD2410 V_OD/I_OS data]; 32 rooms + gateway equally spaced; each room tap = 1/8 UL (96 kΩ) + 2 × R_s; terminator 100 Ω at the gateway (no series element) and at the last room **behind** its R_s; cable loop resistance 2 × R/m × spacing; transmitter at the gateway **or** at the last room.
+
+| Cable | Length | R_s per line | Driver load | V_ID at far receiver (TX at gateway / TX at last room) |
+|---|---|---|---|---|
+| CAT6 23 AWG (0.066 Ω/m) | 200 m | 0 Ω | 55 Ω | 1.19 / 1.19 V |
+| CAT6 | 200 m | 5 Ω | 57 Ω | 1.11 / 1.11 V |
+| CAT6 | 200 m | 10 Ω | 59 Ω | 1.04 / 1.04 V |
+| CAT5e 24 AWG (0.084 Ω/m) | 200 m | 10 Ω | 60 Ω | 1.00 / 0.99 V |
+- All cases > 200 mV receiver threshold with ≈ 5× margin at DC; driver load stays close to the 54 Ω test load.
+- **AC (reflection):** the end-room terminator seen from the trunk = 100 + 2 R_s → Γ = 2R_s / (200 + 2R_s): **R_s 5 Ω → 4.8 %, 10 Ω → 9.1 %**. Hence target R_s ≤ 5 Ω; waveform in both directions is mandatory in EVT (T2).
+- Bias (gateway only) adds no differential DC load in this symmetric model; its idle voltage across 50 Ω must be checked for the chosen gateway [VERIFY].
+- Full table: `docs/svc100_din_r8/calc/rs485_load_table.txt`.

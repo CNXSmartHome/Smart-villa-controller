@@ -1,6 +1,8 @@
 # R8 Firmware Handoff → Codex: Wired Server Mode (Modbus RTU Building Bus slave)
 
 **From:** Claude (hardware). **To:** Codex (firmware owner). **Date:** 2026-12-21. **Basis:** `R8_BUILDING_BUS_PHY_REVIEW.md`, `R8_SCH_CORRECTIONS_C6.md`, `R8_CODEX_HANDOFF_BUS_MANAGER.md` v4.
+**Rev B (2026-12-21, reviewer decisions on `2ddceb3`):** MB-S4/S7 widened to MB-S8 (forbidden operations); integration tests IT-11…IT-16 added; Modbus Serial Line timing.
+
 **Status: START NOW.** Codex owns the final register map and the integration tests. The map below is the **hardware-side input and proposed structure**, not a frozen contract. Pin mapping is still not frozen (board-config only). ESP-IDF only.
 
 ## 1. Port roles
@@ -19,6 +21,14 @@
 - **MB-S5** Building-Bus loss: if no valid request addressed to this unit for `bb_loss_timeout` (default 30 s, 0 = disabled) → apply the per-channel loss policy (hold / OFF), same mechanism as RoomBus loss. Local control continues.
 - **MB-S6** Modbus task priority below the output supervisor and the RoomBus/local-control tasks; bounded processing time; a malformed/flooded bus must not delay KA_ARM or wall-switch handling (C6 FW-KA-3).
 - **MB-S7** Factory reset / configuration writes over Modbus: **not allowed** (read-only diagnostics only); commissioning is USB or authenticated MQTT.
+
+- **MB-S8 [Rev B, APPROVED] Forbidden over Modbus — refused with exception 01 (illegal function) or 02 (illegal data address), never executed:**
+  - SFL release / fault reset (any form);
+  - Factory Reset;
+  - any **Safety Configuration**: output loss policy, bb_loss_timeout, KA/supervisor parameters, port roles, slave address, line settings, Wi-Fi enable, priority rules, trip-counter/service lock;
+  - **broadcast (address 0): no action and no reply for every function code** (Modbus requires no reply; R8 additionally takes no action, writes included);
+  - **reserved / user-defined / unsupported function codes** (incl. FC 08 diagnostics sub-functions that change state, FC 0x2B/0x0E device ID is read-only and optional): exception 01.
+  - These settings change only via USB service or authenticated MQTT.
 
 ## 3. Proposed register map (structure for Codex to finalise)
 Addressing: 0-based protocol addresses. Function codes: 01/05/0F coils, 02 discrete inputs, 03/06/10 holding, 04 input registers. 32-bit values = two registers, high word first (document it). All units listed.
@@ -70,7 +80,7 @@ Addressing: 0-based protocol addresses. Function codes: 01/05/0F coils, 02 discr
 | 1 / 2 / 3 | A/C mode / fan / setpoint request | limits enforced by driver |
 | 10 | Room state request (from PMS via HA) | only states allowed by policy |
 | 20–21 | Time sync (Unix s, u32) | writes RTC PCF85063A when Wi-Fi/NTP is off |
-| 30 | bb_loss_timeout | s; **read-only over Modbus** if MB-S7 kept |
+| 30 | bb_loss_timeout | **[Rev B] moved to input registers (read-only)**; writing it over Modbus is forbidden (MB-S8) |
 - Reserved ranges for future devices; unknown address → exception 02.
 
 ## 4. Integration tests (Codex)
@@ -86,6 +96,12 @@ Addressing: 0-based protocol addresses. Function codes: 01/05/0F coils, 02 discr
 | IT-8 | Multi-unit: 20 and 32 simulated slaves with unique addresses on one bus; duplicate-address detection report |
 | IT-9 | Bench with real hardware (EVT, after review gate): T1–T10 of the physical-layer plan; latency p50/p95/p99 |
 | IT-10 | Sample Home Assistant `modbus:` YAML for one SVC-200 room, delivered with the map |
+| IT-11 [Rev B] | **Unauthorized writes:** every MB-S8 target (SFL release, factory reset, each safety-config item, address/line/role, Wi-Fi) → exception, state unchanged, event logged; writes while address = 247 (unconfigured) refused |
+| IT-12 [Rev B] | **Broadcast:** address 0 with FC 05/06/0F/10 and all read FCs → no reply, no state change, counter incremented |
+| IT-13 [Rev B] | **Duplicate address:** two units with the same address on one bus → collision detected (CRC errors / overlapping replies) and reported by diagnostics on both; commissioning tool refuses duplicate assignment |
+| IT-14 [Rev B] | **Bus flooding:** continuous valid and invalid frames at 115 200 baud for ≥ 1 h → KA_ARM cycle ≤ 5 ms held, wall-switch latency unchanged within its bound, RoomBus polling unaffected, no watchdog reset |
+| IT-15 [Rev B] | **Modbus Serial Line timing (Modbus-IDA Serial Line spec V1.02):** frame end = silence ≥ 3.5 char; inter-character gap > 1.5 char → frame discarded; for baud > 19 200 use fixed t1.5 = 750 µs and t3.5 = 1.750 ms; response turnaround and first-byte delay measured at 9 600 / 19 200 / 38 400 / 115 200; parity/stop-bit framing (2 stop bits when no parity, if configured to spec) |
+| IT-16 [Rev B] | **Reserved / unsupported function codes:** each → exception 01; malformed lengths → exception 03 or discard per spec; no state change |
 
 ## 5. Questions back to hardware/PO
 - BB-O1 SVC-100 port conflict (W1/W2).
