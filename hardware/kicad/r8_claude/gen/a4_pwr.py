@@ -1,0 +1,219 @@
+"""SVC Family R8 — A4 PCB A: Power / Output / Safety (bottom board of the 6M dual-stack common platform). Generated.
+Basis: A3 schematic (5734e52) + Independent Reviewer Decision 2026-12-21 (R8_SCH_A4_ECO_DISPOSITION.md):
+  ECO-1 (ACCEPT WITH CHANGES) edge-triggered SFL release, PG_24V and CPU_PRESENT in CLR, PRE inactive
+  ECO-2 (ACCEPT WITH CHANGES -> digital OR selected after worst-case) IN_ANY = OR of the AND outputs
+  ECO-4 (ACCEPT WITH CHANGES -> rev B passive network) TPS26600 SHDN default-OFF
+  ECO-6 (ACCEPT WITH CHANGES, common 6M scope) common UV + common SFL, separate rail switch per driver
+  ECO-7 (ACCEPT WITH CHANGES) rail-switch dV/dt control, values provisional (V-2 open)
+  CPU_PRESENT (ACCEPT WITH CHANGES) default LOW on PCB A, into SFL and KA_CLR
+  Common PCB platform (ACCEPT): Output 5-6 section = SVC-200 only (DNP on SVC-100)
+Not incorporated (REJECT AS PROPOSED, revised proposals in R8_SCH_A4_REVISED_ECO_PROPOSALS.md): ECO-3, ECO-5, ECO-9. ECO-8 deferred."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from a4_common import *
+s = Sheet('SVC Family R8 PCB A - Power / Output / Safety (common platform SVC-100 / SVC-200)', 'R8-SCH-C6-A4', 'CNX Smart Solutions Co., Ltd.', project='svc_pwr')
+H.s = s
+COLW = 380
+
+# ================= 1. POWER INPUT, BUCK, SUPERVISORS (A3 unchanged; PWR-1, PWR-2, CB-1 open) =================
+P = Placer(s, 20, 20, 20 + COLW, '1. 24 V input, reverse polarity, 3V3 buck, crowbar TVS, supervisors (A3 unchanged: PWR-1/PWR-2/CB-1 open, ECO-5 rejected)')
+P.put(C04, s.ref('J'), 'J_PWR 24V SELV in', {'1': '24V_IN', '2': '24V_IN', '3': 'GND', '4': 'GND'}, FP['P508_4'])
+P.put(FUSE_, s.ref('F'), 'JFC1206-1450FS 4.5A 63V (PWR-1 open)', {'1': '24V_IN', '2': '24V_F'}, FP['F1812'])
+TVSb(P, 'SMBJ33CA', '24V_F', 'GND', FP['SMB'])
+q = s.ref('Q')
+P.put(DPMOS_, q, 'DMPH6050SSD-13 (rev-pol, both halves parallel)', {'1': '24V_RAIL', '2': 'REV_G', '7': '24V_F', '8': '24V_F'}, FP['SO8'], {'LCSC': 'C5273044'}, unit=1)
+P.put(DPMOS_, q, 'DMPH6050SSD-13', {'3': '24V_RAIL', '4': 'REV_G', '5': '24V_F', '6': '24V_F'}, FP['SO8'], unit=2)
+DIO(P, DZ_, 'BZT52C12S', '24V_RAIL', 'REV_G', FP['SOD123'])
+R(P, '47k', 'REV_G', 'GND')
+CP(P, '220uF 50V VZH221M1HTR-1010 (bulk; 125C part TBD, A4 thermal)', '24V_RAIL', 'GND')
+C(P, '100nF 50V', '24V_RAIL', 'GND', FP['C08'])
+R(P, '100k', '24V_RAIL', 'V24_SENSE'); R(P, '10k', 'V24_SENSE', 'GND'); C(P, '100nF', 'V24_SENSE', 'GND')
+P.put(FUSE_, s.ref('F'), '0466.500NRHF 0.5A very fast', {'1': '24V_RAIL', '2': '24V_BUCK'}, FP['F1206'])
+C(P, '10uF 50V X5R', '24V_BUCK', 'GND', FP['C12']); C(P, '100nF 50V', '24V_BUCK', 'GND', FP['C08'])
+P.put(LMR, s.ref('U'), 'LMR51610XDBVR (400 kHz)', {'5': '24V_BUCK', '4': 'BUCK_EN', '2': 'GND', '1': 'BUCK_CB', '6': 'BUCK_SW', '3': 'BUCK_FB'}, FP['SOT236'], {'LCSC': 'C20539658'})
+R(P, '100k', '24V_BUCK', 'BUCK_EN'); R(P, '15k', 'BUCK_EN', 'GND')
+C(P, '100nF 16V', 'BUCK_CB', 'BUCK_SW')
+P.put(L_, s.ref('L'), 'FNR6045S220MT 22uH Isat 2A', {'1': 'BUCK_SW', '2': '+3V3'}, FP['L'])
+R(P, '68k 1%', '+3V3', 'BUCK_FB'); R(P, '22k 1%', 'BUCK_FB', 'GND')
+C(P, '22uF 16V', '+3V3', 'GND', FP['C12']); C(P, '22uF 16V', '+3V3', 'GND', FP['C12'])
+DIO(P, DZ_, 'SMBJ3V3-E3/5B (3V3 crowbar TVS)', '+3V3', 'GND', FP['SMB'], LCSC='C1974754')
+P.put(TLV803, s.ref('U'), 'TLV803SDBZR (PG_3V3)', {'3': '+3V3', '1': 'GND', '2': 'PG_3V3'}, FP['SOT23'])
+R(P, '10k', '+3V3', 'PG_3V3')
+P.put(SUP_, s.ref('U'), 'TPS3808G01DBVR (24V UV, PWR-2 open)', {'1': 'PG_24V', '2': 'GND', '3': '+3V3', '4': None, '5': 'UV_SENSE', '6': '+3V3'}, FP['SOT236'])
+R(P, '499k 1%', '24V_RAIL', 'UV_SENSE'); R(P, '10k 1%', 'UV_SENSE', 'GND'); R(P, '1M 1% (hyst)', 'PG_24V', 'UV_SENSE'); R(P, '10k', '+3V3', 'PG_24V')
+for n in ('GND', '+3V3', '24V_RAIL', '24V_IN', '24V_F', '24V_BUCK'): PFLAG(P, n)
+for n in ('+3V3', '24V_RAIL', 'GND', 'PG_3V3', 'PG_24V'): TPt(P, n)
+y1 = P.bottom()
+
+# ================= 2. SAFETY: CPU_PRESENT, SFL (ECO-1), KEEP-ALIVE, RAIL SWITCHES (ECO-7) =================
+P = Placer(s, 20, y1 + 25, 20 + COLW, '2. Safety: CPU_PRESENT, System Fault Latch (ECO-1 edge release), keep-alive, rail switches A (OUT1-4) and B (OUT5-6), ECO-7')
+R(P, '100k (CPU_PRES1 default LOW)', 'CPU_PRES1', 'GND'); R(P, '100k (CPU_PRES2 default LOW)', 'CPU_PRES2', 'GND')
+P.put(G08_, s.ref('U'), '74LVC1G08DBVR (CPU_PRESENT = PRES1 & PRES2)', {'1': 'CPU_PRES1', '2': 'CPU_PRES2', '4': 'CPU_PRESENT', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
+P.put(G11_, s.ref('U'), '74LVC1G11DBVR (PWR_OK = PG_3V3 & PG_24V & CPU_PRESENT)', {'1': 'PG_3V3', '3': 'PG_24V', '6': 'CPU_PRESENT', '4': 'PWR_OK', '2': 'GND', '5': '+3V3'}, FP['SOT236'])
+R(P, '100k (KA_ARM pull-down)', 'KA_ARM', 'GND')
+for k, en in ((1, 'KA_EN1'), (2, 'KA_EN2')):
+    u = s.ref('U')
+    P.put(MS_, u, f'SN74LVC1G123DCTR (MS{k}, tW ~22ms)', {'1': 'GND', '2': 'KA_ARM', '3': 'KA_CLR', '5': en, '6': f'MS{k}_CX', '7': f'MS{k}_RCX'}, FP['SSOP8'], unit=1)
+    P.put(MS_, u, 'SN74LVC1G123DCTR', {'4': 'GND', '8': '+3V3'}, FP['SSOP8'], unit=2)
+    C(P, '220nF 25V X7R', f'MS{k}_CX', f'MS{k}_RCX'); R(P, '100k 1%', '+3V3', f'MS{k}_RCX'); C(P, '100nF', '+3V3', 'GND')
+P.put(G11_, s.ref('U'), '74LVC1G11DBVR (KA_CLR = KA_KILL_N & SFL_OK & PWR_OK)', {'1': 'KA_KILL_N', '3': 'SFL_OK', '6': 'PWR_OK', '4': 'KA_CLR', '2': 'GND', '5': '+3V3'}, FP['SOT236'])
+R(P, '100k (KA_KILL_N pull-down = killed until FW drives high)', 'KA_KILL_N', 'GND')
+C(P, '100nF', '+3V3', 'GND')
+# ECO-1: PRE inactive; release only on a rising CLK edge with D = FAULT_N & PWR_OK; CLR = TRIP_OK & PWR_OK
+P.put(FF74, s.ref('U'), '74LVC1G74DCUR (System Fault Latch, ECO-1)', {'2': 'SFL_D', '1': 'SFL_CLK', '7': '+3V3', '6': 'SFL_CLR_N', '5': 'SFL_OK', '3': None, '8': '+3V3', '4': 'GND'}, FP['VSSOP8'])
+C(P, '100nF', '+3V3', 'GND')
+P.put(G08_, s.ref('U'), '74LVC1G08DBVR (SFL_D = FAULT_N & PWR_OK)', {'1': 'OUT_FAULT_N', '2': 'PWR_OK', '4': 'SFL_D', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
+P.put(G08_, s.ref('U'), '74LVC1G08DBVR (SFL_CLR_N = TRIP_OK & PWR_OK)', {'1': 'TRIP_OK', '2': 'PWR_OK', '4': 'SFL_CLR_N', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
+R(P, '47k', 'KA_EN1', 'KA_DLY_RC'); C(P, '100nF (blanking 4.7ms)', 'KA_DLY_RC', 'GND')
+P.put(G14_, s.ref('U'), '74LVC1G14DBVR (KA_DLY_N)', {'1': None, '2': 'KA_DLY_RC', '4': 'KA_DLY_N', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
+P.put(G32_, s.ref('U'), '74LVC1G32DBVR (TRIP_OK = FAULT_N | KA_DLY_N)', {'1': 'OUT_FAULT_N', '2': 'KA_DLY_N', '4': 'TRIP_OK', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
+R(P, '100k (FLT_REL pull-down)', 'FLT_REL', 'GND'); R(P, '10k', 'FLT_REL', 'FLT_REL_F'); C(P, '100nF (glitch filter)', 'FLT_REL_F', 'GND')
+P.put(G14_, s.ref('U'), '74LVC1G14DBVR (Schmitt 1/2, ECO-1 clock)', {'1': None, '2': 'FLT_REL_F', '4': 'FLT_REL_N', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
+P.put(G14_, s.ref('U'), '74LVC1G14DBVR (Schmitt 2/2 -> SFL_CLK)', {'1': None, '2': 'FLT_REL_N', '4': 'SFL_CLK', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
+C(P, '100nF', '+3V3', 'GND')
+for sfx, rail_out, nm, var in (('', '24V_OUT_SW', 'A (OUT1-4)', {}), ('_X', '24V_OUT_SW_X', 'B (OUT5-6, SVC-200)', V200)):
+    q = s.ref('Q')
+    P.put(DPMOS_, q, f'DMPH6050SSD-13 (rail switch {nm}, back-to-back)', {'1': f'RAIL_S{sfx}', '2': f'RAIL_G{sfx}', '7': '24V_RAIL', '8': '24V_RAIL'}, FP['SO8'], dict(LCSC='C5273044', **var), unit=1)
+    P.put(DPMOS_, q, 'DMPH6050SSD-13', {'3': f'RAIL_S{sfx}', '4': f'RAIL_G{sfx}', '5': rail_out, '6': rail_out}, FP['SO8'], dict(var), unit=2)
+    R(P, '10k (gate pull-up, OFF default)', f'RAIL_S{sfx}', f'RAIL_G{sfx}', **var); DIO(P, DZ_, 'BZT52C12S', f'RAIL_S{sfx}', f'RAIL_G{sfx}', FP['SOD123'], **var)
+    C(P, '1uF 50V X7R (ECO-7 Cgs, provisional)', f'RAIL_S{sfx}', f'RAIL_G{sfx}', FP['C08'], **var)
+    C(P, '22nF 50V X7R (ECO-7 Cgd Miller, provisional)', f'RAIL_G{sfx}', rail_out, **var)
+    R(P, '10k', f'RAIL_G{sfx}', f'RAIL_DRV{sfx}', **var)
+    P.put(NPN_, s.ref('Q'), 'MMBT3904', {'1': f'RAIL_B{sfx}', '2': 'GND', '3': f'RAIL_DRV{sfx}'}, FP['SOT23'], dict(var))
+    R(P, '4.7k', 'KA_EN2', f'RAIL_B{sfx}', **var); R(P, '100k', f'RAIL_B{sfx}', 'GND', **var)
+    C(P, '10uF 50V', rail_out, 'GND', FP['C12'], **var); C(P, '100nF 50V', rail_out, 'GND', FP['C08'], **var)
+    R(P, '100k', rail_out, f'RAIL_RB{sfx}'); R(P, '15k', f'RAIL_RB{sfx}', 'GND')     # populated on both: RAIL_RB_X reads 0 on SVC-100
+    PFLAG(P, rail_out)
+for n in ('KA_EN1', 'KA_EN2', 'SFL_OK', 'KA_CLR', 'PWR_OK', 'CPU_PRESENT', 'SFL_CLK', '24V_OUT_SW', 'KA_ARM'): TPt(P, n)
+y2 = P.bottom()
+
+# ================= 3. OUTPUTS 1-4 (+ IN_ANY digital OR, ECO-2) =================
+P = Placer(s, 20, y2 + 25, 20 + COLW, '3. OUT1-4 (both variants): AND gating, TPS4H160B (THER=HIGH), freewheel, readback; IN_ANY = digital OR (ECO-2)')
+P.put(Q08_, s.ref('U'), '74LVC08APW,118 (INx = OUTx_CMD & KA_EN1)', {'1': 'OUT1_CMD', '2': 'KA_EN1', '3': 'AND_OUT1', '4': 'OUT2_CMD', '5': 'KA_EN1', '6': 'AND_OUT2',
+    '9': 'OUT3_CMD', '10': 'KA_EN1', '8': 'AND_OUT3', '12': 'OUT4_CMD', '13': 'KA_EN1', '11': 'AND_OUT4', '14': '+3V3', '7': 'GND'}, FP['TSSOP14'], {'LCSC': 'C6053'})
+C(P, '100nF', '+3V3', 'GND')
+for k in range(1, 5):
+    R(P, '100k', f'OUT{k}_CMD', 'GND'); R(P, '4.7k (TI series R, SLVSCV8E)', f'AND_OUT{k}', f'DRV_IN{k}'); R(P, '100k', f'DRV_IN{k}', 'GND')
+Q32_ = boxsym('74LVC32APW', left=[('1', '1A', 'input'), ('2', '1B', 'input'), ('4', '2A', 'input'), ('5', '2B', 'input'), ('9', '3A', 'input'), ('10', '3B', 'input'), ('12', '4A', 'input'), ('13', '4B', 'input')],
+              right=[('3', '1Y', 'output'), ('6', '2Y', 'output'), ('8', '3Y', 'output'), ('11', '4Y', 'output'), ('14', 'VCC', 'power_in'), ('7', 'GND', 'power_in')])
+P.put(Q32_, s.ref('U'), '74LVC32APW,118 (IN_ANY OR tree, ECO-2)', {'1': 'AND_OUT1', '2': 'AND_OUT2', '3': 'OR12', '4': 'AND_OUT3', '5': 'AND_OUT4', '6': 'OR34',
+    '9': 'AND_OUT5', '10': 'AND_OUT6', '8': 'OR56', '12': 'OR12', '13': 'OR34', '11': 'OR1234', '14': '+3V3', '7': 'GND'}, FP['TSSOP14'], {'LCSC': 'C6087'})
+P.put(G32_, s.ref('U'), '74LVC1G32DBVR (IN_ANY = OR1234 | OR56)', {'1': 'OR1234', '2': 'OR56', '4': 'IN_ANY', '3': 'GND', '5': '+3V3'}, FP['SOT235'])
+C(P, '100nF', '+3V3', 'GND')
+P.put(TPS4H, s.ref('U'), 'TPS4H160BQPWPRQ1 (OUT1-4)', {'3': 'DRV_IN1', '4': 'DRV_IN2', '5': 'DRV_IN3', '6': 'DRV_IN4', '13': 'DRV_THER', '14': 'DRV_DIAG', '7': 'GND', '8': 'GND',
+                                              '11': 'DRV_CL', '9': 'DRV_FLT', '10': 'DRV_CS', '20': '24V_OUT_SW', '21': '24V_OUT_SW', '22': '24V_OUT_SW', '23': '24V_OUT_SW',
+                                              '27': 'OUT1', '28': 'OUT1', '25': 'OUT2', '26': 'OUT2', '17': 'OUT3', '18': 'OUT3', '15': 'OUT4', '16': 'OUT4',
+                                              '1': 'GND', '12': 'GND', '29': 'GND', '2': None, '19': None, '24': None}, FP['HTSSOP28'], {'LCSC': 'C471053'})
+R(P, '10k (THER=HIGH latch-off)', '+3V3', 'DRV_THER'); R(P, '10k (DIAG_EN high)', '+3V3', 'DRV_DIAG')
+R(P, '1.2k 1% (R_CL -> 1.67A)', 'DRV_CL', 'GND'); R(P, '1k', 'DRV_CS', 'GND'); R(P, '4.7k (series, ECO-3 rejected: A3 wired-AND kept)', 'DRV_FLT', 'OUT_FAULT_N'); R(P, '47k (pull-up)', '+3V3', 'OUT_FAULT_N')
+for k in range(1, 5):
+    DIO(P, DS_, 'SS110-LTP (freewheel)', f'OUT{k}', 'GND', FP['SMA'], LCSC='C85691')
+    R(P, '100k', f'OUT{k}', f'OUT{k}_RB'); R(P, '15k', f'OUT{k}_RB', 'GND')
+P.put(C06, s.ref('J'), 'J_OUT 24V coil outputs 1-4', {'1': 'OUT1', '2': 'OUT2', '3': 'OUT3', '4': 'OUT4', '5': 'GND', '6': 'GND'}, FP['T508_6'])
+for n in ('OUT_FAULT_N', 'IN_ANY'): TPt(P, n)
+y3 = P.bottom()
+
+# ================= 4. OUTPUTS 5-6 (SVC-200 variant) =================
+X2 = 20 + COLW + 20
+P = Placer(s, X2, 20, X2 + COLW, '4. OUT5-6 (SVC-200 only, DNP on SVC-100): AND gating, TPS4H160B ch1-2 used (ch3-4 unused per datasheet), rail switch B')
+for k in (5, 6):
+    R(P, '100k (populated both variants)', f'OUT{k}_CMD', 'GND'); R(P, '100k (AND_OUT pull-down, populated both)', f'AND_OUT{k}', 'GND')
+    R(P, '4.7k (TI series R)', f'AND_OUT{k}', f'DRV_IN{k}', **V200); R(P, '100k', f'DRV_IN{k}', 'GND', **V200)
+u = s.ref('U')
+P.put(G2G08_, u, 'SN74LVC2G08DCTR (IN5/6 = OUTx_CMD & KA_EN1)', {'1': 'OUT5_CMD', '2': 'KA_EN1', '7': 'AND_OUT5'}, FP['SSOP8'], dict(V200), unit=1)
+P.put(G2G08_, u, 'SN74LVC2G08DCTR', {'5': 'OUT6_CMD', '6': 'KA_EN1', '3': 'AND_OUT6'}, FP['SSOP8'], dict(V200), unit=2)
+P.put(G2G08_, u, 'SN74LVC2G08DCTR', {'4': 'GND', '8': '+3V3'}, FP['SSOP8'], dict(V200), unit=3)
+C(P, '100nF', '+3V3', 'GND', **V200)
+P.put(TPS4H, s.ref('U'), 'TPS4H160BQPWPRQ1 (OUT5-6; IN3/IN4 to GND, OUT3/OUT4 open)', {'3': 'DRV_IN5', '4': 'DRV_IN6', '5': 'DRV_IN_U3', '6': 'DRV_IN_U4', '13': 'DRV_THER_X', '14': 'DRV_DIAG_X', '7': 'GND', '8': 'GND',
+                                              '11': 'DRV_CL_X', '9': 'DRV_FLT_X', '10': 'DRV_CS_X', '20': '24V_OUT_SW_X', '21': '24V_OUT_SW_X', '22': '24V_OUT_SW_X', '23': '24V_OUT_SW_X',
+                                              '27': 'OUT5', '28': 'OUT5', '25': 'OUT6', '26': 'OUT6', '17': None, '18': None, '15': None, '16': None,
+                                              '1': 'GND', '12': 'GND', '29': 'GND', '2': None, '19': None, '24': None}, FP['HTSSOP28'], dict(LCSC='C471053', **V200))
+R(P, '10k (unused IN3 to GND)', 'DRV_IN_U3', 'GND', **V200); R(P, '10k (unused IN4 to GND)', 'DRV_IN_U4', 'GND', **V200)
+R(P, '10k (THER=HIGH)', '+3V3', 'DRV_THER_X', **V200); R(P, '10k (DIAG_EN high)', '+3V3', 'DRV_DIAG_X', **V200)
+R(P, '1.2k 1% (R_CL)', 'DRV_CL_X', 'GND', **V200); R(P, '1k', 'DRV_CS_X', 'GND', **V200); R(P, '4.7k (series)', 'DRV_FLT_X', 'OUT_FAULT_N', **V200)
+for k in (5, 6):
+    DIO(P, DS_, 'SS110-LTP (freewheel)', f'OUT{k}', 'GND', FP['SMA'], LCSC='C85691', **V200)
+    R(P, '100k', f'OUT{k}', f'OUT{k}_RB', **V200); R(P, '15k (populated both: RB reads 0 on SVC-100)', f'OUT{k}_RB', 'GND')
+P.put(C04, s.ref('J'), 'J_OUT56 24V coil outputs 5-6 (OUT5, OUT6, 0V, 0V)', {'1': 'OUT5', '2': 'OUT6', '3': 'GND', '4': 'GND'}, FP['P381_4'], dict(V200))
+y4 = P.bottom()
+
+# ================= 5. IO EXPANDERS, MODEL ID, INPUTS =================
+P = Placer(s, X2, y4 + 25, X2 + COLW, '5. TCA9555 #1 (0x24, A3 map) + TCA9555 #2 (0x25: OUT5/6 RB, rail B RB, MODEL_ID), DI, water, I2C pull-ups')
+P.put(IOX_, s.ref('U'), 'TCA9555PWR #1 (addr 0x24)', {'1': 'IOX_INT_N', '22': 'I2C_SCL', '23': 'I2C_SDA', '24': '+3V3', '12': 'GND', '3': '+3V3', '2': 'GND', '21': 'GND',
+                                                 '4': 'KEYCARD_IN', '5': 'DI1_IN', '6': 'DI2_IN', '7': 'DI3_IN', '8': 'DI4_IN', '9': 'SVC_BTN', '10': 'IN_ANY', '11': 'RAIL_RB',
+                                                 '13': 'OUT1_RB', '14': 'OUT2_RB', '15': 'OUT3_RB', '16': 'OUT4_RB', '17': 'KA_EN1', '18': 'KA_EN2', '19': 'PG_24V', '20': 'SFL_OK'}, FP['TSSOP24'], {'LCSC': 'C465732'})
+C(P, '100nF', '+3V3', 'GND')
+P.put(IOX_, s.ref('U'), 'TCA9555PWR #2 (addr 0x25)', {'1': 'IOX_INT_N', '22': 'I2C_SCL', '23': 'I2C_SDA', '24': '+3V3', '12': 'GND', '3': 'GND', '2': 'GND', '21': '+3V3',
+                                                 '4': 'OUT5_RB', '5': 'OUT6_RB', '6': 'RAIL_RB_X', '7': 'MODEL_ID0', '8': 'MODEL_ID1', '9': 'CPU_PRESENT', '10': 'PWR_OK', '11': 'PG_3V3',
+                                                 '13': 'KA_CLR', '14': 'RB_PWR_FLT', '15': None, '16': None, '17': None, '18': None, '19': None, '20': None}, FP['TSSOP24'], {'LCSC': 'C465732'})
+C(P, '100nF', '+3V3', 'GND')
+# Model ID straps (populate per variant): SVC-100 = ID0 low / ID1 high, SVC-200 = ID0 high / ID1 low
+R(P, '10k (MODEL_ID0 pull-down)', 'MODEL_ID0', 'GND', **V100); R(P, '10k (MODEL_ID0 pull-up)', '+3V3', 'MODEL_ID0', **V200)
+R(P, '10k (MODEL_ID1 pull-up)', '+3V3', 'MODEL_ID1', **V100); R(P, '10k (MODEL_ID1 pull-down)', 'MODEL_ID1', 'GND', **V200)
+R(P, '4.7k', '+3V3', 'I2C_SDA'); R(P, '4.7k', '+3V3', 'I2C_SCL'); R(P, '10k', '+3V3', 'IOX_INT_N')
+for nm in ('KEYCARD', 'DI1', 'DI2', 'DI3', 'DI4'):
+    R(P, '10k (24V-tolerant series)', f'{nm}_T', f'{nm}_IN'); R(P, '10k', '+3V3', f'{nm}_IN')
+    DIO(P, DS_, 'BAT54WS (clamp)', '+3V3', f'{nm}_IN', FP['SOD323'])
+    C(P, '100nF', f'{nm}_IN', 'GND')
+P.put(C06, s.ref('J'), 'J_DI keycard + wall DI (dry contact)', {'1': 'KEYCARD_T', '2': 'DI1_T', '3': 'DI2_T', '4': 'DI3_T', '5': 'DI4_T', '6': 'GND'}, FP['T508_6'])
+for nm in ('WATER1', 'WATER2'):
+    R(P, '10k', f'{nm}_T', nm); R(P, '10k', '+3V3', nm); DIO(P, DS_, 'BAT54WS (clamp)', '+3V3', nm, FP['SOD323']); C(P, '100nF', nm, 'GND')
+P.put(C03, s.ref('J'), 'J_PULSE water meters', {'1': 'WATER1_T', '2': 'WATER2_T', '3': 'GND'}, FP['T381_3'])
+R(P, '10k (SVC_BTN pull-up; button on PCB B)', '+3V3', 'SVC_BTN')
+y5 = P.bottom()
+
+# ================= 6. ROOMBUS POWER + LINE (transceiver on PCB B) =================
+X3 = X2 + COLW + 20
+P = Placer(s, X3, 20, X3 + COLW, '6. RoomBus #1: TPS26600 eFuse with ECO-4 rev B passive SHDN default-OFF, line protection/termination/bias (A3; ECO-9 rejected)')
+P.put(EFUSE, s.ref('U'), 'TPS26600PWPR (I_LIM 1.2A, auto-retry)', {'1': '24V_RAIL', '2': '24V_RAIL', '3': 'GND', '5': 'GND', '6': 'GND', '7': 'RB_SHDN', '8': 'GND', '9': 'GND',
+                                                                 '15': '24V_RB', '16': '24V_RB', '14': 'RB_PWR_FLT', '10': None, '11': 'RB_ILIM', '12': 'RB_DVDT', '17': 'GND', '4': None, '13': None}, FP['HTSSOP16'], {'LCSC': 'C544399'})
+R(P, '12k 1% (ECO-4B series from PG_24V)', 'PG_24V', 'RB_SHDN')
+for _k in 'abc': R(P, f'39k 1% (ECO-4B pull-down {_k})', 'RB_SHDN', 'GND')
+C(P, '1uF 50V', '24V_RAIL', 'GND', FP['C08']); R(P, '10k 1% (12k/R -> 1.2A)', 'RB_ILIM', 'GND'); C(P, '22nF', 'RB_DVDT', 'GND')
+R(P, '100k', '+3V3', 'RB_PWR_FLT'); C(P, '10uF 50V', '24V_RB', 'GND', FP['C12']); DIO(P, DZ_, 'SMBJ33A', '24V_RB', 'GND', FP['SMB'])
+TVSb(P, 'SMAJ30CA', 'RB_A', 'GND', FP['SMA']); TVSb(P, 'SMAJ30CA', 'RB_B', 'GND', FP['SMA'])
+P.put(DIP4_, s.ref('SW'), 'RB TERM120/TERM600/BIAS_A/BIAS_B (RCU end: 1,3,4 ON)', {'1': 'RB_A', '8': 'RB_T120', '2': 'RB_A', '7': 'RB_T600', '3': 'RB_A', '6': 'RB_BA', '4': 'RB_B', '5': 'RB_BB'}, FP['DIP4'])
+R(P, '120R 0805', 'RB_T120', 'RB_B', FP['R08']); R(P, '604R 1% 0805', 'RB_T600', 'RB_B', FP['R08'])
+R(P, '560R', '+3V3', 'RB_BA'); R(P, '560R', 'RB_BB', 'GND')
+P.put(C04, s.ref('J'), 'J_RB1 RoomBus (1 +24V, 2 0V, 3 A, 4 B)', {'1': '24V_RB', '2': 'GND', '3': 'RB_A', '4': 'RB_B'}, FP['P508_4'])
+P.put(C04, s.ref('J'), 'J_RB2 RoomBus daisy-chain (same pinout)', {'1': '24V_RB', '2': 'GND', '3': 'RB_A', '4': 'RB_B'}, FP['P508_4'])
+for n in ('RB_A', 'RB_B', 'RB_PWR_FLT', '24V_RB', 'RB_SHDN'): TPt(P, n)
+y6 = P.bottom()
+
+# ================= 7. FIELD A / FIELD B LINES, AUX, IR (transceivers on PCB B) =================
+P = Placer(s, X3, y6 + 25, X3 + COLW, '7. Field A (#2) and Field B (#3, SVC-200) line side (A3 protection; ECO-9 rejected), AUX 24 V, IR head (SVC-200)')
+for bus, jn, aux, var in (('FA', '2', '24V_FIELD', {}), ('FB', '3', '24V_FIELD3', V200)):
+    P.put(PTC_, s.ref('F'), 'Series protection A: TBD (V-7 open) ' + V, {'1': f'{bus}_A_T', '2': f'{bus}_A'}, FP['F1206'], dict(var))
+    P.put(PTC_, s.ref('F'), 'Series protection B: TBD (V-7 open) ' + V, {'1': f'{bus}_B_T', '2': f'{bus}_B'}, FP['F1206'], dict(var))
+    TVSb(P, 'SMAJ30CA', f'{bus}_A', 'GND', FP['SMA'], **var); TVSb(P, 'SMAJ30CA', f'{bus}_B', 'GND', FP['SMA'], **var)
+    P.put(DIP4_, s.ref('SW'), f'{bus} TERM120/TERM600/BIAS_A/BIAS_B, default all OFF', {'1': f'{bus}_A', '8': f'{bus}_T120', '2': f'{bus}_A', '7': f'{bus}_T600', '3': f'{bus}_A', '6': f'{bus}_BA', '4': f'{bus}_B', '5': f'{bus}_BB'}, FP['DIP4'], dict(var))
+    R(P, '120R 0805', f'{bus}_T120', f'{bus}_B', FP['R08'], **var); R(P, '604R 1% 0805', f'{bus}_T600', f'{bus}_B', FP['R08'], **var)
+    R(P, '560R', '+3V3', f'{bus}_BA', **var); R(P, '560R', f'{bus}_BB', 'GND', **var)
+    if bus == 'FB':
+        R(P, '100k (FB_A idle when DNP side)', 'FB_A', 'GND'); R(P, '100k (FB_B idle)', 'FB_B', 'GND')
+    P.put(C04, s.ref('J'), f'J_BUS{jn}A 3.81mm (A, B, COM, SHLD) NOT ETHERNET / NO PoE', {'1': f'{bus}_A_T', '2': f'{bus}_B_T', '3': 'GND', '4': f'SHLD{jn}'}, FP['P381_4'], dict(var))
+    P.put(C04, s.ref('J'), f'J_BUS{jn}B 3.81mm daisy-chain', {'1': f'{bus}_A_T', '2': f'{bus}_B_T', '3': 'GND', '4': f'SHLD{jn}'}, FP['P381_4'], dict(var))
+    P.put(PTC_, s.ref('F'), 'PTC 0.2A hold (field 24V)', {'1': '24V_RAIL', '2': f'{aux}_P'}, FP['F1206'], dict(var))
+    DIO(P, DS_, 'SS110 (no back-feed from field)', aux, f'{aux}_P', FP['SMA'], **var)
+    P.put(C02, s.ref('J'), f'J_AUX{jn} 5.08mm (24V_FIELD, 0V) do not connect to Building Bus', {'1': aux, '2': 'GND'}, FP['P508_2'], dict(var))
+    PFLAG(P, aux)
+P.put(PTC_, s.ref('F'), 'PTC 0.1A hold (IR head 24V)', {'1': '24V_RAIL', '2': '24V_IR'}, FP['F1206'], dict(V200))
+R(P, '100R', 'IR_TX', 'IR_G', **V200); R(P, '100k (populated both)', 'IR_G', 'GND')
+P.put(NMOS_, s.ref('Q'), '2N7002 (IR LED sink, LED+R in head) ' + V, {'1': 'IR_G', '2': 'GND', '3': 'IR_LED_K'}, FP['SOT23'], dict(V200))
+DIO(P, DZ_, 'SMAJ30A (IR sink clamp)', 'IR_LED_K', 'GND', FP['SMA'], **V200)
+R(P, '1k (24V-tolerant)', 'IR_RX_T', 'IR_RX', **V200); R(P, '10k', '+3V3', 'IR_RX'); DIO(P, DS_, 'BAT54WS (clamp)', '+3V3', 'IR_RX', FP['SOD323'], **V200)
+P.put(C04, s.ref('J'), 'J_IR remote IR head (24V, LED_K, RX, 0V) ' + V, {'1': '24V_IR', '2': 'IR_LED_K', '3': 'IR_RX_T', '4': 'GND'}, FP['P381_4'], dict(V200))
+PFLAG(P, '24V_IR')
+y7 = P.bottom()
+
+# ================= 8. B2B =================
+P = Placer(s, X3, y7 + 25, X3 + COLW, '8. B2B socket to PCB B (2x20 2.54 mm): every PCB B -> A safety line has a default on PCB A (A4 FMEA §B2B)')
+P.put(C2x20, s.ref('J'), 'J_B2B socket 2x20 2.54mm (stack height TBD)', b2b_nets(), FP['B2B_A'])
+y8 = P.bottom()
+
+s.write(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'svc_pwr.kicad_sch'), comments=(
+    'Generated from hardware/kicad/r8_claude/gen/a4_pwr.py - edit the generator, not the file',
+    'A4: ECO-1, ECO-2 (digital OR), ECO-4 rev B, ECO-6 common scope, ECO-7 (provisional values), CPU_PRESENT; ECO-3/5/9 not incorporated',
+    'Field Variant = SVC-200 only / SVC-100 only; parts without it are populated on both',
+    'PCB fabrication NO-GO / Energizing NO-GO / No production tag'))
+print('PCB A parts', len(s.parts), 'pins', len(s.intended))
