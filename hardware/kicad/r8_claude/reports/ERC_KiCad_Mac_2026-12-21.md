@@ -39,3 +39,13 @@ All 17 A1 "doesn't match library" warnings for 74LS08 / 74LVC1G32 / LED / USB-C 
 Pin-to-net verification (generator intent vs KiCad-10 netlist exported on the Mac, `gen/check_netlist.py`): **Core 235 components / 153 nets — 0 errors, 0 warnings; Expansion 114 / 82 — 0 errors, 0 warnings** (`svc_core_netcheck.md`, `svc_expansion_netcheck.md`).
 
 Note: the generator makes random UUIDs on each run; the committed `.kicad_sch` files are byte-identical to the files that were ERC-checked (sha256 above).
+
+## Fourth run — Schematic A3 (non-safety corrections only, 2026-12-21)
+Changes: (1) generator keeps child-only properties (e.g. `ki_fp_filters`) when flattening derived library symbols — this was the cause of the MMBT3904 / 2N7002 "doesn't match library" warnings; (2) J5 (water-meter pulse input) footprint changed from Phoenix MPT 2.54 mm to `Connector_Phoenix_MC:PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal` to match the BOM part WJ15EDGRC-3.81-03P-14-00A (C8406, 3.81 mm). No rule changed, no warning excluded, no safety-critical circuit touched.
+
+| Board | Errors | Warnings | sha256 |
+|---|---|---|---|
+| Core | **0** | **0** | `22c96789a23744450d436d286258a41210a3f0aa97631550607d361e470bd0ac` |
+| Expansion | **0** | **0** | `c5636052de5c7e9fa17ecc8a3957b2fd5de92497147765a49a3c9bac3571aaab` |
+
+The `.kicad_sch` files staged back from the Mac after ERC are byte-identical to the committed files (`cmp`). Netlist parity (KiCad-10 netlist exported on the Mac vs generator intent): Core 235 / 153 — 0 errors, 0 warnings; Expansion 114 / 82 — 0 errors, 0 warnings.

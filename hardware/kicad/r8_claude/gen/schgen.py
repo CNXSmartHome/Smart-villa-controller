@@ -77,6 +77,12 @@ def libsym(lib, name):
                 sub = list(e); sub[1] = re.sub('^' + re.escape(parent[1]) + '_', name + '_', sub[1]); flat.append(sub)
             else:
                 flat.append(e)
+        # child-only properties (e.g. ki_fp_filters) must be kept, or KiCad reports a library mismatch
+        pnames = {e[1] for e in parent if isinstance(e, list) and e and e[0] == S('property')}
+        extra = [p for k, p in child_props.items() if k not in pnames]
+        if extra:
+            idx = max(i for i, e in enumerate(flat) if isinstance(e, list) and e and e[0] == S('property')) + 1
+            flat[idx:idx] = extra
         sym = flat
     sexp = list(sym)
     sexp[1] = f'{lib}:{name}'
