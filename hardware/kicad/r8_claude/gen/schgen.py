@@ -209,7 +209,26 @@ class Sheet:
         ys = [p[1] for (uu, n), p in sd.pins.items() if uu in (unit, 0)] or [0]
         return min(xs), max(xs), min(ys), max(ys)
 
+    def write_cnx_lib(self, path):
+        import os
+        libp = os.path.join(os.path.dirname(path), 'CNX.kicad_sym')
+        syms = {}
+        if os.path.exists(libp):
+            old = sexpdata.loads(open(libp).read())
+            for e in old[1:]:
+                if isinstance(e, list) and e and e[0] == S('symbol'): syms[e[1]] = e
+        for sd in self.symdefs.values():
+            if sd.lib_id.startswith('CNX:'):
+                e = list(sd.sexp); e[1] = sd.lib_id.split(':', 1)[1]; syms[e[1]] = e
+        lib = [S('kicad_symbol_lib'), [S('version'), 20220914], [S('generator'), S('kicad_symbol_editor')]] + [syms[k] for k in sorted(syms)]
+        open(libp, 'w').write(dumps(lib) + '\n')
+        open(os.path.join(os.path.dirname(path), 'sym-lib-table'), 'w').write('(sym_lib_table\n  (version 7)\n  (lib (name "CNX")(type "KiCad")(uri "${KIPRJMOD}/CNX.kicad_sym")(options "")(descr "CNX R8 generated box symbols"))\n)\n')
+        pro = path.replace('.kicad_sch', '.kicad_pro')
+        if not os.path.exists(pro):
+            json.dump({'meta': {'filename': os.path.basename(pro), 'version': 1}}, open(pro, 'w'), indent=2)
+
     def write(self, path, comments=()):
+        self.write_cnx_lib(path)
         tb = [S('title_block'), [S('title'), self.title], [S('date'), '2026-12-21'], [S('rev'), self.rev], [S('company'), self.company]]
         for i, c in enumerate(comments[:9], 1):
             tb.append([S('comment'), i, c])

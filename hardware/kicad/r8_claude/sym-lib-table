@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "CNX")(type "KiCad")(uri "${KIPRJMOD}/CNX.kicad_sym")(options "")(descr "CNX R8 generated box symbols"))
+)

@@ -1,5 +1,4 @@
 {
-"#FLG10:1": "24V_FIELD",
 "#FLG1:1": "GND",
 "#FLG2:1": "+3V3",
 "#FLG3:1": "24V_RAIL",
@@ -8,7 +7,7 @@
 "#FLG6:1": "24V_BUCK",
 "#FLG7:1": "RTC_VDD",
 "#FLG8:1": "24V_OUT_SW",
-"#FLG9:1": "24V_RB",
+"#FLG9:1": "24V_FIELD",
 "C10:1": "MS1_CX",
 "C10:2": "MS1_RCX",
 "C11:1": "+3V3",

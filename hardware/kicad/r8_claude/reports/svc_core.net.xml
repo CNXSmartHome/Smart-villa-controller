@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>/home/claude/smart-villa-controller/hardware/kicad/r8_claude/svc_core.kicad_sch</source>
-    <date>Mon Dec 21 15:08:20 2026</date>
+    <date>Mon Dec 21 17:58:18 2026</date>
     <tool>Eeschema 7.0.11+dfsg-1build4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>SVC Family R8 Core (SVC-100) - EVT schematic draft</title>
         <company>CNX Smart Solutions Co., Ltd.</company>
-        <rev>R8-SCH-C6-A</rev>
+        <rev>R8-SCH-C6-A1</rev>
         <date>2026-12-21</date>
         <source>svc_core.kicad_sch</source>
         <comment number="1" value="Generated from docs/svc100_din_r8/schematic/gen/core.py - edit the generator, not the file"/>
@@ -33,7 +33,7 @@
       <property name="ki_description" value="Polarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2bb255d6-bbf2-4bc4-9b45-47c68296a52e</tstamps>
+      <tstamps>d0239bf0-f535-411f-8e8f-2dbec1a1e848</tstamps>
     </comp>
     <comp ref="C2">
       <value>100nF 50V</value>
@@ -44,7 +44,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>43b13b79-c788-47b4-a363-8999527e17ad</tstamps>
+      <tstamps>4dc25846-aee1-416c-b52b-a51b4b2800c0</tstamps>
     </comp>
     <comp ref="C3">
       <value>100nF</value>
@@ -55,7 +55,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9c461d8e-4ac8-434a-a3ee-47665085ef50</tstamps>
+      <tstamps>8264d84f-0dc6-42b2-8516-751cfcaad009</tstamps>
     </comp>
     <comp ref="C4">
       <value>2.2uF 50V</value>
@@ -66,7 +66,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9492fc0f-09e3-447f-83c0-d61a376458bd</tstamps>
+      <tstamps>f1aca322-c5b8-4ce3-8372-5c2382f204bf</tstamps>
     </comp>
     <comp ref="C5">
       <value>2.2uF 50V</value>
@@ -77,7 +77,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>eaed9680-b4dc-4aa0-8ae6-db83915ef019</tstamps>
+      <tstamps>88bacb2b-23ab-4f2b-ad22-e13aca5f4267</tstamps>
     </comp>
     <comp ref="C6">
       <value>100nF 50V</value>
@@ -88,7 +88,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c297c6ef-b2a0-4df1-9c42-31ff6b9ff4f0</tstamps>
+      <tstamps>f3a9ba10-e747-460d-80ca-8bc39ecd9d07</tstamps>
     </comp>
     <comp ref="C7">
       <value>100nF 16V</value>
@@ -99,7 +99,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e6d1f649-3579-4279-b1ba-8bfcd9b0387a</tstamps>
+      <tstamps>f60b28d3-1f60-45a1-98d9-03b9060ce817</tstamps>
     </comp>
     <comp ref="C8">
       <value>22uF 16V</value>
@@ -110,7 +110,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f7b3646a-6abe-4651-aaf7-fd335bbf5172</tstamps>
+      <tstamps>de5c16bb-e6ad-444b-b09f-b523726c7b42</tstamps>
     </comp>
     <comp ref="C9">
       <value>22uF 16V</value>
@@ -121,7 +121,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>46be87a4-6cba-4bd4-a88d-de4f698055a9</tstamps>
+      <tstamps>c21ec298-9027-4712-a7b9-da274eee32dc</tstamps>
     </comp>
     <comp ref="C10">
       <value>220nF X7R</value>
@@ -132,7 +132,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8db9de53-892f-40d3-b838-9e300a8ee0cc</tstamps>
+      <tstamps>45907583-83bc-4875-9643-5d43c6b75af9</tstamps>
     </comp>
     <comp ref="C11">
       <value>100nF</value>
@@ -143,7 +143,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fc9081cf-1e0c-48a7-a6dd-3941b08bf558</tstamps>
+      <tstamps>dc196a41-21d9-45be-b579-ac1a7cd6a752</tstamps>
     </comp>
     <comp ref="C12">
       <value>220nF X7R</value>
@@ -154,7 +154,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>448e03e2-61bd-4b28-bedf-7c8d706653fb</tstamps>
+      <tstamps>4a1697a9-b470-4a09-bcf8-4ddb7bf03f98</tstamps>
     </comp>
     <comp ref="C13">
       <value>100nF</value>
@@ -165,7 +165,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>efb86f48-090c-44d8-9f2c-3d9ec90df2fc</tstamps>
+      <tstamps>949f79c7-ac1e-4025-b70d-3d2eb9439f8a</tstamps>
     </comp>
     <comp ref="C14">
       <value>100nF</value>
@@ -176,7 +176,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5fef1414-e526-4558-a61e-5908150d7708</tstamps>
+      <tstamps>757e047e-b7c3-4797-ba60-76f1f4e16b95</tstamps>
     </comp>
     <comp ref="C15">
       <value>100nF</value>
@@ -187,7 +187,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ea6990d3-2293-42d9-947b-008d375eefc5</tstamps>
+      <tstamps>3eddf4f1-7fc5-4c01-811f-abe8ba43e240</tstamps>
     </comp>
     <comp ref="C16">
       <value>100nF (blanking 4.7ms)</value>
@@ -198,7 +198,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4b3a7043-6575-4e85-8763-84d64e3bf2ff</tstamps>
+      <tstamps>275aa464-9a7c-4364-b903-b4d9c0929f39</tstamps>
     </comp>
     <comp ref="C17">
       <value>100nF (glitch filter)</value>
@@ -209,7 +209,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>50cfccb1-29ba-44c6-af3a-2a7df6e24be3</tstamps>
+      <tstamps>f813e37c-e2a0-49eb-8cf5-239413cc43df</tstamps>
     </comp>
     <comp ref="C18">
       <value>10uF 50V</value>
@@ -220,7 +220,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>21b24297-2b34-403b-86b5-9372706a26a2</tstamps>
+      <tstamps>d93e09ab-3eb5-4ae9-88d2-fc9f1b537032</tstamps>
     </comp>
     <comp ref="C19">
       <value>100nF 50V</value>
@@ -231,7 +231,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ec000175-0c43-4311-97c5-122466d839ba</tstamps>
+      <tstamps>0ed6169c-84d3-4d1e-bb4e-b90a149174c4</tstamps>
     </comp>
     <comp ref="C20">
       <value>100nF</value>
@@ -242,7 +242,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b879f522-be6c-4a7e-bf98-5f4dc0a77d1a</tstamps>
+      <tstamps>f0a2db40-19cd-4a92-b770-1861806f3d8a</tstamps>
     </comp>
     <comp ref="C21">
       <value>10uF</value>
@@ -253,7 +253,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bf38dc5e-c510-4b7f-97f0-b8027dadebd8</tstamps>
+      <tstamps>9d817035-b4a2-4ec2-80a7-71d4ec89e91b</tstamps>
     </comp>
     <comp ref="C22">
       <value>100nF</value>
@@ -264,7 +264,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6428f875-017f-4d11-8dc4-eb5891ed7e5a</tstamps>
+      <tstamps>55575ee2-abf3-4e75-9119-4aff8ba71dc1</tstamps>
     </comp>
     <comp ref="C23">
       <value>1uF</value>
@@ -275,7 +275,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c9c6f9d6-838f-4575-a42c-304b365e0cba</tstamps>
+      <tstamps>829525e5-6c34-4cb3-856e-19e1a50f0104</tstamps>
     </comp>
     <comp ref="C24">
       <value>100nF</value>
@@ -286,7 +286,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4961684f-da7e-4738-b475-996c2c05dbee</tstamps>
+      <tstamps>49ff1868-ec4c-43c0-a378-fda920caae6d</tstamps>
     </comp>
     <comp ref="C25">
       <value>0.22F 5.5V supercap [VERIFY]</value>
@@ -297,7 +297,7 @@
       <property name="ki_description" value="Polarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>069e0967-ef3e-47b1-aadd-4a1a6f8fca44</tstamps>
+      <tstamps>89d21c91-fb78-4257-9cab-bae898caa0a2</tstamps>
     </comp>
     <comp ref="C26">
       <value>100nF</value>
@@ -308,7 +308,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>297be2de-7edc-4245-82ef-803b5d1274e3</tstamps>
+      <tstamps>fcfa397f-d283-46cd-aac6-4200bafaa5e4</tstamps>
     </comp>
     <comp ref="C27">
       <value>100nF</value>
@@ -319,7 +319,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1625c92c-ffde-4bab-b5bb-07f13c367ab4</tstamps>
+      <tstamps>73d7d40d-8edc-4d69-a198-11cf8c728178</tstamps>
     </comp>
     <comp ref="C28">
       <value>100nF</value>
@@ -330,7 +330,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>041d8c5e-d918-40ae-90bd-99d51718352a</tstamps>
+      <tstamps>160e086d-b886-4d81-9a91-fea6eb56b719</tstamps>
     </comp>
     <comp ref="C29">
       <value>100nF</value>
@@ -341,7 +341,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b2eb6fda-a54d-43fd-a2eb-d17a0d0eb2af</tstamps>
+      <tstamps>e88e06fb-7bf6-4328-9a19-eb9e49330534</tstamps>
     </comp>
     <comp ref="C30">
       <value>100nF</value>
@@ -352,7 +352,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b8004a33-34ea-40e9-967b-4b9b255aa09f</tstamps>
+      <tstamps>c8ed32a3-dc67-4b2a-8639-7e9eef36bb6a</tstamps>
     </comp>
     <comp ref="C31">
       <value>100nF</value>
@@ -363,7 +363,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>caf04310-cc9a-4318-88bc-69443809c402</tstamps>
+      <tstamps>a3dd1bcb-2c75-4a77-83d7-83c616326481</tstamps>
     </comp>
     <comp ref="C32">
       <value>100nF</value>
@@ -374,7 +374,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4d3374d4-fb99-4d6e-9e6c-2ce7092f3ff6</tstamps>
+      <tstamps>d86dd11c-70e1-4f0f-9bb7-a14f1568fffa</tstamps>
     </comp>
     <comp ref="C33">
       <value>100nF</value>
@@ -385,7 +385,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7f1d0ff9-a16d-4197-b5b8-f041280213a3</tstamps>
+      <tstamps>b2e2d8b7-d1e0-4e20-b5d0-5498f04b3048</tstamps>
     </comp>
     <comp ref="C34">
       <value>100nF</value>
@@ -396,7 +396,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bf3791b7-3afa-4893-b837-03839aa31ae0</tstamps>
+      <tstamps>6dd822e4-eded-4b59-82fd-7f1eab674137</tstamps>
     </comp>
     <comp ref="C35">
       <value>1uF 50V</value>
@@ -407,7 +407,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d4fa3a83-218b-47f0-9095-6bf53c53bc4d</tstamps>
+      <tstamps>8255897e-ece9-4e47-b61b-916eca19e6d6</tstamps>
     </comp>
     <comp ref="C36">
       <value>22nF</value>
@@ -418,7 +418,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>506d0691-1838-4ee7-bc4a-23b0d076ed72</tstamps>
+      <tstamps>7227081b-da00-4400-9849-25dbbb32c091</tstamps>
     </comp>
     <comp ref="C37">
       <value>10uF 50V</value>
@@ -429,7 +429,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>26d1b3bc-5f6f-4071-885c-614eebe07eb9</tstamps>
+      <tstamps>97d9417c-779b-4457-9739-8ec51e9260f7</tstamps>
     </comp>
     <comp ref="C38">
       <value>100nF</value>
@@ -440,7 +440,7 @@
       <property name="ki_description" value="Unpolarized capacitor"/>
       <property name="ki_keywords" value="cap capacitor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>00bf8b48-c0e2-44f1-8802-eabafdc782ef</tstamps>
+      <tstamps>1b52860d-a2a8-450d-89da-37609b22bde7</tstamps>
     </comp>
     <comp ref="D1">
       <value>SMBJ33CA</value>
@@ -451,7 +451,7 @@
       <property name="ki_description" value="Bidirectional transient-voltage-suppression diode"/>
       <property name="ki_keywords" value="diode TVS thyrector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2bb412df-feed-4e13-83ce-e1bc14f9d467</tstamps>
+      <tstamps>90292cf3-5c99-4df1-9aab-942b08f6b554</tstamps>
     </comp>
     <comp ref="D2">
       <value>BZT52C12</value>
@@ -462,7 +462,7 @@
       <property name="ki_description" value="Zener diode"/>
       <property name="ki_keywords" value="diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4b3c0ac7-bac3-4339-bc1a-5e993c383926</tstamps>
+      <tstamps>9a8f8a9a-1b25-41aa-987f-7aad9278c19a</tstamps>
     </comp>
     <comp ref="D3">
       <value>SMBJ3V3-E3/5B (3V3 crowbar TVS)</value>
@@ -477,7 +477,7 @@
       <property name="ki_description" value="Zener diode"/>
       <property name="ki_keywords" value="diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>09c9935d-c1b1-4b78-ba2b-2443b4d15d71</tstamps>
+      <tstamps>1a352edf-1512-4f09-8098-67b321c53593</tstamps>
     </comp>
     <comp ref="D4">
       <value>BZT52C12</value>
@@ -488,7 +488,7 @@
       <property name="ki_description" value="Zener diode"/>
       <property name="ki_keywords" value="diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>edd6eea7-3e5b-4bd4-9c76-f3359166c0fc</tstamps>
+      <tstamps>7329ad31-df64-42d6-8e82-0b167e80b61a</tstamps>
     </comp>
     <comp ref="D5">
       <value>1N4148WS</value>
@@ -499,7 +499,7 @@
       <property name="ki_description" value="Diode"/>
       <property name="ki_keywords" value="diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b2ff7dd9-65ea-4ee7-8c22-0ecf5f713374</tstamps>
+      <tstamps>6b6d398f-a659-44e7-83d4-7a712f27fa60</tstamps>
     </comp>
     <comp ref="D6">
       <value>1N4148WS</value>
@@ -510,7 +510,7 @@
       <property name="ki_description" value="Diode"/>
       <property name="ki_keywords" value="diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>46670773-090c-4724-bd12-f224139abffb</tstamps>
+      <tstamps>560e4437-a1b9-4244-a42e-f54e470168e7</tstamps>
     </comp>
     <comp ref="D7">
       <value>1N4148WS</value>
@@ -521,7 +521,7 @@
       <property name="ki_description" value="Diode"/>
       <property name="ki_keywords" value="diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ac73c45c-9ece-4889-bda7-ef9c7a704de9</tstamps>
+      <tstamps>3141c08b-72cd-495c-b6ef-381d0aac8c9e</tstamps>
     </comp>
     <comp ref="D8">
       <value>1N4148WS</value>
@@ -532,7 +532,7 @@
       <property name="ki_description" value="Diode"/>
       <property name="ki_keywords" value="diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>51c7fa55-247e-4433-a7a3-d73315ba7830</tstamps>
+      <tstamps>8d03c6fd-881a-4aa7-b348-e2307daa486c</tstamps>
     </comp>
     <comp ref="D9">
       <value>SS110-LTP (freewheel)</value>
@@ -547,7 +547,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>55f63fed-0abd-422c-8d53-be6f697dfa26</tstamps>
+      <tstamps>5cba86d3-a197-4f50-a89f-be847c6df156</tstamps>
     </comp>
     <comp ref="D10">
       <value>SS110-LTP (freewheel)</value>
@@ -562,7 +562,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>77e16fc5-7ddb-4590-a888-9ea8d7c96e33</tstamps>
+      <tstamps>2d11b77f-dd59-421e-9450-bb2d396d9ea7</tstamps>
     </comp>
     <comp ref="D11">
       <value>SS110-LTP (freewheel)</value>
@@ -577,7 +577,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9d414b39-26b3-4a1a-809e-d6add0882f21</tstamps>
+      <tstamps>24ded530-2276-4225-b62a-4fb1062b64ea</tstamps>
     </comp>
     <comp ref="D12">
       <value>SS110-LTP (freewheel)</value>
@@ -592,7 +592,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1ae1d6f1-eead-439d-b3f8-d30e86f50c50</tstamps>
+      <tstamps>fb46bfec-dbc5-4cda-a1f3-e61e841a164d</tstamps>
     </comp>
     <comp ref="D13">
       <value>LED status</value>
@@ -603,7 +603,7 @@
       <property name="ki_description" value="Light emitting diode"/>
       <property name="ki_keywords" value="LED diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>462da3da-6523-4c5a-8d4a-646fd1c064c7</tstamps>
+      <tstamps>0a186326-66dc-4083-bd10-af329db21dcf</tstamps>
     </comp>
     <comp ref="D14">
       <value>LED 3V3</value>
@@ -614,7 +614,7 @@
       <property name="ki_description" value="Light emitting diode"/>
       <property name="ki_keywords" value="LED diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>00617a90-1cbd-4d11-a711-f59016f2207e</tstamps>
+      <tstamps>2d5f5091-caa9-48e6-95bd-b1d9c2082096</tstamps>
     </comp>
     <comp ref="D15">
       <value>BAT54WS</value>
@@ -625,7 +625,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>801bac53-fec5-4002-adbe-6ee75fe7549f</tstamps>
+      <tstamps>018a1dc6-2be1-46bc-b69b-e619e3f34e5e</tstamps>
     </comp>
     <comp ref="D16">
       <value>BAT54WS (clamp)</value>
@@ -636,7 +636,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>500bb2e1-bd63-4f00-860e-facf36b1139d</tstamps>
+      <tstamps>a5f3ed2d-5f80-4df0-8b18-0aa59f208be7</tstamps>
     </comp>
     <comp ref="D17">
       <value>BAT54WS (clamp)</value>
@@ -647,7 +647,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c2612dbe-1de6-4635-bfd8-8f20c35d52f3</tstamps>
+      <tstamps>0b103a8f-d4ae-4ea2-92e3-4b7722f6ba0a</tstamps>
     </comp>
     <comp ref="D18">
       <value>BAT54WS (clamp)</value>
@@ -658,7 +658,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>629cb184-0eb5-46aa-b00f-2ded0897e783</tstamps>
+      <tstamps>bbd0bd32-643b-4103-ae84-50fa17c8b509</tstamps>
     </comp>
     <comp ref="D19">
       <value>BAT54WS (clamp)</value>
@@ -669,7 +669,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6d435e36-1c18-478b-a770-351222f353e6</tstamps>
+      <tstamps>91504ad0-a0ce-4c7d-bff4-a31fc4ae74ac</tstamps>
     </comp>
     <comp ref="D20">
       <value>BAT54WS (clamp)</value>
@@ -680,7 +680,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8a974e2d-9bc4-4a88-a140-624c0db003f1</tstamps>
+      <tstamps>e072edce-2056-4d7c-90fa-06675fbc4109</tstamps>
     </comp>
     <comp ref="D21">
       <value>BAT54WS (clamp)</value>
@@ -691,7 +691,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>530ad027-4a32-4a31-ae91-9e536cb9a7a1</tstamps>
+      <tstamps>eb27345e-bd40-4e30-a3a6-9e6af3354eb1</tstamps>
     </comp>
     <comp ref="D22">
       <value>BAT54WS (clamp)</value>
@@ -702,7 +702,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>89e89c9e-c04b-49bb-aa6a-85daee54a4ab</tstamps>
+      <tstamps>414e0543-52b2-4512-9170-a4312e6a6a6a</tstamps>
     </comp>
     <comp ref="D23">
       <value>SMAJ30CA</value>
@@ -713,7 +713,7 @@
       <property name="ki_description" value="Bidirectional transient-voltage-suppression diode"/>
       <property name="ki_keywords" value="diode TVS thyrector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dc691118-f147-400f-a989-b8923ac74bf5</tstamps>
+      <tstamps>de23828d-5174-4346-a184-acf628b79282</tstamps>
     </comp>
     <comp ref="D24">
       <value>SMAJ30CA</value>
@@ -724,7 +724,7 @@
       <property name="ki_description" value="Bidirectional transient-voltage-suppression diode"/>
       <property name="ki_keywords" value="diode TVS thyrector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0795f88c-38e4-46d7-9c43-b717985d12fc</tstamps>
+      <tstamps>ce854c63-169e-42ff-99f0-f39880951d21</tstamps>
     </comp>
     <comp ref="D25">
       <value>SMBJ33A</value>
@@ -735,7 +735,7 @@
       <property name="ki_description" value="Zener diode"/>
       <property name="ki_keywords" value="diode"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9e3bf21e-122a-46f1-a8ea-c2be73f307f6</tstamps>
+      <tstamps>4d9619b4-f7a1-4a2f-9539-0e1fcb8dede9</tstamps>
     </comp>
     <comp ref="D26">
       <value>SMAJ30CA</value>
@@ -746,7 +746,7 @@
       <property name="ki_description" value="Bidirectional transient-voltage-suppression diode"/>
       <property name="ki_keywords" value="diode TVS thyrector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2aeec796-052d-4fb4-94ae-98142cf4b233</tstamps>
+      <tstamps>3558d5aa-24b0-485f-bf79-70724e34b5f1</tstamps>
     </comp>
     <comp ref="D27">
       <value>SMAJ30CA</value>
@@ -757,7 +757,7 @@
       <property name="ki_description" value="Bidirectional transient-voltage-suppression diode"/>
       <property name="ki_keywords" value="diode TVS thyrector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>16fcb6cd-e607-41fa-9a09-87891a091abe</tstamps>
+      <tstamps>d8961d37-cf1f-44d6-8704-323c72e5b25d</tstamps>
     </comp>
     <comp ref="D28">
       <value>SS110 (no back-feed from field)</value>
@@ -768,7 +768,7 @@
       <property name="ki_description" value="Schottky diode"/>
       <property name="ki_keywords" value="diode Schottky"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fa0f107d-4112-45d2-a0c8-689c5213992d</tstamps>
+      <tstamps>31d10d55-b6b0-48f4-868d-9575dade782a</tstamps>
     </comp>
     <comp ref="F1">
       <value>5A slow 1812 [VERIFY]</value>
@@ -779,7 +779,7 @@
       <property name="ki_description" value="Fuse"/>
       <property name="ki_keywords" value="fuse"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>116b1f63-7cb8-4dc2-88e5-b62095582e82</tstamps>
+      <tstamps>17c6e921-b640-4a73-973f-5f8f6c97e8f6</tstamps>
     </comp>
     <comp ref="F2">
       <value>0.5A fast 1206 (OVP crowbar clears) [VERIFY]</value>
@@ -790,7 +790,7 @@
       <property name="ki_description" value="Fuse"/>
       <property name="ki_keywords" value="fuse"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f6ea7da0-be00-4c23-8ec9-ad8e77f6519c</tstamps>
+      <tstamps>c632b32e-c11c-4059-8466-186e996e8ee9</tstamps>
     </comp>
     <comp ref="F3">
       <value>Series protection A: PTC/low-R/TBU TBD, R&lt;=5R [VERIFY]</value>
@@ -801,7 +801,7 @@
       <property name="ki_description" value="Resettable fuse, polymeric positive temperature coefficient"/>
       <property name="ki_keywords" value="resettable fuse PTC PPTC polyfuse polyswitch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e2ab1264-85ab-4a03-ba53-0b8904953ef6</tstamps>
+      <tstamps>f66c534e-c289-47df-a759-12ad21322d4b</tstamps>
     </comp>
     <comp ref="F4">
       <value>Series protection B: PTC/low-R/TBU TBD, R&lt;=5R [VERIFY]</value>
@@ -812,7 +812,7 @@
       <property name="ki_description" value="Resettable fuse, polymeric positive temperature coefficient"/>
       <property name="ki_keywords" value="resettable fuse PTC PPTC polyfuse polyswitch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ff4b6563-de12-4dfa-9539-8ae1c9be19ba</tstamps>
+      <tstamps>7446ec1a-2a8f-4e2c-b030-24c9a5fc799c</tstamps>
     </comp>
     <comp ref="F5">
       <value>PTC 0.2A hold (field 24V)</value>
@@ -823,7 +823,7 @@
       <property name="ki_description" value="Resettable fuse, polymeric positive temperature coefficient"/>
       <property name="ki_keywords" value="resettable fuse PTC PPTC polyfuse polyswitch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b7893cc1-b64a-467a-8ef7-db681af1dbc5</tstamps>
+      <tstamps>5df75976-778f-4c3c-b6a3-9d7df2c8e3d5</tstamps>
     </comp>
     <comp ref="J1">
       <value>J_PWR 24V SELV in</value>
@@ -834,7 +834,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bf748e9c-eab8-45d3-a7c2-23adbbef1643</tstamps>
+      <tstamps>128b2c76-95e6-41e9-a007-18a4ffe12632</tstamps>
     </comp>
     <comp ref="J2">
       <value>J_OUT 24V coil outputs</value>
@@ -845,7 +845,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>395edc77-5930-414b-aa28-767509aa8ff1</tstamps>
+      <tstamps>1ec893cb-d50a-475e-a4d4-7f450a42b9b5</tstamps>
     </comp>
     <comp ref="J3">
       <value>USB-C service (USB4105-GF-A)</value>
@@ -860,7 +860,7 @@
       <property name="ki_description" value="USB 2.0-only 16P Type-C Receptacle connector"/>
       <property name="ki_keywords" value="usb universal serial bus type-C USB2.0"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4b1a2249-bbca-4c45-952e-e5a2a2077149</tstamps>
+      <tstamps>ecf3df47-efe1-481e-8c82-850b5ca2af6a</tstamps>
     </comp>
     <comp ref="J4">
       <value>J_DI keycard + wall DI (dry contact)</value>
@@ -871,7 +871,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a14e5fd5-0240-4d08-93ce-b20e5b324fa2</tstamps>
+      <tstamps>ecbcab2e-3fe4-43d8-8c45-7591842eaf69</tstamps>
     </comp>
     <comp ref="J5">
       <value>J_PULSE water meters</value>
@@ -882,7 +882,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c93cb23a-1465-48a9-ac0e-de3c7a321e70</tstamps>
+      <tstamps>f0b32093-3af8-45c5-8044-7d73cf16c002</tstamps>
     </comp>
     <comp ref="J6">
       <value>J_RB1 RoomBus (1 +24V, 2 0V, 3 A, 4 B)</value>
@@ -893,7 +893,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>715c71fa-0b08-462d-acf0-c0cfec350735</tstamps>
+      <tstamps>e861027e-09fc-4fb9-9e0a-fd59ae207a55</tstamps>
     </comp>
     <comp ref="J7">
       <value>J_RB2 RoomBus daisy-chain (same pinout)</value>
@@ -904,7 +904,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>63fcbaff-eba7-4642-a92a-139495b1ae4d</tstamps>
+      <tstamps>b9a09f83-d9c5-48de-884e-ac0e84ff222d</tstamps>
     </comp>
     <comp ref="J8">
       <value>J_BUS2A 3.81mm (A, B, COM, SHLD) NOT ETHERNET / NO PoE</value>
@@ -915,7 +915,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e33f1d0f-b722-4d4a-8e7c-edadd068b396</tstamps>
+      <tstamps>7da6f05d-f010-4386-8be9-db08026b6715</tstamps>
     </comp>
     <comp ref="J9">
       <value>J_BUS2B 3.81mm daisy-chain</value>
@@ -926,7 +926,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>623a1a93-7a0a-47d6-af19-5afee0950227</tstamps>
+      <tstamps>cab6c570-1e82-4023-990b-c765481a71af</tstamps>
     </comp>
     <comp ref="J10">
       <value>J_AUX2 5.08mm (24V_FIELD, 0V) do not connect to Building Bus</value>
@@ -937,7 +937,7 @@
       <property name="ki_description" value="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0e295544-7b2a-4d81-b295-9221fcf8955d</tstamps>
+      <tstamps>432cb4b0-a3b6-400b-9c3c-eb601298d16f</tstamps>
     </comp>
     <comp ref="J11">
       <value>J_EXP 2x9 2.54mm</value>
@@ -948,18 +948,18 @@
       <property name="ki_description" value="Generic connector, double row, 02x09, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="ki_keywords" value="connector"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bf57f1bd-e6f4-4b5d-950d-b3cc1fa3bc31</tstamps>
+      <tstamps>092690c9-462e-4058-b6c3-3e5a7ec7ef39</tstamps>
     </comp>
     <comp ref="L1">
       <value>22uH 1A [VERIFY]</value>
-      <footprint>Inductor_SMD:L_Bourns_SRR6028</footprint>
+      <footprint>Inductor_SMD:L_Bourns-SRN6028</footprint>
       <libsource lib="Device" part="L" description="Inductor"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <property name="ki_description" value="Inductor"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>76c33611-8588-4c61-92f6-4ba64f83b8c6</tstamps>
+      <tstamps>3bbfca2b-a9f4-4312-a099-c54579c0a61b</tstamps>
     </comp>
     <comp ref="Q1">
       <value>DMPH6050SSD-13 (rev-pol, both halves parallel)</value>
@@ -969,13 +969,13 @@
         <field name="LCSC">C5273044</field>
       </fields>
       <libsource lib="Transistor_FET" part="DMP6050SSD" description="-11.3A Id, -60V Vds, P-Channel Power MOSFET, 55mOhm Ron, 11.9nC Qg (typ), SO-8"/>
-      <property name="LCSC" value="C5273044"/>
+      <property name="Function" value="DMPH6050SSD-13"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <property name="ki_description" value="-11.3A Id, -60V Vds, P-Channel Power MOSFET, 55mOhm Ron, 11.9nC Qg (typ), SO-8"/>
       <property name="ki_keywords" value="Dual PMOS P-MOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>92896626-e334-4251-babb-754e983dab87 860119df-b4e2-4da1-bf94-bb1d07515dea</tstamps>
+      <tstamps>df4da798-d0d6-4f66-9e3c-1d132042f919 81d1fb78-ccae-4b2e-97d7-9ac7c2581c72</tstamps>
     </comp>
     <comp ref="Q2">
       <value>DMPH6050SSD-13 (rail switch, back-to-back)</value>
@@ -991,7 +991,7 @@
       <property name="ki_description" value="-11.3A Id, -60V Vds, P-Channel Power MOSFET, 55mOhm Ron, 11.9nC Qg (typ), SO-8"/>
       <property name="ki_keywords" value="Dual PMOS P-MOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c3c4847c-2143-4226-b81c-1244132a3084 0a4e8fe0-c7ad-4771-91d7-b487ed9373a7</tstamps>
+      <tstamps>8bd91f7b-030a-407c-8c3d-1e9f03a5cd18 7282f0ec-6810-48af-a877-5a91bf3a42ae</tstamps>
     </comp>
     <comp ref="Q3">
       <value>MMBT3904</value>
@@ -1002,7 +1002,7 @@
       <property name="ki_description" value="0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"/>
       <property name="ki_keywords" value="NPN Transistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>be5bca0b-5a76-49bc-abe9-04f833bb0217</tstamps>
+      <tstamps>f4a25487-4700-434f-8a1a-ea22898941b8</tstamps>
     </comp>
     <comp ref="R1">
       <value>47k</value>
@@ -1013,7 +1013,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>57dd3de3-e9aa-42e7-bfc3-f77503982016</tstamps>
+      <tstamps>cb6b1fe4-8c38-45ef-9e01-6272a293bb43</tstamps>
     </comp>
     <comp ref="R2">
       <value>100k</value>
@@ -1024,7 +1024,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4be81fdf-9a5b-431f-97bd-79f49cbc4b0d</tstamps>
+      <tstamps>6c1cb558-7da0-4adf-8c71-d573b5a9dc9e</tstamps>
     </comp>
     <comp ref="R3">
       <value>10k</value>
@@ -1035,7 +1035,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8b5e402b-d0b6-4c1c-aa52-f0925e115894</tstamps>
+      <tstamps>dc835456-d371-4563-93e6-20247a96bf08</tstamps>
     </comp>
     <comp ref="R4">
       <value>100k</value>
@@ -1046,7 +1046,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b3911d8e-dfe3-4b4c-b396-ff525cacd6fb</tstamps>
+      <tstamps>8797fcab-4f69-4872-93c1-3ed6b75cb895</tstamps>
     </comp>
     <comp ref="R5">
       <value>15k</value>
@@ -1057,7 +1057,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8e4fdd30-7476-4a9d-9808-6534ba30bfbd</tstamps>
+      <tstamps>d64d3511-7c6c-46a0-9237-8f384d02e3dc</tstamps>
     </comp>
     <comp ref="R6">
       <value>69.8k 1%</value>
@@ -1068,7 +1068,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>85fb4b55-4add-43e7-9f9f-6b2b9d5cf6c8</tstamps>
+      <tstamps>0904103f-fdf7-46e7-86da-1b94b55b7753</tstamps>
     </comp>
     <comp ref="R7">
       <value>22.1k 1%</value>
@@ -1079,7 +1079,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>97a1f636-dddb-49d6-bfea-fa1e1b53af3c</tstamps>
+      <tstamps>029a20f4-7ee5-43db-b50a-3e93cce271b7</tstamps>
     </comp>
     <comp ref="R8">
       <value>10k</value>
@@ -1090,7 +1090,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>00f524bf-2072-4332-b673-c38d5af6cc02</tstamps>
+      <tstamps>83a3cbf4-b8a1-492f-96f9-fb274971bca0</tstamps>
     </comp>
     <comp ref="R9">
       <value>499k 1%</value>
@@ -1101,7 +1101,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>81dc1958-7f5f-464d-948c-69bcbcf67d8d</tstamps>
+      <tstamps>49730503-0cc5-4d5f-b4c5-423f870f6a3b</tstamps>
     </comp>
     <comp ref="R10">
       <value>10k 1%</value>
@@ -1112,7 +1112,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bc4fa929-b8e8-4460-a4a1-ea89acb0bdac</tstamps>
+      <tstamps>c067514c-6188-42c5-ad1e-eb095f5ef915</tstamps>
     </comp>
     <comp ref="R11">
       <value>1M 1% (hyst)</value>
@@ -1123,7 +1123,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b0e9c096-b865-4653-822d-6b227235dd79</tstamps>
+      <tstamps>023e6463-92bc-4ed5-be6d-690bb8c8db7b</tstamps>
     </comp>
     <comp ref="R12">
       <value>10k</value>
@@ -1134,7 +1134,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>78a3d266-c4e9-40c0-8b54-86b2aee38533</tstamps>
+      <tstamps>39d121b7-f435-4852-870d-7fd7e44ab0d5</tstamps>
     </comp>
     <comp ref="R13">
       <value>100k (KA_ARM pull-down)</value>
@@ -1145,7 +1145,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3202a022-2f6d-4c56-b08a-7f0443c24cee</tstamps>
+      <tstamps>884f208b-290b-43b1-9b72-0d402fe6b972</tstamps>
     </comp>
     <comp ref="R14">
       <value>100k 1%</value>
@@ -1156,7 +1156,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>af60ed4e-aa12-4f17-abc0-5996266eaf25</tstamps>
+      <tstamps>496b6759-83e9-414f-a9df-19fcd42450a4</tstamps>
     </comp>
     <comp ref="R15">
       <value>100k 1%</value>
@@ -1167,7 +1167,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f7ed6e05-10c4-4af3-9909-0402b790a21f</tstamps>
+      <tstamps>c51b55cc-0be4-4d39-9ee2-b645c3d446c5</tstamps>
     </comp>
     <comp ref="R16">
       <value>100k (KA_KILL_N pull-down = killed until FW drives high)</value>
@@ -1178,7 +1178,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>91ba5f9d-73d1-409a-a04e-7c662b2cc702</tstamps>
+      <tstamps>ec0d6af8-8044-4ae6-9d55-475c917060f1</tstamps>
     </comp>
     <comp ref="R17">
       <value>47k</value>
@@ -1189,7 +1189,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a9ed5718-34eb-4af8-9f69-23932735c9fb</tstamps>
+      <tstamps>c06d0296-c9c9-4b63-8026-73d8690e4995</tstamps>
     </comp>
     <comp ref="R18">
       <value>100k (FLT_REL pull-down)</value>
@@ -1200,7 +1200,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>19dc11ad-7763-467a-b411-21c135c7d6dc</tstamps>
+      <tstamps>bc531914-06db-4710-ab01-e2714d7237f1</tstamps>
     </comp>
     <comp ref="R19">
       <value>10k</value>
@@ -1211,7 +1211,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>52da438b-86de-42d4-82b8-4bbbefad4ccf</tstamps>
+      <tstamps>f2d66f42-f8ca-439f-a29e-4b873e21e1c5</tstamps>
     </comp>
     <comp ref="R20">
       <value>100R</value>
@@ -1222,7 +1222,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>160f8221-df5b-4400-8819-9fae36d5c7fe</tstamps>
+      <tstamps>ccf26c75-4cec-4134-bcaa-87d6a1748290</tstamps>
     </comp>
     <comp ref="R21">
       <value>100R</value>
@@ -1233,7 +1233,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>96295b70-82dd-4af0-aeb0-609e4e798242</tstamps>
+      <tstamps>79c63e71-8793-494f-b1e6-1836b349f61b</tstamps>
     </comp>
     <comp ref="R22">
       <value>10k (gate pull-up, OFF default)</value>
@@ -1244,7 +1244,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>241c1520-8ea9-4471-81b4-445128f65d03</tstamps>
+      <tstamps>67e47977-0694-4959-b54e-d7dc428bb8dd</tstamps>
     </comp>
     <comp ref="R23">
       <value>10k</value>
@@ -1255,7 +1255,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3578b217-ed43-4d19-915a-03edcad4ec22</tstamps>
+      <tstamps>563c0d3f-3c1d-4b7a-8a12-8e5f4338d7ef</tstamps>
     </comp>
     <comp ref="R24">
       <value>4.7k</value>
@@ -1266,7 +1266,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f99f327a-ba47-4008-adc4-41923c3cc892</tstamps>
+      <tstamps>6a1b8360-5c6d-41da-8299-172c2b7773eb</tstamps>
     </comp>
     <comp ref="R25">
       <value>100k</value>
@@ -1277,7 +1277,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6a4a8c79-97d6-4fdb-9c33-5e17c98a0b75</tstamps>
+      <tstamps>bbcbeae2-4bd1-42c2-b178-c9b8ff59a2f7</tstamps>
     </comp>
     <comp ref="R26">
       <value>100k</value>
@@ -1288,7 +1288,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dc26bb10-4682-4a48-b1f6-76a915a8c786</tstamps>
+      <tstamps>d73ef787-522c-4b3d-b817-f052ce2d26d6</tstamps>
     </comp>
     <comp ref="R27">
       <value>15k</value>
@@ -1299,7 +1299,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>79c4280d-f0ed-4f51-bf3b-c16adc80fcb6</tstamps>
+      <tstamps>31a540ba-935d-4fa6-b419-8ca119f8ef5d</tstamps>
     </comp>
     <comp ref="R28">
       <value>100k</value>
@@ -1310,7 +1310,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5b50bb8d-a57d-419a-95d3-f646160784d2</tstamps>
+      <tstamps>08715208-0fff-4850-9055-22293389bf6e</tstamps>
     </comp>
     <comp ref="R29">
       <value>100k</value>
@@ -1321,7 +1321,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c460abc3-a309-4d02-a9a8-fd826f97668b</tstamps>
+      <tstamps>dd102390-5a43-4d7b-8c6d-27109b08c8a1</tstamps>
     </comp>
     <comp ref="R30">
       <value>100k</value>
@@ -1332,7 +1332,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>eac2cb91-95dd-4a8f-ae51-c7e95c9f80a4</tstamps>
+      <tstamps>fa2023f3-3d89-4dd1-bbc5-40aafd31c339</tstamps>
     </comp>
     <comp ref="R31">
       <value>100k</value>
@@ -1343,7 +1343,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d560491b-bd27-43f9-8636-4573b404117e</tstamps>
+      <tstamps>c509eccc-fe69-479c-b70f-a86f29978f34</tstamps>
     </comp>
     <comp ref="R32">
       <value>100k</value>
@@ -1354,7 +1354,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>791b6a72-4b2f-4133-8606-1690e001eb45</tstamps>
+      <tstamps>5f8aa10c-9c18-4bc0-a7e0-6f3f91c9943f</tstamps>
     </comp>
     <comp ref="R33">
       <value>100k</value>
@@ -1365,7 +1365,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5786566e-544b-4b99-97d4-22ca57141ba2</tstamps>
+      <tstamps>b7416992-8a4d-4a7a-8a09-d240f278ff77</tstamps>
     </comp>
     <comp ref="R34">
       <value>100k</value>
@@ -1376,7 +1376,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b9cc9e48-5d8c-4c38-bf4c-17b01b736dc2</tstamps>
+      <tstamps>ab651a0d-c28a-434d-b09f-421142022446</tstamps>
     </comp>
     <comp ref="R35">
       <value>100k</value>
@@ -1387,7 +1387,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>95c5a275-2523-4e6a-8ccf-51abff6783c4</tstamps>
+      <tstamps>a78b2f10-7d39-4415-b6a2-8de2e8d6e176</tstamps>
     </comp>
     <comp ref="R36">
       <value>100k</value>
@@ -1398,7 +1398,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b9aee0e9-bc1b-409a-9877-0a9c4c3c4480</tstamps>
+      <tstamps>a362a86c-9c50-4389-9779-9e990eda440f</tstamps>
     </comp>
     <comp ref="R37">
       <value>10k (THER=HIGH latch-off)</value>
@@ -1409,7 +1409,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f8f03dba-4d1a-4896-88bb-40104a702344</tstamps>
+      <tstamps>90194d38-fd9f-46a1-824a-aff6c801b3a0</tstamps>
     </comp>
     <comp ref="R38">
       <value>10k (DIAG_EN high)</value>
@@ -1420,7 +1420,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>339f03db-42cb-4cdf-a746-58c952d905f4</tstamps>
+      <tstamps>070eb66a-26f5-4d31-a923-18f4fcc7ab20</tstamps>
     </comp>
     <comp ref="R39">
       <value>1.2k 1% (R_CL -&gt; 1.67A)</value>
@@ -1431,7 +1431,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>734bee4d-d4d3-4ecd-8360-3491bfa3761e</tstamps>
+      <tstamps>cd0f8c96-baf4-4bf7-a960-13c1095dfe25</tstamps>
     </comp>
     <comp ref="R40">
       <value>1k</value>
@@ -1442,7 +1442,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>35c47c1b-077d-4214-97ae-c97e844b3c29</tstamps>
+      <tstamps>e8b5dc43-0dcf-4ba4-9076-ed478e5cf27d</tstamps>
     </comp>
     <comp ref="R41">
       <value>10k</value>
@@ -1453,7 +1453,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f661412c-422d-44e7-bd6c-7644d7a825ca</tstamps>
+      <tstamps>94366dfb-c89f-498a-b2f4-468acfd6cccd</tstamps>
     </comp>
     <comp ref="R42">
       <value>100k</value>
@@ -1464,7 +1464,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9a842f31-e7b4-4383-84b9-5b3a588567f4</tstamps>
+      <tstamps>7a76d4e6-16f7-4041-9d36-35435ee9ee18</tstamps>
     </comp>
     <comp ref="R43">
       <value>15k</value>
@@ -1475,7 +1475,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f49a915c-7d38-4405-b809-d809258be4da</tstamps>
+      <tstamps>cca0eaa6-23eb-49c2-a1f0-1fcf92cd1132</tstamps>
     </comp>
     <comp ref="R44">
       <value>100k</value>
@@ -1486,7 +1486,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>133f7d8a-8858-467d-984a-7f6c7551369e</tstamps>
+      <tstamps>ccba2a56-4535-4bce-9c61-427ef3559a1d</tstamps>
     </comp>
     <comp ref="R45">
       <value>15k</value>
@@ -1497,7 +1497,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1da32785-534e-4572-ba70-5342216453ed</tstamps>
+      <tstamps>6e071ade-ca83-4ebc-8b98-e71d3ff49502</tstamps>
     </comp>
     <comp ref="R46">
       <value>100k</value>
@@ -1508,7 +1508,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8e2aa93d-4f6c-49e1-b797-a7ab5fc6c2f1</tstamps>
+      <tstamps>dbfe5796-a8d5-4555-bb64-e0d146fd0020</tstamps>
     </comp>
     <comp ref="R47">
       <value>15k</value>
@@ -1519,7 +1519,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0be25f73-75b0-4374-8c27-5e8fd90f2907</tstamps>
+      <tstamps>eab226a5-1e65-495c-af83-1380b2f6601c</tstamps>
     </comp>
     <comp ref="R48">
       <value>100k</value>
@@ -1530,7 +1530,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b4b0cdb0-5982-4552-b10f-fc551dae8511</tstamps>
+      <tstamps>bdf0b626-998d-4072-ab73-27089f62f33f</tstamps>
     </comp>
     <comp ref="R49">
       <value>15k</value>
@@ -1541,7 +1541,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>64e21bba-cbc2-4ee9-b7f4-8d7330935937</tstamps>
+      <tstamps>92e3e0e3-e6c3-4d78-84ec-6f2a9f8e77d8</tstamps>
     </comp>
     <comp ref="R50">
       <value>10k</value>
@@ -1552,7 +1552,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2f0252a2-0af9-4480-9672-4c66e9a3792d</tstamps>
+      <tstamps>44cfbb2e-8270-438e-b128-b3a20f018ced</tstamps>
     </comp>
     <comp ref="R51">
       <value>10k</value>
@@ -1563,7 +1563,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>31a4b6d6-4ce4-4682-b6d7-42b0888760de</tstamps>
+      <tstamps>79b28f7b-20ca-4fbc-9f96-055416f43b74</tstamps>
     </comp>
     <comp ref="R52">
       <value>1k</value>
@@ -1574,7 +1574,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ffe3af88-d9ac-401c-bf07-387c385ceed9</tstamps>
+      <tstamps>6ac03ea2-9bad-49ef-8ec6-7b2c34051790</tstamps>
     </comp>
     <comp ref="R53">
       <value>2.2k</value>
@@ -1585,7 +1585,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6f44a358-02c5-4163-aaed-91c89055db00</tstamps>
+      <tstamps>2f3b4c89-8c3d-4100-a297-a9a6beb705d5</tstamps>
     </comp>
     <comp ref="R54">
       <value>5.1k</value>
@@ -1596,7 +1596,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e2dad55e-521c-4a7b-8ebd-74d5bd62f618</tstamps>
+      <tstamps>7c063ee5-4ff1-4cf8-a572-b9b822fe2a43</tstamps>
     </comp>
     <comp ref="R55">
       <value>5.1k</value>
@@ -1607,7 +1607,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b3a720a6-7cac-4770-8c82-daa8769b9fa7</tstamps>
+      <tstamps>2017d611-118e-4d74-b3cc-c55a29344944</tstamps>
     </comp>
     <comp ref="R56">
       <value>100k (VBUS bleed, not a supply)</value>
@@ -1618,7 +1618,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>30eefd1c-ee12-4293-abf3-d382f69c935f</tstamps>
+      <tstamps>15dca521-c1d0-468d-83ee-89f13c74bfd6</tstamps>
     </comp>
     <comp ref="R57">
       <value>4.7k</value>
@@ -1629,7 +1629,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2fd91300-73a4-4bbc-a44f-40cb14c6a3c2</tstamps>
+      <tstamps>ca40b692-f801-450c-934d-cb2b848faef3</tstamps>
     </comp>
     <comp ref="R58">
       <value>4.7k</value>
@@ -1640,7 +1640,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>65d856b7-074f-4462-8586-06a539b4c685</tstamps>
+      <tstamps>a5eca963-d292-40de-999b-bfe7f2618028</tstamps>
     </comp>
     <comp ref="R59">
       <value>10k</value>
@@ -1651,7 +1651,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e76fa56b-fdab-4e09-b008-2e58e5c6a224</tstamps>
+      <tstamps>17a0152c-1486-4c70-8d78-85b386fecb98</tstamps>
     </comp>
     <comp ref="R60">
       <value>1k (supercap charge)</value>
@@ -1662,7 +1662,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>855b6d86-4bc5-413b-b91e-a1c94223a83f</tstamps>
+      <tstamps>a66a4d66-aae3-40f7-b49b-551fbd23ae71</tstamps>
     </comp>
     <comp ref="R61">
       <value>10k (24V-tolerant series)</value>
@@ -1673,7 +1673,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>93bba8d9-9d90-4624-b88d-e4d5136e6cc0</tstamps>
+      <tstamps>e7c38279-12a9-4a1c-a92b-20d194d390f2</tstamps>
     </comp>
     <comp ref="R62">
       <value>10k</value>
@@ -1684,7 +1684,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6b61e859-c5d9-42c8-bb92-266d5612bd98</tstamps>
+      <tstamps>da53fd91-f740-40b2-80f8-efe450b1b977</tstamps>
     </comp>
     <comp ref="R63">
       <value>10k (24V-tolerant series)</value>
@@ -1695,7 +1695,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>89c1b9cd-749c-484a-bdc5-18ca5b6b50c0</tstamps>
+      <tstamps>38698c77-b2d6-48f8-82d5-c689d2366f54</tstamps>
     </comp>
     <comp ref="R64">
       <value>10k</value>
@@ -1706,7 +1706,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dbcf44b5-e2c6-4457-bf9d-8309a799eb9c</tstamps>
+      <tstamps>56b1896b-5941-4b49-8f66-ec2d782a6055</tstamps>
     </comp>
     <comp ref="R65">
       <value>10k (24V-tolerant series)</value>
@@ -1717,7 +1717,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>41d38383-1c93-4973-b7c9-71c693bf2d55</tstamps>
+      <tstamps>0f3e463d-612e-4a83-b346-94bd6d003107</tstamps>
     </comp>
     <comp ref="R66">
       <value>10k</value>
@@ -1728,7 +1728,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7a560c31-2057-4224-b185-6f4e53161901</tstamps>
+      <tstamps>a65aecd8-cf73-4d84-9668-de7bd26c78d0</tstamps>
     </comp>
     <comp ref="R67">
       <value>10k (24V-tolerant series)</value>
@@ -1739,7 +1739,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3fb44ba7-8176-4828-8cdf-09ca3bce073c</tstamps>
+      <tstamps>46970298-7e81-4824-b2d0-46b5108258a8</tstamps>
     </comp>
     <comp ref="R68">
       <value>10k</value>
@@ -1750,7 +1750,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ae14c3d0-8c10-4957-95b1-83ca450a013b</tstamps>
+      <tstamps>e8526e7f-e90b-4809-b05d-83bd7e5c9a30</tstamps>
     </comp>
     <comp ref="R69">
       <value>10k (24V-tolerant series)</value>
@@ -1761,7 +1761,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>00861fb3-c9a8-47d6-a132-7a59e27b5d7d</tstamps>
+      <tstamps>6d7b45b8-0331-40d0-9c66-ffa1239cd623</tstamps>
     </comp>
     <comp ref="R70">
       <value>10k</value>
@@ -1772,7 +1772,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>506d53c2-55ae-4a43-a00b-354e23a80cc5</tstamps>
+      <tstamps>3cf0b714-6b69-428f-9555-1688484b0a02</tstamps>
     </comp>
     <comp ref="R71">
       <value>10k</value>
@@ -1783,7 +1783,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0830507a-9ab3-4aa9-a776-c8db0882f866</tstamps>
+      <tstamps>6dfe453a-f5c6-4401-ad82-9064a6ab1337</tstamps>
     </comp>
     <comp ref="R72">
       <value>10k</value>
@@ -1794,7 +1794,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>abd0fdc8-b5ec-4328-9ab2-02b4baf11b64</tstamps>
+      <tstamps>d0dae18b-5efb-4916-90a9-36274c3e8b8b</tstamps>
     </comp>
     <comp ref="R73">
       <value>10k</value>
@@ -1805,7 +1805,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3dccac12-05aa-4cd1-98d1-fda850d1cb46</tstamps>
+      <tstamps>bf01ef66-e9e2-4e67-8567-3461f1e521be</tstamps>
     </comp>
     <comp ref="R74">
       <value>10k</value>
@@ -1816,7 +1816,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a9f7847c-c17c-48b4-b56a-29d1d9c11034</tstamps>
+      <tstamps>d297ffbb-4922-4f90-94c5-746457e51166</tstamps>
     </comp>
     <comp ref="R75">
       <value>10k</value>
@@ -1827,7 +1827,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7e4e49dd-7c61-49df-912b-66219dd3aec8</tstamps>
+      <tstamps>d0d960dc-e965-4332-8d77-be235d4d7ed8</tstamps>
     </comp>
     <comp ref="R76">
       <value>10k</value>
@@ -1838,7 +1838,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>79a23114-8060-411f-a3c7-d717b1ada82c</tstamps>
+      <tstamps>22961bf9-97e9-4579-b6a1-91cc8e39fb59</tstamps>
     </comp>
     <comp ref="R77">
       <value>120R 0805</value>
@@ -1849,7 +1849,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e76c69d8-0119-42b7-83c0-49b36d991751</tstamps>
+      <tstamps>5bc2252e-7c85-44e9-8e57-42ad4f3fb2e6</tstamps>
     </comp>
     <comp ref="R78">
       <value>600R 0805</value>
@@ -1860,7 +1860,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0f80df78-aed7-4c39-86ba-72323332d491</tstamps>
+      <tstamps>f8df72e4-e1be-4b03-8e15-aac1dbcb46ce</tstamps>
     </comp>
     <comp ref="R79">
       <value>560R</value>
@@ -1871,7 +1871,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1182cdeb-a652-4c39-b891-2ad6a2994ce2</tstamps>
+      <tstamps>5cea9f1d-b3e1-4b19-b130-891e20a1b45d</tstamps>
     </comp>
     <comp ref="R80">
       <value>560R</value>
@@ -1882,7 +1882,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4a192aa7-f86f-4acf-bad9-e06947f59a03</tstamps>
+      <tstamps>8ddb75ab-cd1a-478d-b96f-aa39a220704b</tstamps>
     </comp>
     <comp ref="R81">
       <value>10k (12k/R -&gt; 1.2A)</value>
@@ -1893,7 +1893,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5dd717a8-02a7-4c6e-aa78-ff11ace8354d</tstamps>
+      <tstamps>6c2c3215-51a9-41f0-98f5-a8cc300f4313</tstamps>
     </comp>
     <comp ref="R82">
       <value>10k [VERIFY]</value>
@@ -1904,7 +1904,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e93703e1-0397-47c2-9b78-038ed4124031</tstamps>
+      <tstamps>afe8bb0f-bbc8-4fc7-b09e-0820650c94a8</tstamps>
     </comp>
     <comp ref="R83">
       <value>100k</value>
@@ -1915,7 +1915,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3bd91bfc-5924-4bc6-ac45-2f43ffab4716</tstamps>
+      <tstamps>826943e3-39f6-459e-b8d5-570f0849dcf5</tstamps>
     </comp>
     <comp ref="R84">
       <value>10k</value>
@@ -1926,7 +1926,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1e2f90a5-c0aa-451f-881a-a940e63e2e84</tstamps>
+      <tstamps>fdd4cecc-4018-4eea-9b0a-b8bd81281a0e</tstamps>
     </comp>
     <comp ref="R85">
       <value>120R 0805</value>
@@ -1937,7 +1937,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f0256960-0ecd-4b08-9a4d-0fe82aa759b2</tstamps>
+      <tstamps>50c73703-3224-4ccb-b323-a22ff3d6465a</tstamps>
     </comp>
     <comp ref="R86">
       <value>600R 0805</value>
@@ -1948,7 +1948,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f745aa4e-31f5-443a-b138-82252b503077</tstamps>
+      <tstamps>d85bc73f-830c-4e55-812d-a3ac596c99c9</tstamps>
     </comp>
     <comp ref="R87">
       <value>560R</value>
@@ -1959,7 +1959,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e4ecc1f7-da7a-4b73-b23e-c27f47877b3e</tstamps>
+      <tstamps>25c89115-d216-4d3d-8bdc-0e3a1c804d7b</tstamps>
     </comp>
     <comp ref="R88">
       <value>560R</value>
@@ -1970,7 +1970,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>39702bdf-a628-4f08-8e34-6549a995ab4f</tstamps>
+      <tstamps>91ab1e22-19f6-4727-8a14-ce4c744e2e1f</tstamps>
     </comp>
     <comp ref="R89">
       <value>10k</value>
@@ -1981,7 +1981,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d26798d2-04d4-4861-bf2a-b57d7384fb77</tstamps>
+      <tstamps>b718b82f-d189-42c3-91e8-cf7c5b257735</tstamps>
     </comp>
     <comp ref="R90">
       <value>10k (FB_DE pull-down)</value>
@@ -1992,7 +1992,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>afd77c32-1759-4c49-9628-c9d5897bfe34</tstamps>
+      <tstamps>cde637f9-34d0-4ae9-a5e3-e590d47c2692</tstamps>
     </comp>
     <comp ref="R91">
       <value>100k</value>
@@ -2003,7 +2003,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6a39a866-937e-4c3f-a91c-4927ed1a5135</tstamps>
+      <tstamps>758348f0-cb01-46ce-9b89-514adc8f5d74</tstamps>
     </comp>
     <comp ref="R92">
       <value>100k</value>
@@ -2014,7 +2014,7 @@
       <property name="ki_description" value="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c9629e28-fbe7-4969-81da-0262b184b3ac</tstamps>
+      <tstamps>ffe35590-c428-4dca-a666-6bee6d3cfd43</tstamps>
     </comp>
     <comp ref="SW1">
       <value>RESET</value>
@@ -2025,7 +2025,7 @@
       <property name="ki_description" value="Push button switch, generic, two pins"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bd406457-ffe4-46d1-99f1-919c37db8e98</tstamps>
+      <tstamps>32a51269-efc7-467d-8589-476749dd2c5d</tstamps>
     </comp>
     <comp ref="SW2">
       <value>BOOT/SET (GPIO0)</value>
@@ -2036,7 +2036,7 @@
       <property name="ki_description" value="Push button switch, generic, two pins"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>868586fc-8d44-4b60-820a-0c0ed507bbff</tstamps>
+      <tstamps>01ab2419-9bd3-4217-8c98-2a8c2d8e10a1</tstamps>
     </comp>
     <comp ref="SW3">
       <value>SERVICE (fault reset, hold 2s)</value>
@@ -2047,29 +2047,29 @@
       <property name="ki_description" value="Push button switch, generic, two pins"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fde1409e-d03f-4e54-ab24-332a23a934c7</tstamps>
+      <tstamps>9a19c54b-9e84-4288-964b-4085bbf3af24</tstamps>
     </comp>
     <comp ref="SW4">
       <value>RB TERM120/TERM600/BIAS_A/BIAS_B (RCU end: 1,3,4 ON)</value>
-      <footprint>Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W7.62mm_P2.54mm_LowProfile</footprint>
+      <footprint>Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile</footprint>
       <libsource lib="Switch" part="SW_DIP_x04" description="4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <property name="ki_description" value="4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"/>
       <property name="ki_keywords" value="dip switch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0747e94f-cb1e-4cd5-b81c-5a44c8292f7a</tstamps>
+      <tstamps>8cdb8802-21ba-44c7-9669-a5e1f4ad335a</tstamps>
     </comp>
     <comp ref="SW5">
       <value>FA TERM120/TERM600(=100 with 120)/BIAS_A/BIAS_B, default all OFF</value>
-      <footprint>Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W7.62mm_P2.54mm_LowProfile</footprint>
+      <footprint>Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile</footprint>
       <libsource lib="Switch" part="SW_DIP_x04" description="4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <property name="ki_description" value="4x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"/>
       <property name="ki_keywords" value="dip switch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3271f95e-f220-4fde-9362-42f561c45da3</tstamps>
+      <tstamps>770b72f3-cab9-4046-8ff3-529cf300f273</tstamps>
     </comp>
     <comp ref="TP1">
       <value>+3V3</value>
@@ -2080,7 +2080,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7c73b87d-7afb-4692-8cbf-cd219727a44d</tstamps>
+      <tstamps>fc3f0580-c072-4ccb-8029-c9e0dda9e588</tstamps>
     </comp>
     <comp ref="TP2">
       <value>24V_RAIL</value>
@@ -2091,7 +2091,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c371af1f-98f0-4be8-9d7b-f5b9c67d32a6</tstamps>
+      <tstamps>355e4883-a603-4e02-997f-96dee4be6263</tstamps>
     </comp>
     <comp ref="TP3">
       <value>GND</value>
@@ -2102,7 +2102,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fff59884-ca6a-4618-abfe-3890d70a0ec3</tstamps>
+      <tstamps>57e5f0d3-0a24-4ea0-9620-20e0b300dae5</tstamps>
     </comp>
     <comp ref="TP4">
       <value>PG_3V3</value>
@@ -2113,7 +2113,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e2423fea-5d48-4ea0-8203-9bc5841754b6</tstamps>
+      <tstamps>0b8940f0-f6fe-45e3-96e8-c4b31a830e0b</tstamps>
     </comp>
     <comp ref="TP5">
       <value>PG_24V</value>
@@ -2124,7 +2124,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3fb4b1a2-a8c4-4989-89f5-91fd572d146f</tstamps>
+      <tstamps>f861600a-18c8-47ed-ac19-e1939da6cf66</tstamps>
     </comp>
     <comp ref="TP6">
       <value>KA_EN1</value>
@@ -2135,7 +2135,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ef7ea08d-5aab-43e9-9f5b-a45af8cfb2dd</tstamps>
+      <tstamps>c1f212d9-7910-472b-a31f-4156ebbbeca6</tstamps>
     </comp>
     <comp ref="TP7">
       <value>KA_EN2</value>
@@ -2146,7 +2146,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5b90bb9b-9cc7-4769-890b-468dd603e613</tstamps>
+      <tstamps>dd34870e-874d-4e15-825f-4ef8c8d98e14</tstamps>
     </comp>
     <comp ref="TP8">
       <value>SFL_OK</value>
@@ -2157,7 +2157,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8ae8239c-367f-4766-ae88-7785f05d0282</tstamps>
+      <tstamps>46fc4962-c83e-4897-8bf2-e98fd33ffd27</tstamps>
     </comp>
     <comp ref="TP9">
       <value>KA_CLR</value>
@@ -2168,7 +2168,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>461c1a21-523c-40bc-be68-72f0882bb791</tstamps>
+      <tstamps>d96888ba-cd27-403b-877f-e584cce39f8b</tstamps>
     </comp>
     <comp ref="TP10">
       <value>24V_OUT_SW</value>
@@ -2179,7 +2179,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>eb39dad8-6497-4ce2-9544-8342d52b4137</tstamps>
+      <tstamps>e7c6c922-578c-44d7-aad6-82e7ef23943c</tstamps>
     </comp>
     <comp ref="TP11">
       <value>KA_ARM</value>
@@ -2190,7 +2190,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5f50e5e6-5afc-47c4-876f-19d45b9769cc</tstamps>
+      <tstamps>ca643cbe-21f3-4a67-a28e-0efbd5a1ed4c</tstamps>
     </comp>
     <comp ref="TP12">
       <value>OUT_FAULT_N</value>
@@ -2201,7 +2201,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>68617fbc-f983-40db-9c41-ba4aefedbf40</tstamps>
+      <tstamps>8152235d-652e-4028-9af8-ff24b01def0c</tstamps>
     </comp>
     <comp ref="TP13">
       <value>IN_ANY</value>
@@ -2212,7 +2212,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>11afa6df-9214-43a9-af6d-c43b0bd28cb3</tstamps>
+      <tstamps>7209a5a6-2036-41d7-93b6-0ef1e398a74b</tstamps>
     </comp>
     <comp ref="TP14">
       <value>U0RXD</value>
@@ -2223,7 +2223,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f3b42cbd-6bf4-4f71-b3b2-28a081e36da1</tstamps>
+      <tstamps>d0764f5a-e90c-44ba-bbf7-22f939cfe1a9</tstamps>
     </comp>
     <comp ref="TP15">
       <value>U0TXD</value>
@@ -2234,7 +2234,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>00ec7077-2220-4289-a46b-115cc5ed8810</tstamps>
+      <tstamps>0d8abe82-97f5-4402-af7b-9be94da8b5f1</tstamps>
     </comp>
     <comp ref="TP16">
       <value>IO36_SPARE</value>
@@ -2245,7 +2245,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bc90a0f8-b2ca-4cef-b901-20ab0827d484</tstamps>
+      <tstamps>243d746b-5b39-417c-a7d6-c2cf2466b86d</tstamps>
     </comp>
     <comp ref="TP17">
       <value>ESP_EN</value>
@@ -2256,7 +2256,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>18961ebb-0105-497a-a3c3-14bd43e3b173</tstamps>
+      <tstamps>5c56a51e-d42f-432e-81a2-0079ee3fc946</tstamps>
     </comp>
     <comp ref="TP18">
       <value>BOOT_N</value>
@@ -2267,7 +2267,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d83240cc-91ba-4044-8561-fd92c428976b</tstamps>
+      <tstamps>9edae788-02dd-4eff-93c7-c96f44da16c3</tstamps>
     </comp>
     <comp ref="TP19">
       <value>RB_A</value>
@@ -2278,7 +2278,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a6157fb0-06e5-4148-b2cf-47855d011312</tstamps>
+      <tstamps>2ee77844-da5a-4126-b671-4063973f8a44</tstamps>
     </comp>
     <comp ref="TP20">
       <value>RB_B</value>
@@ -2289,7 +2289,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0b01ea88-b3be-4347-ab88-18e7a50ce974</tstamps>
+      <tstamps>168d39f0-c967-48f0-a75c-ebe8fabf43f1</tstamps>
     </comp>
     <comp ref="TP21">
       <value>RB_DE</value>
@@ -2300,7 +2300,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ed5a7f8d-d96c-467c-9b26-575f08bcf9d1</tstamps>
+      <tstamps>9f4bf4e1-e4eb-4be1-8155-27e1fd64e461</tstamps>
     </comp>
     <comp ref="TP22">
       <value>RB_PWR_FLT</value>
@@ -2311,7 +2311,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>633f13d0-6e30-41c8-a1d5-68fd75cb8005</tstamps>
+      <tstamps>4cdde9d1-8b8f-4e50-8352-8e0e507e4b07</tstamps>
     </comp>
     <comp ref="TP23">
       <value>24V_RB</value>
@@ -2322,7 +2322,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6bb2339f-b5c2-4f13-8ddf-aca562ae6786</tstamps>
+      <tstamps>316e6aef-c31d-42d1-8bfc-a84bc15cf476</tstamps>
     </comp>
     <comp ref="TP24">
       <value>FA_A</value>
@@ -2333,7 +2333,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>efb743d2-b814-4e18-ab60-d07f4a1f977d</tstamps>
+      <tstamps>fdec5051-69db-42d4-b8e0-574e835f3ba3</tstamps>
     </comp>
     <comp ref="TP25">
       <value>FA_B</value>
@@ -2344,7 +2344,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7fa5b414-710d-457b-bb83-9290a4c27fd2</tstamps>
+      <tstamps>eaa88a73-9b41-4c69-9baa-240c4d2ff08c</tstamps>
     </comp>
     <comp ref="TP26">
       <value>FA_DE</value>
@@ -2355,7 +2355,7 @@
       <property name="ki_description" value="test point"/>
       <property name="ki_keywords" value="test point tp"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>549d092a-4265-4450-9d82-8ce1daf56f3e</tstamps>
+      <tstamps>45064bdf-e542-4228-9756-1871c7caccfe</tstamps>
     </comp>
     <comp ref="U1">
       <value>LMR51610XDBVR</value>
@@ -2368,7 +2368,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6e4b6133-2779-4904-8fec-cf8b5c2cae6f</tstamps>
+      <tstamps>3faebd17-1cec-4676-bc6c-303cc5c0852b</tstamps>
     </comp>
     <comp ref="U2">
       <value>TLV803SDBZR (PG_3V3)</value>
@@ -2377,7 +2377,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>08d10530-cd49-4678-b8e9-12310f0ba8bc</tstamps>
+      <tstamps>4d1b2434-f1bc-4fca-b47e-749e84d7742e</tstamps>
     </comp>
     <comp ref="U3">
       <value>TPS3808G01DBVR (24V UV 19.2V fall / 20.8V rise)</value>
@@ -2388,10 +2388,24 @@
       <property name="ki_description" value="Low-Quiescent-Current, Programmable-Delay Supervisory Circuit, SOT-23-6"/>
       <property name="ki_keywords" value="supply voltage supervisor"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ed1c2914-dcb4-444c-a52e-8a9288411791</tstamps>
+      <tstamps>08ed53ac-094e-45cf-aaea-b9a6e8f58c91</tstamps>
     </comp>
     <comp ref="U4">
       <value>74LVC1G123DCUR (MS1, tW ~25ms) [VERIFY]</value>
+      <footprint>Package_SO:VSSOP-8_2.3x2mm_P0.5mm</footprint>
+      <fields>
+        <field name="Function">74LVC1G123DCUR</field>
+      </fields>
+      <libsource lib="74xGxx" part="74LVC1G123" description="Single Retriggerable Monostable Multivibrator, Low-Voltage CMOS"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="svc_core.kicad_sch"/>
+      <property name="ki_description" value="Single Retriggerable Monostable Multivibrator, Low-Voltage CMOS"/>
+      <property name="ki_keywords" value="Single Mono Multivibrator CMOS"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>acb5a58f-889a-409e-8f8d-66b140ac278e 4de0ba25-7757-46d2-a598-8360ab61ea37</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>74LVC1G123DCUR (MS2, tW ~25ms) [VERIFY]</value>
       <footprint>Package_SO:VSSOP-8_2.3x2mm_P0.5mm</footprint>
       <fields>
         <field name="Function">74LVC1G123DCUR</field>
@@ -2403,21 +2417,7 @@
       <property name="ki_description" value="Single Retriggerable Monostable Multivibrator, Low-Voltage CMOS"/>
       <property name="ki_keywords" value="Single Mono Multivibrator CMOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>17ee3221-6af6-4d2d-8957-7ff88bd9dfdc 0ca5f6e5-3a09-4c70-a7f6-48d77b3f22ce</tstamps>
-    </comp>
-    <comp ref="U5">
-      <value>74LVC1G123DCUR (MS2, tW ~25ms) [VERIFY]</value>
-      <footprint>Package_SO:VSSOP-8_2.3x2mm_P0.5mm</footprint>
-      <fields>
-        <field name="Function">74LVC1G123DCUR</field>
-      </fields>
-      <libsource lib="74xGxx" part="74LVC1G123" description="Single Retriggerable Monostable Multivibrator, Low-Voltage CMOS"/>
-      <property name="Sheetname" value=""/>
-      <property name="Sheetfile" value="svc_core.kicad_sch"/>
-      <property name="ki_description" value="Single Retriggerable Monostable Multivibrator, Low-Voltage CMOS"/>
-      <property name="ki_keywords" value="Single Mono Multivibrator CMOS"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>f8bf2898-ce44-44b3-bf2c-63a21d493a1e 7ee43c90-1165-47a2-b9f9-bb6c7f3460ed</tstamps>
+      <tstamps>f5e7c698-c022-4d23-b732-959d4a3dbd4e 3077e0c8-ca04-43d9-9a8a-91f4decc43f2</tstamps>
     </comp>
     <comp ref="U6">
       <value>74LVC1G11DBVR (KA_CLR = PG_24V &amp; KA_KILL_N &amp; SFL_OK)</value>
@@ -2428,7 +2428,7 @@
       <property name="ki_description" value="Single AND 3-Input Gate, Low-Voltage CMOS"/>
       <property name="ki_keywords" value="Single Gate AND triple LVC CMOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>800b8031-8121-4793-bdde-b136fb94c85a</tstamps>
+      <tstamps>4e46ea09-145e-4e0e-b3bf-eb0ef10ce0cc</tstamps>
     </comp>
     <comp ref="U7">
       <value>74LVC1G74DCUR (System Fault Latch)</value>
@@ -2437,7 +2437,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>65dd798c-05c3-4a01-a37f-2ad3cad52d27</tstamps>
+      <tstamps>527e6715-33b2-4128-b019-304f7ef48831</tstamps>
     </comp>
     <comp ref="U8">
       <value>74LVC1G14DBVR</value>
@@ -2448,7 +2448,7 @@
       <property name="ki_description" value="Single Schmitt NOT Gate, Low-Voltage CMOS"/>
       <property name="ki_keywords" value="Single Gate NOT Schmitt LVC CMOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2701881a-50aa-4e76-a352-1b8bfc8aeb69</tstamps>
+      <tstamps>b94a1ffa-7e08-485e-98f0-eb354cb47998</tstamps>
     </comp>
     <comp ref="U9">
       <value>74LVC1G32DBVR (TRIP_OK = FAULT_N | !KA_DLY)</value>
@@ -2459,7 +2459,7 @@
       <property name="ki_description" value="Single OR Gate, Low-Voltage CMOS"/>
       <property name="ki_keywords" value="Single Gate OR LVC CMOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e85095d6-ee62-4d83-8c97-3e9cb322a84a</tstamps>
+      <tstamps>89305183-d92d-40e4-afd2-e570cca05182</tstamps>
     </comp>
     <comp ref="U10">
       <value>74LVC1G08DBVR (SFL_CLR_N = TRIP_OK &amp; PG_3V3)</value>
@@ -2470,7 +2470,7 @@
       <property name="ki_description" value="Single AND Gate, Low-Voltage CMOS"/>
       <property name="ki_keywords" value="Single Gate AND LVC CMOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2f124b83-6fe7-4c34-bf30-7474df5d9226</tstamps>
+      <tstamps>9a195f34-9f08-4c92-9c20-9de7db942a7a</tstamps>
     </comp>
     <comp ref="U11">
       <value>74LVC1G00DBVR (SFL_PRE_N = !(FLT_REL &amp; FAULT_N))</value>
@@ -2481,7 +2481,7 @@
       <property name="ki_description" value="Single NAND Gate, Low-Voltage CMOS"/>
       <property name="ki_keywords" value="Single Gate NAND LVC CMOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e0d571c6-ccb1-4e78-a340-ba84da8cf48a</tstamps>
+      <tstamps>8d7d46b2-8ddc-4052-ac16-50a263112708</tstamps>
     </comp>
     <comp ref="U12">
       <value>74LVC2G08DCUR (KA_PULSE1 = KA_ARM &amp; KA_EN1)</value>
@@ -2496,7 +2496,7 @@
       <property name="ki_description" value="Dual AND Gate, Low-Voltage CMOS"/>
       <property name="ki_keywords" value="Dual Gate AND LVC CMOS"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>478f3dbd-dbc7-408f-899e-d50d9c26844e 4464251f-68c9-49d5-bbe4-3e1b1628d029 0554ee1e-d91a-4a0b-9ded-dec512d18335</tstamps>
+      <tstamps>a457b795-b6b2-4ffb-8ce4-af275f239494 bc9b3008-5597-4c85-86b0-b679cd10747a 3c949033-b5ee-4866-9487-9d1d02ac1a99</tstamps>
     </comp>
     <comp ref="U13">
       <value>SN74LVC08APWR (IN1 = OUT1_CMD &amp; KA_EN1)</value>
@@ -2505,13 +2505,13 @@
         <field name="Function">SN74LVC08APWR (IN2 = OUT2_CMD &amp; KA_EN1)</field>
       </fields>
       <libsource lib="74xx" part="74LS08" description="Quad And2"/>
-      <property name="Function" value="SN74LVC08APWR"/>
+      <property name="Function" value="SN74LVC08APWR (IN3 = OUT3_CMD &amp; KA_EN1)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <property name="ki_description" value="Quad And2"/>
       <property name="ki_keywords" value="TTL and2"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dd92d0c0-9963-4d2b-b708-058f3cb684dc b4abb061-541e-49aa-800b-9739297d2ab8 8954eaf3-c56f-4cf4-9ad8-cbb758d7044d 772f2a24-a5ad-409f-9bd4-1f04e601d60c 4ca2c10a-3216-45e5-b378-de823bdef9a4</tstamps>
+      <tstamps>b3c798d3-b7e9-40a8-9cf8-bd1246e10d23 a6db8598-3f77-412b-b90f-fe1fd9e6ff6a d333b50e-5c0a-4621-b66e-7336c9ed6a1f 8e602f81-d7c8-49a1-8d45-6963e6fc63b6 1a73a6a2-4a32-44a9-aad3-4d992c346815</tstamps>
     </comp>
     <comp ref="U14">
       <value>TPS4H160BQPWPRQ1</value>
@@ -2524,7 +2524,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5f8b4928-5185-4cef-bbc7-3fd68cbfb9c0</tstamps>
+      <tstamps>e0ecf089-daf3-407f-9c04-67ff900bf619</tstamps>
     </comp>
     <comp ref="U15">
       <value>ESP32-S3-WROOM-1-N8</value>
@@ -2539,7 +2539,7 @@
       <property name="ki_description" value="RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD"/>
       <property name="ki_keywords" value="RF Radio BT ESP ESP32-S3 Espressif onboard PCB antenna"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7443622c-06af-4eed-a700-d13dd5a8621a</tstamps>
+      <tstamps>79bbe5dd-02a3-4200-9390-90cc8c26f785</tstamps>
     </comp>
     <comp ref="U16">
       <value>USBLC6-2SC6</value>
@@ -2550,7 +2550,7 @@
       <property name="ki_description" value="Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"/>
       <property name="ki_keywords" value="usb ethernet video"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5148ecc4-e5ca-4a46-aa63-37b4489deb27</tstamps>
+      <tstamps>dd04df16-dd29-441c-b27a-f4f87401c032</tstamps>
     </comp>
     <comp ref="U17">
       <value>TCA9555PWR (addr 0x24)</value>
@@ -2565,7 +2565,7 @@
       <property name="ki_description" value="16-bit I/O expander, I2C and SMBus interface, interrupts, w/ pull-ups, TSSOP-24 package"/>
       <property name="ki_keywords" value="ti parallel port"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8e400b4e-5a3c-4686-a498-bb91b0da2faa</tstamps>
+      <tstamps>53d64c47-f799-4962-879b-3b7e8e37415e</tstamps>
     </comp>
     <comp ref="U18">
       <value>PCF85063ATT (0x51) [VERIFY]</value>
@@ -2574,7 +2574,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>27629cd5-a257-4d99-af1a-3dc170a7a3f0</tstamps>
+      <tstamps>dda02f99-f18c-481e-ad9a-1d70d110ef68</tstamps>
     </comp>
     <comp ref="U19">
       <value>THVD2410DRBR</value>
@@ -2589,7 +2589,7 @@
       <property name="ki_description" value="Half duplex RS-485/RS-422, 500 Kbps, 3V - 5.5V supply, ±12kV electro-static discharge (ESD) protection, with receiver/driver enable, 32 receiver drive capacity, SOIC-8"/>
       <property name="ki_keywords" value="Half duplex 3.3V 5V RS-485 RS-422"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f9d2f446-660a-474c-b45d-f184d716e0ac</tstamps>
+      <tstamps>b9fdca1f-1bf4-44de-b0cf-4113c8f9bf92</tstamps>
     </comp>
     <comp ref="U20">
       <value>TPS26600PWPR (I_LIM 1.2A, auto-retry)</value>
@@ -2602,7 +2602,7 @@
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="svc_core.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>15603a0e-25fd-45db-91ac-9cade51a90dd</tstamps>
+      <tstamps>4e5e1a94-2b95-46e0-bbde-7d31cc61aa21</tstamps>
     </comp>
     <comp ref="U21">
       <value>THVD2410DRBR</value>
@@ -2617,7 +2617,7 @@
       <property name="ki_description" value="Half duplex RS-485/RS-422, 500 Kbps, 3V - 5.5V supply, ±12kV electro-static discharge (ESD) protection, with receiver/driver enable, 32 receiver drive capacity, SOIC-8"/>
       <property name="ki_keywords" value="Half duplex 3.3V 5V RS-485 RS-422"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fc78becd-6295-45f6-8a93-dae52ee71428</tstamps>
+      <tstamps>7d98f9e9-b24d-46a0-8d1d-7bf3dd8bfaf4</tstamps>
     </comp>
     <comp ref="Y1">
       <value>32.768kHz 7pF</value>
@@ -2628,7 +2628,7 @@
       <property name="ki_description" value="Two pin crystal"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cbc95f30-39ea-4f23-aaf9-09f4959334c3</tstamps>
+      <tstamps>b97b9c0c-c484-4bbe-8d25-8227aff4c928</tstamps>
     </comp>
   </components>
   <libparts>
@@ -2889,7 +2889,7 @@
         <pin num="13" name="NC" type="no_connect"/>
         <pin num="14" name="~{FLT}" type="open_collector"/>
         <pin num="15" name="OUT" type="power_out"/>
-        <pin num="16" name="OUT" type="power_out"/>
+        <pin num="16" name="OUT" type="passive"/>
         <pin num="17" name="EP" type="passive"/>
       </pins>
     </libpart>
@@ -2914,9 +2914,9 @@
         <pin num="13" name="THER" type="input"/>
         <pin num="14" name="DIAG_EN" type="input"/>
         <pin num="15" name="OUT4" type="output"/>
-        <pin num="16" name="OUT4" type="output"/>
+        <pin num="16" name="OUT4" type="passive"/>
         <pin num="17" name="OUT3" type="output"/>
-        <pin num="18" name="OUT3" type="output"/>
+        <pin num="18" name="OUT3" type="passive"/>
         <pin num="19" name="NC" type="no_connect"/>
         <pin num="20" name="VS" type="power_in"/>
         <pin num="21" name="VS" type="power_in"/>
@@ -2924,9 +2924,9 @@
         <pin num="23" name="VS" type="power_in"/>
         <pin num="24" name="NC" type="no_connect"/>
         <pin num="25" name="OUT2" type="output"/>
-        <pin num="26" name="OUT2" type="output"/>
+        <pin num="26" name="OUT2" type="passive"/>
         <pin num="27" name="OUT1" type="output"/>
-        <pin num="28" name="OUT1" type="output"/>
+        <pin num="28" name="OUT1" type="passive"/>
         <pin num="29" name="EP" type="passive"/>
       </pins>
     </libpart>
@@ -3529,7 +3529,11 @@
       </pins>
     </libpart>
   </libparts>
-  <libraries/>
+  <libraries>
+    <library logical="CNX">
+      <uri>/home/claude/smart-villa-controller/hardware/kicad/r8_claude/CNX.kicad_sym</uri>
+    </library>
+  </libraries>
   <nets>
     <net code="1" name="/+3V3">
       <node ref="C11" pin="1" pintype="passive"/>
@@ -3669,7 +3673,7 @@
       <node ref="J7" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="TP23" pin="1" pinfunction="1" pintype="passive"/>
       <node ref="U20" pin="15" pinfunction="OUT" pintype="power_out"/>
-      <node ref="U20" pin="16" pinfunction="OUT" pintype="power_out"/>
+      <node ref="U20" pin="16" pinfunction="OUT" pintype="passive"/>
     </net>
     <net code="10" name="/BOOT_N">
       <node ref="R51" pin="2" pintype="passive"/>
@@ -4172,7 +4176,7 @@
       <node ref="J2" pin="1" pinfunction="Pin_1" pintype="passive"/>
       <node ref="R42" pin="1" pintype="passive"/>
       <node ref="U14" pin="27" pinfunction="OUT1" pintype="output"/>
-      <node ref="U14" pin="28" pinfunction="OUT1" pintype="output"/>
+      <node ref="U14" pin="28" pinfunction="OUT1" pintype="passive"/>
     </net>
     <net code="77" name="/OUT1_CMD">
       <node ref="R28" pin="1" pintype="passive"/>
@@ -4189,7 +4193,7 @@
       <node ref="J2" pin="2" pinfunction="Pin_2" pintype="passive"/>
       <node ref="R44" pin="1" pintype="passive"/>
       <node ref="U14" pin="25" pinfunction="OUT2" pintype="output"/>
-      <node ref="U14" pin="26" pinfunction="OUT2" pintype="output"/>
+      <node ref="U14" pin="26" pinfunction="OUT2" pintype="passive"/>
     </net>
     <net code="80" name="/OUT2_CMD">
       <node ref="R30" pin="1" pintype="passive"/>
@@ -4206,7 +4210,7 @@
       <node ref="J2" pin="3" pinfunction="Pin_3" pintype="passive"/>
       <node ref="R46" pin="1" pintype="passive"/>
       <node ref="U14" pin="17" pinfunction="OUT3" pintype="output"/>
-      <node ref="U14" pin="18" pinfunction="OUT3" pintype="output"/>
+      <node ref="U14" pin="18" pinfunction="OUT3" pintype="passive"/>
     </net>
     <net code="83" name="/OUT3_CMD">
       <node ref="R32" pin="1" pintype="passive"/>
@@ -4223,7 +4227,7 @@
       <node ref="J2" pin="4" pinfunction="Pin_4" pintype="passive"/>
       <node ref="R48" pin="1" pintype="passive"/>
       <node ref="U14" pin="15" pinfunction="OUT4" pintype="output"/>
-      <node ref="U14" pin="16" pinfunction="OUT4" pintype="output"/>
+      <node ref="U14" pin="16" pinfunction="OUT4" pintype="passive"/>
     </net>
     <net code="86" name="/OUT4_CMD">
       <node ref="R34" pin="1" pintype="passive"/>

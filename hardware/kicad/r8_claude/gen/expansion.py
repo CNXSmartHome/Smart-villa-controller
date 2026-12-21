@@ -4,7 +4,7 @@ and R8_BUILDING_BUS_PHY_REVIEW.md Rev B (RS-485 #3 Field B / Building Bus)."""
 import sys
 sys.path.insert(0, '' + __import__('os').path.dirname(__import__('os').path.abspath(__file__)) + '')
 from common import *
-s = Sheet('SVC Family R8 Expansion (SVC-200 = Core + Expansion) - EVT schematic draft', 'R8-SCH-C6-A', 'CNX Smart Solutions Co., Ltd.', paper='A1', project='svc_expansion')
+s = Sheet('SVC Family R8 Expansion (SVC-200 = Core + Expansion) - EVT schematic draft', 'R8-SCH-C6-A1', 'CNX Smart Solutions Co., Ltd.', paper='A1', project='svc_expansion')
 H.s = s
 COLW = 360
 

@@ -4,7 +4,7 @@ Tool: `kicad-cli 7.0.11 sch export netlist` + `check_netlist.py` (KiCad 7 CLI ha
 
 - Components: 231
 - Nets: 149
-- Intended pin assignments: 707
+- Intended pin assignments: 706
 - **Errors: 0**
 - Warnings: 0
 

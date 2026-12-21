@@ -3,7 +3,7 @@ Source of truth for the design intent: docs/svc100_din_r8/R8_SCH_CORRECTIONS_C6.
 import sys
 sys.path.insert(0, '' + __import__('os').path.dirname(__import__('os').path.abspath(__file__)) + '')
 from common import *
-s = Sheet('SVC Family R8 Core (SVC-100) - EVT schematic draft', 'R8-SCH-C6-A', 'CNX Smart Solutions Co., Ltd.', project='svc_core')
+s = Sheet('SVC Family R8 Core (SVC-100) - EVT schematic draft', 'R8-SCH-C6-A1', 'CNX Smart Solutions Co., Ltd.', project='svc_core')
 H.s = s
 # block layout on A0 (1189 x 841 mm)
 COLW = 380
@@ -157,7 +157,6 @@ C(P, '1uF 50V', '24V_RAIL', 'GND', FP['C08']); R(P, '10k (12k/R -> 1.2A)', 'RB_I
 R(P, '100k', '+3V3', 'RB_PWR_FLT'); C(P, '10uF 50V', '24V_RB', 'GND', FP['C12']); DIO(P, DZ_, 'SMBJ33A', '24V_RB', 'GND', FP['SMB'])
 P.put(C04, s.ref('J'), 'J_RB1 RoomBus (1 +24V, 2 0V, 3 A, 4 B)', {'1': '24V_RB', '2': 'GND', '3': 'RB_A', '4': 'RB_B'}, FP['P508_4'])
 P.put(C04, s.ref('J'), 'J_RB2 RoomBus daisy-chain (same pinout)', {'1': '24V_RB', '2': 'GND', '3': 'RB_A', '4': 'RB_B'}, FP['P508_4'])
-PFLAG(P, '24V_RB')
 for n in ('RB_A', 'RB_B', 'RB_DE', 'RB_PWR_FLT', '24V_RB'): TPt(P, n)
 y6 = P.bottom()
 

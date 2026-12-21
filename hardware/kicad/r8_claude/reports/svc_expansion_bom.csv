@@ -40,7 +40,7 @@ Qty,Value,Footprint,LCSC,References
 1,Series protection A: PTC/low-R/TBU TBD [VERIFY],Fuse_1206_3216Metric,,F2
 1,Series protection B: PTC/low-R/TBU TBD [VERIFY],Fuse_1206_3216Metric,,F3
 2,SMAJ30CA,D_SMA,,D12 D13
-1,"FB TERM120/TERM600/BIAS_A/BIAS_B, default OFF",SW_DIP_SPSTx04_Slide_6.7x11.72mm_W7.62mm_P2.54mm_LowProfile,,SW1
+1,"FB TERM120/TERM600/BIAS_A/BIAS_B, default OFF",SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile,,SW1
 1,120R 0805,R_0805_2012Metric,,R35
 1,600R 0805,R_0805_2012Metric,,R36
 2,560R,R_0603_1608Metric,,R37 R38

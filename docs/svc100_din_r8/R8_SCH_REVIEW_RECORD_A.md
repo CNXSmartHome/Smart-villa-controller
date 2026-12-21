@@ -1,4 +1,4 @@
-# R8 Schematic Review Record — R8-SCH-C6-A (first KiCad schematic, Core + Expansion)
+# R8 Schematic Review Record — R8-SCH-C6-A1 (first KiCad schematic, Core + Expansion)
 
 **Date:** 2026-12-21. **Branch:** `hardware/svc100-din-r8-claude`. **Basis:** `R8_SCH_CORRECTIONS_C6.md`, `R8_BUILDING_BUS_PHY_REVIEW.md` Rev B, reviewer decisions on `2ddceb3` (item 13: start schematic, close [VERIFY] items in schematic review).
 - **PCB fabrication: NO-GO. Energizing: NO-GO. Production tag: NO-GO.** R7I unchanged. This is a draft for review, not a release. CAD/AI checks are not an independent safety review.
@@ -25,7 +25,7 @@
 | power_in pins without a power source / PWR_FLAG | 0 | 0 |
 | Push-pull outputs of different parts on one net | 0 | 0 |
 | Input-only nets (no driver) | 0 | 0 |
-- **KiCad ERC was not run:** KiCad 7 CLI has no ERC, and KiCad 8/9 could not be installed in this environment (package host not allowed). **Action S9: run ERC in KiCad 8/9 on the Mac before sign-off** and attach the report. The netlist check is a substitute, not an equivalent.
+- **[A1] KiCad ERC run on the Mac (S9 closed): Core 0 errors / 12 warnings, Expansion 0 errors / 8 warnings** after fixing 6 + 4 ERC errors of the first run (pin-type conflicts on paired driver/eFuse outputs) and the footprint-name warnings. Remaining warnings: library-version symbol differences, pin numbers checked identical. Report: `hardware/kicad/r8_claude/reports/ERC_KiCad_Mac_2026-12-21.md`.
 - The Mac worktree is still at `2ddceb3`; pull the branch before opening the files.
 
 ## 3. Implementation decisions taken in the schematic (for review)
@@ -60,7 +60,7 @@
 | V-8 | THVD2410 V_OD at 54 Ω / 3.3 V, unpowered bus leakage, failsafe thresholds |
 | V-9 | Footprint names for HTSSOP-28/16 (exposed-pad size), VSON-8, terminals; LCSC codes for every line |
 | V-10 | Expansion 3V3 current budget (SD-15) |
-| S9 | KiCad 8/9 ERC on the Mac |
+| ~~S9~~ | ~~KiCad ERC on the Mac~~ — **closed (A1)** |
 
 ## 5. Firmware-relevant facts for Codex (also in the Modbus/Bus handoffs)
 - GPIO37 KA_KILL_N: **drive HIGH to allow arming** (board pull-down = killed).

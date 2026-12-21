@@ -25,15 +25,15 @@ TPS4H = boxsym('TPS4H160B', left=[('3', 'IN1', 'input'), ('4', 'IN2', 'input'), 
                                    ('13', 'THER', 'input'), ('14', 'DIAG_EN', 'input'), ('7', 'SEH', 'input'), ('8', 'SEL', 'input'), ('11', 'CL', 'passive'),
                                    ('9', 'FAULT', 'open_collector'), ('10', 'CS', 'output')],
                right=[('20', 'VS', 'power_in'), ('21', 'VS', 'power_in'), ('22', 'VS', 'power_in'), ('23', 'VS', 'power_in'), None,
-                      ('27', 'OUT1', 'output'), ('28', 'OUT1', 'output'), ('25', 'OUT2', 'output'), ('26', 'OUT2', 'output'),
-                      ('17', 'OUT3', 'output'), ('18', 'OUT3', 'output'), ('15', 'OUT4', 'output'), ('16', 'OUT4', 'output')],
+                      ('27', 'OUT1', 'output'), ('28', 'OUT1', 'passive'), ('25', 'OUT2', 'output'), ('26', 'OUT2', 'passive'),
+                      ('17', 'OUT3', 'output'), ('18', 'OUT3', 'passive'), ('15', 'OUT4', 'output'), ('16', 'OUT4', 'passive')],
                bottom=[('1', 'GND', 'power_in'), ('12', 'GND', 'power_in'), ('29', 'EP', 'passive'), ('2', 'NC', 'no_connect'), ('19', 'NC', 'no_connect'), ('24', 'NC', 'no_connect')])
 LMR = boxsym('LMR51610', left=[('5', 'VIN', 'power_in'), ('4', 'EN', 'input'), ('2', 'GND', 'power_in')], right=[('1', 'CB', 'passive'), ('6', 'SW', 'output'), ('3', 'FB', 'input')])
 TLV803 = boxsym('TLV803S', left=[('3', 'VDD', 'power_in'), ('1', 'GND', 'power_in')], right=[('2', '~{RESET}', 'open_collector')])
 FF74 = boxsym('74LVC1G74', left=[('2', 'D', 'input'), ('1', 'CLK', 'input'), ('7', '~{PRE}', 'input'), ('6', '~{CLR}', 'input')],
               right=[('5', 'Q', 'output'), ('3', '~{Q}', 'output'), ('8', 'VCC', 'power_in'), ('4', 'GND', 'power_in')])
 EFUSE = boxsym('TPS26600', left=[('1', 'IN', 'power_in'), ('2', 'IN', 'power_in'), ('3', 'UVLO', 'input'), ('5', 'OVP', 'input'), ('6', 'MODE', 'input'), ('7', '~{SHDN}', 'input'), ('8', 'RTN', 'power_in'), ('9', 'GND', 'power_in')],
-               right=[('15', 'OUT', 'power_out'), ('16', 'OUT', 'power_out'), ('14', '~{FLT}', 'open_collector'), ('10', 'IMON', 'output'), ('11', 'ILIM', 'passive'), ('12', 'dVdT', 'passive'), ('17', 'EP', 'passive'), ('4', 'NC', 'no_connect'), ('13', 'NC', 'no_connect')])
+               right=[('15', 'OUT', 'power_out'), ('16', 'OUT', 'passive'), ('14', '~{FLT}', 'open_collector'), ('10', 'IMON', 'output'), ('11', 'ILIM', 'passive'), ('12', 'dVdT', 'passive'), ('17', 'EP', 'passive'), ('4', 'NC', 'no_connect'), ('13', 'NC', 'no_connect')])
 RTC = boxsym('PCF85063ATT', left=[('1', 'OSCI', 'input'), ('2', 'OSCO', 'output'), ('8', 'VDD', 'power_in'), ('4', 'VSS', 'power_in')],
              right=[('6', 'SCL', 'input'), ('5', 'SDA', 'bidirectional'), ('3', '~{INT}', 'open_collector'), ('7', 'CLKOUT', 'output')])
 
@@ -52,10 +52,10 @@ FP = dict(R='Resistor_SMD:R_0603_1608Metric', R08='Resistor_SMD:R_0805_2012Metri
           P508_2='Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal',
           P508_4='Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal',
           HDR2x9='Connector_PinHeader_2.54mm:PinHeader_2x09_P2.54mm_Vertical', TP='TestPoint:TestPoint_Pad_D1.5mm',
-          SW='Button_Switch_SMD:SW_SPST_TL3342', DIP4='Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W7.62mm_P2.54mm_LowProfile',
+          SW='Button_Switch_SMD:SW_SPST_TL3342', DIP4='Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile',
           USBC='Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', ESP='RF_Module:ESP32-S3-WROOM-1',
           XTAL='Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm', F1812='Fuse:Fuse_1812_4532Metric', F1206='Fuse:Fuse_1206_3216Metric',
-          L='Inductor_SMD:L_Bourns_SRR6028', CPEL='Capacitor_SMD:CP_Elec_10x10.5', SCAP='Capacitor_THT:CP_Radial_D6.3mm_P2.50mm')
+          L='Inductor_SMD:L_Bourns-SRN6028', CPEL='Capacitor_SMD:CP_Elec_10x10.5', SCAP='Capacitor_THT:CP_Radial_D6.3mm_P2.50mm')
 
 V = '[VERIFY]'
 def R(p, val, a, b, fp=FP['R'], **f): return p.put(R_, H.s.ref('R'), val, {'1': a, '2': b}, fp, f or None)
