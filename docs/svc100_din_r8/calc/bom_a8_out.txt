@@ -1,0 +1,34 @@
+# A8 BOM / cost summary (RD-A8-10). Parts from gen/partdb.py on the KiCad 10 A8 netlists; every other line [ESTIMATE]. Not a quote.
+
+## SVC-100 (4CH): 303 placed parts, 108 priced [ESTIMATE], 11 line items without MPN
+| qty | board parts | mating plugs | PCB + stack | assembly | **PCBA subtotal** | enclosure | **controller total** | ext. PSU (separate) | relays/contactors x4 (separate) |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 | $30.80 | $1.64 | $14.40 | $28.00 | **$74.84** | $12.00 | **$86.84** | $16.00 | $36.00 |
+| 100 | $22.79 | $1.24 | $3.38 | $4.50 | **$31.91** | $8.50 | **$40.41** | $13.00 | $28.00 |
+| 500 | $19.44 | $1.11 | $2.04 | $3.20 | **$25.79** | $6.80 | **$32.59** | $12.00 | $26.00 |
+| 1000 | $18.07 | $1.03 | $1.80 | $2.80 | **$23.70** | $6.20 | **$29.90** | $11.50 | $24.00 |
+
+No MPN yet: ['13k 1% (Vout ~5.0 V)', '18.7k 0.1% (clamp divider)', '1R 1206 (shunt current limit)', '2.2uF 16V X7R (LDO IN)', '220R (fast-OFF; 4ch peak ~50 mA < LVC08 GND rating)', '220uF 6.3V polymer (C_3V3 >= 5 x C_5V, max 220uF per TPS7B86', '76.8k 0.1% (OV sense)', 'J_B2B header 2x36 2.54mm (stack height TBD)', 'J_B2B socket 2x36 2.54mm (stack height TBD)', 'Series protection A: TBD (V-7 open) [VERIFY]', 'Series protection B: TBD (V-7 open) [VERIFY]'] 
+
+## SVC-200 (6CH): 370 placed parts, 139 priced [ESTIMATE], 11 line items without MPN
+| qty | board parts | mating plugs | PCB + stack | assembly | **PCBA subtotal** | enclosure | **controller total** | ext. PSU (separate) | relays/contactors x6 (separate) |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 | $39.66 | $2.44 | $14.40 | $28.00 | **$84.50** | $12.00 | **$96.50** | $16.00 | $54.00 |
+| 100 | $29.48 | $1.84 | $3.38 | $4.50 | **$39.20** | $8.50 | **$47.70** | $13.00 | $42.00 |
+| 500 | $25.19 | $1.66 | $2.04 | $3.20 | **$32.09** | $6.80 | **$38.89** | $12.00 | $39.00 |
+| 1000 | $23.42 | $1.53 | $1.80 | $2.80 | **$29.55** | $6.20 | **$35.75** | $11.50 | $36.00 |
+
+No MPN yet: ['13k 1% (Vout ~5.0 V)', '18.7k 0.1% (clamp divider)', '1R 1206 (shunt current limit)', '2.2uF 16V X7R (LDO IN)', '220R (fast-OFF; 4ch peak ~50 mA < LVC08 GND rating)', '220uF 6.3V polymer (C_3V3 >= 5 x C_5V, max 220uF per TPS7B86', '76.8k 0.1% (OV sense)', 'J_B2B header 2x36 2.54mm (stack height TBD)', 'J_B2B socket 2x36 2.54mm (stack height TBD)', 'Series protection A: TBD (V-7 open) [VERIFY]', 'Series protection B: TBD (V-7 open) [VERIFY]'] 
+
+PCBA target from A6 reviewer: SVC-100 <= $40, SVC-200 <= $48 (basis to be agreed: PCBA subtotal above at 100+).
+Line items [ESTIMATE]:
+- PCB A 81.5x107.3 4L 1.6mm ENIG: @5 $9.00 / @100 $2.20 / @500 $1.30 / @1000 $1.15
+- PCB B 107.3x35.7 4L 1.6mm (A8 depth limit): @5 $5.00 / @100 $1.00 / @500 $0.62 / @1000 $0.55
+- Stack standoffs x4 + screws: @5 $0.40 / @100 $0.18 / @500 $0.12 / @1000 $0.10
+- JLC SMT both boards (setup amortised + joints): @5 $25.00 / @100 $3.60 / @500 $2.60 / @1000 $2.30
+- THT/selective solder of KEFA headers: @5 $3.00 / @100 $0.90 / @500 $0.60 / @1000 $0.50
+- Phoenix BC 107,6 UT + OT U22 + cover [ESTIMATE, PO quote pending]: @5 $12.00 / @100 $8.50 / @500 $6.80 / @1000 $6.20
+- External 24 V DIN PSU ~60 W (e.g. MEAN WELL HDR-60-24 class) [ESTIMATE, not in PCBA]: @5 $16.00 / @100 $13.00 / @500 $12.00 / @1000 $11.50
+- Interface relay / contactor per output channel (24 V coil, installer-supplied) [ESTIMATE]: @5 $9.00 / @100 $7.00 / @500 $6.50 / @1000 $6.00
+- Plugs: KF2EDGKC-5.08-2P C2922831 $0.120/$0.090/$0.080/$0.075; KF2EDGKC-5.08-3P C2922832 $0.160/$0.120/$0.110/$0.100; KF2EDGKC-5.08-6P C2922835 $0.300/$0.230/$0.200/$0.190; KF2EDGKC-3.81-4P C2922805 $0.160/$0.120/$0.110/$0.100
+- @1000 parts price = @500 x 0.93 [ESTIMATE]; KEFA 5.08 board-side stock 54-97 pcs (JLC DB) = supply risk above prototype qty; TPS7B8633QKVURQ1 C2864823 stock 30.
