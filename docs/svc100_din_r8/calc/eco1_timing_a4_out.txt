@@ -1,0 +1,32 @@
+1. Clock path: FLT_REL (ESP32 GPIO) -> 10k/100nF -> 1G14 -> 1G14 -> CLK
+   RC tau = 1.00 ms nominal (10k 1 %, 100 nF X7R +-10 %, DC-bias derating at 3.3 V small): 0.89..1.11 ms
+   The RC edge (~1 ms) violates dt/dv <= 10 ns/V on its own; the Schmitt stages turn it into an LVC output edge (ns) -> the
+   flip-flop CLK input sees only the 1G14 output edge. Minimum FLT_REL pulse to pass the filter: > ~1.2 tau (VT+ <= 0.7 VCC) [OPEN-T1: VT+/VT- min/max]
+   Glitches shorter than ~0.1 tau (100 us) on FLT_REL cannot reach VT+ -> rejected (ESD, ringing, boot glitches).
+2. Data path: D = FAULT_N & PWR_OK (1G08). Setup 1.3 ns / hold 1.2 ns at CLK rising edge.
+   A FAULT_N change within [-1.3, +1.2] ns of the edge -> metastable resolution, Q may resolve 0 or 1.
+   Q=1 with FAULT_N already low is still cleared: TRIP_OK = FAULT_N | KA_DLY_N; at re-arm KA_EN1 is low (outputs disabled,
+   ECO-6 step 1) -> KA_DLY_N HIGH -> TRIP_OK HIGH -> CLR inactive. So the clear does NOT catch it during re-arm;
+   it is caught when the outputs are re-enabled: 4.7 ms after KA_EN1 rises KA_DLY_N falls and a persisting fault asserts CLR.
+   Residual: a fault that is present only inside the setup/hold window and gone afterwards = no fault at enable time -> acceptable.
+3. Recovery/removal: CLR_N must be inactive >= 1.2 ns before CLK. CLR_N = TRIP_OK & PWR_OK.
+   If CLR_N releases inside the window the edge may be ignored (Q stays 0 = safe, firmware sees SFL_OK=0, retries the 8-step sequence).
+   If Q resolves 1 while CLR_N is inactive: conditions for arming are true at that instant -> acceptable.
+4. PRE tied to +3V3 (inactive): no path can set Q except a clock edge with D=1. PRE=CLR=low non-stable state removed.
+5. Power-up / slow ramp / brownout:
+   VCC < 0.8 V: TPS3808/TLV803 outputs undefined; LVC logic unpowered -> outputs ~0 V (Ioff), driver IN pins pulled down (100k ext + internal) -> outputs OFF.
+   0.8 V..VCC(min) of supervisors: PG_3V3 / PG_24V asserted LOW -> PWR_OK LOW -> CLR_N LOW -> Q=0, KA_CLR LOW -> monostables held clear.
+   PWR_OK rising is NOT a clock: CLK follows only FLT_REL, held LOW by 100k until firmware drives it -> no arm on power-up.
+   A CLK edge produced by the 1G14 chain while VCC ramps is harmless while CLR_N is LOW. Window where CLR_N goes HIGH (PWR_OK HIGH)
+   and CLK still settling: requires FLT_REL HIGH at the same time -> FW keeps FLT_REL LOW until step 6 [Codex FW-A4-3].
+6. FLT_REL held HIGH (stuck GPIO / short to +3V3): one edge at most; after any fault CLR clears Q, and with CLK stuck HIGH no new rising
+   edge exists -> no re-arm. Stuck HIGH from power-up: the CLK edge happens during ramp while CLR_N LOW -> ignored. PASS by logic analysis.
+7. MCU reset with stale commands: OUT1..6_CMD are ESP32 GPIOs (not expander outputs) with 100k pull-downs; TCA9555 #1/#2 are inputs only
+   in A4 (no command registers on the expanders) -> no stale expander command can exist. GPIO reset state of pins 4-7, 24, 29 [OPEN-T3: confirm
+   from ESP32-S3 datasheet IO_MUX reset table that none is pulled up at reset].
+8. Blanking (KA_DLY_N): 47k 1 % x 100 nF +-10 % -> tau 4.19..5.22 ms; trip at VT+ of 1G14 -> t_blank = tau * ln(VCC/(VCC-VT+)) [OPEN-T1].
+   Faults that start and end inside the blanking window are not latched. TPS4H160 with THER=HIGH latches the channel off on thermal
+   shutdown and keeps FAULT asserted until IN toggles [OPEN-T2: confirm FAULT behaviour in latch-off from SLVSCV8E] -> a real short
+   persists past the window and trips the SFL; an inrush current-limit event that recovers inside the window is the intended mask.
+OPEN: T1 (1G14 VT+/VT- min/max, 1G08/1G11 tpd max at 3.3 V), T2 (TPS4H160 FAULT in latch-off), T3 (ESP32-S3 reset pin states), T4 (scope proof on bench, B-series).
+Per reviewer: ms-level behavioural simulation is not evidence for ns races; this file is the datasheet-limit argument, bench proof stays open.

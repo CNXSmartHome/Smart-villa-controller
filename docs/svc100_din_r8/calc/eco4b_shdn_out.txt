@@ -1,0 +1,6 @@
+chosen -> []
+
+Pass 2: Rpd = 3 in parallel
+OK  Rs 12k  Rpd 3x39k : on=1.164 off_pg_low=0.272 off_pg_low_1open=0.324 off_rail08=0.383 off_rail08_1open=0.483
+OK  Rs 18k  Rpd 3x47k : on=1.125 off_pg_low=0.272 off_pg_low_1open=0.330 off_rail08=0.391 off_rail08_1open=0.497
+SELECTED (max min-margin): Rs 12k, Rpd 3x39k {'on': 1.164, 'off_pg_low': 0.272, 'off_pg_low_1open': 0.324, 'off_rail08': 0.383, 'off_rail08_1open': 0.483}
