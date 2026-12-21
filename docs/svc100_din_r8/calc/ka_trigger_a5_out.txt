@@ -1,0 +1,22 @@
+tau min =  89.1 us: B >= VIH(2.0 V) for  44.6 us, B > VIL(0.8 V) (undefined zone ends) after 126.3 us
+tau max = 111.1 us: B >= VIH(2.0 V) for  55.6 us, B > VIL(0.8 V) (undefined zone ends) after 157.4 us
+
+RESULT 1 (CLR-trigger window): after each KA_ARM rising edge, B may be seen HIGH for at most ~157 us (VIL crossing at tau max 111 us).
+  A KA_CLR rising edge inside that window may start a pulse; outside it B is LOW and a CLR rising edge cannot trigger.
+  Firmware rule FW-A5-1: no KA_ARM rising edge within 1 ms before KA_KILL_N release, FLT_REL edge or any event that raises KA_CLR;
+  in the re-arm sequence KA_ARM pulses start only after KA_CLR = 1 has been read back (>= 1 ms later).
+RESULT 2 (stuck KA_ARM): stuck HIGH -> one B pulse at the rising edge -> at most one tW (~22 ms) of KA_EN, then expiry (A4: stuck HIGH +
+  any CLR rising edge = new pulse). Stuck LOW -> no trigger. Floating -> 100k pull-down -> LOW.
+RESULT 3 (ARM falling edge): KA_TRG swings to about -3.3 V; 1 k limits B-input clamp current to <= (3.3-0.5)/1k = 2.8 mA << IIK 50 mA.
+  The TI abs-max note allows VI < -0.5 V when the input clamp current rating is observed [VERIFY exact footnote text in the current SCES revision].
+RESULT 4 (KA_ARM <-> KA_KILL_N short, reviewer D-01): KILL_N = ARM, so CLR follows ARM (when SFL_OK & PWR_OK).
+  Order a) CLR rises before B: CLR^ with B=L -> no trigger; then B^ with A=L, CLR=H -> trigger.
+  Order b) B rises before CLR: B^ while CLR=L -> Q held L; then CLR^ with A=L, B=H (inside the 157 us window) -> trigger.
+  Order c) simultaneous within twIN: either a) or b) -> trigger.
+  => every ARM high phase gives KA_EN = 1 until ARM falls (CLR low clears Q). Outputs follow commands during ARM-high phases.
+  => The short is UNSAFE. AC coupling does NOT fix it. A5 mitigation is physical: KA_ARM and KA_KILL_N are separated by guarded
+     GND pins in the B2B (2x34, all adjacent and diagonal neighbours GND) and layout rule LR-3 (no adjacent routing, GND guard).
+  Residual: a short inside the ESP32 module or between pads on PCB B/A outside the connector -> layout rule + DFT (proof test PT-07).
+RESULT 5 (noise / free-running ARM): any edge train with period < tW keeps KA alive; hardware cannot tell firmware pulses from a
+  runaway timer. Mitigation stays FW-KA-5 (pulses only from the validated control loop) + SFL/command clearing. Residual, listed.
+OPEN: retrigger time trr at 3.3 V (table extraction ambiguous), K factor V-3 (bench B-4).

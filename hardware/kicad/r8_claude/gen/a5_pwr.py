@@ -98,7 +98,8 @@ for sfx, rail_out, nm, var in (('', '24V_OUT_SW', 'A (OUT1-4)', {}), ('_X', '24V
     C(P, '10uF 50V', rail_out, 'GND', FP['C12'], **var); C(P, '100nF 50V', rail_out, 'GND', FP['C08'], **var)
     R(P, '100k', rail_out, f'RAIL_RB{sfx}'); R(P, '15k', f'RAIL_RB{sfx}', 'GND')     # populated on both: RAIL_RB_X reads 0 on SVC-100
     PFLAG(P, rail_out)
-for n in ('KA_EN1', 'KA_EN2', 'SFL_OK', 'KA_CLR', 'PWR_OK', 'CPU_PRESENT', 'SFL_CLK', '24V_OUT_SW', 'KA_ARM', 'KA_TRG_B', 'RAIL_OK', 'TRIP_OK', 'KA_DLY_N'): TPt(P, n)
+for n in ('KA_EN1', 'KA_EN2', 'SFL_OK', 'KA_CLR', 'PWR_OK', 'CPU_PRESENT', 'SFL_CLK', '24V_OUT_SW', 'KA_ARM', 'KA_TRG_B', 'RAIL_OK', 'TRIP_OK', 'KA_DLY_N', 'RAILA_SNS', 'OUT_FAULT_N'): TPt(P, n)
+TPt(P, 'RAILB_SNS')  # DFT PT-05/06 (pad present on both variants)
 y2 = P.bottom()
 
 # ================= 3. OUTPUTS 1-4 (+ IN_ANY digital OR, ECO-2) =================
@@ -178,7 +179,7 @@ y5 = P.bottom()
 
 # ================= 6. ROOMBUS POWER + LINE (transceiver on PCB B) =================
 X3 = X2 + COLW + 20
-P = Placer(s, X3, 20, X3 + COLW, '6. RoomBus #1: TPS26600 eFuse with ECO-4C UVLO-comparator enable (no 3V3/PG dependency), line protection/termination/bias (A3; ECO-9 rejected)')
+P = Placer(s, X3, 20, X3 + COLW, '6. RoomBus #1: TPS26600 eFuse with ECO-4C UVLO-comparator enable (no 3V3/PG dependency), line protection (termination/bias DIP on PCB B, LC-1)')
 P.put(EFUSE, s.ref('U'), 'TPS26600PWPR (I_LIM 1.2A, auto-retry)', {'1': '24V_RAIL', '2': '24V_RAIL', '3': 'RB_UVLO', '5': 'GND', '6': 'GND', '7': 'RB_SHDN', '8': 'GND', '9': 'GND',
                                                                  '15': '24V_RB', '16': '24V_RB', '14': 'RB_PWR_FLT', '10': None, '11': 'RB_ILIM', '12': 'RB_DVDT', '17': 'GND', '4': None, '13': None}, FP['HTSSOP16'], {'LCSC': 'C544399'})
 R(P, '360k 1% (ECO-4C UVLO top)', '24V_RAIL', 'RB_UVLO')
@@ -187,23 +188,19 @@ for _k in 'ab': R(P, f'47k 1% (ECO-4C UVLO bottom {_k})', 'RB_UVLO', 'GND')
 C(P, '1uF 50V', '24V_RAIL', 'GND', FP['C08']); R(P, '10k 1% (12k/R -> 1.2A)', 'RB_ILIM', 'GND'); C(P, '22nF', 'RB_DVDT', 'GND')
 R(P, '100k', '+3V3', 'RB_PWR_FLT'); C(P, '10uF 50V', '24V_RB', 'GND', FP['C12']); DIO(P, DZ_, 'SMBJ33A', '24V_RB', 'GND', FP['SMB'])
 TVSb(P, 'SMAJ30CA', 'RB_A', 'GND', FP['SMA']); TVSb(P, 'SMAJ30CA', 'RB_B', 'GND', FP['SMA'])
-P.put(DIP4_, s.ref('SW'), 'RB TERM120/TERM600/BIAS_A/BIAS_B (RCU end: 1,3,4 ON)', {'1': 'RB_A', '8': 'RB_T120', '2': 'RB_A', '7': 'RB_T600', '3': 'RB_A', '6': 'RB_BA', '4': 'RB_B', '5': 'RB_BB'}, FP['DIP4'])
-R(P, '120R 0805', 'RB_T120', 'RB_B', FP['R08']); R(P, '604R 1% 0805', 'RB_T600', 'RB_B', FP['R08'])
-R(P, '560R', '+3V3', 'RB_BA'); R(P, '560R', 'RB_BB', 'GND')
+# (A5 LC-1: termination/bias DIP network moved to PCB B front, a5_cpu.py)
 P.put(C04, s.ref('J'), 'J_RB1 RoomBus (1 +24V, 2 0V, 3 A, 4 B)', {'1': '24V_RB', '2': 'GND', '3': 'RB_A', '4': 'RB_B'}, FP['P508_4'])
 P.put(C04, s.ref('J'), 'J_RB2 RoomBus daisy-chain (same pinout)', {'1': '24V_RB', '2': 'GND', '3': 'RB_A', '4': 'RB_B'}, FP['P508_4'])
 for n in ('RB_A', 'RB_B', 'RB_PWR_FLT', '24V_RB', 'RB_SHDN', 'RB_UVLO'): TPt(P, n)
 y6 = P.bottom()
 
 # ================= 7. FIELD A / FIELD B LINES, AUX, IR (transceivers on PCB B) =================
-P = Placer(s, X3, y6 + 25, X3 + COLW, '7. Field A (#2) and Field B (#3, SVC-200) line side (A3 protection; ECO-9 rejected), AUX 24 V, IR head (SVC-200)')
+P = Placer(s, X3, y6 + 25, X3 + COLW, '7. Field A (#2) and Field B (#3, SVC-200) line side protection (termination/bias DIP on PCB B, LC-1), AUX 24 V, IR head (SVC-200)')
 for bus, jn, aux, var in (('FA', '2', '24V_FIELD', {}), ('FB', '3', '24V_FIELD3', V200)):
     P.put(PTC_, s.ref('F'), 'Series protection A: TBD (V-7 open) ' + V, {'1': f'{bus}_A_T', '2': f'{bus}_A'}, FP['F1206'], dict(var))
     P.put(PTC_, s.ref('F'), 'Series protection B: TBD (V-7 open) ' + V, {'1': f'{bus}_B_T', '2': f'{bus}_B'}, FP['F1206'], dict(var))
     TVSb(P, 'SMAJ30CA', f'{bus}_A', 'GND', FP['SMA'], **var); TVSb(P, 'SMAJ30CA', f'{bus}_B', 'GND', FP['SMA'], **var)
-    P.put(DIP4_, s.ref('SW'), f'{bus} TERM120/TERM600/BIAS_A/BIAS_B, default all OFF', {'1': f'{bus}_A', '8': f'{bus}_T120', '2': f'{bus}_A', '7': f'{bus}_T600', '3': f'{bus}_A', '6': f'{bus}_BA', '4': f'{bus}_B', '5': f'{bus}_BB'}, FP['DIP4'], dict(var))
-    R(P, '120R 0805', f'{bus}_T120', f'{bus}_B', FP['R08'], **var); R(P, '604R 1% 0805', f'{bus}_T600', f'{bus}_B', FP['R08'], **var)
-    R(P, '560R', '+3V3', f'{bus}_BA', **var); R(P, '560R', f'{bus}_BB', 'GND', **var)
+# (A5 LC-1: termination/bias DIP network moved to PCB B front, a5_cpu.py)
     if bus == 'FB':
         R(P, '100k (FB_A idle when DNP side)', 'FB_A', 'GND'); R(P, '100k (FB_B idle)', 'FB_B', 'GND')
     P.put(C04, s.ref('J'), f'J_BUS{jn}A 3.81mm (A, B, COM, SHLD) NOT ETHERNET / NO PoE', {'1': f'{bus}_A_T', '2': f'{bus}_B_T', '3': 'GND', '4': f'SHLD{jn}'}, FP['P381_4'], dict(var))

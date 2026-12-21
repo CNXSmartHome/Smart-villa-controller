@@ -1,0 +1,12 @@
+rail trip min: 17.39 V
+rail trip max: 18.26 V
+Hysteresis: TPS3808 has no specified SENSE hysteresis in the extracted data [OPEN-R1] -> chatter near threshold is possible;
+  harmless for safety (a trip only clears the SFL; re-arm needs firmware + FLT_REL edge), but it is a nuisance-trip risk.
+Coverage: a rail dip below 17.39..18.26 V lasting >= 20 us trips the SFL within ~50 us + logic (< 100 us) -> outputs OFF via KA_CLR/AND;
+  recovery of the rail does NOT restore outputs (fresh FLT_REL edge + FW-A4-1 needed).
+Uncovered: dips that stay above the trip point, or shorter than 20 us. Requirement R-D05-1: contactor drop-out voltage (CHINT NCH8 24 V
+  coil, pending data) must be below 17.39 V (minimum trip), so any dip that can drop a contactor is detected. [OPEN until CHINT data]
+Blanking requirement R-D05-2: t_blank(min) > rail ramp(max, ECO-7) + tD(max 1.75 ms) + logic. t_blank(min) depends on 1G14 VT+ (OPEN-T1).
+  At tau_min 4.19 ms the RC reaches 0.5*VCC after 2.9 ms and 0.7*VCC after 5.0 ms -> if VT+ >= 0.5*VCC, t_blank >= 2.9 ms.
+  ECO-7 provisional ramp ~0.3 ms -> 0.3 + 1.75 = 2.05 ms < 2.9 ms (margin 0.85 ms, provisional, depends on ECO-7 final + VT+).
+Blanking residual R-D05-3: a rail dip inside the blanking window is masked -> FW rule FW-A5-3: no ON command before 10 ms after KA_EN1/2 = 1.

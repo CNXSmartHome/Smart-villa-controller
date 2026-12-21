@@ -38,11 +38,17 @@ PFLAG(P, 'RTC_VDD')
 y2 = P.bottom()
 
 X2 = 20 + COLW + 20
-P = Placer(s, X2, 20, X2 + COLW, '3. RS-485 transceivers (line protection, termination and terminals on PCB A): #1 RoomBus, #2 Field A, #3 Field B (SVC-200)')
+P = Placer(s, X2, 20, X2 + COLW, '3. RS-485 transceivers + termination/bias DIP (line protection and terminals on PCB A): #1 RoomBus, #2 Field A, #3 Field B (SVC-200)')
 for bus, var in (('RB', {}), ('FA', {}), ('FB', V200)):
     P.put(RS485_, s.ref('U'), 'THVD2410DR', {'1': f'{bus}_RX', '2': 'GND', '3': f'{bus}_DE', '4': f'{bus}_TX', '5': 'GND', '6': f'{bus}_A', '7': f'{bus}_B', '8': '+3V3'}, FP['VSON8'], dict(LCSC='C1849398', **var))
     C(P, '100nF', '+3V3', 'GND', **var); R(P, '10k (DE pull-down)', f'{bus}_DE', 'GND')
-R(P, '100k (FB_RX idle high, populated both)', '+3V3', 'FB_RX'); R(P, '100k (IR_RX idle high)', '+3V3', 'IR_RX')
+R(P, '100k (FB_RX idle high, populated both)', '+3V3', 'FB_RX')
+# A5 LC-1: termination / bias DIP switches moved from PCB A (not reachable under PCB B) to PCB B front
+for bus, txt, var in (('RB', 'RCU end: 1,3,4 ON', {}), ('FA', 'default all OFF', {}), ('FB', 'default all OFF', V200)):
+    P.put(DIP4_, s.ref('SW'), f'{bus} TERM120/TERM600/BIAS_A/BIAS_B ({txt}) - front accessible', {'1': f'{bus}_A', '8': f'{bus}_T120', '2': f'{bus}_A', '7': f'{bus}_T600', '3': f'{bus}_A', '6': f'{bus}_BA', '4': f'{bus}_B', '5': f'{bus}_BB'}, FP['DIP4'], dict(var))
+    R(P, '120R 0805', f'{bus}_T120', f'{bus}_B', FP['R08'], **var); R(P, '604R 1% 0805', f'{bus}_T600', f'{bus}_B', FP['R08'], **var)
+    R(P, '560R 0805 (bias; power rating vs miswire = ECO-9R open)', '+3V3', f'{bus}_BA', FP['R08'], **var); R(P, '560R 0805 (bias)', f'{bus}_BB', 'GND', FP['R08'], **var)
+R(P, '100k (IR_RX idle high)', '+3V3', 'IR_RX')
 y3 = P.bottom()
 
 P = Placer(s, X2, y3 + 25, X2 + COLW, '4. B2B header to PCB A (2x34 guarded); CPU_PRES1_N/2_N tied to PCB B GND at both connector ends')
