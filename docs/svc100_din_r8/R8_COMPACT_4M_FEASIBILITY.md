@@ -6,7 +6,7 @@
 | Branch | `hardware/svc100-din-r8-compact4m-study` (from `a77da32`; study only) |
 | Electrical baseline | R8-SCH-C6-A3 `5734e52` **plus all A3 ECO proposals ECO-1…ECO-9** (counted as present, because the PO requires the A3 safety requirements to be kept) |
 | Not changed | canonical schematic, schematic freeze, PCB fabrication, power-on, 230 VAC — all still NO-GO / not requested |
-| Evidence | `compact4m/partition.py`, `compact4m/mockup.py` (+ `mockup_4m.stl`, `mockup_4m_boxes.json`, `mockup_4m_viewer.html`, `mockup_4m_iso.png`, `placement_PWR.png`, `placement_CPU.png`), `compact4m/thermal_cost.py` (+ `_out.txt`), `calc/placement_a3_out.txt` |
+| Evidence | `compact4m/partition.py`, `compact4m/mockup_6m.py` (+ `mockup_6m.stl`, `mockup_6m_iso.png`, `placement6_PWR.png`, `placement6_CPU.png`), `compact4m/thermal_cost_family.py` (+ `_out.txt`), `compact4m/mockup.py` (+ `mockup_4m.stl`, `mockup_4m_boxes.json`, `mockup_4m_viewer.html`, `mockup_4m_iso.png`, `placement_PWR.png`, `placement_CPU.png`), `compact4m/thermal_cost.py` (+ `_out.txt`), `calc/placement_a3_out.txt` |
 
 Words used: **FITS** = meets the number with margin; **TIGHT** = meets it with < 15 % margin or only under a stated condition; **NO** = does not meet it. All area and cost figures are estimates from the BOM and nominal courtyards, not from a layout.
 
@@ -156,3 +156,55 @@ At the 5-unit EVT: a second PCB design (stencil + setup ≈ $25) and a bottom-si
 Note on 6M: with one board it is as tight as 4M on area but has no terminal or B2B problem; with two boards it has comfortable margin. **Recommendation:** 4M is **not proven**, and is feasible on paper only with the twin-ferrule change and a successful placement trial. Proposed next step, in order: (1) PO decides on twin-ferrule daisy-chaining; (2) import the Phoenix BC 71,6 (or CNMB/4) STEP; (3) one concept placement of PCB A in KiCad on this branch with real footprints (ECO-10 footprints) to measure utilisation; (4) if A > 85 % or terminals do not line up with the housing openings → **select 6M as the R8 baseline**. Until then, **6M is the recommended fallback and the cheaper option at 100 units**.
 
 Sources for enclosure data are listed in the study reply; all housing figures must be re-checked against the vendor drawing/STEP of the exact part number before layout.
+
+
+---
+
+## 11. Family option requested by the PO (2026-12-21): SVC-100 system = 8M, SVC-200 system = 12M
+
+PO target (contactors are 1 module each):
+- **SVC-100 system = 8M:** controller **4M** (4 outputs) + 4 contactors × 1M.
+- **SVC-200 system = 12M:** controller **6M** with **6 outputs** (changed from 8) + 6 contactors × 1M.
+
+The 8 → 6 output change for SVC-200 is a product-specification change (PO decision) and must be recorded for the reviewer.
+
+### 11.1 SVC-200 in 6M — Core + 2-channel Expansion in one housing
+Housing reference: Phoenix BC 107,6 — width 107.6, height 89.7, depth 60.7 mm, PCB 81.54 × 107.3 mm, 48 positions at 3.5 mm / 40 at 5 mm, one connection level per side. CamdenBoss CNMB/6 is the alternative (box 104.5 mm).
+
+| Item | Result |
+|---|---|
+| Partition | PCB A (bottom): Core power/output/safety **plus** Expansion power/output (2 ch), all terminals, TCA9555 + TCA6416A. PCB B (top): ESP32-S3, USB-C, RTC, HMI, 3 × THVD2410, IR/curtain I/O. Expansion is inside the same housing → **J_EXP becomes the B2B (2 × 17)**; the J_EXP exit problem of the separate-module design disappears. |
+| Output driver for channels 5–6 | **TPS4H160B with 2 of 4 channels used** (C471053, 8 423 pcs) recommended over TPS2H160B (C2680441, only 68 pcs at JLC): same footprint, same firmware, same fault behaviour as Core; unused INx tied low, unused OUT open. |
+| Power input | one shared 24 V input (J1) — the Expansion's own J_PWR_EXP, reverse-polarity MOSFET, fuse and bulk are removed. ECO-6 (local UV + explicit re-arm) is still recommended if the Expansion rail keeps its own fuse; if there is a single fuse for both, ECO-6 can be simplified — **reviewer decision**. |
+| Board A area (Option C) | need 5 280–5 650 mm² vs 6 934 available → **76–81 % — TIGHT** (`thermal_cost_family_out.txt`) |
+| Board B area | 3 700 vs 6 608 → 56 % — FITS |
+| Terminals | top: J1 4 + J6 4 (twin) + J8 4 (twin) + J10 2 + X4 field B 4 (twin) + X6 AUX3 2 = 20; bottom: J2 6 + J4 6 + J5 3 + X3 OUT5-6 4 + X7 IR 4 = 23; **43 positions**. Fits at 3.5 mm (48) with 5 spare; at 3.81 mm ≈ 44 positions → 1 spare (TIGHT). Twin-ferrule daisy-chaining still needed. |
+| Thermal | ≈ 3.3 W full load → **+15 K** (6M) |
+| 24 V input current, one fuse | 6 × 0.5 A hold → 4.8 A (**over** the 4.5 A F1); 6 × 0.1 A hold → 2.4 A (OK). **Depends on CHINT coil data** (request sent 2026-12-21). |
+| Cost @100 [ESTIMATE] | ≈ **$38.9** (parts $24.4, 2 × 6M PCB $3.8, SMT $2.25, B2B $0.65, terminals $2.0, enclosure $5.0, labour $0.8) |
+
+### 11.2 Family comparison
+| | SVC-100 system | SVC-200 system |
+|---|---|---|
+| Controller housing | 4M (BC 71,6 at 3.5 mm or CNMB/4 at 3.81 mm) | 6M (BC 107,6 or CNMB/6) |
+| Total width with contactors | **8M** | **12M** (one 12-way row) |
+| Outputs | 4 (TPS4H160) | 6 (TPS4H160 + TPS4H160 with 2 ch used) |
+| PCB A utilisation (Option C) | 81–90 % | 76–81 % |
+| Terminal positions | 29 of 32 (3.81, CNMB/4) — or 29 of 32 at 3.5 (BC 71,6) | 43 of 48 at 3.5 mm |
+| Internal rise | +19 K | +15 K |
+| Cost @100 [ESTIMATE] | ≈ $29.8 | ≈ $38.9 |
+| Shared design | same Core circuit; the 6M board A is a superset of the 4M board A (re-layout needed, schematic blocks reused) | |
+
+Notes on the 4M housing at 3.81 mm: Phoenix BC 71,6 is specified for 32 positions at **3.5 mm**; at 3.81 mm it holds ≈ 29 → 0 spare. CamdenBoss CNMB/4 states 16 positions per end at 3.5 **or 3.81 mm**. Recommendation: CNMB/4 if 3.81 mm (1.5 mm², 8 A) terminals are kept; BC 71,6 only with 3.5 mm terminals after a rating check.
+
+### 11.3 Installation notes for 8M / 12M exact-fit rows
+- No module left for a heat spacer: mount the controller at the **end of the row** so only one side touches a contactor.
+- 1M contactors side by side may need current derating — asked in the CHINT request (item 6).
+- Loads above the 1M contactor rating (typically ~20–25 A per pole [VERIFY CHINT data]) need a 2M contactor → the row exceeds the 8M / 12M target.
+
+### 11.4 Updated recommendation
+1. Adopt the **family split 4M (SVC-100) / 6M (SVC-200, 6 outputs)** as the study target; record the 8 → 6 output change as a PO decision.
+2. Both need **Option C** (two 4-layer boards, bottom-side passives on board A) and **twin-ferrule daisy-chaining** on RoomBus and field buses (PO decision on installation practice).
+3. Do the placement trial on the **6M SVC-200 board A first** (it contains the 4M board A content plus the Expansion), then derive the 4M SVC-100 board A. If the 4M board A exceeds 85 % in the trial → SVC-100 also in 6M (system 10M).
+4. Safety changes still needed and listed for focused review: CPU_PRESENT input to KA_CLR (stacked boards), ECO-1…ECO-9, ECO-6 scope with a single 24 V input.
+5. Fuse F1 and input current for SVC-200 wait for the CHINT coil data.

@@ -1,0 +1,6 @@
+SVC-100 4M: 2.90 W -> +19 K;  SVC-200 6M: 3.31 W -> +15 K
+6M board A available 6934 mm2; need 5280-5650 -> 76-81 %
+6M board B available 6608 mm2; need 3700 -> 56 %
+SVC-200 24 V input at 0.5 A hold/ch: 4.80 A vs F1 4.5 A usable ~3.04 A -> OVER
+SVC-200 24 V input at 0.1 A hold/ch: 2.40 A vs F1 4.5 A usable ~3.04 A -> OK
+SVC-200 6M @100: parts=24.41 pcb=3.80 smt=2.25 b2b=0.65 term=2.00 enc=5.00 labour=0.80 | total 38.91

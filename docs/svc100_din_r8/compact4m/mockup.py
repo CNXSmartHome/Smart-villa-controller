@@ -72,8 +72,8 @@ with open(f'{OUT}/mockup_4m.stl', 'w') as f:
 # placement drawings
 def plan(groups, title, fname, z_hint):
     fig, ax = plt.subplots(figsize=(6.2, 7.2))
-    ly = PCB_Y if 'A' in fname else PCB_YB
-    ax.add_patch(plt.Rectangle((-PCB_X/2, -ly/2), PCB_X, ly, fc='#e8f5e9' if 'A' in fname else '#e8eaf6', ec='k'))
+    ly = PCB_Y if 'PWR' in fname else PCB_YB
+    ax.add_patch(plt.Rectangle((-PCB_X/2, -ly/2), PCB_X, ly, fc='#e8f5e9' if 'PWR' in fname else '#e8eaf6', ec='k'))
     ax.add_patch(plt.Rectangle((-W/2, -H/2), W, H, fc='none', ec='#555', ls='--'))
     for b in boxes:
         if b[1] in groups:
