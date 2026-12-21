@@ -1,0 +1,39 @@
+--- UV detector TPS3808G01 + 499k/10k/1M hysteresis (PG_24V pull-up 10k to 3V3)
+  falling trip 18.37..20.06 V   rising 20.00..21.65 V
+--- buck FB 68k/22k, VREF 0.8 V +-1.5%, R 1%
+  VOUT 3.175..3.373 V  (ESP32 3.0-3.6 V, TLV803S trip max 2.99 V)
+--- buck inductor ripple (fsw 1.1 MHz [VERIFY LMR51610 variant], 22 uH -20%)
+  VIN 19.0: dI 141 mA, Ipk @0.65 A = 0.72 A (HS limit min 1.25 A, Isat 2 A)
+  VIN 24.0: dI 147 mA, Ipk @0.65 A = 0.72 A (HS limit min 1.25 A, Isat 2 A)
+  VIN 30.3: dI 152 mA, Ipk @0.65 A = 0.73 A (HS limit min 1.25 A, Isat 2 A)
+--- 3V3 budget (worst case, mA)
+   355.00  ESP32-S3 TX peak (DS v1.8)
+    51.90  THVD2410 #1 ICC+driver into 54R (2.5V/54R)
+    51.90  THVD2410 #2 same
+     1.30  TCA9555 standby w/ inputs low (SCPS200E)
+     0.53  TCA9555 int. pull-ups x16 into low (3.3/100k)
+     0.12  logic 1G/2G/08/123 ICC (10 uA ea, ~12 ICs)
+     0.01  TPS3808+TLV803+PCF85063
+     6.60  10k pull-ups held low (~20)
+     2.00  LEDs 2x (3.3-1.9)/2.2k-1k
+     0.70  1G123 Rext/Cext timing current
+    51.90  THVD2410 #3 ICC+driver
+     0.01  TCA6416A
+     0.06  logic (6 ICs)
+     2.64  pull-ups low (~8)
+    30.00  IR TX LED via 2N7002 [VERIFY head]
+  Core 470 mA + Expansion 85 mA = 555 mA vs LMR51610 1.0 A rating -> margin 45%
+  P_in 2.15 W -> 113 mA from 24 V at 19 V (eta 85% [ESTIMATE])
+--- 24 V budget
+  Core F1 JFC1206-1450FS 4.5A: load 3.60 A; usable continuous ~3.04 A (75% rating x 0.9 at 60C [VERIFY fuse derating curve]) -> OVER  margin -19%
+  Exp F1 JFC1206-1350FS 3.5A: load 2.20 A; usable continuous ~2.36 A (75% rating x 0.9 at 60C [VERIFY fuse derating curve]) -> OK  margin 7%
+--- MOSFET dissipation DMPH6050SSD RDS(on) max 48 mOhm @-10V 25C, x1.5 hot [ESTIMATE]
+  Q1 rev-pol both halves parallel: I 3.46 A -> 0.43 W, dT 32 C (RthJA 75 C/W) -> TJ at 60 C amb 92 C
+  Q2 rail back-to-back (series): I 2.0 A -> 0.58 W, dT 43 C (RthJA 75 C/W) -> TJ at 60 C amb 103 C
+--- TPS4H160 ILIM R_CL 1.2k: 0.8*2500/1200 = 1.667 A; +-20% -> 1.33 .. 2.0 A; inrush need 1.0 A -> min 1.33 >1.0 OK
+--- TPS26600 ILIM 10k: 12k/10k = 1.2 A (0.95-1.05 A @12k scaled -> 1.14 .. 1.26 A); RoomBus load spec 1.0 A [from RB-04]
+--- Hold-up 220 uF -20%: 24 V->19.2 V trip ->3V3 needs buck VIN >= ~4 V; energy for 3V3 at 0.6 A/0.85
+  after UV trip (19.2 V) to 5 V: 30.2 mJ -> 13.0 ms at full 3V3 load (outputs already off; eFuse SHDN=PG_24V)
+  at 150 mA (radio idle) 51.9 ms -> page program <=3 ms fits; sector erase 300 ms does NOT
+--- SMBJ3V3 crowbar: buck HS short, 24 V via L into +3V3; VC 7.3 V @50 A (10/1000) Vishay 88940
+  fuse 0466.500 clears at ~4-10x In in ms; TVS holds 3V3 at VC 7.3 V >> ESP32 abs max 3.6 V -> board damage likely, but outputs fail OFF (see §3)

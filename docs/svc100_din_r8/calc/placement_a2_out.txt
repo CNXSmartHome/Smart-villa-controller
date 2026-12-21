@@ -1,0 +1,17 @@
+svc_core: 235 parts | connectors 1960 mm2, ESP32+antenna keep-out 567, power 753, small 1170
+   routable area needed ~9567 mm2 single-side; target 75x60 = 4500 mm2 -> DOES NOT FIT (213% of target)
+   single-side min square-ish board ~98 x 98 mm; with bottom-side passives (2-side SMT) ~85 mm square
+svc_expansion: 114 parts | connectors 1265 mm2, ESP32+antenna keep-out 0, power 543, small 504
+   routable area needed ~5370 mm2 single-side; target 75x45 = 3375 mm2 -> DOES NOT FIT (159% of target)
+   single-side min square-ish board ~73 x 73 mm; with bottom-side passives (2-side SMT) ~63 mm square
+--- edge-length check (pluggable/screw terminals along two DIN-facing edges, 3 mm gap each)
+  svc_core: 197 mm of terminal edge -> 2 edges of >= 107 mm (8 mm corner/clip allowance)
+     105x70: terminal edge too short
+     105x65: terminal edge too short
+     90x60: terminal edge too short
+     75x60: terminal edge too short
+  svc_expansion: 125 mm of terminal edge -> 2 edges of >= 70 mm (8 mm corner/clip allowance)
+     105x70: interior 5250 mm2 vs need 3070 (1-side) / 2302 (2-side passives) -> 1-side OK
+     105x65: interior 4725 mm2 vs need 3070 (1-side) / 2302 (2-side passives) -> 1-side OK
+     90x60: interior 3600 mm2 vs need 3070 (1-side) / 2302 (2-side passives) -> 1-side OK
+     75x60: interior 3000 mm2 vs need 3070 (1-side) / 2302 (2-side passives) -> 2-side OK

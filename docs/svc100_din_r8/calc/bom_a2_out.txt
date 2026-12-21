@@ -1,0 +1,2 @@
+svc_core: parts @5: $22.52 / @100: $17.01 / @500: $14.71 | extended unique 44 | ext-fee per board @5: $26.40 / @100: $1.32 / @500: $0.26 | TBD ['C24: DNP (not sourced, A2 §5)', 'F3: TBD (V-7 open)', 'F4: TBD (V-7 open)', 'J10: KF2EDGR-5.08-2P (LCSC code TBD)']
+svc_expansion: parts @5: $11.21 / @100: $8.29 / @500: $7.10 | extended unique 23 | ext-fee per board @5: $13.80 / @100: $0.69 / @500: $0.14 | TBD ['F2: TBD (V-7 open)', 'F3: TBD (V-7 open)', 'J6: KF2EDGR-5.08-2P (LCSC code TBD)']
