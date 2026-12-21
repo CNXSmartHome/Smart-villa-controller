@@ -1,5 +1,5 @@
 Board,Refs,Qty,Value,Footprint,MPN,Manufacturer,LCSC,JLC_stock_2026_12_21,Unit_5,Unit_100,Unit_500,Price_src
-svc_core,J1,1,J_PWR 24V SELV in,"PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",KF2EDGR-5.08-4P,Cixi Kefa,C441206,,0.25,0.172,0.15,L
+svc_core,J1,1,J_PWR 24V SELV in,"PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",KF2EDGR-5.08-4P,Cixi Kefa,C441206,6952,0.25,0.172,0.15,L
 svc_core,F1,1,JFC1206-1450FS 4.5A 63V,Fuse_1206_3216Metric,JFC1206-1450FS,Brightking,C136350,,0.08,0.05,0.04,E
 svc_core,D1,1,SMBJ33CA,D_SMB,SMBJ33CA,Littelfuse-equiv (per LCSC),C114000,43410,0.06,0.04,0.03,E
 svc_core,Q1 Q2,2,DMPH6050SSD-13,SOIC-8_3.9x4.9mm_P1.27mm,DMPH6050SSDQ-13,Diodes Inc.,C5273044,1647,0.7,0.5,0.4565,L
@@ -45,7 +45,7 @@ svc_core,U14,1,TPS4H160BQPWPRQ1,HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.85x5.4mm,TPS
 svc_core,R43,1,1.2k 1%,R_0603_1608Metric,0603WAF1201T5E,UNI-ROYAL (Basic),C22765,,0.005,0.002,0.001,B
 svc_core,R44 R58 R66,3,1k,R_0603_1608Metric,0603WAF1001T5E,UNI-ROYAL (Basic),C21190,,0.005,0.002,0.001,B
 svc_core,D9 D10 D11 D12,4,SS110-LTP,D_SMA,SS110-LTP,MCC,C85691,13652,0.05,0.03,0.025,E
-svc_core,J2,1,J_OUT 24V coil outputs,"TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",DB128V-5.08-6P,Dinkle-type,C2915642,,0.35,0.27,0.24,L
+svc_core,J2,1,J_OUT 24V coil outputs,"TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",DB128V-5.08-6P-GN-S,DORABO,C2915642,37256,0.35,0.27,0.24,L
 svc_core,U15,1,ESP32-S3-WROOM-1-N8,ESP32-S3-WROOM-1,ESP32-S3-WROOM-1-N8,Espressif,C2913198,4694,3.38,3.1,2.95,L
 svc_core,C20,1,10uF,C_0805_2012Metric,CL21A106KAYNNNE,Samsung (Basic),C15850,,0.01,0.006,0.005,B
 svc_core,C22,1,1uF,C_0603_1608Metric,CL10A105KB8NNNC,Samsung (Basic),C15849,,0.005,0.003,0.002,B
@@ -62,8 +62,8 @@ svc_core,U18,1,PCF85063ATT,TSSOP-8_3x3mm_P0.65mm,PCF85063ATT/AJ,NXP,C165608,6953
 svc_core,Y1,1,CJK08-327680720B20 32.768kHz 7pF,Crystal_SMD_2012-2Pin_2.0x1.2mm,CJK08-327680720B20,CJK,C2875269,1052,0.15,0.1,0.08,E
 svc_core,D15 D16 D17 D18 D19 D20 D21 D22,8,BAT54WS,D_SOD-323,BAT54WS,per LCSC,C168799,2898,0.03,0.02,0.015,E
 svc_core,C24,1,0.22F 5.5V supercap,CP_Radial_D6.3mm_P2.50mm,"DNP (not sourced, A2 §5)",-,,,0,0,0,E
-svc_core,J4,1,J_DI keycard + wall DI,"TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",DB128V-5.08-6P,Dinkle-type,C2915642,,0.35,0.27,0.24,L
-svc_core,J5,1,J_PULSE water meters,"TerminalBlock_Phoenix_MPT-0,5-3-2.54_1x03_P2.54mm_Horizontal",WJ15EDGRC-3.81-03P,Kangnex,C8406,,0.16,0.12,0.1,E
+svc_core,J4,1,J_DI keycard + wall DI,"TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",DB128V-5.08-6P-GN-S,DORABO,C2915642,37256,0.35,0.27,0.24,L
+svc_core,J5,1,J_PULSE water meters,"PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal",WJ15EDGRC-3.81-03P-14-00A,Kangnex,C8406,77696,0.16,0.12,0.1,E
 svc_core,SW3,1,SERVICE,SW_Push_1P1T_XKB_TS-1187A,TS-1187A-B-A-B,XKB,C318884,,0.02,0.015,0.01,B
 svc_core,U19 U21,2,THVD2410DR,SOIC-8_3.9x4.9mm_P1.27mm,THVD2410DR,Texas Instruments,C1849398,1088,1.1,0.85,0.75,E
 svc_core,D23 D24 D26 D27,4,SMAJ30CA,D_SMA,SMAJ30CA,per LCSC,C110043,47941,0.05,0.03,0.025,E
@@ -75,18 +75,18 @@ svc_core,U20,1,TPS26600PWPR,HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm,TPS26600PWPR
 svc_core,C34,1,1uF 50V,C_0805_2012Metric,CL21B105KBFNNNE,Samsung,C28323,,0.02,0.01,0.008,E
 svc_core,C35,1,22nF,C_0603_1608Metric,CL10B223KB8NNNC,Samsung (Basic),C21122,,0.005,0.003,0.002,B
 svc_core,D25,1,SMBJ33A,D_SMB,SMBJ33A,per LCSC,C10219,,0.06,0.04,0.03,E
-svc_core,J6,1,J_RB1 RoomBus,"PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",KF2EDGR-5.08-4P,Cixi Kefa,C441206,,0.25,0.172,0.15,L
-svc_core,J7,1,J_RB2 RoomBus daisy-chain,"PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",KF2EDGR-5.08-4P,Cixi Kefa,C441206,,0.25,0.172,0.15,L
+svc_core,J6,1,J_RB1 RoomBus,"PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",KF2EDGR-5.08-4P,Cixi Kefa,C441206,6952,0.25,0.172,0.15,L
+svc_core,J7,1,J_RB2 RoomBus daisy-chain,"PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",KF2EDGR-5.08-4P,Cixi Kefa,C441206,6952,0.25,0.172,0.15,L
 svc_core,F3,1,"Series protection A: PTC/low-R/TBU TBD, R<=5R [VERIFY]",Fuse_1206_3216Metric,TBD (V-7 open),-,,,0.3,0.2,0.15,E
 svc_core,F4,1,"Series protection B: PTC/low-R/TBU TBD, R<=5R [VERIFY]",Fuse_1206_3216Metric,TBD (V-7 open),-,,,0.3,0.2,0.15,E
 svc_core,SW5,1,"FA TERM120/TERM600(=100 with 120)/BIAS_A/BIAS_B, default all OFF",SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile,DSIC04TSGET,Kingtek,C126850,734,0.25,0.18,0.15,E
-svc_core,J8,1,J_BUS2A 3.81mm,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P,Kangnex,C7245,,0.21,0.16,0.14,L
-svc_core,J9,1,J_BUS2B 3.81mm daisy-chain,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P,Kangnex,C7245,,0.21,0.16,0.14,L
+svc_core,J8,1,J_BUS2A 3.81mm,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P-14-00A,Kangnex,C7245,77406,0.21,0.16,0.14,L
+svc_core,J9,1,J_BUS2B 3.81mm daisy-chain,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P-14-00A,Kangnex,C7245,77406,0.21,0.16,0.14,L
 svc_core,F5,1,PTC 0.2A hold,Fuse_1206_3216Metric,1206L020/48NR,Littelfuse,C22446878,,0.15,0.1,0.08,E
 svc_core,D28,1,SS110,D_SMA,SS110-LTP,MCC,C85691,13652,0.05,0.03,0.025,E
 svc_core,J10,1,J_AUX2 5.08mm,"PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",KF2EDGR-5.08-2P (LCSC code TBD),Cixi Kefa,,,0.15,0.1,0.09,E
 svc_core,J11,1,J_EXP 2x9 2.54mm,PinHeader_2x09_P2.54mm_Vertical,X5521WV-2X09-C46D46-1220,XFCN,C2764588,,0.1,0.07,0.06,E
-svc_expansion,J1,1,J_PWR_EXP 24V SELV in,"PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",KF2EDGR-5.08-4P,Cixi Kefa,C441206,,0.25,0.172,0.15,L
+svc_expansion,J1,1,J_PWR_EXP 24V SELV in,"PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",KF2EDGR-5.08-4P,Cixi Kefa,C441206,6952,0.25,0.172,0.15,L
 svc_expansion,F1,1,JFC1206-1350FS 3.5A 63V,Fuse_1206_3216Metric,JFC1206-1350FS,Brightking,C136348,,0.08,0.05,0.04,E
 svc_expansion,D1,1,SMBJ33CA,D_SMB,SMBJ33CA,Littelfuse-equiv (per LCSC),C114000,43410,0.06,0.04,0.03,E
 svc_expansion,Q1 Q2,2,DMPH6050SSD-13,SOIC-8_3.9x4.9mm_P1.27mm,DMPH6050SSDQ-13,Diodes Inc.,C5273044,1647,0.7,0.5,0.4565,L
@@ -115,7 +115,7 @@ svc_expansion,U7,1,TPS4H160BQPWPRQ1,HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.85x5.4mm
 svc_expansion,R28,1,1.2k 1%,R_0603_1608Metric,0603WAF1201T5E,UNI-ROYAL (Basic),C22765,,0.005,0.002,0.001,B
 svc_expansion,R29 R46,2,1k,R_0603_1608Metric,0603WAF1001T5E,UNI-ROYAL (Basic),C21190,,0.005,0.002,0.001,B
 svc_expansion,D8 D9 D10 D11,4,SS110-LTP,D_SMA,SS110-LTP,MCC,C85691,13652,0.05,0.03,0.025,E
-svc_expansion,J3,1,J_OUT_X 24V coil outputs 5-8,"TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",DB128V-5.08-6P,Dinkle-type,C2915642,,0.35,0.27,0.24,L
+svc_expansion,J3,1,J_OUT_X 24V coil outputs 5-8,"TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",DB128V-5.08-6P-GN-S,DORABO,C2915642,37256,0.35,0.27,0.24,L
 svc_expansion,U8,1,THVD2410DR,SOIC-8_3.9x4.9mm_P1.27mm,THVD2410DR,Texas Instruments,C1849398,1088,1.1,0.85,0.75,E
 svc_expansion,F2,1,Series protection A: PTC/low-R/TBU TBD [VERIFY],Fuse_1206_3216Metric,TBD (V-7 open),-,,,0.3,0.2,0.15,E
 svc_expansion,F3,1,Series protection B: PTC/low-R/TBU TBD [VERIFY],Fuse_1206_3216Metric,TBD (V-7 open),-,,,0.3,0.2,0.15,E
@@ -124,8 +124,8 @@ svc_expansion,SW1,1,"FB TERM120/TERM600/BIAS_A/BIAS_B, default OFF",SW_DIP_SPSTx
 svc_expansion,R40,1,120R 0805,R_0805_2012Metric,RC0805FR-07120RL,Yageo,C17437,,0.01,0.005,0.004,B
 svc_expansion,R41,1,604R 1% 0805,R_0805_2012Metric,RC0805FR-07604RL,Yageo,C17777,,0.01,0.005,0.004,B
 svc_expansion,R42 R43,2,560R,R_0603_1608Metric,0603WAF5600T5E,UNI-ROYAL (Basic),C23204,,0.005,0.002,0.001,B
-svc_expansion,J4,1,J_BUS3A 3.81mm,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P,Kangnex,C7245,,0.21,0.16,0.14,L
-svc_expansion,J5,1,J_BUS3B 3.81mm daisy-chain,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P,Kangnex,C7245,,0.21,0.16,0.14,L
+svc_expansion,J4,1,J_BUS3A 3.81mm,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P-14-00A,Kangnex,C7245,77406,0.21,0.16,0.14,L
+svc_expansion,J5,1,J_BUS3B 3.81mm daisy-chain,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P-14-00A,Kangnex,C7245,77406,0.21,0.16,0.14,L
 svc_expansion,F4,1,PTC 0.2A hold,Fuse_1206_3216Metric,1206L020/48NR,Littelfuse,C22446878,,0.15,0.1,0.08,E
 svc_expansion,D14,1,SS110,D_SMA,SS110-LTP,MCC,C85691,13652,0.05,0.03,0.025,E
 svc_expansion,J6,1,J_AUX3 5.08mm,"PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",KF2EDGR-5.08-2P (LCSC code TBD),Cixi Kefa,,,0.15,0.1,0.09,E
@@ -134,4 +134,4 @@ svc_expansion,R44,1,100R,R_0603_1608Metric,0603WAF1000T5E,UNI-ROYAL (Basic),C227
 svc_expansion,Q4,1,2N7002,SOT-23,2N7002,CJ (Basic),C8545,,0.01,0.01,0.005,B
 svc_expansion,D15,1,SMAJ30A,D_SMA,SMAJ30A,per LCSC,C113965,,0.05,0.03,0.025,E
 svc_expansion,D16,1,BAT54WS,D_SOD-323,BAT54WS,per LCSC,C168799,2898,0.03,0.02,0.015,E
-svc_expansion,J7,1,J_IR remote IR head,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P,Kangnex,C7245,,0.21,0.16,0.14,L
+svc_expansion,J7,1,J_IR remote IR head,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",WJ15EDGRC-3.81-04P-14-00A,Kangnex,C7245,77406,0.21,0.16,0.14,L
