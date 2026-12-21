@@ -1,0 +1,6 @@
+## 1. Placement area need per board and variant (SMD + B2B; terminals handled in §2)
+  PCB A SVC-100: courtyard   2238 mm2, x1.8 =   4029 of usable single-side   6711 mm2 ->   60 %  
+  PCB A SVC-200: courtyard   2679 mm2, x1.8 =   4822 of usable single-side   6711 mm2 ->   72 %  
+  PCB B SVC-100: courtyard   1735 mm2, x1.8 =   3123 of usable single-side   6223 mm2 ->   50 %  
+  PCB B SVC-200: courtyard   1916 mm2, x1.8 =   3450 of usable single-side   6223 mm2 ->   55 %  
+  Note: PCB A > ~85 % single-side means bottom-side passives (assembly double-side) - decided at layout, not here.

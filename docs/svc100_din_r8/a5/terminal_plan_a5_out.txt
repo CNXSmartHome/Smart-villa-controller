@@ -1,0 +1,8 @@
+SVC-100: 16 pos @5.0 + 11 pos @3.5 = 27 positions (54 connections); pitch length 118.5 mm; vendor capacity use 63 %  -> within published capacity
+SVC-200: 21 pos @5.0 + 19 pos @3.5 = 40 positions (80 connections); pitch length 171.5 mm; vendor capacity use 92 %  -> within published capacity
+
+A4 SVC-200 needed 55 positions (single connection) and did not fit; T6 needs 40 positions with 80 connections.
+Functions, current/voltage ratings and conductor size are kept or raised (13.5 A/400 V/2.5 mm2 and 8 A/240 V/1.5 mm2 vs
+A4 MSTBA/MKDS 5.08 and MC 3.81). Daisy-chain is by the second push-in connection of the same position (no twin-ferrule).
+NOT proven: block end allowances, housing locked zones, PCB edge offsets, 45-degree wire entry vs front cover, label space,
+tool access for push-in release, PST pin-strip footprints -> vendor STEP + drawing 102981 Fig. 21/22 needed (open MECH-1).
