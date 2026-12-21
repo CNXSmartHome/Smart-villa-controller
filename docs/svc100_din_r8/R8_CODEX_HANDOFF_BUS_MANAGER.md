@@ -221,3 +221,17 @@ Requirements:
 - **FW-A7-2 Atomic writes re-scoped (replaces FW-A6-5):** atomic per GPIO bank; write bank 0 (OUT1–4) and bank 1 (OUT5–6) separately; never rely on cross-bank simultaneity for safety.
 - **FW-A7-3 RoomBus breaker:** RB_PWR_FLT pulsing (auto-retry) → stop RoomBus traffic, report RB_OVERLOAD; no firmware control of eFuse in A7.
 - **FW-A7-4 Strapping pins:** GPIO45/GPIO46 must stay unused or input/LOW at reset (GPIO45 = 1 selects 1.8 V flash). Do not assign them as outputs that could be HIGH at reset.
+
+## 17. A8 candidate changes for firmware (2026-12-22, `R8_SCH_A8_ANALYSIS.md`)
+Hardware facts (A8 engineering schematic, not frozen; no firmware change is made by Claude):
+- **Output timing:** each DRV_INx has an RC filter. A command must stay HIGH ≥ 528 µs (worst corner) before the driver is guaranteed ON. OFF is reached within ≤ 60 µs. Pulses shorter than about 93 µs are rejected by hardware.
+- **EN gating (RD-A8-02):** EN_A = KA_EN1 · RAIL_OK_A · SEEN_K · SEEN_A (same for B on SVC-200). If a seen-latch failed to set, the output stays off although commanded. No output is possible until the KA sequence and the rail-A rising edge have both been seen in the current SFL session.
+- **3V3 OV latch (RD-A8-05):** an over-voltage on +3V3 (≥ 3.43–3.51 V) latches a crowbar and disables the buck. The board shuts down and **only a 24 V power cycle** clears it. Firmware cannot clear it and will simply lose power.
+- **RoomBus eFuse MODE** is an assembly option. EVT prototypes may be built with circuit breaker (default), current-limit auto-retry or current-limit latch-off. With latch-off, RB_PWR_FLT stays asserted and only a 24 V power cycle restores RoomBus power.
+- TCA maps and GPIO assignments are unchanged from A7. P14/P15 on TCA #2 remain reserved; P14 is proposed (not decided) for an ARM_SEEN_A read-back.
+
+Requirements (proposals for Codex; reviewer to confirm):
+- **FW-A8-1 Output verify timeout:** when checking an output after a command, wait ≥ 1 ms before concluding "not on". After 1 ms with output not on while EN preconditions are met → report EN_GATE_BLOCKED (possible missed seen-latch) and do not retry automatically.
+- **FW-A8-2 No software glitch reliance:** do not create OUTx_CMD pulses shorter than 1 ms on purpose (they are filtered). PT-07 test pulses (FW-A6-4, ≤ 100 µs) will not reach the driver; this is intended.
+- **FW-A8-3 Boot record:** if the previous shutdown was not orderly (no shutdown record) and the board restarts after a 24 V cycle, log POSSIBLE_OV_LATCH. The OV latch has no read-back in A8.
+- **FW-A8-4 Low-load caution:** while ECO-3R is open, do not put the ESP32 into light/deep sleep. Field 24 V on DI inputs can push about 35 mA into +3V3; with a low 3V3 load this may trip the OV latch.
