@@ -129,3 +129,16 @@ UART/GPIO map, FLT_CLR (GPIO35), optional DIAG_EN (GPIO36), I²C addresses (TCA9
 - GPIO35 FLT_REL: HIGH pulse ≥ 10 ms releases the SFL; refused in hardware while FAULT_N is low.
 - TCA9555 0x24: P00 keycard, P01–P04 DI1–4, P05 service button, P06 IN_ANY, P07 rail readback, P10–P13 OUT1–4 readback, P14 KA_EN1, P15 KA_EN2, P16 PG_24V, P17 SFL_OK.
 - TCA6416A 0x20: P00–P03 OUT5–8 command, P04–P07 OUT5–8 readback, P10 rail readback, P11 KA_EN1X, P12 KA_EN2X, P13 IN_ANY_X, P14–P17 spare. RESET̄ = Expansion local POR (not KA).
+
+## 10. Schematic A2 facts and firmware rules the hardware analysis relies on (2026-12-21, `R8_SCH_A2_VERIFICATION.md`)
+Hardware facts (no firmware change requested beyond the rules below; Codex decides implementation):
+- **TPS26600 SHDN̅ = PG_24V.** RoomBus 24 V feed is OFF until 3V3 is up and 24 V UV is clear, and is cut by hardware at UV. RB_PWR_FLT stays the only RoomBus power diagnostic (IMON not connected).
+- **GPIO3** now has a 10 k pull-up to 3V3 (strap defined high).
+- **Hold-up is ≈ 13 ms at full 3V3 load / ≈ 50 ms at 150 mA** after PG_24V falls (bulk now 220 µF). The "≈ 200 ms hold-up" in FW-SFL-2 is **withdrawn**.
+- SFL PRE̅ is now also blocked by hardware while PG_3V3 is low.
+
+New rules:
+- **FW-PF-1** The DISARMED_POWERFAIL record must be written into a **pre-erased** flash region (page program only, ≤ 3 ms). No sector erase is allowed between PG_24V falling and the record write. Re-erase the spare region at the next boot.
+- **FW-KA-4** KA_ARM edges must come **only** from the supervisor loop that, in the same cycle, has read back the TCA9555/TCA6416A over I2C successfully. KA_ARM must never be driven by a free-running timer, LEDC/PWM, RMT or ISR that keeps running while the I2C task is stuck. (The hardware cannot detect an I2C hang; this rule is what makes an I2C hang fail OFF.)
+- **FW-SFL-5** Assert FLT_REL only after OUT_FAULT_N has read HIGH continuously for ≥ 1 ms (avoids a PRE̅/CLR̅ overlap at a FAULT_N edge).
+- **FW-RTC-1** If the RTC supercap is not fitted (EVT default), time is **invalid after every power loss** until NTP/Modbus sync; also ignore the RTC while its OS flag is set.
