@@ -10,7 +10,8 @@ import uuid, json, math, re
 import sexpdata
 from sexpdata import Symbol as S
 
-LIBDIR = '/usr/share/kicad/symbols'
+import os
+LIBDIR = os.environ.get('KICAD_SYMBOL_DIR', '/mnt/user-data/uploads/symbols')  # KiCad 10.0 libs (Mac: /Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols)
 _libcache = {}
 
 def U():
@@ -170,6 +171,15 @@ class Sheet:
                  [S('property'), 'Value', value, [S('at'), x, y + 3.81, 0], eff()],
                  [S('property'), 'Footprint', fp, [S('at'), x, y, 0], effh()],
                  [S('property'), 'Datasheet', '~', [S('at'), x, y, 0], effh()]]
+        if not fp.startswith('TestPoint') and sd.lib_id.split(':')[-1] not in ('PWR_FLAG',) and not sd.lib_id.startswith('power:'):
+            import partdb
+            m = partdb.lookup(value, fp)
+            fields = dict(fields or {})
+            if m:
+                fields.setdefault('MPN', m['MPN']); fields.setdefault('Manufacturer', m['Manufacturer'])
+                if m['LCSC']: fields['LCSC'] = m['LCSC']
+            else:
+                fields.setdefault('MPN', 'UNASSIGNED')
         for k, v in (fields or {}).items():
             props.append([S('property'), k, v, [S('at'), x, y, 0], effh()])
         pins_sx = [[S('pin'), str(num), [S('uuid'), U()]] for num in sorted(unit_pins)]

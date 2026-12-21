@@ -16,8 +16,9 @@ C02 = libsym('Connector_Generic', 'Conn_01x02'); C03 = libsym('Connector_Generic
 C06 = libsym('Connector_Generic', 'Conn_01x06'); C2x9 = libsym('Connector_Generic', 'Conn_02x09_Odd_Even')
 NPN_ = libsym('Transistor_BJT', 'MMBT3904'); DPMOS_ = libsym('Transistor_FET', 'DMP6050SSD')
 MS_ = libsym('74xGxx', '74LVC1G123'); G08_ = libsym('74xGxx', '74LVC1G08'); G00_ = libsym('74xGxx', '74LVC1G00')
-G32_ = libsym('74xGxx', '74LVC1G32'); G14_ = libsym('74xGxx', '74LVC1G14'); G11_ = libsym('74xGxx', '74LVC1G11'); G2G08_ = libsym('74xGxx', '74LVC2G08')
-Q08_ = libsym('74xx', '74LS08'); RS485_ = libsym('Interface_UART', 'THVD1400D'); IOX_ = libsym('Interface_Expansion', 'TCA9555PWR')
+G32_ = libsym('74xGxx', '74LVC1G32'); G14_ = libsym('74xGxx', '74LVC1G14'); G11_ = libsym('74xGxx', '74LVC1G11'); G2G08_ = libsym('74xGxx', '74LVC2G08'); G10_ = libsym('74xGxx', '74LVC1G10')
+RS485_ = boxsym('THVD2410DR', left=[('8', 'VCC', 'power_in'), ('4', 'D', 'input'), ('3', 'DE', 'input'), ('2', '~{RE}', 'input'), ('1', 'R', 'output'), ('5', 'GND', 'power_in')], right=[('6', 'A', 'bidirectional'), ('7', 'B', 'bidirectional')]);
+Q08_ = boxsym('74LVC08APW', left=[('1', '1A', 'input'), ('2', '1B', 'input'), ('4', '2A', 'input'), ('5', '2B', 'input'), ('9', '3A', 'input'), ('10', '3B', 'input'), ('12', '4A', 'input'), ('13', '4B', 'input')], right=[('3', '1Y', 'output'), ('6', '2Y', 'output'), ('8', '3Y', 'output'), ('11', '4Y', 'output'), ('14', 'VCC', 'power_in'), ('7', 'GND', 'power_in')]); IOX_ = libsym('Interface_Expansion', 'TCA9555PWR')
 MCU_ = libsym('RF_Module', 'ESP32-S3-WROOM-1'); USBC_ = libsym('Connector', 'USB_C_Receptacle_USB2.0_16P'); ESD_ = libsym('Power_Protection', 'USBLC6-2SC6')
 SUP_ = libsym('Power_Supervisor', 'TPS3808DBV')
 
@@ -32,18 +33,17 @@ LMR = boxsym('LMR51610', left=[('5', 'VIN', 'power_in'), ('4', 'EN', 'input'), (
 TLV803 = boxsym('TLV803S', left=[('3', 'VDD', 'power_in'), ('1', 'GND', 'power_in')], right=[('2', '~{RESET}', 'open_collector')])
 FF74 = boxsym('74LVC1G74', left=[('2', 'D', 'input'), ('1', 'CLK', 'input'), ('7', '~{PRE}', 'input'), ('6', '~{CLR}', 'input')],
               right=[('5', 'Q', 'output'), ('3', '~{Q}', 'output'), ('8', 'VCC', 'power_in'), ('4', 'GND', 'power_in')])
-EFUSE = boxsym('TPS26600', left=[('1', 'IN', 'power_in'), ('2', 'IN', 'power_in'), ('3', 'UVLO', 'input'), ('5', 'OVP', 'input'), ('6', 'MODE', 'input'), ('7', '~{SHDN}', 'input'), ('8', 'RTN', 'power_in'), ('9', 'GND', 'power_in')],
-               right=[('15', 'OUT', 'power_out'), ('16', 'OUT', 'passive'), ('14', '~{FLT}', 'open_collector'), ('10', 'IMON', 'output'), ('11', 'ILIM', 'passive'), ('12', 'dVdT', 'passive'), ('17', 'EP', 'passive'), ('4', 'NC', 'no_connect'), ('13', 'NC', 'no_connect')])
+EFUSE = libsym('Power_Management', 'TPS26600PWP')
 RTC = boxsym('PCF85063ATT', left=[('1', 'OSCI', 'input'), ('2', 'OSCO', 'output'), ('8', 'VDD', 'power_in'), ('4', 'VSS', 'power_in')],
              right=[('6', 'SCL', 'input'), ('5', 'SDA', 'bidirectional'), ('3', '~{INT}', 'open_collector'), ('7', 'CLKOUT', 'output')])
 
 FP = dict(R='Resistor_SMD:R_0603_1608Metric', R08='Resistor_SMD:R_0805_2012Metric', C='Capacitor_SMD:C_0603_1608Metric',
           C08='Capacitor_SMD:C_0805_2012Metric', C12='Capacitor_SMD:C_1206_3216Metric', SMA='Diode_SMD:D_SMA', SMB='Diode_SMD:D_SMB',
-          SOD323='Diode_SMD:D_SOD-323', SOD123='Diode_SMD:D_SOD-123', LED='LED_SMD:LED_0603_1608Metric', SOT23='Package_TO_SOT_SMD:SOT-23',
+          SOD323='Diode_SMD:D_SOD-323', SOD123='Diode_SMD:D_SOD-323', LED='LED_SMD:LED_0603_1608Metric', SOT23='Package_TO_SOT_SMD:SOT-23',
           SOT235='Package_TO_SOT_SMD:SOT-23-5', SOT236='Package_TO_SOT_SMD:SOT-23-6', VSSOP8='Package_SO:VSSOP-8_2.3x2mm_P0.5mm',
           SO8='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', TSSOP14='Package_SO:TSSOP-14_4.4x5mm_P0.65mm', TSSOP24='Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm',
           TSSOP8='Package_SO:TSSOP-8_3x3mm_P0.65mm', HTSSOP28='Package_SO:HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.85x5.4mm',
-          HTSSOP16='Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm', VSON8='Package_SON:VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm',
+          HTSSOP16='Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm', VSON8='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', SSOP8='Package_SO:SSOP-8_2.95x2.8mm_P0.65mm', L6045='Inductor_SMD:L_Changjiang_FNR6045S', XTAL2012='Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm',
           T508_2='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',
           T508_4='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal',
           T508_6='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal',
@@ -52,10 +52,10 @@ FP = dict(R='Resistor_SMD:R_0603_1608Metric', R08='Resistor_SMD:R_0805_2012Metri
           P508_2='Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal',
           P508_4='Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal',
           HDR2x9='Connector_PinHeader_2.54mm:PinHeader_2x09_P2.54mm_Vertical', TP='TestPoint:TestPoint_Pad_D1.5mm',
-          SW='Button_Switch_SMD:SW_SPST_TL3342', DIP4='Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile',
+          SW='Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A', DIP4='Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile',
           USBC='Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal', ESP='RF_Module:ESP32-S3-WROOM-1',
-          XTAL='Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm', F1812='Fuse:Fuse_1812_4532Metric', F1206='Fuse:Fuse_1206_3216Metric',
-          L='Inductor_SMD:L_Bourns-SRN6028', CPEL='Capacitor_SMD:CP_Elec_10x10.5', SCAP='Capacitor_THT:CP_Radial_D6.3mm_P2.50mm')
+          XTAL='Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm', F1812='Fuse:Fuse_1206_3216Metric', F1206='Fuse:Fuse_1206_3216Metric',
+          L='Inductor_SMD:L_Changjiang_FNR6045S', CPEL='Capacitor_SMD:CP_Elec_10x10', SCAP='Capacitor_THT:CP_Radial_D6.3mm_P2.50mm')
 
 V = '[VERIFY]'
 def R(p, val, a, b, fp=FP['R'], **f): return p.put(R_, H.s.ref('R'), val, {'1': a, '2': b}, fp, f or None)
