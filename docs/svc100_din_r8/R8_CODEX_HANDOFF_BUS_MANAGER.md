@@ -2,9 +2,11 @@
 
 **From:** Claude (hardware). **To:** Codex (firmware owner).
 **Date:** 2026-12-21.
-**Basis:** `R8_ARCHITECTURE_DECISIONS.md` Draft v4 (§6, §7, §10–§12, §15).
+**Basis:** `R8_ARCHITECTURE_DECISIONS.md` Draft v4 + `R8_V5_REVIEW_RESPONSE.md` Draft v5 (v5 wins where they differ).
 
-**Status (v2, 2026-12-21, after reviewer decision on Draft v4): START NOW** — Bus Manager, Device Driver Architecture and **host-side unit tests** may be developed in parallel with hardware. The **hardware pin mapping is NOT frozen**: every pin, UART number and expander address must come from a board-config layer (Kconfig / board header), never hard-coded in the bus or driver code. RoomBus link layer is **not frozen** (original SVC-200 RoomBus spec not yet reconciled) — keep it behind its own interface and do not ship a wire format yet.
+**Status (v3, 2026-12-21, after independent review of Draft v4 `3cb7b4a`: ACCEPT WITH CHANGES): START NOW** — Bus Manager, **RoomBus V1 codec, event queue, ACK/de-duplication**, device drivers and host-side unit tests. v3 fixes: OUT5–8 are on **TCA6416A** (v2 wrongly said TCA9555); brown-out protection is **hardware-first**; RoomBus = CNX RoomBus V1 (not Modbus RTU), RCU = master; System Fault Latch rules.
+
+_Previous status (v2):_ START NOW — Bus Manager, Device Driver Architecture and **host-side unit tests** may be developed in parallel with hardware. The **hardware pin mapping is NOT frozen**: every pin, UART number and expander address must come from a board-config layer (Kconfig / board header), never hard-coded in the bus or driver code. (v2 text, superseded by §4: RoomBus link layer was not frozen pending the SVC-200 spec.)
 
 ## 1. Target
 - ESP32-S3-WROOM-1-N8, ESP-IDF only.
@@ -59,28 +61,47 @@
   - RS-485 curtain motor (Modbus or proprietary — proprietary only with a test record).
 - Drivers are versioned and listed with a **test record** before they are allowed in a field configuration.
 
-## 4. RoomBus
-- Link layer per architecture §4.4 [PROPOSED]: Modbus-RTU framing, CNX register map, heartbeat, bus-loss timeout T_loss (default 5 s), per-channel bus-loss policy (hold/OFF).
-- **This may change** once the SVC-200 RoomBus document is reconciled (open item O1): keep the RoomBus link layer behind its own interface.
+## 4. RoomBus — CNX RoomBus V1 [v3: reviewer decision on Draft v4]
+- **Baseline = CNX RoomBus V1** from `SVC-200-development-starter.zip` (2026-12-15): `docs/02-roombus.md`, `prototype/roombus.py`, `tests/test_roombus.py` (reviewer re-ran: 9/9 PASS).
+- **Modbus RTU does not replace RoomBus.** The earlier Modbus-RTU RoomBus proposal (architecture v3 §4.4 / handoff v1–v2) is **withdrawn**.
+- **RCU = Master** of each room's RoomBus (original architecture).
+- Start now:
+  - RoomBus **codec** ported from the V1 spec/prototype (frame, CRC, addressing as specified there);
+  - **event queue** (bounded, with priorities; output/wall-switch events never wait behind field polling);
+  - **ACK / retry / de-duplication** as specified in V1 (sequence numbers or equivalent);
+  - port `tests/test_roombus.py` vectors to host-side C unit tests; the ESP-IDF codec must pass the same 9 vectors.
+- Physical layer: UART1 via board-config, RS-485 half-duplex, DE by RTS. Bus-loss timeout and per-channel bus-loss policy (hold/OFF) stay.
+- Note: Claude (hardware) has not yet received the zip; hardware reconciliation (baud, termination at the master end, DE timing, which board is the RCU) follows in the architecture doc. If the V1 spec and the hardware disagree, report to the reviewer — do not change either silently.
 
 ## 4a. Host-side unit tests (required with the first PRs)
 - Configuration validator: incompatible line parameters, duplicate Modbus addresses, mixed protocol families, out-of-range values -> rejected, last-good kept.
-- Modbus RTU framing/CRC, timeouts, retries, back-off, inter-frame gap (simulated UART).
+- Modbus RTU framing/CRC, timeouts, retries, back-off, inter-frame gap (simulated UART) — **Field Bus A/B only**.
+- RoomBus V1 codec: the 9 reference vectors + malformed frames, duplicate frames (dedup), lost ACK (retry).
 - Fault containment: a stalled/timeout device on Field A must not delay Field B, RoomBus or the wall-switch handler beyond a defined bound.
+- Output supervisor: state machine of §5 below, incl. SFL, start-up sequence and back-off, with a simulated expander/driver.
 - Driver test records: each device driver ships with a recorded-frame test vector set.
 
-## 5. Output policy (architecture §6.2 / §7, Draft v4)
-- Output commands are `OUTx_CMD` (GPIO) / TCA6416A outputs; drivers are TPS4H160B (INx = CMD AND KA_EN in hardware).
-- The **supervisor task** toggles KA_ARM in software only (never LEDC/RMT/timer) and **only** when: control loop alive, I²C transactions within timeout, output readback == command, no unexpected FAULT. Any failure -> stop KA_ARM (hardware turns all outputs OFF ≤ ~100 ms).
-- I²C bus-clear (9 SCL) before re-arming after an I²C fault; expander stuck/readback mismatch is latched until service.
-- No 'hold through reboot', no keep-alive bypass; outputs OFF during reboot/OTA, restored by policy after boot.
-- (Previous v1 notes, still valid:) Keep the FW-03 keep-alive semantics:
-  - KA_ARM pulses only while the control loop is healthy;
-  - outputs OFF on stall, reset and boot.
-- OUT5–8 are on a TCA9555. On I²C failure, re-initialise and force OFF.
-- Brown-out: force outputs OFF below the configured V24_SENSE threshold.
-- Wall switches (TCA9555 + INT) are handled locally, independent of Wi-Fi, RoomBus and the field buses.
+## 5. Output policy (architecture Draft v5: `R8_V5_REVIEW_RESPONSE.md` §2, §6; v4 §6.2 / §7)
+Hardware facts:
+- Drivers: TPS4H160B on Core (OUT1–4, INx = OUTx_CMD GPIO AND KA_EN1) and Expansion (OUT5–8, INx = **TCA6416A** output AND KA_EN). THER = HIGH (driver latch-off).
+- Two monostables (KA_EN1 logic path, KA_EN2 rail path), both triggered by KA_ARM, both cleared in **hardware** by PG_3V3, PG_24V (24 V UV) and the **System Fault Latch (SFL)**.
+- **Brown-out protection is hardware-first** (PG_24V / PG_3V3 clear KA). Firmware V24_SENSE only reports/logs; it is never the protection.
 
-## 6. Open questions back to hardware
-- Pin map freeze (§3 of the architecture document).
-- Whether the RoomBus master role (SVC-200) is in R8 scope.
+Rules:
+- **FW-KA-1** KA_ARM is toggled in software by the supervisor task only (never LEDC/RMT/timer), only when in that cycle: control loop alive; I²C OK within timeout; output readback == command; FAULT_N high; KA_EN1 == KA_EN2; rail readback == expected.
+- **FW-KA-2** Any failure → stop KA_ARM (hardware turns all outputs OFF ≤ ~100 ms). Re-arm back-off ≥ 2 s, max 3 attempts, then treat as SFL event.
+- **FW-SFL-1** SFL clear (GPIO35 FLT_CLR ≥ 10 ms pulse) only after an **authorised reset**: local service button held ≥ 2 s **or** an authenticated, role-checked remote command; and FAULT_N high with outputs off. Never automatically, never on command toggle, never on boot.
+- **FW-SFL-2** Every SFL trip is written to **NVS** with time and cause. On boot, if a record is present, do **not** arm KA until an authorised reset (covers power cycle, where the hardware latch is lost).
+- **FW-OUT-1** Start-up sequence (v5 §6.1): Core I²C only (TCA9555 0x24, PCF85063A 0x51) → check all readbacks 0 and SFL_OK → NVS SFL check → arm KA → after KA_EN up, init **TCA6416A (0x20)**: write output regs 0, then set direction → add Expansion to the health check → restore outputs.
+- **FW-OUT-2** OUT5–8 are on the **TCA6416A** (not TCA9555). TCA6416A RESET# = KA_EN: whenever KA drops it resets to inputs → re-initialise after every re-arm. I²C failure → stop KA, bus-clear (9 SCL), re-init.
+- **FW-OUT-3** Compare readback ≥ 5 ms after an ON command and ≥ 20 ms after an OFF command (driver delay, freewheel diode decay).
+- **FW-OUT-4** Restore/turn-on staggered ≥ 150 ms between channels (coil inrush, PSU sizing).
+- No 'hold through reboot', no keep-alive bypass; outputs OFF during reboot/OTA, restored by policy after boot.
+- Wall switches (Core TCA9555 0x24 + INT) are handled locally, independent of Wi-Fi, RoomBus and the field buses.
+
+## 6. Board-config items (not frozen — never hard-code)
+UART/GPIO map, FLT_CLR (GPIO35), optional DIAG_EN (GPIO36), I²C addresses (TCA9555 0x24, TCA6416A 0x20, PCF85063A 0x51), TCA9555 bit map (keycard, DI1–4, readback OUT1–4, KA_EN1, KA_EN2, PG_24V, PG_3V3, SFL_OK, rail readback, service button), TCA6416A bit map (OUT5–8 cmd, readback, rail readback).
+
+## 7. Open questions back to hardware
+- Pin map freeze (after schematic gate).
+- Which board is the RCU in each product configuration (from RoomBus V1 reconciliation).

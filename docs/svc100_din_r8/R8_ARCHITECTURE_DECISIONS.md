@@ -1,5 +1,7 @@
 # SVC Family R8 — Architecture (SVC-100 Core + SVC-200 Expansion) — Draft v4
 
+**v5 (2026-12-21): the reviewer's ACCEPT WITH CHANGES on this v4 is answered in `R8_V5_REVIEW_RESPONSE.md`, which overrides this file where they differ** (SFL/THER = HIGH, path-2 split per board, freewheel diodes, second monostable, rail P-MOS SO-8/DPAK class, J_EXP pin 2 = 24V_RAIL, I²C 0x24/0x20/0x51, GPIO 28/30, RoomBus V1 baseline).
+
 **Status:** DRAFT v4, 2026-12-21. It answers the independent reviewer's decisions on v3 (`53546d5`), items R1–R14 below. This draft is for review **before Architecture Freeze**.
 - **R7I** stays the frozen reference and is not modified.
 - **PCB fabrication: NO-GO. Energizing: NO-GO** until the review gate.
@@ -201,7 +203,7 @@ v3 therefore combined a B part with an A-only pin and called the logic input "IN
 | Pin | Signal | Dir (Core view) | Note |
 |---|---|---|---|
 | 1 | 24V_RAIL | out | Unswitched: Expansion logic supply (local LDO/buck → 3V3 optional) and Field Bus B device supply via PTC |
-| 2 | 24V_OUT_SW | out | **Switched by KA_EN (path 2)**: VS of the Expansion TPS4H160B. Pin current ≤ 2 A [VERIFY header rating] |
+| 2 | 24V_OUT_SW → **v5: 24V_RAIL (2nd pin)** | out | v5 C5-02: Expansion has its own rail P-MOS. (v4: **Switched by KA_EN (path 2)**: VS of the Expansion TPS4H160B. Pin current ≤ 2 A [VERIFY header rating] |
 | 3, 4 | 0V | — | |
 | 5 | 3V3 | out | ≤ 50 mA (TCA6416A, THVD2410 logic, IR) |
 | 6 | 0V | — | |
@@ -260,7 +262,7 @@ Hot-plug is not supported.
 
 ---
 
-## 12. RoomBus reconciliation status [R11] — **BLOCKER for protocol freeze**
+## 12. RoomBus reconciliation status [R11] — **v5: baseline = CNX RoomBus V1 (reviewer found the spec); see v5 §7**
 - The original **SVC-200 RoomBus specification could not be found**. Searched:
   - this repository (all branches pushed);
   - the attached GitHub repos;
