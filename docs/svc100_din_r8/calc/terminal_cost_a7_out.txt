@@ -1,0 +1,5 @@
+SVC-100 @100: PCBA with Phoenix PST headers $32.37 (+ PTDA plugs $16.88)  |  PCBA with KEFA 2-level headers $29.70 (+ plugs $4.44)  | target <= $40: T6 OK, KEFA OK
+SVC-100 @500: PCBA with Phoenix PST headers $25.95 (+ PTDA plugs $14.18)  |  PCBA with KEFA 2-level headers $23.74 (+ plugs $3.77)
+SVC-200 @100: PCBA with Phoenix PST headers $40.81 (+ PTDA plugs $24.83)  |  PCBA with KEFA 2-level headers $36.77 (+ plugs $6.36)  | target <= $48: T6 OK, KEFA OK
+SVC-200 @500: PCBA with Phoenix PST headers $33.13 (+ PTDA plugs $20.85)  |  PCBA with KEFA 2-level headers $29.79 (+ plugs $5.41)
+All terminal prices are [ESTIMATE]; KEFA/KANGNEX/DEGSON/DORABO candidates need datasheet qualification and mating-pair approval (same manufacturer header+plug).
