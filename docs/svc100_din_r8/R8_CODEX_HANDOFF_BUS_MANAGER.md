@@ -209,3 +209,15 @@ Requirements:
 - **FW-A6-4 PT-07 test drive (revised):** only with KA_KILL_N = LOW and SFL not set; drive strength 0; pulse ≤ 100 µs per line; never drive KA_ARM and KA_KILL_N HIGH together during the test.
 - **FW-A6-5 Atomic command writes (prepares D-04a):** write all OUTx_CMD changes with one GPIO OUT_W1TS/OUT_W1TC register access per edge.
 - **FW-A6-6 External actuator modules (SVC-X4 and later):** must keep independent hardware inhibit, local watchdog, T_COMM timeout and explicit re-arm (REQ-RB-1 condition); the Core never relies on RoomBus power removal for their safe state.
+
+## 16. A7 candidate changes for firmware (2026-12-22, `R8_SCH_A7_ANALYSIS.md`)
+Hardware facts (A7 candidate, not frozen):
+- RoomBus eFuse in **circuit-breaker mode (candidate)**: on overload FLT/RB_PWR_FLT asserts after ~4 ms (typ), FET off, auto-retry ~540 ms later; firmware sees RB_PWR_FLT (TCA #2 P11) pulsing during a sustained fault.
+- **GPIO banks:** OUT1–4 = GPIO4–7 (GPIO_OUT, bank 0); OUT5 = GPIO47, OUT6 = GPIO36 (GPIO_OUT1, bank 1) [VERIFY TRM register names]. A single atomic write of all six commands is **not** possible.
+- J_PWR: **no loop-through** (EVT); installation guide must use external distribution.
+
+Requirements:
+- **FW-A7-1 Disarm vs trip diagnostics:** before stopping KA_ARM, firmware records "intentional disarm"; afterwards LATCH_OK = 0 with RAIL_OK_A/B = 1, GND_OK = 1, OUT_FAULT_N = 1 → log DISARM (not a fault). Any LATCH_OK = 0 without that record, or RAIL_OK_x = 0, GND_OK = 0, OUT_FAULT_N = 0 → log TRIP with the captured cause set.
+- **FW-A7-2 Atomic writes re-scoped (replaces FW-A6-5):** atomic per GPIO bank; write bank 0 (OUT1–4) and bank 1 (OUT5–6) separately; never rely on cross-bank simultaneity for safety.
+- **FW-A7-3 RoomBus breaker:** RB_PWR_FLT pulsing (auto-retry) → stop RoomBus traffic, report RB_OVERLOAD; no firmware control of eFuse in A7.
+- **FW-A7-4 Strapping pins:** GPIO45/GPIO46 must stay unused or input/LOW at reset (GPIO45 = 1 selects 1.8 V flash). Do not assign them as outputs that could be HIGH at reset.
