@@ -1,0 +1,5 @@
+TD-1 A2   SFL_OK at 200 ms (after fault cleared, release still held): 1 -> 1 = automatic re-arm
+TD-1 ECO1 SFL_OK at 200 ms: 0 -> 0 = stays tripped until a new FLT_REL rising edge
+TD-2 A2   KA_EN1 at 230 ms (after 24 V recovery): 1 -> 1 = outputs re-armed automatically
+TD-2 ECO1 KA_EN1 at 230 ms: 0 -> 0 = explicit re-arm required
+TD-3 A2   EXP_OUT_EN at 250 ms: 1 | ECO6 at 250 ms: 0 | ECO6 at 320 ms: 1

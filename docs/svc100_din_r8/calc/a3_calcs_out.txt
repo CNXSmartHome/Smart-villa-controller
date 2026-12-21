@@ -1,0 +1,78 @@
+=== ER-1 IN_ANY (diode-OR of 4 x 74LVC08 outputs, 10k pull-down, TCA9555 P06 input)
+  VCC 3.175: LOW = 0.760 V vs VIL 0.952 V -> margin +0.192 V
+      1N4148WS 25C: HIGH = 2.260 V vs VIH 2.222 V -> margin +0.038 V
+      1N4148WS -40C: HIGH = 2.120 V vs VIH 2.222 V -> margin -0.103 V
+      BAT54WS 25C: HIGH = 2.655 V vs VIH 2.222 V -> margin +0.433 V
+      BAT54WS -40C: HIGH = 2.555 V vs VIH 2.222 V -> margin +0.333 V
+  VCC 3.373: LOW = 0.771 V vs VIL 1.012 V -> margin +0.241 V
+      1N4148WS 25C: HIGH = 2.458 V vs VIH 2.361 V -> margin +0.097 V
+      1N4148WS -40C: HIGH = 2.318 V vs VIH 2.361 V -> margin -0.043 V
+      BAT54WS 25C: HIGH = 2.853 V vs VIH 2.361 V -> margin +0.492 V
+      BAT54WS -40C: HIGH = 2.753 V vs VIH 2.361 V -> margin +0.392 V
+=== ER-3 OUT_FAULT_N (wired-AND: 4.7k series per board, 47k pull-up on Core)
+  VCC 3.175: single-board fault LOW = 0.489 V vs VIL 0.794 -> margin +0.305 V
+      HIGH with 12 uA total leakage = 2.611 V vs VIH 2.381 -> margin +0.230 V
+      HIGH with 30 uA total leakage = 1.765 V vs VIH 2.381 -> margin -0.616 V
+  VCC 3.373: single-board fault LOW = 0.507 V vs VIL 0.800 -> margin +0.293 V
+      HIGH with 12 uA total leakage = 2.809 V vs VIH 2.530 -> margin +0.279 V
+      HIGH with 30 uA total leakage = 1.963 V vs VIH 2.530 -> margin -0.567 V
+  Loss of GND on Expansion driver: FAULT pin may rise toward VS (not specified by TI). Current into OUT_FAULT_N
+  through 4.7k: <= 4.3 mA, clamped by ESP32 GPIO diode to ~3.9 V (no LVC input clamp: LVC inputs are 5.5 V tolerant).
+=== Buck LMR51610XDBVR: 400 kHz (340-460 kHz), SLUSEY1B §6.5; L 22 uH -20 %
+  VIN 19.0: dI 456 mA, Ipk @0.555 A = 0.78 A (HS limit min 1.25 A, Isat 2 A); dV(Cout 2x~15uF eff) = 5.6 mV + ESR
+  VIN 24.0: dI 476 mA, Ipk @0.555 A = 0.79 A (HS limit min 1.25 A, Isat 2 A); dV(Cout 2x~15uF eff) = 5.8 mV + ESR
+  VIN 30.3: dI 491 mA, Ipk @0.555 A = 0.80 A (HS limit min 1.25 A, Isat 2 A); dV(Cout 2x~15uF eff) = 6.0 mV + ESR
+  Dropout (SLUSEY1B Eq.5, toff_min 200 ns typ): VIN_min ~ 3.3/(1-400k*200n) = 3.59 V; UVLO falling 3.4 V min -> use 4.0 V as end of hold-up
+=== Hold-up model (220 uF -20 %, from UV trip to buck VIN 4.0 V)
+  trip 18.37 V  AUX 0.0 A  backfeed 0.0 A  3V3 load  555 mA ->  12.98 ms
+  trip 18.37 V  AUX 0.0 A  backfeed 0.0 A  3V3 load  150 mA ->  46.55 ms
+  trip 18.37 V  AUX 0.0 A  backfeed 0.1 A  3V3 load  555 mA ->   8.31 ms
+  trip 18.37 V  AUX 0.0 A  backfeed 0.1 A  3V3 load  150 mA ->  15.85 ms
+  trip 18.37 V  AUX 0.0 A  backfeed 1.0 A  3V3 load  555 mA ->   2.07 ms
+  trip 18.37 V  AUX 0.0 A  backfeed 1.0 A  3V3 load  150 mA ->   2.38 ms
+  trip 18.37 V  AUX 0.2 A  backfeed 0.0 A  3V3 load  555 mA ->   6.17 ms
+  trip 18.37 V  AUX 0.2 A  backfeed 0.0 A  3V3 load  150 mA ->   9.69 ms
+  trip 18.37 V  AUX 0.4 A  backfeed 0.0 A  3V3 load  555 mA ->   4.11 ms
+  trip 18.37 V  AUX 0.4 A  backfeed 0.0 A  3V3 load  150 mA ->   5.47 ms
+  trip 18.37 V  AUX 0.4 A  backfeed 1.0 A  3V3 load  555 mA ->   1.56 ms
+  trip 18.37 V  AUX 0.4 A  backfeed 1.0 A  3V3 load  150 mA ->   1.73 ms
+  trip 20.06 V  AUX 0.0 A  backfeed 0.0 A  3V3 load  555 mA ->  15.58 ms
+  trip 20.06 V  AUX 0.0 A  backfeed 0.0 A  3V3 load  150 mA ->  55.76 ms
+  trip 20.06 V  AUX 0.0 A  backfeed 0.1 A  3V3 load  555 mA ->   9.70 ms
+  trip 20.06 V  AUX 0.0 A  backfeed 0.1 A  3V3 load  150 mA ->  18.10 ms
+  trip 20.06 V  AUX 0.0 A  backfeed 1.0 A  3V3 load  555 mA ->   2.34 ms
+  trip 20.06 V  AUX 0.0 A  backfeed 1.0 A  3V3 load  150 mA ->   2.67 ms
+  trip 20.06 V  AUX 0.2 A  backfeed 0.0 A  3V3 load  555 mA ->   7.12 ms
+  trip 20.06 V  AUX 0.2 A  backfeed 0.0 A  3V3 load  150 mA ->  10.97 ms
+  trip 20.06 V  AUX 0.4 A  backfeed 0.0 A  3V3 load  555 mA ->   4.69 ms
+  trip 20.06 V  AUX 0.4 A  backfeed 0.0 A  3V3 load  150 mA ->   6.16 ms
+  trip 20.06 V  AUX 0.4 A  backfeed 1.0 A  3V3 load  555 mA ->   1.75 ms
+  trip 20.06 V  AUX 0.4 A  backfeed 1.0 A  3V3 load  150 mA ->   1.94 ms
+  Backfeed path: Q1 (DMPH6050SSD rev-pol P-MOS) is ON while VGS < -Vth, so it conducts in BOTH directions:
+  after the PSU turns off, the board bulk feeds every other load on the 24 V line (other boards, PSU bleeder).
+  -> hold-up is NOT guaranteed by hardware unless Q1 becomes an ideal diode (proposal ECO-8, LM74700-Q1 C2941042).
+=== Fuse I2t (pre-arcing / melting)
+  hot-plug inrush into 220 uF, R_total 0.2 Ohm: I2t 0.317 A2s -> F1 4.5 A margin x8.3, Exp 3.5 A x5.3 (JDT: fuse I2t >= 4 x pulse)
+  hot-plug inrush into 220 uF, R_total 0.4 Ohm: I2t 0.158 A2s -> F1 4.5 A margin x16.5, Exp 3.5 A x10.6 (JDT: fuse I2t >= 4 x pulse)
+  F2 at power-up (10 uF buck input charged with the rail, tau ~88 us): I2t 3.3e-04 A2s vs 0.006 -> x18
+  CB-1 bulk discharge into SMBJ3V3 through F2+L1 (R 0.4 Ohm): I2t 0.077 A2s = x13 melting I2t -> F2 opens without PSU current
+  CB-1 bulk discharge into SMBJ3V3 through F2+L1 (R 0.6 Ohm): I2t 0.051 A2s = x9 melting I2t -> F2 opens without PSU current
+  PSU-only (bulk degraded) at 1.5 A: adiabatic melt time ~ 2.67 ms; 466 spec 300 % (1.5 A) opens <= 0.2 s
+  PSU-only (bulk degraded) at 2.6 A: adiabatic melt time ~ 0.89 ms; 466 spec 300 % (1.5 A) opens <= 0.2 s
+  PSU-only (bulk degraded) at 5.0 A: adiabatic melt time ~ 0.24 ms; 466 spec 300 % (1.5 A) opens <= 0.2 s
+=== V-2 DMPH6050SSDQ-13 (DS38774 Rev.1-2, Fig.12 SOA, Tc 25 C single pulse, read from the plot +-30 %)
+  read constant-power levels (W): {'100us': 280, '1ms': 47, '10ms': 10, '100ms': 4.1, '1s': 2.2, '10s': 1.3}
+  Fig.7: RDS(on) @ -10 V rises ~0.035 Ohm (25 C) -> ~0.055 (125 C) -> ~0.072 (175 C)  i.e. x1.6 at 125 C
+  Q2 start-up, rail switch charging 24V_OUT_SW (10.1 uF): E = 2.9 mJ independent of ramp time
+    ramp       3 us -> I  80.80 A, mid-ramp P ~   969.6 W at VDS 12 V
+    ramp     133 us -> I   1.82 A, mid-ramp P ~    21.9 W at VDS 12 V
+    ramp    1000 us -> I   0.24 A, mid-ramp P ~     2.9 W at VDS 12 V
+    existing gate drive (10k/10k, Qgd ~5.5 nC from Fig.11, plateau current ~1.8 mA) -> plateau ~3 us: OUTSIDE the plotted SOA (<100 us not given)
+    proposal ECO-7: 10 nF Miller C RAIL_G -> 24V_OUT_SW gives ~133 us ramp: 1.8 A, 22 W at 12 V; 100 us envelope at 12 V ~ 23 A -> inside
+  Q1/Q2 during 1-channel short at TPS4H160 limit (max 2.0 A each) + RoomBus 1.26 A: I 3.26 A, VDS 0.47 V (Q2 series, 175 C): RDS-limited region, 10 ms line at 1 V ~ 10 A -> inside
+  Q1/Q2 during 4-channel short at TPS4H160 limit (max 2.0 A each) + RoomBus 1.26 A: I 9.26 A, VDS 1.33 V (Q2 series, 175 C): RDS-limited region, 10 ms line at 1 V ~ 10 A -> inside
+=== V-7 48 V passive-PoE miswire on a field bus (A-B differential 48 V, worst case)
+  TERM120: 19.2 W in the termination (0805 rated 0.125 W) -> destroyed in < 1 s without protection
+  TERM120||604: 23.0 W in the termination (0805 rated 0.125 W) -> destroyed in < 1 s without protection
+  bias 560 Ohm to GND with 48 V on A: 4.1 W; bias 560 Ohm to 3V3 with 48 V on A: 80 mA back-fed into 3V3
+  SMAJ30CA (VBR 33.3 V min) conducts at 48 V -> sustained TVS current limited only by the source; SMAJ58CA (VWM 58 V) does not conduct at 52.8 V
