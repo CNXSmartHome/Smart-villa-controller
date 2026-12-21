@@ -1,0 +1,27 @@
+# A4 BOM summary (parts from partdb; mechanical/PCB/assembly [ESTIMATE])
+
+## SVC-100 (4CH): 234 placed parts (132 line items), 68 priced as [ESTIMATE]
+| qty | parts | PCB+mech+assembly | total per unit |
+|---|---|---|---|
+| 5 | $24.46 | $52.40 | **$76.86** |
+| 100 | $18.23 | $15.08 | **$33.31** |
+| 500 | $15.67 | $10.57 | **$26.24** |
+
+Unassigned / TBD MPN: ['J_AUX2 5.08mm (24V_FIELD, 0V) do not connect to Building Bus', 'J_B2B header 2x20 2.54mm (stack height TBD)', 'J_B2B socket 2x20 2.54mm (stack height TBD)', 'Series protection A: TBD (V-7 open) [VERIFY]', 'Series protection B: TBD (V-7 open) [VERIFY]'] 
+
+## SVC-200 (6CH): 287 placed parts (152 line items), 86 priced as [ESTIMATE]
+| qty | parts | PCB+mech+assembly | total per unit |
+|---|---|---|---|
+| 5 | $32.35 | $52.40 | **$84.75** |
+| 100 | $24.24 | $15.08 | **$39.32** |
+| 500 | $20.87 | $10.57 | **$31.44** |
+
+Unassigned / TBD MPN: ['J_AUX2 5.08mm (24V_FIELD, 0V) do not connect to Building Bus', 'J_AUX3 5.08mm (24V_FIELD, 0V) do not connect to Building Bus', 'J_B2B header 2x20 2.54mm (stack height TBD)', 'J_B2B socket 2x20 2.54mm (stack height TBD)', 'Series protection A: TBD (V-7 open) [VERIFY]', 'Series protection B: TBD (V-7 open) [VERIFY]'] 
+
+Mechanical / PCB / assembly lines [ESTIMATE]:
+- PCB A 81.5x107.3 4L 1.6mm ENIG: @5 $9.00 / @100 $2.20 / @500 $1.30
+- PCB B 107.3x64 4L 1.6mm: @5 $6.00 / @100 $1.40 / @500 $0.85
+- Stack standoffs x4 + screws (B2B pair is in the parts list): @5 $0.40 / @100 $0.18 / @500 $0.12
+- DIN 6M housing (BC 107,6 class or CNX tool) + covers: @5 $9.00 / @100 $6.50 / @500 $4.80
+- JLC SMT assembly both boards (setup amortised + joints): @5 $25.00 / @100 $3.60 / @500 $2.60
+- THT terminals hand/wave solder labour: @5 $3.00 / @100 $1.20 / @500 $0.90

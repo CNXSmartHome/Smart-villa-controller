@@ -29,6 +29,7 @@ RULES = [
     ('SN74LVC1G10', '', 'SN74LVC1G10DBVR', 'Texas Instruments', 'C403721', (0.12, 0.08, 0.06), 'E', 1442),
     ('SN74LVC2G08DCTR', '', 'SN74LVC2G08DCTR', 'Texas Instruments', 'C352973', (0.10, 0.07, 0.05), 'E', 33524),
     ('74LVC08APW', '', '74LVC08APW,118', 'Nexperia', 'C6053', (0.15, 0.10, 0.08), 'E', 16818),
+    ('74LVC32APW', '', '74LVC32APW,118', 'Nexperia', 'C6087', (0.15, 0.10, 0.08), 'E', 24518),   # A4 ECO-2 OR tree; stock JLC 2026-12-21
     # ---------- drivers / interface
     ('TPS4H160BQPWPRQ1', '', 'TPS4H160BQPWPRQ1', 'Texas Instruments', 'C471053', (3.07, 2.60, 2.30), 'L', 8423),
     ('TPS26600', '', 'TPS26600PWPR', 'Texas Instruments', 'C544399', (1.60, 1.20, 1.00), 'E', 5992),
@@ -67,6 +68,7 @@ RULES = [
     ('J_RB', '', 'KF2EDGR-5.08-4P', 'Cixi Kefa', 'C441206', (0.25, 0.172, 0.15), 'L', 6952),
     ('J_OUT', '', 'DB128V-5.08-6P-GN-S', 'DORABO', 'C2915642', (0.35, 0.27, 0.24), 'L', 37256),
     ('J_DI', '', 'DB128V-5.08-6P-GN-S', 'DORABO', 'C2915642', (0.35, 0.27, 0.24), 'L', 37256),
+    ('J_B2B', '', 'TBD 2x20 2.54 mm board-to-board pair (stack height after 6M mockup) [VERIFY]', '', '', (0.60, 0.35, 0.28), 'E', None),
     ('J_AUX', '', 'KF2EDGR-5.08-2P (LCSC code TBD)', 'Cixi Kefa', '', (0.15, 0.10, 0.09), 'E', None),
     # ---------- passives (most specific first)
     ('604R', '', 'RC0805FR-07604RL', 'Yageo', 'C17777', (0.01, 0.005, 0.004), 'B', None),
@@ -74,6 +76,9 @@ RULES = [
     ('499k', '', 'RC0603FR-07499KL', 'Yageo', 'C131054', (0.01, 0.005, 0.004), 'E', None),
     ('1M', '', '0603WAF1004T5E', 'UNI-ROYAL (Basic)', 'C22935', (0.005, 0.002, 0.001), 'B', None),
     ('100k', 'R_', '0603WAF1003T5E', 'UNI-ROYAL (Basic)', 'C25803', (0.005, 0.002, 0.001), 'B', None),
+    ('12k', 'R_', '0603WAF1202T5E', 'UNI-ROYAL (Basic)', 'C22790', (0.005, 0.002, 0.001), 'B', 1020565),
+    ('39k', 'R_', '0603WAF3902T5E', 'UNI-ROYAL (Basic)', 'C23153', (0.005, 0.002, 0.001), 'B', 697678),
+    ('0R', 'R_', '0603WAF0000T5E', 'UNI-ROYAL (Basic)', 'C21189', (0.005, 0.002, 0.001), 'B', 24128786),
     ('10k', 'R_', '0603WAF1002T5E', 'UNI-ROYAL (Basic)', 'C25804', (0.005, 0.002, 0.001), 'B', None),
     ('47k', 'R_', '0603WAF4702T5E', 'UNI-ROYAL (Basic)', 'C25819', (0.005, 0.002, 0.001), 'B', None),
     ('22k', 'R_', '0603WAF2202T5E', 'UNI-ROYAL (Basic)', 'C31850', (0.005, 0.002, 0.001), 'B', None),
