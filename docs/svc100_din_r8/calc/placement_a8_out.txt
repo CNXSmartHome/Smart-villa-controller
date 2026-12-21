@@ -9,11 +9,18 @@
   J_PULSE_IR     KF2EDGRH-3.81-2x4P  x= 59.02.. 75.36 mm  body depth 21.8 mm  height 22.7 mm  (both)
   Edge 2 (RoomBus / Field bus / pulse / IR, 3.81 mm): 79.4 mm of 107.3 mm incl. 4.0 mm corners and 2.0 mm gaps -> FITS (2D only); spare 27.9 mm
 --- vertical stack (side view)
-  PCB A top surface Z=9.6; KEFA 5.08 top Z=38.0; KEFA 3.81 top Z=32.3; PCB B bottom Z=30.0
-  -> both terminal families rise ABOVE PCB B (5.08 by 8.0 mm, 3.81 by 2.3 mm): PCB B must sit between the terminal bodies
+  PCB A top surface Z=9.6; KEFA 5.08 top Z=38.0; KEFA 3.81 top Z=32.3; PCB B bottom Z=20.6
+  -> both terminal families rise ABOVE PCB B (5.08 by 17.4 mm, 3.81 by 11.7 mm): PCB B must sit between the terminal bodies
   free depth between terminal bodies on PCB A: 81.5 - 22.0 - 21.8 = 37.7 mm; with 1.0 mm clearance each side PCB B depth <= 35.7 mm (A7 PCB B was 58 mm)
   PCB B area 6223 -> 3831 mm2 (62 %); ESP32-S3-WROOM-1 18 x 25.5 mm fits with its long axis across the 35.7 mm depth, antenna keep-out at the board end (X edge), not over PCB A copper [layout check]
-  B2B 2x36 2.54 mm: 91.4 mm long row -> must run along X (width) in the 35.7 mm band; stack 30 - 9.6 = 20.4 mm board gap needs a defined header/socket pair [VERIFY stack height part]
+  B2B-1: socket 8.5 mm (PCB A top) + header body 2.5 mm (PCB B bottom, J2 on B.Cu, pin 1 over J8 pin 1) -> board gap 11.0 mm; PCB B Z=20.6..22.2; 2x36 row 91.4 mm along X
+  height limit under PCB B band: PCB A top-side parts <= 10.0 mm minus any PCB B bottom-side part (rule: PCB A <= 8.0 mm, PCB B bottom <= 2.0 mm, 1.0 mm air)
+    C1 220uF 50V 10x10 electrolytic    10.5 mm -> MUST sit outside the band: Edge-1 corner x=74..103, y=0..22 (2D spare 33.4 mm)
+    L FNR6045S buck inductor            4.5 mm -> OK under band
+    TPS7B86 TO-252-5                    2.3 mm -> OK under band
+    TPS4H160 HTSSOP-28                  1.2 mm -> OK under band
+    220uF 6.3V polymer 6.3x7.7          7.7 mm -> OK under band
+  ESP32 module top Z=25.3; KEFA 5.08 top Z=38.0 -> terminals stand 15.8 mm above PCB B top (plastic bodies; RF check of screws near antenna [layout])
 --- items that need the housing STEP (cannot be closed from drawings)
   [STEP] screwdriver access to the upper (rear) row screws through the U22 terminal opening
   [STEP] wire bend radius 2.5 mm2 / 1.5 mm2 from plug face to cover

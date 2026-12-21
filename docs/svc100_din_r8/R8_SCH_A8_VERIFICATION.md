@@ -26,7 +26,7 @@ This record says what was checked and with what tool. It is **not** a safety app
 | RD-A8-05 | option B + crowbar as real schematic; budget, SOA, cutoff, latch, common cause | drawn; budget marginal; SOA [VERIFY]; latch supply fixed (4.7 kΩ) | DONE (CAD); several [VERIFY] |
 | RD-A8-06 | TBU recovery, TVS stress, 3V3 backfeed on miswire | bias OFF: no stress; bias ON: 560 Ω overstress + OV latch | analysed; ECO-9R OPEN |
 | RD-A8-07 | KEFA two-level; drawing, plug, cert, derating, MPN, LCSC, STEP | footprints from drawings; LCSC C577720/C577721/C577724/C577686; plugs C2922831/2/5, C2922805; J_PWR no loop-through | partly; cert/derating/STEP OPEN |
-| RD-A8-08 | preliminary placement in BC 107.6 U22 | dimension-based placement + SVG; **PCB B ≤ 35.7 mm deep** finding | preliminary; KiCad PCB placement and STEP checks OPEN |
+| RD-A8-08 | preliminary placement in BC 107.6 U22 | dimension-based placement + SVG; **PCB B ≤ 35.7 mm deep** finding; B2B-1 standard 2×36 pair, board gap 11.0 mm (KiCad ERC 0/0 re-run, parity 72/72) | preliminary; KiCad PCB placement and STEP checks OPEN |
 | RD-A8-09 | KiCad 10 ERC, parity, B2B, footprint load, pad map, EP check | see above | DONE except EP mismatch |
 | RD-A8-10 | BOM/cost 5/100/500/1000 incl. plugs; separate enclosure, assembly, PSU, relays | `R8_SCH_A8_BOM.csv`, `calc/bom_a8_out.txt` | DONE ([ESTIMATE]) |
 | RD-A8-11 | ECO-3R, ECO-7, PT-07 | new ECO-3R finding (≈ 35 mA into 3V3); PT-07 backfeed via HSD body diode | analysed; OPEN |
@@ -34,8 +34,8 @@ This record says what was checked and with what tool. It is **not** a safety app
 ## Cost snapshot (all [ESTIMATE] except LCSC-listed lines; not a quote)
 | | PCBA @100 | PCBA @1000 | Reviewer target (PCBA) |
 |---|---|---|---|
-| SVC-100 | $31.91 | $23.70 | ≤ $40 |
-| SVC-200 | $39.20 | $29.55 | ≤ $48 |
+| SVC-100 | $32.53 | $24.26 | ≤ $40 |
+| SVC-200 | $39.82 | $30.11 | ≤ $48 |
 
 These are within target on estimates only; **not a PASS** until quotes exist. Enclosure, external PSU and interface relays/contactors are listed separately in `calc/bom_a8_out.txt`.
 

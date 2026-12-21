@@ -1,24 +1,24 @@
 # A8 BOM / cost summary (RD-A8-10). Parts from gen/partdb.py on the KiCad 10 A8 netlists; every other line [ESTIMATE]. Not a quote.
 
-## SVC-100 (4CH): 303 placed parts, 108 priced [ESTIMATE], 11 line items without MPN
+## SVC-100 (4CH): 303 placed parts, 108 priced [ESTIMATE], 9 line items without MPN
 | qty | board parts | mating plugs | PCB + stack | assembly | **PCBA subtotal** | enclosure | **controller total** | ext. PSU (separate) | relays/contactors x4 (separate) |
 |---|---|---|---|---|---|---|---|---|---|
-| 5 | $30.80 | $1.64 | $14.40 | $28.00 | **$74.84** | $12.00 | **$86.84** | $16.00 | $36.00 |
-| 100 | $22.79 | $1.24 | $3.38 | $4.50 | **$31.91** | $8.50 | **$40.41** | $13.00 | $28.00 |
-| 500 | $19.44 | $1.11 | $2.04 | $3.20 | **$25.79** | $6.80 | **$32.59** | $12.00 | $26.00 |
-| 1000 | $18.07 | $1.03 | $1.80 | $2.80 | **$23.70** | $6.20 | **$29.90** | $11.50 | $24.00 |
+| 5 | $31.39 | $1.64 | $14.40 | $28.00 | **$75.44** | $12.00 | **$87.44** | $16.00 | $36.00 |
+| 100 | $23.41 | $1.24 | $3.38 | $4.50 | **$32.53** | $8.50 | **$41.03** | $13.00 | $28.00 |
+| 500 | $20.04 | $1.11 | $2.04 | $3.20 | **$26.39** | $6.80 | **$33.19** | $12.00 | $26.00 |
+| 1000 | $18.63 | $1.03 | $1.80 | $2.80 | **$24.26** | $6.20 | **$30.46** | $11.50 | $24.00 |
 
-No MPN yet: ['13k 1% (Vout ~5.0 V)', '18.7k 0.1% (clamp divider)', '1R 1206 (shunt current limit)', '2.2uF 16V X7R (LDO IN)', '220R (fast-OFF; 4ch peak ~50 mA < LVC08 GND rating)', '220uF 6.3V polymer (C_3V3 >= 5 x C_5V, max 220uF per TPS7B86', '76.8k 0.1% (OV sense)', 'J_B2B header 2x36 2.54mm (stack height TBD)', 'J_B2B socket 2x36 2.54mm (stack height TBD)', 'Series protection A: TBD (V-7 open) [VERIFY]', 'Series protection B: TBD (V-7 open) [VERIFY]'] 
+No MPN yet: ['13k 1% (Vout ~5.0 V)', '18.7k 0.1% (clamp divider)', '1R 1206 (shunt current limit)', '2.2uF 16V X7R (LDO IN)', '220R (fast-OFF; 4ch peak ~50 mA < LVC08 GND rating)', '220uF 6.3V polymer (C_3V3 >= 5 x C_5V, max 220uF per TPS7B86', '76.8k 0.1% (OV sense)', 'Series protection A: TBD (V-7 open) [VERIFY]', 'Series protection B: TBD (V-7 open) [VERIFY]'] 
 
-## SVC-200 (6CH): 370 placed parts, 139 priced [ESTIMATE], 11 line items without MPN
+## SVC-200 (6CH): 370 placed parts, 139 priced [ESTIMATE], 9 line items without MPN
 | qty | board parts | mating plugs | PCB + stack | assembly | **PCBA subtotal** | enclosure | **controller total** | ext. PSU (separate) | relays/contactors x6 (separate) |
 |---|---|---|---|---|---|---|---|---|---|
-| 5 | $39.66 | $2.44 | $14.40 | $28.00 | **$84.50** | $12.00 | **$96.50** | $16.00 | $54.00 |
-| 100 | $29.48 | $1.84 | $3.38 | $4.50 | **$39.20** | $8.50 | **$47.70** | $13.00 | $42.00 |
-| 500 | $25.19 | $1.66 | $2.04 | $3.20 | **$32.09** | $6.80 | **$38.89** | $12.00 | $39.00 |
-| 1000 | $23.42 | $1.53 | $1.80 | $2.80 | **$29.55** | $6.20 | **$35.75** | $11.50 | $36.00 |
+| 5 | $40.26 | $2.44 | $14.40 | $28.00 | **$85.09** | $12.00 | **$97.09** | $16.00 | $54.00 |
+| 100 | $30.10 | $1.84 | $3.38 | $4.50 | **$39.82** | $8.50 | **$48.32** | $13.00 | $42.00 |
+| 500 | $25.79 | $1.66 | $2.04 | $3.20 | **$32.69** | $6.80 | **$39.49** | $12.00 | $39.00 |
+| 1000 | $23.98 | $1.53 | $1.80 | $2.80 | **$30.11** | $6.20 | **$36.31** | $11.50 | $36.00 |
 
-No MPN yet: ['13k 1% (Vout ~5.0 V)', '18.7k 0.1% (clamp divider)', '1R 1206 (shunt current limit)', '2.2uF 16V X7R (LDO IN)', '220R (fast-OFF; 4ch peak ~50 mA < LVC08 GND rating)', '220uF 6.3V polymer (C_3V3 >= 5 x C_5V, max 220uF per TPS7B86', '76.8k 0.1% (OV sense)', 'J_B2B header 2x36 2.54mm (stack height TBD)', 'J_B2B socket 2x36 2.54mm (stack height TBD)', 'Series protection A: TBD (V-7 open) [VERIFY]', 'Series protection B: TBD (V-7 open) [VERIFY]'] 
+No MPN yet: ['13k 1% (Vout ~5.0 V)', '18.7k 0.1% (clamp divider)', '1R 1206 (shunt current limit)', '2.2uF 16V X7R (LDO IN)', '220R (fast-OFF; 4ch peak ~50 mA < LVC08 GND rating)', '220uF 6.3V polymer (C_3V3 >= 5 x C_5V, max 220uF per TPS7B86', '76.8k 0.1% (OV sense)', 'Series protection A: TBD (V-7 open) [VERIFY]', 'Series protection B: TBD (V-7 open) [VERIFY]'] 
 
 PCBA target from A6 reviewer: SVC-100 <= $40, SVC-200 <= $48 (basis to be agreed: PCBA subtotal above at 100+).
 Line items [ESTIMATE]:

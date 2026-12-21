@@ -53,7 +53,7 @@ y3 = P.bottom()
 
 P = Placer(s, X2, y3 + 25, X2 + COLW, '4. B2B header to PCB A (2x36 guarded, GSENSE Kelvin tap); CPU_PRES1_N/2_N tied to PCB B GND at both connector ends')
 nets = b2b_nets()
-P.put(C2x36, s.ref('J'), 'J_B2B header 2x36 2.54mm (stack height TBD)', nets, FP['B2B_B'])
+P.put(C2x36, s.ref('J'), 'J_B2B header 2x36 2.54mm gold, 2.5mm body (PCB B; mated board gap ~11.0 mm, B2B-1)', nets, FP['B2B_B'])
 R(P, '0R (GSENSE: Kelvin tap of PCB B GND plane at the ESP32 module, no load current)', 'GSENSE', 'GND')
 R(P, '0R (CPU_PRES1_N to PCB B GND, end 1)', 'CPU_PRES1_N', 'GND'); R(P, '0R (CPU_PRES2_N to PCB B GND, end 2)', 'CPU_PRES2_N', 'GND')
 for n in ('+3V3', 'GND'): PFLAG(P, n)

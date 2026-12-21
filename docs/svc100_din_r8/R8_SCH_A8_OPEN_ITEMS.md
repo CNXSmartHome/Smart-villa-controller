@@ -26,8 +26,9 @@ Owner: H = Claude hardware, PO = product owner, R = independent reviewer, FW = C
 | OI-A8-19 | KEFA KF2EDGRH ↔ KF2EDGKC mating compatibility and current derating vs temperature; certificate copy | [VERIFY] | PO / H | KEFA certificate and derating curve |
 | OI-A8-20 | KEFA 5.08 board-side stock 54–97 pcs; TPS7B8633QKVURQ1 stock 30 (JLC DB) | supply risk for >5 units | PO | quotes / alternates |
 | OI-A8-21 | PCB B depth ≤ 35.7 mm (62 % of A7 area) — density risk | open | H | KiCad placement pass with real courtyards |
+| OI-A8-27 | B2B-1: socket C49569848 + header C2883970, board gap 11.0 mm — mating length/seating from drawings, socket stock 17 pcs (second source), 11.0 mm standoffs, C1 10×10 moved out of the PCB B band | decided by PO; data [VERIFY] | H / PO | read both drawings; confirm second source; layout keeps the height rule |
 | OI-A8-22 | KiCad .kicad_pcb preliminary placement not yet created (only dimension placement + SVG) | open | H | sync netlist to PCB, place connectors/B2B, courtyard check |
 | OI-A8-23 | HTSSOP-28 / HTSSOP-16 exposed pad mismatch vs TI drawings | open | H | CNX footprints from full TI land patterns |
-| OI-A8-24 | 11 BOM line items without MPN (precision dividers, 220 Ω, 13 k, 1 Ω, 2.2 µF, polymer 220 µF, B2B pair, V-7 series parts) | open | H | assign MPN/LCSC |
+| OI-A8-24 | 9 BOM line items without MPN (precision dividers, 220 Ω, 13 k, 1 Ω, 2.2 µF, polymer 220 µF, V-7 series parts); B2B pair now assigned | open | H | assign MPN/LCSC |
 | OI-A8-25 | Cost figures mostly [ESTIMATE]; @1000 = @500 × 0.93 | open | PO | live quotes (JLC BOM upload needs PO approval) |
 | OI-A8-26 | Firmware proposals FW-A8-1..4 | handed over | FW / R | Codex review |

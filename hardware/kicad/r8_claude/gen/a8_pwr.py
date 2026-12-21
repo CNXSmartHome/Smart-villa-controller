@@ -271,7 +271,7 @@ y7 = P.bottom()
 
 # ================= 8. B2B =================
 P = Placer(s, X3, y7 + 25, X3 + COLW, '8. B2B socket to PCB B (2x36 2.54 mm, guarded, GSENSE): every PCB B -> A safety line has a default on PCB A (A4 FMEA §B2B)')
-P.put(C2x36, s.ref('J'), 'J_B2B socket 2x36 2.54mm (stack height TBD)', b2b_nets(), FP['B2B_A'])
+P.put(C2x36, s.ref('J'), 'J_B2B socket 2x36 2.54mm 8.5mm gold (PCB A; mated board gap ~11.0 mm, B2B-1)', b2b_nets(), FP['B2B_A'])
 y8 = P.bottom()
 
 s.write(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'svc_pwr.kicad_sch'), comments=(

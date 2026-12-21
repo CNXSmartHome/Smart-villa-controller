@@ -131,4 +131,4 @@ Qty,Value,Footprint,LCSC,References
 1,100R,R_0603_1608Metric,C22775,R143
 1,2N7002,SOT-23,C8545,Q9
 1,SMAJ30A,D_SMA,C113965,D36
-1,J_B2B socket 2x36 2.54mm,PinSocket_2x36_P2.54mm_Vertical,,J8
+1,J_B2B socket 2x36 2.54mm 8.5mm gold,PinSocket_2x36_P2.54mm_Vertical,C49569848,J8

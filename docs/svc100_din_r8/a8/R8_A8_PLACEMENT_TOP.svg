@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="636.5" height="557.5" viewBox="-10 -15 127.3 111.5" font-family="sans-serif">
 <rect x="0" y="0" width="107.3" height="81.5" fill="#2e6b3e" stroke="#000" stroke-width="0.3"/>
 <text x="0" y="-10" font-size="3">A8 preliminary placement - top view, dimension-based, NO STEP</text>
-<text x="0" y="-5" font-size="2.6">PCB A 107.3 x 81.5 mm; dashed = PCB B 107.3 x 35.7 mm at Z=30.0</text>
+<text x="0" y="-5" font-size="2.6">PCB A 107.3 x 81.5 mm; dashed = PCB B 107.3 x 35.7 mm at Z=20.6</text>
 <rect x="4.0" y="0.0" width="12.16" height="22.0" fill="#3a9d5d" stroke="#000" stroke-width="0.2"/><text x="10.08" y="11.0" font-size="2.2" text-anchor="middle">J_PWR_AUX2</text>
 <rect x="18.16" y="0.0" width="32.480000000000004" height="22.0" fill="#3a9d5d" stroke="#000" stroke-width="0.2"/><text x="34.400000000000006" y="11.0" font-size="2.2" text-anchor="middle">J_OUT_DI</text>
 <rect x="52.64" y="0.0" width="17.240000000000002" height="22.0" fill="#3a9d5d" stroke="#000" stroke-width="0.2"/><text x="61.260000000000005" y="11.0" font-size="2.2" text-anchor="middle">J_OUT56_AUX3</text>
@@ -10,6 +10,8 @@
 <rect x="40.68" y="59.7" width="16.34" height="21.8" fill="#3a9d5d" stroke="#000" stroke-width="0.2"/><text x="48.85" y="70.60000000000001" font-size="2.2" text-anchor="middle">J_BUS3</text>
 <rect x="59.019999999999996" y="59.7" width="16.34" height="21.8" fill="#3a9d5d" stroke="#000" stroke-width="0.2"/><text x="67.19" y="70.60000000000001" font-size="2.2" text-anchor="middle">J_PULSE_IR</text>
 <rect x="0.5" y="23.0" width="106.3" height="35.7" fill="none" stroke="#ffd400" stroke-dasharray="1.5,1" stroke-width="0.5"/>
-<text x="3" y="27.0" font-size="2.6" fill="#ffd400">PCB B band (ESP32 + B2B 2x36 along X)</text>
-<text x="0" y="87.5" font-size="2.4">Edge 1 (top): 5.08 mm power/output/DI. Edge 2 (bottom): 3.81 mm communication.</text><text x="0" y="91.5" font-size="2.4">Terminal heights 28.4 / 22.7 mm above PCB A: both rise above PCB B (Z=30).</text>
+<text x="3" y="27.0" font-size="2.6" fill="#ffd400">PCB B band (ESP32 + B2B 2x36 along X), Z=20.6, gap 11.0 mm</text>
+<rect x="88" y="6" width="10" height="10" fill="#B3B3B3" stroke="#000" stroke-width="0.2"/><text x="93" y="20" font-size="2.2" text-anchor="middle">C1 10x10</text>
+<rect x="8" y="38.0" width="91.4" height="5.1" fill="#2c2c2c"/><text x="53.7" y="47.0" font-size="2.2" text-anchor="middle" fill="#ffffff">J8 socket 2x36 (8.5 mm)</text>
+<text x="0" y="87.5" font-size="2.4">Edge 1 (top): 5.08 mm power/output/DI. Edge 2 (bottom): 3.81 mm communication.</text><text x="0" y="91.5" font-size="2.4">Terminal heights 28.4 / 22.7 mm above PCB A; PCB B sits between them at Z=20.6.</text>
 </svg>

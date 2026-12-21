@@ -11,7 +11,7 @@ cpu,D1,LED status,LED_0603_1608Metric,KT-0603R,C2286,FIT,FIT,0.01,0.01,0.005,0.0
 cpu,D2,LED 3V3,LED_0603_1608Metric,KT-0603R,C2286,FIT,FIT,0.01,0.01,0.005,0.0047,B
 cpu,D3,BAT54WS,D_SOD-323,BAT54WS,C168799,FIT,FIT,0.03,0.02,0.015,0.014,E
 cpu,J1,USB-C service (USB4105-GF-A),USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,USB4105-GF-A-060,C3025063,FIT,FIT,0.6,0.45,0.38,0.3534,E
-cpu,J2,J_B2B header 2x36 2.54mm (stack height TBD),PinHeader_2x36_P2.54mm_Vertical,TBD 2x20 2.54 mm board-to-board pair (stack height after 6M mockup) [VERIFY],,FIT,FIT,0.6,0.35,0.28,0.2604,E
+cpu,J2,"J_B2B header 2x36 2.54mm gold, 2.5mm body (PCB B; mated board gap ~11.0 mm, B2B-1)",PinHeader_2x36_P2.54mm_Vertical,"X6521WV-2x36H-C60D30 (2.54 mm 2x36 male, 2.5 mm body, 6.0 mm mating, gold)",C2883970,FIT,FIT,0.6,0.42,0.36,0.3348,E
 cpu,R1,10k (GPIO3 strap high),R_0603_1608Metric,0603WAF1002T5E,C25804,FIT,FIT,0.005,0.002,0.001,0.0009,B
 cpu,R10,10k (DE pull-down),R_0603_1608Metric,0603WAF1002T5E,C25804,FIT,FIT,0.005,0.002,0.001,0.0009,B
 cpu,R11,10k (DE pull-down),R_0603_1608Metric,0603WAF1002T5E,C25804,FIT,FIT,0.005,0.002,0.001,0.0009,B
@@ -168,7 +168,7 @@ pwr,J4,"J_PULSE_IR KF2EDGRH-3.81-2*4P + 2x KF2EDGKC-3.81-4P (front: W1, W2, 0V, 
 pwr,J5,"J_RB KF2EDGRH-3.81-2*4P + 2x KF2EDGKC-3.81-4P (front: in +24V, 0V, A, B; rear: daisy out, same)",KF2EDGRH-3.81-2x4P,KF2EDGRH-3.81-2*4P,C577686,FIT,FIT,0.45,0.3846,0.3516,0.327,L
 pwr,J6,"J_BUS2 KF2EDGRH-3.81-2*4P + 2x KF2EDGKC-3.81-4P (front in / rear out: A, B, COM, SHLD) SHLD pass-through PCB trace, not bonded to GND; NOT ETHERNET / NO PoE",KF2EDGRH-3.81-2x4P,KF2EDGRH-3.81-2*4P,C577686,FIT,FIT,0.45,0.3846,0.3516,0.327,L
 pwr,J7,"J_BUS3 KF2EDGRH-3.81-2*4P + 2x KF2EDGKC-3.81-4P (front in / rear out: A, B, COM, SHLD) SHLD pass-through PCB trace, not bonded to GND; NOT ETHERNET / NO PoE",KF2EDGRH-3.81-2x4P,KF2EDGRH-3.81-2*4P,C577686,DNP,FIT,0.45,0.3846,0.3516,0.327,L
-pwr,J8,J_B2B socket 2x36 2.54mm (stack height TBD),PinSocket_2x36_P2.54mm_Vertical,TBD 2x20 2.54 mm board-to-board pair (stack height after 6M mockup) [VERIFY],,FIT,FIT,0.6,0.35,0.28,0.2604,E
+pwr,J8,"J_B2B socket 2x36 2.54mm 8.5mm gold (PCB A; mated board gap ~11.0 mm, B2B-1)",PinSocket_2x36_P2.54mm_Vertical,"2044-2X36G00SA (2.54 mm 2x36 female, 8.5 mm, gold, square hole)",C49569848,FIT,FIT,1.2,0.9,0.8,0.744,E
 pwr,L1,FNR6045S220MT 22uH Isat 2A (5 V out [VERIFY L/COUT per SLUSEY1B table for 5 V]),L_Changjiang_FNR6045S,FNR6045S220MT,C168080,FIT,FIT,0.1,0.07,0.06,0.0558,E
 pwr,Q1,"DMPH6050SSD-13 (rev-pol, both halves parallel)",SOIC-8_3.9x4.9mm_P1.27mm,DMPH6050SSDQ-13,C5273044,FIT,FIT,0.7,0.5,0.4565,0.4245,L
 pwr,Q2,"AO3401A (3V3 shunt clamp, pulse SOA [VERIFY])",SOT-23,AO3401A,C15127,FIT,FIT,0.03,0.02,0.015,0.014,B

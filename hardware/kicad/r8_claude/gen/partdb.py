@@ -101,6 +101,9 @@ RULES = [
     ('J_RB', '', 'KF2EDGR-5.08-4P', 'Cixi Kefa', 'C441206', (0.25, 0.172, 0.15), 'L', 6952),
     ('J_OUT', '', 'DB128V-5.08-6P-GN-S', 'DORABO', 'C2915642', (0.35, 0.27, 0.24), 'L', 37256),
     ('J_DI', '', 'DB128V-5.08-6P-GN-S', 'DORABO', 'C2915642', (0.35, 0.27, 0.24), 'L', 37256),
+    # A8 B2B-1 (board gap ~11 mm). Codes from JLC DB 2026-12-22; prices [ESTIMATE]; gold-gold mating; drawings [VERIFY] mating length
+    ('J_B2B socket 2x36', '', '2044-2X36G00SA (2.54 mm 2x36 female, 8.5 mm, gold, square hole)', 'per LCSC', 'C49569848', (1.20, 0.90, 0.80), 'E', 17),
+    ('J_B2B header 2x36', '', 'X6521WV-2x36H-C60D30 (2.54 mm 2x36 male, 2.5 mm body, 6.0 mm mating, gold)', 'XKB', 'C2883970', (0.60, 0.42, 0.36), 'E', 983),
     ('J_B2B', '', 'TBD 2x20 2.54 mm board-to-board pair (stack height after 6M mockup) [VERIFY]', '', '', (0.60, 0.35, 0.28), 'E', None),
     ('J_AUX', '', 'KF2EDGR-5.08-2P (LCSC code TBD)', 'Cixi Kefa', '', (0.15, 0.10, 0.09), 'E', None),
     # ---------- passives (most specific first)
