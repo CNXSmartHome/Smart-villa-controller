@@ -48,3 +48,4 @@ TPS7B86_ = boxsym('TPS7B8633-Q1', left=[('1', 'IN', 'power_in'), ('2', 'EN', 'in
 TLV431_ = boxsym('TLV431B', left=[('1', 'REF', 'input')], right=[('2', 'K', 'passive'), ('3', 'A', 'passive')])     # DBZ: REF 1, CATHODE 2, ANODE 3 (TI SLVS139Z Table 4-1)
 FP['TO252_5'] = 'Package_TO_SOT_SMD:TO-252-5_TabPin3'
 FP['CPOLY'] = 'Capacitor_SMD:CP_Elec_6.3x7.7'
+FP['R12'] = 'Resistor_SMD:R_1206_3216Metric'

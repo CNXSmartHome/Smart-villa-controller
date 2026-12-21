@@ -62,6 +62,23 @@ RULES = [
     ('FA TERM', '', 'DSIC04TSGET', 'Kingtek', 'C126850', (0.25, 0.18, 0.15), 'E', 734),
     ('FB TERM', '', 'DSIC04TSGET', 'Kingtek', 'C126850', (0.25, 0.18, 0.15), 'E', 734),
     # ---- T6 (A6): Phoenix PST pin strip (PCB) + PTDA double-connection plug. Price per set [ESTIMATE, no quote; Phoenix list ~ per position]
+    # ---------- A8 KEFA two-level headers (RD-A8-07). Board-side codes from the JLC parts DB (Mac, 2026-12-21 snapshot);
+    # 5.08 prices are [ESTIMATE] scaled from the 3.81-2*4P LCSC listing ($0.3846 @100) - live quote still required. Plug cost is in calc/bom_a8.py.
+    ('J_PWR_AUX2 KF2', '', 'KF2EDGRH-5.08-2*2P', 'Cixi Kefa', 'C577720', (0.45, 0.32, 0.29), 'E', 97),
+    ('J_OUT_DI KF2', '', 'KF2EDGRH-5.08-2*6P', 'Cixi Kefa', 'C577724', (0.95, 0.70, 0.62), 'E', 54),
+    ('J_OUT56_AUX3 KF2', '', 'KF2EDGRH-5.08-2*3P', 'Cixi Kefa', 'C577721', (0.55, 0.40, 0.36), 'E', 54),
+    ('J_PULSE_IR KF2', '', 'KF2EDGRH-3.81-2*4P', 'Cixi Kefa', 'C577686', (0.45, 0.3846, 0.3516), 'L', 956),
+    ('J_RB KF2', '', 'KF2EDGRH-3.81-2*4P', 'Cixi Kefa', 'C577686', (0.45, 0.3846, 0.3516), 'L', 956),
+    ('J_BUS2 KF2', '', 'KF2EDGRH-3.81-2*4P', 'Cixi Kefa', 'C577686', (0.45, 0.3846, 0.3516), 'L', 956),
+    ('J_BUS3 KF2', '', 'KF2EDGRH-3.81-2*4P', 'Cixi Kefa', 'C577686', (0.45, 0.3846, 0.3516), 'L', 956),
+    # ---------- A8 ECO-5R option B parts
+    ('TPS7B8633QKVURQ1', '', 'TPS7B8633QKVURQ1', 'Texas Instruments', 'C2864823', (1.60, 1.20, 1.00), 'E', 30),
+    ('TLV431BIDBZR', '', 'TLV431BIDBZR', 'Texas Instruments', 'C398375', (0.15, 0.10, 0.08), 'E', 14822),
+    ('AO3401A', '', 'AO3401A', 'AOS (Basic)', 'C15127', (0.03, 0.02, 0.015), 'B', 587250),
+    ('AO3400A', '', 'AO3400A', 'AOS (Basic)', 'C20917', (0.03, 0.02, 0.015), 'B', 757862),
+    ('BZT52C5V1S', '', 'BZT52C5V1S-7-F', 'Diodes Inc.', 'C151348', (0.03, 0.02, 0.015), 'E', 61656),
+    ('TPS3700DDCR', '', 'TPS3700DDCR', 'Texas Instruments', 'C33002', (0.80, 0.55, 0.45), 'E', 13527),
+    ('220uF 6.3V polymer', '', '220 uF 6.3 V polymer Al 6.3x7.7 (MPN TBD) [VERIFY]', '', '', (0.20, 0.12, 0.10), 'E', None),
     ('J_PWR PST', '', 'PST 1,3/ 2-5,0 + PTDA 2,5/ 2-PH-5,0', 'Phoenix Contact', '', (2.6, 1.9, 1.6), 'E', None),
     ('J_OUT PST', '', 'PST 1,3/ 6-5,0 (1933228) + PTDA 2,5/ 6-PH-5,0 (1725549)', 'Phoenix Contact', '', (7.0, 5.2, 4.4), 'E', None),
     ('J_OUT56 PST', '', 'PST 1,3/ 3-5,0 + PTDA 2,5/ 3-PH-5,0', 'Phoenix Contact', '', (3.7, 2.7, 2.3), 'E', None),

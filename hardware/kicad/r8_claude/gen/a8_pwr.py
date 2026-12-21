@@ -53,9 +53,9 @@ R(P, '18.7k 0.1% (clamp divider)', '+3V3', 'CLAMP_REF'); R(P, '10k 0.1%', 'CLAMP
 P.put(TLV431_, s.ref('U'), 'TLV431BIDBZR (3V3 fast clamp ref)', {'1': 'CLAMP_REF', '2': 'CLAMP_G', '3': 'GND'}, FP['SOT23'])
 R(P, '10k (clamp gate pull-up to source)', '+3V3', 'CLAMP_G')
 P.put(PMOS_, s.ref('Q'), 'AO3401A (3V3 shunt clamp, pulse SOA [VERIFY])', {'1': 'CLAMP_G', '2': '+3V3', '3': 'CLAMP_D'}, FP['SOT23'])
-R(P, '1R 1206 (shunt current sense/limit)', 'CLAMP_D', 'GND', FP['R08'])
+R(P, '1R 1206 (shunt current limit)', 'CLAMP_D', 'GND', FP['R12'])
 # independent cutoff + fault latch (secondary), powered from +5V_LATCH (24 V derived, independent of the buck/LDO)
-R(P, '10k 0805 (latch supply from 24V_BUCK)', '24V_BUCK', '+5V_LATCH', FP['R08']); DIO(P, DZ_, 'BZT52C5V1S', '+5V_LATCH', 'GND', FP['SOD123']); C(P, '1uF', '+5V_LATCH', 'GND')
+R(P, '4.7k 0805 (latch supply from 24V_BUCK, ~4 mA: latch + base drive ~1 mA + zener bias)', '24V_BUCK', '+5V_LATCH', FP['R08']); DIO(P, DZ_, 'BZT52C5V1S', '+5V_LATCH', 'GND', FP['SOD123']); C(P, '1uF', '+5V_LATCH', 'GND')
 PFLAG(P, '+5V_LATCH')
 R(P, '76.8k 0.1% (OV sense)', '+3V3', 'OV_SNS'); R(P, '10k 0.1%', 'OV_SNS', 'GND')
 P.put(TPS3700_, s.ref('U'), 'TPS3700DDCR (3V3 OV 3.43-3.51 V -> latch)', {'1': 'OVLATCH_OUTA', '2': 'GND', '3': 'OV_SNS', '4': '+5V_LATCH', '5': '+5V_LATCH', '6': 'OV_TRIP_N'}, FP['SOT236'])
@@ -157,8 +157,8 @@ P.put(G11_, s.ref('U'), '74LVC1G11DBVR (EN_A = KA_EN1 & RAIL_OK_A & ARM_SEEN_A: 
 C(P, '100nF', '+3V3', 'GND')
 for k in range(1, 5):
     R(P, '100k', f'OUT{k}_CMD', 'GND'); R(P, '4.7k 1% (TI series R + RD-A8-01 ON filter)', f'AND_OUT{k}', f'DRV_IN{k}'); R(P, '100k', f'DRV_IN{k}', 'GND')
-    C(P, '68nF 16V X7R 10% (RD-A8-01: reject >= 90 us glitches)', f'DRV_IN{k}', 'GND')
-    DIO(P, DS_, 'BAT54WS (fast-OFF path)', f'FOFF{k}', f'DRV_IN{k}', FP['SOD323']); R(P, '100R (fast-OFF current limit)', f'FOFF{k}', f'AND_OUT{k}')
+    C(P, '100nF 25V X7R 10% (RD-A8-01: reject >= 93 us at worst corner)', f'DRV_IN{k}', 'GND')
+    DIO(P, DS_, 'BAT54WS (fast-OFF path)', f'FOFF{k}', f'DRV_IN{k}', FP['SOD323']); R(P, '220R (fast-OFF; 4ch peak ~50 mA < LVC08 GND rating)', f'FOFF{k}', f'AND_OUT{k}')
 Q32_ = boxsym('74LVC32APW', left=[('1', '1A', 'input'), ('2', '1B', 'input'), ('4', '2A', 'input'), ('5', '2B', 'input'), ('9', '3A', 'input'), ('10', '3B', 'input'), ('12', '4A', 'input'), ('13', '4B', 'input')],
               right=[('3', '1Y', 'output'), ('6', '2Y', 'output'), ('8', '3Y', 'output'), ('11', '4Y', 'output'), ('14', 'VCC', 'power_in'), ('7', 'GND', 'power_in')])
 P.put(Q32_, s.ref('U'), '74LVC32APW,118 (IN_ANY OR tree, ECO-2)', {'1': 'AND_OUT1', '2': 'AND_OUT2', '3': 'OR12', '4': 'AND_OUT3', '5': 'AND_OUT4', '6': 'OR34',
@@ -184,8 +184,8 @@ P = Placer(s, X2, 20, X2 + COLW, '4. OUT5-6 (SVC-200 only, DNP on SVC-100): AND 
 for k in (5, 6):
     R(P, '100k (populated both variants)', f'OUT{k}_CMD', 'GND'); R(P, '100k (AND_OUT pull-down, populated both)', f'AND_OUT{k}', 'GND')
     R(P, '4.7k 1% (TI series R + ON filter)', f'AND_OUT{k}', f'DRV_IN{k}', **V200); R(P, '100k', f'DRV_IN{k}', 'GND', **V200)
-    C(P, '68nF 16V X7R 10% (RD-A8-01)', f'DRV_IN{k}', 'GND', **V200)
-    DIO(P, DS_, 'BAT54WS (fast-OFF path)', f'FOFF{k}', f'DRV_IN{k}', FP['SOD323'], **V200); R(P, '100R (fast-OFF current limit)', f'FOFF{k}', f'AND_OUT{k}', **V200)
+    C(P, '100nF 25V X7R 10% (RD-A8-01)', f'DRV_IN{k}', 'GND', **V200)
+    DIO(P, DS_, 'BAT54WS (fast-OFF path)', f'FOFF{k}', f'DRV_IN{k}', FP['SOD323'], **V200); R(P, '220R (fast-OFF; 4ch peak ~50 mA < LVC08 GND rating)', f'FOFF{k}', f'AND_OUT{k}', **V200)
 u = s.ref('U')
 P.put(G08_, s.ref('U'), '74LVC1G08DBVR (ARM_SEEN_B = SEEN_K & SEEN_B)', {'1': 'SEEN_K', '2': 'SEEN_B', '4': 'ARM_SEEN_B', '3': 'GND', '5': '+3V3'}, FP['SOT235'], dict(V200))
 P.put(G11_, s.ref('U'), '74LVC1G11DBVR (EN_B = KA_EN1 & RAIL_OK_B & ARM_SEEN_B)', {'1': 'KA_EN1', '3': 'RAIL_OK_B', '6': 'ARM_SEEN_B', '4': 'EN_B', '2': 'GND', '5': '+3V3'}, FP['SOT236'], dict(V200))
