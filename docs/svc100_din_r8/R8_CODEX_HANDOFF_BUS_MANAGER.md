@@ -178,3 +178,19 @@ Requirements:
 - **FW-A4-6 CPU_PRESENT/PWR_OK monitoring:** if PWR_OK or CPU_PRESENT reads 0 while armed → treat as trip (hardware already inhibited), log, run FW-A4-1 only after both return. PWR_OK reading 1 while PG_24V reads 0 → report LOGIC_FAULT (FMEA S-05), stay disarmed.
 - **FW-A4-7 RoomBus power:** RB_PWR_FLT (TCA #2 P11) LOW → stop RoomBus traffic, report; SHDN follows PG_24V in hardware (no firmware control of RoomBus power in A4).
 - **FW-A4-8 Rail B readback (SVC-200):** RAIL_RB_X must follow KA_EN2 like RAIL_RB; mismatch → disarm.
+
+## 14. A5 candidate changes for firmware (2026-12-21, `R8_SCH_A5_FMEA.md`, `R8_SCH_A5_DFT_PLAN.md`)
+Hardware facts (A5 candidate, not frozen; supersede §13 where different):
+- **CPU presence is now active-LOW and GND-referenced** on PCB A (CPU_PRES1_N/2_N). Firmware still reads CPU_PRESENT (positive logic) on TCA #2 P05 — unchanged for firmware.
+- **TCA9555 #2 additions:** P11 RB_PWR_FLT (unchanged), **P12 RAIL_OK_A, P13 RAIL_OK_B** (rail supervisors, 17.39–18.26 V). P14/P15 reserved for ECO-3R per-driver FAULT (not populated in A5). P16/P17 unused (inputs).
+- **Driver enables:** OUT1–4 need KA_EN1 **and** RAIL_OK_A; OUT5/6 need KA_EN1 **and** RAIL_OK_B. RAIL_OK_x rises 0.75–1.75 ms after the rail exceeds 17.4–18.3 V.
+- **KA_ARM is AC-coupled:** only rising edges trigger; the line must return LOW between pulses.
+- **RoomBus power** is controlled by hardware only (eFuse UVLO, 18.61–20.60 V on / 17.10–18.92 V off). There is no firmware control in A5 (REQ-RB-1 proposed).
+
+Requirements:
+- **FW-A5-1 KA_ARM timing:** pulse HIGH ≥ 0.2 ms, LOW ≥ 1 ms, period < 15 ms (tW ~22 ms, V-3 open). **No KA_ARM rising edge within 1 ms before KA_KILL_N release, the FLT_REL edge, or any step that can raise KA_CLR.** In FW-A4-1, start KA_ARM pulses only ≥ 1 ms after KA_CLR = 1 has been read back.
+- **FW-A5-2 Rail-OK monitoring:** while armed, RAIL_OK_A (and RAIL_OK_B on SVC-200) must read 1 after the blanking window. 0 → treat as a trip (hardware has already cleared the SFL), log the rail, run FW-A4-1 only after the rail is back. **Never restore the previous outputs automatically.**
+- **FW-A5-3 Blanking guard:** no output ON command earlier than 10 ms after KA_EN1 = KA_EN2 = 1 (dips inside blanking are masked in hardware).
+- **FW-A5-4 Boot self-test PT-07 (outputs disarmed, KA_KILL_N LOW):** drive KA_ARM/KA_KILL_N and each OUTx_CMD pair in complementary patterns and read back the GPIO input register. Any pair that reads equal → refuse to arm and report HW_LINE_SHORT. (On SVC-100, OUT5/6 lines are still tested.)
+- **FW-A5-5 Arm-rate limit:** ≥ 1 s between arm attempts (ECO-7 repetitive pulse budget).
+- **FW-A5-6 Variant:** SVC-100 must read RAIL_OK_B = 1 (pull-up, supervisor not fitted) and MODEL_ID = SVC-100; SVC-200 must see RAIL_OK_B follow the rail. A mismatch → HW_VARIANT_MISMATCH (extends FW-A4-4).
