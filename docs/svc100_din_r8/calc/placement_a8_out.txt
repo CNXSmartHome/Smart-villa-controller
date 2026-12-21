@@ -1,0 +1,23 @@
+--- PCB A terminal edges (top view, 2D)
+  J_PWR_AUX2     KF2EDGRH-5.08-2x2P  x=  4.00.. 16.16 mm  body depth 22.0 mm  height 28.4 mm  (both)
+  J_OUT_DI       KF2EDGRH-5.08-2x6P  x= 18.16.. 50.64 mm  body depth 22.0 mm  height 28.4 mm  (both)
+  J_OUT56_AUX3   KF2EDGRH-5.08-2x3P  x= 52.64.. 69.88 mm  body depth 22.0 mm  height 28.4 mm  (SVC-200 (footprint kept on SVC-100, DNP))
+  Edge 1 (24 V power / outputs / DI, 5.08 mm): 73.9 mm of 107.3 mm incl. 4.0 mm corners and 2.0 mm gaps -> FITS (2D only); spare 33.4 mm
+  J_RB           KF2EDGRH-3.81-2x4P  x=  4.00.. 20.34 mm  body depth 21.8 mm  height 22.7 mm  (both)
+  J_BUS2         KF2EDGRH-3.81-2x4P  x= 22.34.. 38.68 mm  body depth 21.8 mm  height 22.7 mm  (both)
+  J_BUS3         KF2EDGRH-3.81-2x4P  x= 40.68.. 57.02 mm  body depth 21.8 mm  height 22.7 mm  (SVC-200 (DNP on SVC-100))
+  J_PULSE_IR     KF2EDGRH-3.81-2x4P  x= 59.02.. 75.36 mm  body depth 21.8 mm  height 22.7 mm  (both)
+  Edge 2 (RoomBus / Field bus / pulse / IR, 3.81 mm): 79.4 mm of 107.3 mm incl. 4.0 mm corners and 2.0 mm gaps -> FITS (2D only); spare 27.9 mm
+--- vertical stack (side view)
+  PCB A top surface Z=9.6; KEFA 5.08 top Z=38.0; KEFA 3.81 top Z=32.3; PCB B bottom Z=30.0
+  -> both terminal families rise ABOVE PCB B (5.08 by 8.0 mm, 3.81 by 2.3 mm): PCB B must sit between the terminal bodies
+  free depth between terminal bodies on PCB A: 81.5 - 22.0 - 21.8 = 37.7 mm; with 1.0 mm clearance each side PCB B depth <= 35.7 mm (A7 PCB B was 58 mm)
+  PCB B area 6223 -> 3831 mm2 (62 %); ESP32-S3-WROOM-1 18 x 25.5 mm fits with its long axis across the 35.7 mm depth, antenna keep-out at the board end (X edge), not over PCB A copper [layout check]
+  B2B 2x36 2.54 mm: 91.4 mm long row -> must run along X (width) in the 35.7 mm band; stack 30 - 9.6 = 20.4 mm board gap needs a defined header/socket pair [VERIFY stack height part]
+--- items that need the housing STEP (cannot be closed from drawings)
+  [STEP] screwdriver access to the upper (rear) row screws through the U22 terminal opening
+  [STEP] wire bend radius 2.5 mm2 / 1.5 mm2 from plug face to cover
+  [STEP] plug extraction path vs cover and PCB B edge
+  [STEP] front-row vs rear-row label visibility
+  [STEP] mounting bosses / snap positions vs PCB A and PCB B outline
+  [STEP] heat path: TPS7B86 (<= 0.85 W at 500 mA), LMR51610, TPS4H160 x2 on PCB A, away from ESP32 on PCB B
