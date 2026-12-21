@@ -194,3 +194,18 @@ Requirements:
 - **FW-A5-4 Boot self-test PT-07 (outputs disarmed, KA_KILL_N LOW):** drive KA_ARM/KA_KILL_N and each OUTx_CMD pair in complementary patterns and read back the GPIO input register. Any pair that reads equal → refuse to arm and report HW_LINE_SHORT. (On SVC-100, OUT5/6 lines are still tested.)
 - **FW-A5-5 Arm-rate limit:** ≥ 1 s between arm attempts (ECO-7 repetitive pulse budget).
 - **FW-A5-6 Variant:** SVC-100 must read RAIL_OK_B = 1 (pull-up, supervisor not fitted) and MODEL_ID = SVC-100; SVC-200 must see RAIL_OK_B follow the rail. A mismatch → HW_VARIANT_MISMATCH (extends FW-A4-4).
+
+## 15. A6 candidate changes for firmware (2026-12-21, `R8_SCH_A6_SAFETY_ANALYSIS.md`)
+Hardware facts (A6 candidate, not frozen):
+- **CPU_PRESENT now also requires GND_OK** (TPS3700 ground-offset detector, trips at ≤ 0.404 V offset). TCA #2 **P16 = GND_OK, P17 = LATCH_OK** (new readbacks).
+- **D-05 seen-latches:** once KA_EN1 / rail A / rail B have been valid in an armed session, any loss clears the SFL (not blanked). **Consequence: a normal disarm (stopping KA_ARM) also clears the SFL; every re-enable must run FW-A4-1 completely.**
+- **Terminals T6:** J_RB1/J_RB2 → J_RB (one block, daisy on the 2nd connection); J_BUS2A/B → J_BUS2; J_BUS3A/B → J_BUS3. No firmware impact.
+- RoomBus power: REQ-RB-1 **accepted with conditions** — hardware only (eFuse UVLO + current limit); stays ON on CPU loss, KA timeout, SFL trip and 3V3 loss.
+
+Requirements:
+- **FW-A6-1 Disarm = trip:** treat any intentional disarm as SFL clear; never assume outputs can resume by restarting KA_ARM; always FW-A4-1.
+- **FW-A6-2 LATCH_OK / GND_OK monitoring:** LATCH_OK = 0 or GND_OK = 0 while armed → report the cause (KA lapse / rail A / rail B / ground) from the readbacks captured at the event (read TCA #2 immediately on IOX_INT_N); then FW-A4-1 only on operator/automation request, never automatically.
+- **FW-A6-3 Boot check:** at boot with outputs disarmed, GND_OK must read 1 and LATCH_OK must read 1 (latches cleared because SFL_OK = 0). Otherwise HW_SAFETY_LOGIC_FAULT, stay disarmed.
+- **FW-A6-4 PT-07 test drive (revised):** only with KA_KILL_N = LOW and SFL not set; drive strength 0; pulse ≤ 100 µs per line; never drive KA_ARM and KA_KILL_N HIGH together during the test.
+- **FW-A6-5 Atomic command writes (prepares D-04a):** write all OUTx_CMD changes with one GPIO OUT_W1TS/OUT_W1TC register access per edge.
+- **FW-A6-6 External actuator modules (SVC-X4 and later):** must keep independent hardware inhibit, local watchdog, T_COMM timeout and explicit re-arm (REQ-RB-1 condition); the Core never relies on RoomBus power removal for their safe state.
