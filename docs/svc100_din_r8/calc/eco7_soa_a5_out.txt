@@ -1,0 +1,24 @@
+Allowable (1 ms envelope, derated, -30 % reading): 19.7 W
+  |Vpl| 1.5 V, Cgd 19.8 nF: dV/dt 106.1 V/ms, ramp  0.23 ms, rail caps only (10 uF + 0.1 uF, +10 %): I 1.18 A, P_avg  14.1 W, E 3.20 mJ -> OK
+  |Vpl| 1.5 V, Cgd 19.8 nF: dV/dt 106.1 V/ms, ramp  0.23 ms, + TPS4H160 VS decoupling allowance: I 1.22 A, P_avg  14.6 W, E 3.31 mJ -> OK
+  |Vpl| 1.5 V, Cgd 24.7 nF: dV/dt  85.0 V/ms, ramp  0.28 ms, rail caps only (10 uF + 0.1 uF, +10 %): I 0.94 A, P_avg  11.3 W, E 3.20 mJ -> OK
+  |Vpl| 1.5 V, Cgd 24.7 nF: dV/dt  85.0 V/ms, ramp  0.28 ms, + TPS4H160 VS decoupling allowance: I 0.98 A, P_avg  11.7 W, E 3.31 mJ -> OK
+  |Vpl| 3.5 V, Cgd 19.8 nF: dV/dt  85.9 V/ms, ramp  0.28 ms, rail caps only (10 uF + 0.1 uF, +10 %): I 0.95 A, P_avg  11.4 W, E 3.20 mJ -> OK
+  |Vpl| 3.5 V, Cgd 19.8 nF: dV/dt  85.9 V/ms, ramp  0.28 ms, + TPS4H160 VS decoupling allowance: I 0.99 A, P_avg  11.9 W, E 3.31 mJ -> OK
+  |Vpl| 3.5 V, Cgd 24.7 nF: dV/dt  68.8 V/ms, ramp  0.35 ms, rail caps only (10 uF + 0.1 uF, +10 %): I 0.76 A, P_avg   9.2 W, E 3.20 mJ -> OK
+  |Vpl| 3.5 V, Cgd 24.7 nF: dV/dt  68.8 V/ms, ramp  0.35 ms, + TPS4H160 VS decoupling allowance: I 0.79 A, P_avg   9.5 W, E 3.31 mJ -> OK
+Load current during ramp: in A5 the drivers are enabled only after RAIL_OK_x (>= 17.39 V + tD 0.75 ms) -> no output load during ramp
+  (A4 case "4 outputs at current limit during ramp" ~90 W would have FAILED the 1 ms envelope; removed by hardware sequencing EN_x).
+Repetition: one ramp per arm. FW-A5-5: >= 1 s between arm attempts -> average < 5 mW; thermal accumulation negligible.
+  Hardware does not enforce the 1 s; a firmware arm loop at 50 Hz would give ~0.15 W average in the SO-8 -> still within DC rating;
+  listed as residual, not a safety hazard (no output ON without commands).
+dV/dt turn-on: input transient on 24V_RAIL lifts RAIL_S through the body diode of FET1; the gate follows through Cgs 1 uF -> V_GS ~ 0.
+  Output-side transient couples through Cgd: dV_G = dV_out * 22n/(1u+22n) = 2.2 % -> a 30 V step gives 0.65 V < |Vth,min| [VERIFY 1.0 V].
+V_GS limits: gate clamped by BZT52C12S (12 V +-5 % class) < V_GS abs max 20 V [VERIFY].
+Body diode / reverse: back-to-back -> body diodes are anti-series; at turn-off the inductive coil currents freewheel through the
+  output SS110 diodes, not through Q2. Reverse current from outputs toward 24V_RAIL passes the FET2 body diode but is blocked by the FET1 body diode (anti-series).
+Turn-off latency (gate pull-up 10k, Cgs+Cgd +10 %, from V_GS -12 V to |Vth| 1.0 V):  27.9 ms
+Turn-off latency (gate pull-up 10k, Cgs+Cgd +10 %, from V_GS -12 V to |Vth| 3.0 V):  15.6 ms
+  -> rail switch is the second, slower disconnect; first disconnect is the AND gating (ns) + driver IN (us).
+  Worst-case second-channel disconnect after last KA_ARM edge = tW(MS2, ~22 ms, V-3) + 27.9 ms ~ 50 ms. Requirement proposal REQ-RS-1: <= 100 ms.
+OPEN: Vth/plateau min/max and Crss from DS38774 tables; Tj,max; Fig. 12 re-read with the exact curve; bench B-3.
