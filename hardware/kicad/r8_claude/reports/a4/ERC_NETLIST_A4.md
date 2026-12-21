@@ -15,7 +15,7 @@ How warnings reached 0 — no rule was disabled and no ERC setting was changed:
    `sym-lib-table` (same fix as Core/Expansion), and refreshed `CNX.kicad_sym` with the new `74LVC32APW` box symbol.
 2. "Label connected to only one pin" ×2 were real wiring defects and were fixed in the generators:
    - `RAIL_RB_X` (TCA9555 #2 P02) did not match the divider net name (`RAIL_RBX`) → rail-switch-B suffix renamed `_X`.
-   - `RB_PWR_FLT` reached PCB B but no MCU pin (A3 also only had a test point) → now read by TCA9555 #2 P14 on PCB A; B2B pin 30 became GND.
+   - `RB_PWR_FLT` reached PCB B but no MCU pin (A3 also only had a test point) → now read by TCA9555 #2 P11 on PCB A; B2B pin 30 became GND.
 3. B2B pin map re-ordered after review of adjacent-pin shorts (CPU_PRES1/2 were next to +3V3) — see `R8_SCH_A4_FMEA.md` §B2B.
 
 ERC/netlist clean ≠ design verified. Safety closure still needs focused review and bench evidence (see open-item register).
