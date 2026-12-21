@@ -122,3 +122,10 @@ UART/GPIO map, FLT_CLR (GPIO35), optional DIAG_EN (GPIO36), I²C addresses (TCA9
 - **FW-OUT-5** Readback filter: 20 ms only right after an OFF command; otherwise compare every cycle.
 - **FW-RB-1** RoomBus V1 master: bounded polling scheduler (switches first), one outstanding transaction, offline back-off, dedup by UID + boot_id + event_id, persist before ACK where durable delivery is needed, absolute LED/actuator commands only, boot_id unique per reboot.
 - Board-config additions: GPIO35 FLT_REL, GPIO37 KA_KILL_N, TCA9555 bit IN_ANY (replaces PG_3V3), TCA6416A bits KA_EN1x, KA_EN2x, IN_ANY_x.
+
+## 9. Schematic R8-SCH-C6-A facts (2026-12-21, `R8_SCH_REVIEW_RECORD_A.md` §5)
+- GPIO37 KA_KILL_N has a board **pull-down** (killed by default): firmware drives it **HIGH** to allow arming, LOW to kill.
+- KA_ARM (GPIO11): monostables retrigger on **rising** edges; toggle every 5 ms.
+- GPIO35 FLT_REL: HIGH pulse ≥ 10 ms releases the SFL; refused in hardware while FAULT_N is low.
+- TCA9555 0x24: P00 keycard, P01–P04 DI1–4, P05 service button, P06 IN_ANY, P07 rail readback, P10–P13 OUT1–4 readback, P14 KA_EN1, P15 KA_EN2, P16 PG_24V, P17 SFL_OK.
+- TCA6416A 0x20: P00–P03 OUT5–8 command, P04–P07 OUT5–8 readback, P10 rail readback, P11 KA_EN1X, P12 KA_EN2X, P13 IN_ANY_X, P14–P17 spare. RESET̄ = Expansion local POR (not KA).
