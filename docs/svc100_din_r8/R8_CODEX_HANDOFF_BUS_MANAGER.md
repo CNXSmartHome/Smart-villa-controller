@@ -4,7 +4,13 @@
 **Date:** 2026-12-21.
 **Basis:** `R8_ARCHITECTURE_DECISIONS.md` Draft v4 + `R8_V5_REVIEW_RESPONSE.md` Draft v5 (v5 wins where they differ).
 
-**Status (v3, 2026-12-21, after independent review of Draft v4 `3cb7b4a`: ACCEPT WITH CHANGES): START NOW** — Bus Manager, **RoomBus V1 codec, event queue, ACK/de-duplication**, device drivers and host-side unit tests. v3 fixes: OUT5–8 are on **TCA6416A** (v2 wrongly said TCA9555); brown-out protection is **hardware-first**; RoomBus = CNX RoomBus V1 (not Modbus RTU), RCU = master; System Fault Latch rules.
+**Status (v4, 2026-12-21, after independent review of `a66545a`): START NOW — rules below updated by `R8_SCH_CORRECTIONS_C6.md` (wins over v5 where they differ):**
+- SFL powers up **INHIBIT**; firmware releases it (GPIO35 FLT_REL) only after the boot checks; **NVS safety partition** with ARMED/DISARMED/TRIP/RELEASE records; **fail-locked** on ARMED-without-DISARMED, CRC failure or inconsistent readbacks.
+- KA_ARM every **5 ms**, t_W 25 ms; **KA_KILL_N = GPIO37** (drive low to drop both paths at once).
+- Expansion is armed by **two pulse lines** (KA_PULSE1/2), not KA levels; TCA6416A RESET# is **no longer tied to KA** (local power-on reset) → init the TCA6416A **before** arming.
+- RoomBus = **CNX RoomBus V1** exactly as `docs/02-roombus.md` of SVC-200-development-starter.zip (SHA-256 3c4a51d6…c787); port the 9 Python vectors; do not change the wire protocol.
+
+_Previous status:_ **Status (v3, 2026-12-21, after independent review of Draft v4 `3cb7b4a`: ACCEPT WITH CHANGES): START NOW** — Bus Manager, **RoomBus V1 codec, event queue, ACK/de-duplication**, device drivers and host-side unit tests. v3 fixes: OUT5–8 are on **TCA6416A** (v2 wrongly said TCA9555); brown-out protection is **hardware-first**; RoomBus = CNX RoomBus V1 (not Modbus RTU), RCU = master; System Fault Latch rules.
 
 _Previous status (v2):_ START NOW — Bus Manager, Device Driver Architecture and **host-side unit tests** may be developed in parallel with hardware. The **hardware pin mapping is NOT frozen**: every pin, UART number and expander address must come from a board-config layer (Kconfig / board header), never hard-coded in the bus or driver code. (v2 text, superseded by §4: RoomBus link layer was not frozen pending the SVC-200 spec.)
 
@@ -105,3 +111,14 @@ UART/GPIO map, FLT_CLR (GPIO35), optional DIAG_EN (GPIO36), I²C addresses (TCA9
 ## 7. Open questions back to hardware
 - Pin map freeze (after schematic gate).
 - Which board is the RCU in each product configuration (from RoomBus V1 reconciliation).
+
+## 8. v4 rules (from `R8_SCH_CORRECTIONS_C6.md` §2, §6, §7) — these override §5 where they differ
+- **FW-SFL-0** Power-on: SFL is tripped by hardware. Release (GPIO35 ≥ 10 ms pulse) only after: NVS safety records valid (dual copy, CRC, sequence); last record DISARMED_CLEAN or DISARMED_POWERFAIL (SFL_OK = 1) with no unreleased TRIP; readbacks OFF; IN_ANY = 0; rail readback OFF; Expansion KA_EN1x/2x = 0; **CLR proof test passed** (toggle KA_ARM 50 ms while SFL tripped → KA_EN1 = KA_EN2 = 0).
+- **FW-SFL-1** Otherwise **LOCKED** until an authorised reset (local button ≥ 2 s, or authenticated + role-checked remote command; logged). 3 trips in 24 h → service lock: local button only.
+- **FW-SFL-2** Records are written **before** the action: ARMED before the first release; TRIP immediately on SFL_OK falling; DISARMED_POWERFAIL on PG_24V falling (≈ 200 ms hold-up); DISARMED_CLEAN on orderly stop/OTA.
+- **FW-SFL-3** After every release: supervised re-test — restore channels one at a time, ≥ 150 ms apart, watch FAULT_N; FAULT_N high after a rail cut is **not** proof the cause is gone.
+- **FW-SFL-4** Factory reset erases configuration only; the safety partition is kept; the board stays LOCKED after a factory reset.
+- **FW-KA-3** KA_ARM toggled every 5 ms by the supervisor only; mismatch (readback vs command, written TCA6416A output register vs its input-port read, GPIO intended vs read level, KA_EN1 ≠ KA_EN2, rail readback) → **KA_KILL_N low immediately**, TRIP record, LOCKED.
+- **FW-OUT-5** Readback filter: 20 ms only right after an OFF command; otherwise compare every cycle.
+- **FW-RB-1** RoomBus V1 master: bounded polling scheduler (switches first), one outstanding transaction, offline back-off, dedup by UID + boot_id + event_id, persist before ACK where durable delivery is needed, absolute LED/actuator commands only, boot_id unique per reboot.
+- Board-config additions: GPIO35 FLT_REL, GPIO37 KA_KILL_N, TCA9555 bit IN_ANY (replaces PG_3V3), TCA6416A bits KA_EN1x, KA_EN2x, IN_ANY_x.

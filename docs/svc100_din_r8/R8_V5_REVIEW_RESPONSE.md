@@ -1,5 +1,7 @@
 # SVC Family R8 — Draft v5: response to Independent Review of `3cb7b4a` (ACCEPT WITH CHANGES)
 
+> **Superseded in part by `R8_SCH_CORRECTIONS_C6.md`** (review of `a66545a`): SFL power-on = INHIBIT, Expansion armed by pulse lines, TCA6416A RESET# not on KA, no coil current through J_EXP, back-to-back rail MOSFET, MPNs, NVS safety records. RoomBus: `R8_ROOMBUS_V1_RECONCILIATION.md`.
+
 **Status:** DRAFT v5, 2026-12-21. Branch `hardware/svc100-din-r8-claude`. Baseline `3cb7b4a`.
 - This file holds the v5 changes. `R8_ARCHITECTURE_DECISIONS.md` (v4) stays the base; where they differ, **this file wins**.
 - R7I stays the frozen reference and is not modified. **PCB fabrication: NO-GO. Energizing: NO-GO. No production tag.**
