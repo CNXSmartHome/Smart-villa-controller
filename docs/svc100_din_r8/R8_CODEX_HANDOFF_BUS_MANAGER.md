@@ -2,9 +2,9 @@
 
 **From:** Claude (hardware). **To:** Codex (firmware owner).
 **Date:** 2026-12-21.
-**Basis:** `R8_ARCHITECTURE_DECISIONS.md` Draft v3 (approved direction, §1.2 D17–D22).
+**Basis:** `R8_ARCHITECTURE_DECISIONS.md` Draft v4 (§6, §7, §10–§12, §15).
 
-**Status:** requirements for design. The hardware architecture is **not frozen yet**. Do not start production code that depends on pin numbers until §3 of the architecture document is frozen. Bus-manager design and host-side unit tests may start now.
+**Status (v2, 2026-12-21, after reviewer decision on Draft v4): START NOW** — Bus Manager, Device Driver Architecture and **host-side unit tests** may be developed in parallel with hardware. The **hardware pin mapping is NOT frozen**: every pin, UART number and expander address must come from a board-config layer (Kconfig / board header), never hard-coded in the bus or driver code. RoomBus link layer is **not frozen** (original SVC-200 RoomBus spec not yet reconciled) — keep it behind its own interface and do not ship a wire format yet.
 
 ## 1. Target
 - ESP32-S3-WROOM-1-N8, ESP-IDF only.
@@ -63,8 +63,18 @@
 - Link layer per architecture §4.4 [PROPOSED]: Modbus-RTU framing, CNX register map, heartbeat, bus-loss timeout T_loss (default 5 s), per-channel bus-loss policy (hold/OFF).
 - **This may change** once the SVC-200 RoomBus document is reconciled (open item O1): keep the RoomBus link layer behind its own interface.
 
-## 5. Output policy (architecture §7)
-- Keep the FW-03 keep-alive semantics:
+## 4a. Host-side unit tests (required with the first PRs)
+- Configuration validator: incompatible line parameters, duplicate Modbus addresses, mixed protocol families, out-of-range values -> rejected, last-good kept.
+- Modbus RTU framing/CRC, timeouts, retries, back-off, inter-frame gap (simulated UART).
+- Fault containment: a stalled/timeout device on Field A must not delay Field B, RoomBus or the wall-switch handler beyond a defined bound.
+- Driver test records: each device driver ships with a recorded-frame test vector set.
+
+## 5. Output policy (architecture §6.2 / §7, Draft v4)
+- Output commands are `OUTx_CMD` (GPIO) / TCA6416A outputs; drivers are TPS4H160B (INx = CMD AND KA_EN in hardware).
+- The **supervisor task** toggles KA_ARM in software only (never LEDC/RMT/timer) and **only** when: control loop alive, I²C transactions within timeout, output readback == command, no unexpected FAULT. Any failure -> stop KA_ARM (hardware turns all outputs OFF ≤ ~100 ms).
+- I²C bus-clear (9 SCL) before re-arming after an I²C fault; expander stuck/readback mismatch is latched until service.
+- No 'hold through reboot', no keep-alive bypass; outputs OFF during reboot/OTA, restored by policy after boot.
+- (Previous v1 notes, still valid:) Keep the FW-03 keep-alive semantics:
   - KA_ARM pulses only while the control loop is healthy;
   - outputs OFF on stall, reset and boot.
 - OUT5–8 are on a TCA9555. On I²C failure, re-initialise and force OFF.

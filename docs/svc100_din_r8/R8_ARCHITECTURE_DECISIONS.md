@@ -1,350 +1,358 @@
-# SVC Family R8 — Architecture (SVC-100 Core + SVC-200 Expansion) — Draft v3
+# SVC Family R8 — Architecture (SVC-100 Core + SVC-200 Expansion) — Draft v4
 
-**Status:** DRAFT v3, 2026-12-21. This draft is for independent review **before Architecture Freeze**.
-- No schematic, layout or order exists yet.
-- **R7I stays the frozen reference.**
-- **PCB fabrication: NO-GO. Energizing: NO-GO.**
+**Status:** DRAFT v4, 2026-12-21. It answers the independent reviewer's decisions on v3 (`53546d5`), items R1–R14 below. This draft is for review **before Architecture Freeze**.
+- **R7I** stays the frozen reference and is not modified.
+- **PCB fabrication: NO-GO. Energizing: NO-GO** until the review gate.
 
-**Branch:** `hardware/svc100-din-r8-claude`. v2 = `0568cd9`.
+**Priority:** Time to Market → Prototype 5 units → Reliability → Safety.
+**Out of scope:** LAN, and any function not needed for EVT.
 
-**Approval basis.** On 2026-12-21 the Product Owner + Reviewer approved the v2 direction with the changes in §1.2 (RS-485 ×3, flexible field buses, no LAN, N8 module).
-
-**This document contains:**
-- §1 Decisions
-- §2 Architecture block diagram
-- §3 GPIO / UART mapping
-- §4 RoomBus specification
-- §5 Field Bus specification
-- §6 Core/Expansion interface
-- §7 Output safety truth table
-- §8 RS-485 protection, termination, failsafe bias and isolation boundary
-- §9 Preliminary BOM and cost
-- §10 Open items
-- §11 Firmware handoff
-
-Notation:
-- **[PROPOSED]** = a Claude proposal not yet approved.
+**Notation:**
 - **[APPROVED]** = an approved Product Owner/Reviewer decision.
-- Prices are JLC/LCSC catalogue prices at qty 100, read on 2026-12-21. They are **estimates**, not quotes.
+- **[PROPOSED]** = a Claude proposal.
+- **[VERIFY]** = must be checked against the datasheet or on the bench in the schematic/EVT phase.
+- Prices: JLC/LCSC catalogue at qty 100, read 2026-12-21. These are estimates, not quotes.
 
----
-
-## 1. Decisions
-
-### 1.1 Carried from v2 (approved direction)
-| ID | Decision |
-|---|---|
-| D1 | System supply **24 VDC SELV** from an external certified DIN-rail PSU. **No mains on any family PCB** [APPROVED] |
-| D2 | Outputs drive **coils only** (contactor coils or interface-relay coils), never loads [APPROVED] |
-| D3 | Coils are driven directly from the 24 V rail. **No relays on the boards** [APPROVED]. The coil type (24 V DC contactor vs slim 24 V DC interface relay + 230 V AC contactor) is open as **D16** (§10) |
-| D4 | **ESP32-S3-WROOM-1-N8** in both products. Wi-Fi, MQTT and **native USB** kept [APPROVED v3] |
-| D5 | **CNX RoomBus** = the common bus of the SVC family [APPROVED] |
-| D6 | **SVC-100 = Core board; SVC-200 = Core + Expansion board** [APPROVED] |
-| D7 | Core PCB **4 layers** [APPROVED]. Expansion 2 or 4 layers (decided at layout) |
-| D10 | IR via a **remote IR head on a cable** (Expansion) [APPROVED v2] |
-| D11 | Keycard / door-contact input [APPROVED v2] |
-| D12 | 4 wall-switch dry-contact inputs, with local control that does not depend on any bus [APPROVED v2] |
-| D15 | RTC + supercap [APPROVED v2] |
-
-### 1.2 New / changed in v3
-| ID | Decision | Replaces |
+## 0. Reviewer decisions → where they are answered
+| # | Reviewer decision | Section |
 |---|---|---|
-| D8′ | **No LAN on either product.** W5500 and RJ45 removed from Core and Expansion [APPROVED v3] | v2 D8 (W5500 on Expansion) |
-| D17 | **RS-485 #1 = CNX RoomBus** (communication between SVC-family devices and the server) [APPROVED v3] | — |
-| D18 | **RS-485 #2 = Field Bus A** on the SVC-100 Core [APPROVED v3] | v2 "field Modbus port" |
-| D19 | **RS-485 #3 = Field Bus B** on the SVC-200 Expansion. **Not dedicated to curtains**: same capability as Field Bus A [APPROVED v3] | v2 D9 (RS-485 #3 for curtain motors only) |
-| D20 | Field Bus A and B are **configured independently**: baud, parity, stop bits, protocol, device address, response timeout, polling interval. Modbus RTU + proprietary protocols are supported via **tested device drivers** only. Devices on one bus must use compatible parameters. **Modbus addresses must be unique per bus** [APPROVED v3] | v2 D13 (A/C on the meter port) |
-| D21 | Field devices assignable to Bus A or B: **electricity meter, Modbus A/C, mmWave presence sensor, T/RH sensor, RS-485 curtain motor**. **No separate UART for mmWave.** The presence sensor is **optional** [APPROVED v3] | v2 D14 (T/RH on I²C/UART), the mmWave UART |
-| D22 | Port count: **SVC-100 = 2 × RS-485** (RoomBus + Field A); **SVC-200 = 3 × RS-485** (+ Field B) [APPROVED v3] | — |
-| D23 | Bus transceivers: **±70 V fault-protected half-duplex RS-485** (TI THVD2410, VSON-8; alternative SN65HVD1781 SOIC-8) with **explicit DE control** from a GPIO (pulled down = receive at reset). The auto-direction THVD1406 from R7I is not used [PROPOSED] | R7I THVD1406 |
-| D24 | Every field connector gives the field device **24 V through a resettable fuse (PTC) per port**, so a damaged sensor cable cannot take down the board [PROPOSED] | v2 5 V sensor buck (removed) |
+| R1 | Keep 24 V DC SELV; no 230 V and no load-switching relays on any SVC PCB | §1 |
+| R2 | Study KinCony AIO / KC868-A128 MOSFET outputs as reference; SVC is 24 V only | §2 |
+| R3 | Support 24 V DC contactor coils **and** 24 V DC slim interface relays (driving external AC contactors) | §3 |
+| R4 | Total installed-cost comparison (PSU, relay, contactor, DIN space, wiring) | §4 |
+| R5 | Compare ≥ 3 output-driver types | §5 |
+| R6 | Fix the TPS27S100 IN/EN/IMON/FLT errors; design hardware keep-alive gating | §6 |
+| R7 | Safety truth table for I²C hang, expander stuck ON, short, brown-out, reset — not firmware-only | §7 |
+| R8 | Expansion connector 2 × 9 with separate OUT_FAULT_N and IOX_INT_N | §8 |
+| R9 | RoomBus 24 V separation (no PSU back-feed) | §9 |
+| R10 | Field Bus A/B independently configurable; mmWave via RS-485 | §10 |
+| R11 | Re-check the GPIO budget; reconcile RoomBus with the original SVC-200 spec before the protocol freeze | §11, §12 |
+| R12 | Outputs OFF during reboot; critical loads use an external system; no safety bypass | §7 row 14, §13 |
+| R13 | Core BOM + PCB + PCBA target **$18–20 @100**; separate EVT 5-unit estimate | §14 |
+| R14 | Codex may start Bus Manager, drivers and host-side unit tests now; hardware pin map not frozen | §15 |
 
 ---
 
-## 2. Architecture block diagram
+## 1. Fixed architecture (unchanged from v3) [APPROVED]
+- **D1:** 24 VDC SELV from external certified DIN-rail PSU(s). **No mains on any SVC PCB.**
+- **D2/D3:** Outputs switch **24 V coils only**: 24 V DC contactor coils or 24 V DC slim interface relays. No relays and no load switching on the boards.
+- **D4:** ESP32-S3-WROOM-1-**N8**, with Wi-Fi, MQTT and native USB.
+- **D8′:** No LAN on either product.
+- **D6:** SVC-100 = Core. SVC-200 = Core + Expansion.
+- **D7:** Core 4-layer.
+- **D17–D22:** RS-485 #1 RoomBus, #2 Field Bus A (Core), #3 Field Bus B (Expansion). Field buses are independently configurable. mmWave, T/RH, meter, A/C and curtain are all RS-485 field devices. Presence sensor optional.
 
+---
+
+## 2. Reference study: KinCony KC868-A series / AIO (architecture only)
+> We study **architecture** from public product information and forum answers. **No KinCony PCB files, schematics or geometry are copied.** Commercial boards are **not** evidence of regulatory compliance.
+
+| Observation (KinCony public info) | Relevance to SVC |
+|---|---|
+| A-series MOSFET outputs are **P-MOS high-side**: the output sources 12/24 V when ON (admin answer for KC868-A16; the parameter sheet lists "MOSFET PNP" outputs for A128/A64) | Same topology as SVC: high-side switch, coil returns to 0 V. Confirms the market-accepted wiring |
+| Outputs drive **"extend relay or DC contactor"** coils; AC loads are switched by those external devices (B24M, A16 answers) | Same split as SVC D2/D3 |
+| Boards were updated to accept **DC 12–24 V**. Output voltage = supply voltage | SVC is **24 V only**: one coil-voltage family, simpler stock and FMEA |
+| A freewheel/snubber diode is present across the outputs (forum redraw of the KC868 output) | SVC: the smart driver's internal clamp plus an external TVS per channel [VERIFY] |
+| Inputs are **opto-isolated** on A-series | SVC field inputs are SELV-only. Opto is optional; protection is decided per input (S7) |
+| With 2 PSUs, KinCony advises **tying the GNDs** | SVC §9: common 0 V by design; PSU earthing rule |
+| B24M uses a "max 10 A driver IC" per channel | SVC coils need ≤ 1 A, so smaller drivers suffice |
+| Not seen in the public info: hardware keep-alive gating, current-limited outputs on A128/AIO, a rail cut-off | **SVC adds these** (§6, §7): the main safety differentiator |
+
+---
+
+## 3. Supported coil loads [APPROVED R3]
+| Load | Typical coil (24 V DC) | Driver requirement |
+|---|---|---|
+| A. 24 V DC (or AC/DC electronic) modular contactor, e.g. CHINT NCH8-Z 24 V AC/DC | Pull-in/hold power **TBD from CHINT** (inrush of electronic coils can be several × hold) [VERIFY] | ≥ 1 A per channel at inrush, current limit above the inrush, inductive turn-off |
+| B. 24 V DC slim interface relay 6.2 mm (switches an external 230 V AC contactor coil, or a small load ≤ 6 A directly) | ~10–14 mA (e.g. Finder 38 series 10.4 mA; Murrelektronik 12–14 mA) | ≥ 50 mA. Any driver in §5 is enough |
+
+**Design rule:** every channel is sized for **Load A** (worst case), so the installer can choose A or B per channel without a board variant.
+
+---
+
+## 4. Total installed-cost comparison per room (4 channels) [R4]
+
+**Model** (THB, per channel unless noted). The prices must be replaced with CNX's real purchase prices: the formulas stay valid.
+- C_AC = AC-coil (230 V) modular contactor.
+- C_DC = 24 V DC/AC-DC contactor ≈ **2 × C_AC** (Product Owner input).
+- R_S = slim 24 V DC interface relay.
+  - Retail reference: RS Thailand RS PRO 6.2 mm 24 V DC relay, pack of 5 ≈ ฿2,525 → **≈ ฿505 each**.
+  - Generic/volume brands are expected to be lower [VERIFY local supplier price].
+- L = extra wiring/termination labour per slim relay (2 extra terminations + 230 V coil wiring).
+- PSU: coil power drives the 24 V PSU size.
+
+| Item | Option A: 24 V DC contactor | Option B: slim relay + 230 V AC contactor | Option B′: slim relay alone (small loads ≤ 6 A, e.g. lighting circuits) |
+|---|---|---|---|
+| Switching parts / channel | C_DC = 2·C_AC | R_S + C_AC | R_S |
+| DIN width / channel | contactor only (≈ 18 mm) | contactor + 6.2 mm | 6.2 mm |
+| Extra wiring | none | L (230 V coil loop from relay contact to contactor A1) | none (load wired to the relay contact) |
+| 24 V coil power (4 ch) | 4 × P_coil(A) (unknown: several W each at pull-in) | 4 × ~0.25 W ≈ 1 W | ≈ 1 W |
+| PSU per cabinet | larger (e.g. 30–60 W class) | small (e.g. 15 W class) | small |
+| Board driver needed | ≥ 1 A/ch | ≥ 50 mA/ch | ≥ 50 mA/ch |
+
+**Break-even per channel:** B is cheaper than A when **R_S + L < C_DC − C_AC = C_AC** (with the 2× ratio), before the PSU saving. B′ is always cheapest where the load fits the relay rating.
+
+**Worked example** (illustrative only: C_AC = ฿400, C_DC = ฿800, R_S = ฿250 generic, L = ฿60):
+- A = ฿800/ch → **฿3,200** per room.
+- B = ฿710/ch → **฿2,840** per room, plus a PSU saving of roughly ฿200–400.
+- Mixed (2 × B′ for lighting + 2 × B) = 2 × 310 + 2 × 710 = **฿2,040** per room.
+
+**Recommendation [PROPOSED]:** offer **B/B′ as the standard installation** and A as an option for customers who want contactor-only cabinets. The board supports both (§3 design rule).
+
+**Open:** real CNX prices for C_AC, C_DC and R_S (local supplier), and the NCH8-Z coil power (CHINT inquiry, still not sent).
+
+---
+
+## 5. Output driver comparison (4 channels) [R5]
+| | (1) Single-channel smart high-side ×4: **TPS27S100A** | (2) Multi-channel smart high-side ×1: **TPS4H160B** (quad) | (3) Protected discrete ×4: 40 V P-MOSFET + NPN level shift + PTC/limiter + TVS + readback |
+|---|---|---|---|
+| Ratings | 3.5–40 V, 80 mΩ, current limit 0.5–6 A by resistor (ILIM), 50–70 V inductive clamp, thermal shutdown | 3.4–40 V, 165 mΩ, 2.5 A/ch nominal, current limit by one CL resistor (all channels), 50–70 V clamp, thermal (THER: auto-retry or latch) | e.g. SI2319CDS 40 V 3 A P-MOS. Limit only via PTC/discrete limiter. Clamp = external TVS |
+| Control pins | **EN** = channel control; **IN** = supply pin (!); DIAG_EN | **IN1–IN4** = channel control (internal pull-downs); DIAG_EN | gate drive from GPIO via NPN |
+| Diagnostics | A: **FLT** open-drain per channel. B: **IMON** current-monitor output | A: **ST1–ST4** per channel. B: **CS** (muxed by SEL/SEH) + global **FAULT** | readback divider only |
+| JLC stock / price @100 | A: C2879389, 333 pcs, **$1.69** ×4 = $6.75 | B: C471053, 2 888 pcs, **$3.07** (A version: 3 pcs in stock) | ≈ $0.35–0.50/ch → $1.4–2.0 |
+| Parts / area | 4 ICs + 4 resistors | **1 IC** + 1 resistor | ~8–10 parts per channel, more area |
+| Short circuit | fast trip < 1 µs, current limit, thermal | same class | PTC: slow (seconds). FET stress. Needs validation |
+| EVT risk / time | low | **low** | **higher** (validation of limit/thermal, more placements) |
+| Fit to Load A and B | yes | yes (2.5 A/ch) | B yes; A only with a validated limiter |
+
+**Decision [PROPOSED]: (2) TPS4H160B** for Core OUT1–4 and Expansion OUT5–8:
+- one IC per 4 channels;
+- cheapest smart option ($3.07 vs $6.75);
+- integrated limit, clamp and thermal protection;
+- global FAULT → OUT_FAULT_N;
+- CS available for per-channel current readback via ADC (optional, see §11).
+
+(3) stays a **post-EVT cost-down candidate**, only if field data shows margin.
+
+---
+
+## 6. Correction of the v3 TPS27S100 error + hardware keep-alive gating [R6]
+
+### 6.1 Errata (v3 was wrong)
+v3 said "TPS27S100**B**", "EN = KA_EN", and used FLT for diagnostics. Per the TI datasheet:
+- **IN** is the **power-supply** pin, not a logic input. **EN** is the channel enable/control input.
+- **FLT** (open-drain fault) exists on **TPS27S100A only**. **IMON** (current monitor) exists on **TPS27S100B only**.
+- **DIAG_EN** enables the diagnostic outputs; protections remain active with EN on.
+
+v3 therefore combined a B part with an A-only pin and called the logic input "IN". **v4 no longer uses TPS27S100 as baseline** (§5). The errata is kept here for traceability.
+- If TPS27S100 is ever used: **EN** = gated command, **IN** = switched 24 V, **A version** for FLT.
+- GPIO signals are renamed **OUTx_CMD** (they were "OUTx_IN") to avoid the IN-pin confusion.
+
+### 6.2 Hardware keep-alive gating — two independent OFF paths
 ```
-                       24 VDC SELV (external certified PSU, one per consumer unit)
-                                    │
- ┌──────────────────────────────────┼──────────────────────── CORE (= SVC-100), 4-layer ───────────────────┐
- │  J_PWR 24V/0V ─► reverse-pol. + TVS + eFuse/fuse ─► 24V_RAIL ─┬─► AP63203 buck ─► 3V3 ─► ESP32-S3-WROOM-1-N8│
- │                                                               │                       │  (Wi-Fi, MQTT, USB) │
- │                                                               │   TLV803 ×2 (POR/BOR) ┘                     │
- │  KEEP-ALIVE: ESP32 KA_ARM ─► 74LVC1G123 monostable ─► KA_EN ──┼────────────┐ (gates ALL driver enables)    │
- │                                                               │            ▼                               │
- │  OUT1..4: ESP32 GPIO ─► high-side driver ×4 (TPS27S100, current-limited, EN=KA_EN) ─► J_OUT1..4 ─► coils   │
- │                                                               │                                            │
- │  RS-485 #1 RoomBus : UART1 ─► THVD2410 + SMAJ30CA ×2 + term/bias DIP ─► J_RB_IN / J_RB_OUT (24V,0V,A,B)  │
- │  RS-485 #2 Field A : UART2 ─► THVD2410 + SMAJ30CA ×2 + term/bias DIP ─► J_FA (24V via PTC, 0V, A, B)     │
- │  Water pulse ×2 (PCNT)  ◄─ protected DI                                                                    │
- │  I²C ─► TCA9555 (keycard DI, wall DI ×4, spare) ─► INT ─► ESP32                                            │
- │      ─► PCF85063A RTC + supercap                                                                           │
- │  SET (GPIO0), status LED, 24 V sense (ADC), OUT_FAULT_N (wired-OR from all drivers)                       │
- │  USB: native USB pads / pogo (flash, console) — no USB-C, no CH340                                         │
- │  J_EXP (16-pin) ─────────────────────────────────────────────────────────────────────────────┐             │
- └──────────────────────────────────────────────────────────────────────────────────────────────┼─────────────┘
-                                                                                                │
- ┌──────────────────────────── EXPANSION (+ Core = SVC-200) ───────────────────────────────────▼─────────────┐
- │  I²C ─► TCA9555 ─► OUT5..8 IN ─► high-side driver ×4 (EN = KA_EN from Core) ─► J_OUT5..8 ─► coils        │
- │  RS-485 #3 Field B : UART0 (GPIO-matrix remapped) ─► THVD2410 + SMAJ30CA ×2 + term/bias ─► J_FB          │
- │  IR head connector : IR_TX (RMT) LED driver, IR_RX (RMT) receiver, 3V3/0V, series-R + clamp              │
- └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ ESP32 KA_ARM (GPIO toggled by the supervisor task in software — NEVER by LEDC/RMT/timer hardware)
+        │ edges
+        ▼
+ 74LVC1G123 monostable (retriggerable, t_W ≈ 100 ms) ── Q = KA_EN
+        ▲ CLR (active low) ◄── wired-AND of: PG_3V3 (TLV803 RESET#) , PG_24V (24 V UV supervisor, threshold ≈ 19 V, hysteresis)
+        │
+ PATH 1 (logic gate):  OUTx_CMD (ESP32 GPIO, 100 k pull-down) ─┐
+                                                               AND (74LVC08) ─► TPS4H160B INx (internal pull-down)
+                       KA_EN ──────────────────────────────────┘
+ PATH 2 (rail cut):    KA_EN ─► NPN ─► 40 V P-MOS (e.g. SI2319CDS class, [VERIFY] current/SOA) ─► 24V_OUT_SW ─► TPS4H160B VS
+                       24V_RAIL ─────────────────────────────────┘
 ```
+- **Either path alone forces all outputs OFF.** Path 1 covers a driver input held high. Path 2 covers a stuck AND gate, a TPS4H160 input fault, or a stuck expander.
+- KA_EN can only be active when 3V3 is good, 24 V is above UV, and software is actively toggling KA_ARM.
+- The supervisor task arms KA_ARM **only if** every output path is healthy:
+  - I²C transactions to the output expander succeed within a timeout;
+  - output readback matches the command;
+  - no unexpected FAULT;
+  - the control loop is alive.
+- A failed health check **stops KA_ARM** → hardware turns all outputs OFF within t_W.
+- **Expansion:** OUT5–8 use the same scheme: TCA6416A outputs AND KA_EN → TPS4H160B, VS from the Core's switched **24V_OUT_SW** (J_EXP), and the TCA6416A **RESET# = KA_EN**, so the expander resets to inputs whenever KA drops.
 
 ---
 
-## 3. GPIO / UART mapping (preliminary, to be agreed with Codex before the schematic)
+## 7. Output safety truth table v4 (Core OUT1–4 and Expansion OUT5–8) [R7]
+**Output ON requires all of:**
+- 24 V ≥ UV threshold;
+- 3V3 good / reset released;
+- KA_EN active;
+- command ON (GPIO, or TCA6416A output);
+- driver not in fault.
 
-### 3.1 UART budget
-ESP32-S3 has **3 UARTs**. The console and flashing use **USB-Serial-JTAG** (native USB), so all 3 UARTs are free for RS-485.
+**"HW"** = enforced in hardware, independent of firmware.
 
-| UART | Port | Product | Pins (GPIO matrix) | Note |
-|---|---|---|---|---|
-| UART1 | RS-485 #1 RoomBus | both | TX 14 / RX 15 / DE 16 | IDF `UART_MODE_RS485_HALF_DUPLEX`, RTS → DE |
-| UART2 | RS-485 #2 Field A | both | TX 17 / RX 18 / DE 21 | same |
-| UART0 | RS-485 #3 Field B | SVC-200 | TX 38 / RX 39 / DE 40 (via J_EXP) | **Remapped away from GPIO43/44**: ROM boot log on GPIO43 never reaches a transceiver. On SVC-100 UART0 is unused |
-| — | mmWave | — | none | mmWave is an RS-485 field device (D21) |
-
-**UART budget: 3 / 3 used on SVC-200, 2 / 3 on SVC-100.** There is no spare UART on SVC-200. That is acceptable, because the console is on USB.
-
-### 3.2 GPIO map (ESP32-S3-WROOM-1-N8)
-Usable pins: IO0–21 and IO35–48 = 36.
-- **Not used for I/O:** IO19/20 (native USB), IO3/45/46 (straps), IO43/44 (U0 ROM log; left free).
-
-| GPIO | Signal | Dir | Board | Note |
-|---|---|---|---|---|
-| 0 | SET button | in | Core | Boot strap. The button only pulls low = download mode when held at reset (wanted) |
-| 1 | V24_SENSE | ADC | Core | Divider. Firmware brown-out threshold for coils (§7) |
-| 2 | OUT_FAULT_N | in | Core | Wired-OR open-drain fault from all 8 drivers |
-| 4–7 | OUT1_IN … OUT4_IN | out | Core | 100 k pull-down: OFF at reset |
-| 8 / 9 | I2C_SDA / I2C_SCL | od | Core + Exp | 2.2 k pull-ups on the Core |
-| 10 | IOX_INT_N | in | Core + Exp | Wired-OR INT of both TCA9555 |
-| 11 | KA_ARM | out | Core | Keep-alive pulse train to the monostable |
-| 12 / 13 | WATER1 / WATER2 | in (PCNT) | Core | Protected pulse inputs |
-| 14 / 15 / 16 | RB_TX / RB_RX / RB_DE | UART1 | Core | DE has a pull-down |
-| 17 / 18 / 21 | FA_TX / FA_RX / FA_DE | UART2 | Core | DE has a pull-down |
-| 38 / 39 / 40 | FB_TX / FB_RX / FB_DE | UART0 | via J_EXP | DE pull-down on the Expansion |
-| 41 / 42 | IR_TX / IR_RX | RMT | via J_EXP | |
-| 47 | EXP_DETECT_N | in | Core | Pulled up on the Core, tied to 0 V on the Expansion |
-| 48 | STATUS_LED | out | Core | |
-| 35, 36, 37 | spare | — | — | Available on N8 (no octal PSRAM) |
-| 43, 44 | not used | — | — | U0 ROM-log pins |
-
-**GPIO count: 27 used, 3 spare (35/36/37).** v2 counted 29/31.
-- Freed by v3: the W5500 (−5) and the mmWave UART (−2).
-- Added by v3: DE pins (+3).
-
-Keycard, wall DI ×4 and OUT5–8 stay on the TCA9555 expanders.
+| # | Condition | Path 1 (AND) | Path 2 (rail) | Output | Enforced by | Detection / report |
+|---|---|---|---|---|---|---|
+| 1 | 24 V absent | — | — | **OFF** | HW (no supply) | — |
+| 2 | **Brown-out**: 24 V < UV (≈ 19 V) | KA_EN cleared | rail OFF | **OFF** | **HW** (24 V supervisor → monostable CLR) | V24_SENSE alarm after recovery |
+| 3 | **3V3 brown-out / reset asserted** (TLV803) | KA_EN cleared; CMD pulled down | rail OFF | **OFF** | **HW** | reset reason |
+| 4 | ROM / bootloader, firmware not armed | KA_EN = 0 | rail OFF | **OFF** | **HW** | — |
+| 5 | Running, command OFF | 0 | on | **OFF** | — | readback |
+| 6 | Running, command ON, healthy | 1 | on | **ON** | — | readback |
+| 7 | **Firmware/task hang** (KA_ARM stops) | KA_EN → 0 within t_W | rail OFF | **OFF ≤ t_W (≈100 ms)** | **HW** | WDT reset follows |
+| 8 | **I²C bus hang** (SDA held low, transaction blocks) | supervisor stops KA_ARM (I²C timeout or loop blocked) | rail OFF | **OFF (all channels)** | **HW after detection**: a blocked loop stops KA_ARM by itself. A timeout makes the supervisor stop it | I²C error; bus-clear (9 SCL pulses) attempted before re-arm |
+| 9 | **Expander output stuck ON** while firmware healthy (OUT5–8) | readback ≠ command → supervisor stops KA_ARM | **rail OFF** (independent of the expander) | **OFF (all channels)** | **HW enforces**; detection by readback | mismatch alarm. Fault latched until service |
+| 10 | Expander stuck ON **and** firmware hung | KA stops | rail OFF | **OFF** | **HW** | — |
+| 11 | AND gate or driver input stuck high | path 1 lost | **rail OFF when KA drops** | ON only while KA is valid **and** CMD would be ON; **OFF** whenever KA drops. Readback mismatch (CMD = OFF but output on) → supervisor stops KA | HW (path 2) + detection | mismatch alarm |
+| 12 | **Short OUT → 0 V** | — | — | **OFF/limited** (TPS4H160 current limit < 1 µs trip, thermal; THER = auto-retry or latch, chosen at schematic) | **HW** (driver) | FAULT → OUT_FAULT_N |
+| 13 | **Short OUT → 24 V** | — | — | **Coil ON: cannot be prevented by the board** | — | FMEA item. Wiring rule: separate coil return, labelled terminals |
+| 14 | **Reboot / OTA / esp_restart** | GPIOs reset → CMD = 0; KA stops | rail OFF | **OFF during reboot** [APPROVED R12]; restored by policy after boot | **HW** | coil drops once. **Critical continuous loads must use an external system** (not this board). No bypass of the keep-alive |
+| 15 | Expansion unplugged while running | Expansion loses KA_EN / 24V_OUT_SW | — | **OUT5–8 OFF**; Core continues | HW | EXP_DETECT_N |
+| 16 | RoomBus loss > T_loss | per policy | on | **hold last (default) or OFF** per channel | firmware (policy) | bus-loss alarm |
+| 17 | Field Bus A/B fault | unchanged | on | **unchanged** | — | device offline |
+| 18 | Wi-Fi / server loss | unchanged | on | **unchanged**; wall switches still work locally | — | — |
 
 ---
 
-## 4. CNX RoomBus specification (hardware envelope + link proposal)
-
-> **Reconciliation note.** The original SVC-200 RoomBus document has **not been provided** to this repository.
-> - §4.1–4.3 (physical) are the hardware requirements this design will meet.
-> - §4.4 (link layer) is a **[PROPOSED]** baseline. **If the existing SVC-200 RoomBus spec differs, the reviewer decides which one governs.** This section is then aligned to it before the freeze.
-
-### 4.1 Physical
-| Item | Value |
-|---|---|
-| Medium | RS-485 half-duplex, 1 twisted pair A/B + 0 V reference (+ optional 24 V pair) |
-| Connector | Pluggable terminal 5.08 mm, 4-pin: **24V(opt), 0V, A, B**. Two per device (IN/OUT) for daisy chain |
-| Cable | Shielded twisted pair, 120 Ω (e.g. 2×2×0.5 mm²). Shield to 0 V at **one** point (the master) |
-| Topology | Linear daisy chain. Stubs ≤ 0.3 m. No star |
-| Termination | 120 Ω at **both ends**. Selectable on every device (DIP), default OFF |
-| Failsafe bias | At **one** node only (the bus master), selectable (DIP), ≈ 560 Ω–1 kΩ pull-up/pull-down. THVD2410 also has internal idle/open/short failsafe |
-| Unit load | THVD2410 = 1/8 UL. **Design limit ≤ 32 devices per segment** (margin for long cable and EMC) |
-| Rate / length | Default 115 200 bit/s, configurable 9 600–115 200. Planning length ≤ 300 m at 115 200 [to be validated in EVT] |
-| Fault tolerance | A/B to 24 V or 0 V short: **no damage** (THVD2410 ±70 V + SMAJ30CA standoff 30 V > 26.4 V). Communication stops on that segment until the fault is cleared |
-
-### 4.2 Power on the bus
-- Every consumer unit has its **own 24 V PSU**. Device logic and coils are powered locally.
-- The bus **24 V pin is optional**. It may power small passive devices (≤ 0.5 A per segment, fused at the source).
-- It must **not** be used to feed coils of another cabinet.
-- **0 V reference is always connected.**
-
-### 4.3 Grounding and isolation
-- The RoomBus is **non-isolated by design**. All SVC-family devices on one RoomBus share 0 V through the bus 0 V wire, and their PSUs are SELV.
-- A RoomBus that leaves a building or crosses a separately earthed area needs an **isolated RS-485 repeater** (accessory). This is not on the boards.
-
-### 4.4 Link layer [PROPOSED]
-| Item | Proposal |
-|---|---|
-| Framing | **Modbus RTU** framing (8 data bits; parity/stop configurable, default 8N1), CRC-16 |
-| Roles | One master per RoomBus segment (server gateway, or SVC-200 acting as room master). SVC-100 is a slave by default |
-| Addressing | 1–247, unique per segment. Set at commissioning (Wi-Fi/USB/app) and stored in NVS. No DIP address |
-| Data model | CNX register map per device profile: identity/version, output commands + state, input states, meter/sensor mirrors, alarms, keep-alive/heartbeat register |
-| Heartbeat | The master writes a heartbeat register at ≤ 1 s. A device declares **bus-loss** after a configurable T_loss (default 5 s) |
-| Bus-loss behaviour | Outputs go to the **configured per-channel policy**: hold last state (default), or OFF. **Wall-switch local control keeps working** (D12) |
-| Broadcast | Address 0, write-only (e.g. "all OFF", time sync) |
-| Firmware update | Not over RoomBus in R8 (Wi-Fi OTA / USB) |
-
----
-
-## 5. Field Bus specification (Field Bus A on Core, Field Bus B on Expansion)
-
-### 5.1 Hardware
-- Same port design as RoomBus: THVD2410, SMAJ30CA on A and B, term/bias DIP.
-- Connector: 4-pin pluggable **24V (via PTC 0.25–0.5 A hold), 0V, A, B**.
-- Both ports are identical, so any field device can sit on A or B.
-
-### 5.2 Configuration (per bus, independent) [APPROVED v3]
-| Parameter | Range / values | Default |
-|---|---|---|
-| Baud rate | 1 200 – 115 200 | 9 600 |
-| Data bits | 8 | 8 |
-| Parity | None / Even / Odd | None |
-| Stop bits | 1 / 2 | 1 |
-| Protocol | `modbus_rtu` or one **tested proprietary driver** (e.g. a curtain-motor protocol) | `modbus_rtu` |
-| Device list | per device: driver, address, register map/profile, polling interval, response timeout, retries | — |
-| Response timeout | 20 – 2 000 ms per device | 200 ms |
-| Polling interval | 100 ms – 3 600 s per device | device profile |
-| Retries / back-off | 0 – 5, exponential back-off on repeated timeout | 2 |
-| Inter-frame gap | ≥ 3.5 character times (Modbus) | auto |
-
-### 5.3 Rules
-1. All devices on one bus must use **compatible line parameters** (baud, parity, stop). The configuration tool rejects mismatches.
-2. **Modbus addresses are unique per bus.** Duplicates are rejected at configuration time.
-3. **One protocol family per bus**, unless a driver is explicitly tested and certified for coexistence (e.g. a proprietary curtain protocol is not mixed with Modbus on the same bus).
-4. Only **tested device drivers** are allowed. A driver = protocol + register map + scaling + limits.
-5. **Fault containment**:
-   - each bus runs in its own task with its own timeouts;
-   - a timeout or fault on one bus, or on one device, **must not block** the other bus, the RoomBus, the outputs or the wall-switch local control;
-   - a faulty device is marked offline and polled with back-off.
-
-### 5.4 Supported devices (assignable to A or B by compatibility) [APPROVED v3]
-| Device | Typical interface | Notes |
-|---|---|---|
-| Electricity meter | Modbus RTU | Model-specific register map (driver) |
-| Modbus A/C (thermostat / FCU / gateway) | Modbus RTU | Writes setpoint/mode: rate-limited |
-| mmWave presence sensor | RS-485 (Modbus or vendor protocol) | **Optional.** Mounted in the room, cabled to the cabinet |
-| Temperature / humidity sensor | Modbus RTU | Often the same room-sensor head as mmWave |
-| RS-485 curtain motor | Modbus or proprietary | Proprietary only via a tested driver |
-
----
-
-## 6. Core / Expansion interface (J_EXP, 2 × 8, 2.54 mm or board-to-board)
-
+## 8. Core ↔ Expansion connector J_EXP: **2 × 9 (18 pins)**, 2.54 mm [R8]
 | Pin | Signal | Dir (Core view) | Note |
 |---|---|---|---|
-| 1, 2 | 24V_RAIL | out | Fused on the Core (Expansion coils ≤ 4 × coil current) |
+| 1 | 24V_RAIL | out | Unswitched: Expansion logic supply (local LDO/buck → 3V3 optional) and Field Bus B device supply via PTC |
+| 2 | 24V_OUT_SW | out | **Switched by KA_EN (path 2)**: VS of the Expansion TPS4H160B. Pin current ≤ 2 A [VERIFY header rating] |
 | 3, 4 | 0V | — | |
-| 5 | 3V3 | out | Expansion logic (TCA9555, THVD2410, IR) ≤ 50 mA |
+| 5 | 3V3 | out | ≤ 50 mA (TCA6416A, THVD2410 logic, IR) |
 | 6 | 0V | — | |
-| 7 / 8 | I2C_SDA / I2C_SCL | od | Expander address differs from the Core's |
-| 9 | KA_EN | out | **Gates the Expansion driver enables** (same monostable as the Core) |
-| 10 | IOX_INT_N | od in | Wired-OR |
-| 11 / 12 / 13 | FB_TX / FB_RX / FB_DE | out/in/out | UART0 |
-| 14 / 15 | IR_TX / IR_RX | out/in | RMT |
-| 16 | EXP_DETECT_N | in | 0 V on the Expansion = present. OUT_FAULT_N also needs a pin: open item (merge with IOX_INT_N, or move to a 2×9 connector) |
+| 7 / 8 | I2C_SDA / I2C_SCL | od | |
+| 9 | KA_EN | out | Gates the Expansion AND gates **and** the TCA6416A RESET# |
+| 10 | **OUT_FAULT_N** | in (od) | Wired-OR of the TPS4H160B FAULT outputs (Core + Expansion) → GPIO 2 |
+| 11 | **IOX_INT_N** | in (od) | Wired-OR of the expander INTs → GPIO 10 (separate from OUT_FAULT_N) |
+| 12 / 13 / 14 | FB_TX / FB_RX / FB_DE | out/in/out | UART0 (GPIO 38/39/40). DE pull-down on the Expansion |
+| 15 / 16 | IR_TX / IR_RX | out / in | RMT (GPIO 41/42) |
+| 17 | EXP_DETECT_N | in | Tied to 0 V on the Expansion |
+| 18 | 0V | — | |
 
-- Hot-plug is not supported: connect with power off.
-- Expansion removed while running → its outputs lose 24V/KA_EN = OFF (§7).
-
----
-
-## 7. Output safety truth table (applies to OUT1–4 on the Core and OUT5–8 on the Expansion)
-Driver output ON requires **all** of: 24 V present above UVLO, 3V3 valid with reset released, **KA_EN active** (keep-alive pulses arriving), channel command = ON, and the driver not in fault.
-
-| # | Condition | 24V | Reset | KA_EN | IN cmd | Driver | **Output** | Detection |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 24 V absent | 0 | — | — | — | — | **OFF** | — |
-| 2 | Power-up / reset asserted (TLV803) | ok | active | 0 | pulled-down | — | **OFF** | — |
-| 3 | ROM / bootloader, firmware not yet armed | ok | released | 0 | x | — | **OFF** | — |
-| 4 | Running, command OFF | ok | released | 1 | 0 | ok | **OFF** | state readback |
-| 5 | Running, command ON | ok | released | 1 | 1 | ok | **ON** | state readback |
-| 6 | Firmware stall / task hang (no KA pulse > t_W ≈ 100 ms) | ok | released | →0 | x | — | **OFF within t_W** | watchdog reset follows |
-| 7 | Brown-out: 24 V below the coil drop-out band (firmware threshold on V24_SENSE, e.g. < 19 V) | low | released | 1 | forced 0 | — | **OFF (firmware)** | alarm |
-| 8 | OUT shorted to 0 V | ok | released | 1 | 1 | current-limit / thermal | **OFF (limited)**, auto-retry per driver | OUT_FAULT_N |
-| 9 | OUT shorted to 24 V | ok | x | x | x | — | **ON (coil energised): cannot be prevented by the board** | FMEA item. Wiring practice |
-| 10 | I²C/TCA9555 fault or reset (OUT5–8) | ok | released | 1 | expander pins default to input + pull-down | — | **OFF** | I²C error count |
-| 11 | Expansion unplugged while running | — | — | — | — | — | **OUT5–8 OFF**; Core unaffected | EXP_DETECT_N |
-| 12 | RoomBus loss > T_loss | ok | released | 1 | per policy | ok | **hold last (default) or OFF** (per channel) | bus-loss alarm |
-| 13 | Field Bus A/B fault | ok | released | 1 | unchanged | ok | **unchanged** (no output effect) | device offline |
-| 14 | Wi-Fi / server loss | ok | released | 1 | unchanged | ok | **unchanged**; wall switches still work | — |
-| 15 | OTA / planned reboot | ok | → reset | →0 | — | — | **OFF during reboot**, restored by policy after boot | coil drops once |
-
-**Open safety item (S8).** Row 15 and row 2 imply that the contactors drop out at every reboot. If some loads need **"hold through reboot"** (e.g. refrigeration), that needs a latching contactor/relay or an external policy. This is listed for the reviewer, not solved in hardware.
+Hot-plug is not supported.
 
 ---
 
-## 8. RS-485 protection, termination, failsafe bias, isolation boundary
+## 9. RoomBus 24 V separation (no PSU back-feed) [R9]
+**Rule:** each cabinet's board is powered **only from its own local PSU** via J_PWR.
 
-| Check | Design | Status |
+| Element | Design [PROPOSED] |
+|---|---|
+| J_RB_IN / J_RB_OUT pin "24V" | **Pass-through only** (IN ↔ OUT copper link). **Not connected** to the board's 24V_RAIL by default |
+| Bus-powered option (small devices only) | DNP footprint: ideal-diode controller + N-FET (or Schottky) + fuse from the bus 24V pin into 24V_RAIL. **OR-ing prevents reverse current** into the bus. Not fitted on SVC-100/200 by default |
+| J_PWR input | Reverse-polarity protection (ideal diode/series FET) + TVS + fuse/eFuse. A board can never source current back into its J_PWR |
+| Field connectors (24 V via PTC) | Series **Schottky/ideal diode board → field only**, so a field device with its own 24 V supply cannot back-feed the board rail |
+| 0 V | **Common 0 V** along the RoomBus (signal reference). Every PSU must have a **floating (SELV) output** or be earthed at **one** point only (avoids ground loops). KinCony makes the same common-GND recommendation for multi-PSU setups |
+
+---
+
+## 10. Field Bus A/B (unchanged from v3 §5) [APPROVED R10]
+- Independently configurable: baud, parity, stop bits, protocol, device address, response timeout, polling interval.
+- Modbus RTU plus tested proprietary drivers.
+- Compatible line parameters per bus. Unique Modbus addresses per bus. One protocol family per bus unless a driver certifies coexistence.
+- Devices: meter, A/C, **mmWave (RS-485, optional)**, T/RH, curtain.
+- Hardware per port:
+  - THVD2410 (±70 V bus fault, ±25 V common mode, 1/8 UL);
+  - **SMAJ30CA** on A and B (does not conduct on a 24 V miswire);
+  - DIP-selectable 120 Ω termination and failsafe bias;
+  - 24 V field supply via PTC + back-feed diode (§9).
+
+---
+
+## 11. GPIO / UART budget v4 [R11]
+- **UART:** unchanged.
+  - UART1 RoomBus (14/15/16).
+  - UART2 Field A (17/18/21).
+  - UART0 Field B (38/39/40, remapped away from GPIO43/44).
+  - Console on USB-Serial-JTAG. **3/3 on SVC-200.**
+- **GPIO changes vs v3:**
+  - OUTx_IN renamed **OUTx_CMD** (GPIO 4–7).
+  - **No new GPIO** for the gating: KA_EN, CLR, the rail switch and the expander RESET# are hardware.
+  - Output readback OUT1–4 and the KA_EN state go to **spare TCA9555 inputs** on the Core. The TCA9555 has 16 I/O: keycard 1 + wall DI 4 + readback 4 + KA_EN 1 + PG_24V 1 = 11, so **5 spare**.
+  - Expansion readback OUT5–8 goes to TCA6416A inputs (4 outputs + 4 readback + 8 spare).
+- **Result: 27 GPIO used, 3 spare (35/36/37)**, unchanged from v3.
+- Optional: the TPS4H160B CS → ADC for current readback needs SEL/SEH (2 GPIO) + 1 ADC. If adopted, **0 spare**. Recommendation: **not for EVT** (FAULT + voltage readback are enough).
+
+---
+
+## 12. RoomBus reconciliation status [R11] — **BLOCKER for protocol freeze**
+- The original **SVC-200 RoomBus specification could not be found**. Searched:
+  - this repository (all branches pushed);
+  - the attached GitHub repos;
+  - the connected Mac folder (`svc-100` only);
+  - past chats.
+- §4 of v3 (physical layer) stays as the hardware envelope.
+- The link layer (§4.4 v3, Modbus-RTU framing proposal) is **not frozen**.
+
+**Needed:** the SVC-200 RoomBus document (file or location). Until then:
+- hardware may proceed: the physical layer is independent of framing;
+- Codex keeps RoomBus behind its own interface (§15);
+- **protocol freeze is blocked.**
+
+---
+
+## 13. Reboot behaviour and critical loads [APPROVED R12]
+- All outputs are OFF during reset/reboot/OTA (table rows 3, 4, 7, 14).
+- There is no "hold through reboot" feature and no keep-alive bypass.
+- Loads that must not drop (e.g. refrigeration, life-safety, pumps that must not stop) must be wired so they **do not depend on an SVC output**: e.g. contactor default state, an external timer/controller, or not controlled by SVC.
+- This rule goes into the installation guide.
+
+---
+
+## 14. Cost: Core target $18–20 @100 [R13] and EVT 5-unit estimate
+
+### 14.1 Core (SVC-100) BOM + PCB + PCBA @100 (estimate)
+| Item | Part (LCSC) | $ |
 |---|---|---|
-| Miswire 24 V onto A or B | THVD2410: ±70 V DC bus fault protection, common-mode −25…+25 V. TVS **SMAJ30CA** (30 V standoff): it does not conduct at 24 V +10 % (26.4 V). TI's reference design uses the same TVS for this reason | **Passes by datasheet**. To verify with a bench test in EVT |
-| Miswire 24 V onto 0 V of the field connector | Field 24 V pin is behind a PTC. Board 0 V is common | PTC trips; no damage expected. Bench test |
-| 24 V into DI / wall-switch / water inputs | Series R + clamp to 3V3 sized for 30 V continuous; RC filter | Design rule for the schematic |
-| 24 V into the IR head connector | Series R + clamp on IR_TX/IR_RX; IR LED driver from 24 V via a transistor | Design rule |
-| ESD / EFT / surge | THVD2410 ±12 kV IEC contact, ±4 kV EFT. SMAJ30CA for surge. Cable shield at one point | Surge level to be set by the EMC plan |
-| Termination | 120 Ω per port, DIP-selectable | — |
-| Failsafe bias | Per port, DIP-selectable, only at the master/one node per bus | — |
-| Isolation boundary | **No galvanic isolation on the boards** (all SELV, common 0 V). Third-party field devices that sit on mains (meters, A/C) must have their own isolated RS-485 (per their certification). Inter-building runs need an isolated repeater | **Reviewer to confirm** |
+| MCU | ESP32-S3-WROOM-1-N8 (C2913198) | 3.38 |
+| 3.3 V buck | AP63203 (JLC stock 0) → **alternate** 3.8–32 V-class buck [VERIFY] | 0.60 |
+| RS-485 ×2 | THVD2410DRBR (C5215923, 3 439 pcs) | 2.36 |
+| Bus TVS ×4 | SMAJ30CA (C10755) | 0.29 |
+| Output driver | **TPS4H160BQPWPRQ1** (C471053, 2 888 pcs) | 3.07 |
+| Gating | 74LVC08 quad AND (≈0.12) + rail P-MOS 40 V (SI2319CDS class ≈0.09) + NPN | 0.25 |
+| Keep-alive | 74LVC1G123 (C513291) | 0.29 |
+| Supervisors | TLV803 (3V3) + 24 V UV supervisor (adjustable, [VERIFY] part) | 0.45 |
+| IO expander | TCA9555PWR (C465732) | 0.42 |
+| RTC | PCF85063ATT (C165608) + supercap | 0.80 |
+| 24 V input | reverse-pol. + TVS + fuse/eFuse | 0.60 |
+| Field port | PTC + back-feed Schottky | 0.20 |
+| DI protection, passives, LED, buttons, DIP | — | 1.50 |
+| Connectors | screw/pluggable 5.08 (fixed screw terminals preferred for cost) | 2.00 |
+| PCB 4-layer (~75 × 60 mm) | est. | 1.50 |
+| SMT assembly + amortised setup @100 | est. | 2.00 |
+| **Core total** | | **≈ $19.8** → **within $18–20** |
+
+Remaining risk items:
+- the buck alternate;
+- connectors (pluggable vs screw);
+- PCB size after placement.
+
+The TPS4H160B (vs 4 × TPS27S100 in v3) brings the estimate down from $22.7.
+
+### 14.2 Expansion @100 (estimate)
+TPS4H160B 3.07 + 74LVC08 0.12 + TCA6416A ~0.6 + THVD2410 + 2 × SMAJ30CA 1.33 + IR interface 0.4 + PTC/diode 0.2 + J_EXP/connectors 2.0 + PCB 2-layer + assembly 1.5 ≈ **$9.2**.
+**SVC-200 board set ≈ $29.**
+
+### 14.3 EVT — 5 units (separate estimate, JLC-style, incl. one-off costs)
+| | Core ×5 | Expansion ×5 |
+|---|---|---|
+| PCB (4L / 2L, 5 pcs) | $15–30 | $5–10 |
+| PCBA setup (one side) + stencil + fixture | ≈ $50 | ≈ $40 |
+| Feeder/extended-part loading | ≈ $35–50 | ≈ $15–20 |
+| Components (5 sets + attrition) | ≈ $70–85 | ≈ $35–45 |
+| Shipping to Thailand | ≈ $20–25 (shared) | |
+| **EVT subtotal** | **≈ $190–240** | **≈ $95–115** |
+
+**Off-board EVT test kit (not in the above):**
+- 24 V DIN PSU ×5;
+- sample contactors (Option A) and slim relays (Option B) for the coil tests;
+- room-sensor head samples (RS-485 mmWave, T/RH);
+- an RS-485 meter.
+
+**Single-side assembly** is assumed: all SMT on top, which also supports the EVT cost.
 
 ---
 
-## 9. Preliminary BOM and cost (estimates)
+## 15. Firmware: Codex may start now [APPROVED R14]
+See `R8_CODEX_HANDOFF_BUS_MANAGER.md` (v2):
+- Bus Manager, device drivers and host-side unit tests start now.
+- Pin mapping is **not frozen**: use a board-config abstraction.
+- RoomBus is behind an interface until §12 is resolved.
+- Output supervisor semantics per §6.2 / §7.
 
-### 9.1 Core (SVC-100), qty 100, catalogue prices 2026-12-21
-| Function | Part (LCSC) | Qty | Unit $ | Ext $ |
-|---|---|---|---|---|
-| MCU module | ESP32-S3-WROOM-1-N8 (C2913198) | 1 | 3.38 | 3.38 |
-| 3.3 V buck | AP63203WU-7 (C780769, **JLC stock 0** → alternate needed) | 1 | 0.96 | 0.96 |
-| RS-485 ×2 | THVD2410DRBR (C5215923) | 2 | 1.18 | 2.36 |
-| Bus TVS | SMAJ30CA (C10755) | 4 | 0.07 | 0.29 |
-| Coil drivers | TPS27S100BPWPR (C2680365) | 4 | 1.31 | 5.23 |
-| IO expander | TCA9555PWR (C465732) | 1 | 0.42 | 0.42 |
-| RTC | PCF85063ATT (C165608) + supercap (est. 0.30) | 1 | 0.80 | 0.80 |
-| Supervisors | TLV803SDBZR (C132016) | 2 | 0.16 | 0.32 |
-| Keep-alive | 74LVC1G123DP (C513291) | 1 | 0.29 | 0.29 |
-| 24 V input protection | reverse-pol. + TVS + fuse/eFuse (est.) | — | — | 0.80 |
-| Field PTCs, DI protection, passives, LED, buttons, DIP | (est.) | — | — | 1.80 |
-| Connectors (pluggable 5.08) | (est.) | — | — | 2.50 |
-| PCB 4-layer (~80 × 60 mm) | (est.) | — | — | 1.50 |
-| SMT assembly + fixed costs at 100 | (est.) | — | — | 2.00 |
-| **Core total (estimate)** | | | | **≈ $22.7** |
-
-### 9.2 Expansion (SVC-200 add-on), qty 100
-| Function | Part | Qty | Ext $ |
-|---|---|---|---|
-| Coil drivers | TPS27S100BPWPR | 4 | 5.23 |
-| IO expander | TCA9555PWR | 1 | 0.42 |
-| RS-485 #3 | THVD2410DRBR + SMAJ30CA ×2 | 1 | 1.33 |
-| IR TX/RX interface, protection | (est.) | — | 0.40 |
-| J_EXP + connectors | (est.) | — | 2.00 |
-| PCB 2-layer + assembly | (est.) | — | 1.50 |
-| **Expansion total (estimate)** | | | **≈ $10.9** |
-
-**SVC-200 board set ≈ $33.6.** Not included: the 24 V PSU, contactors/interface relays, room-sensor heads, enclosure.
-
-### 9.3 Gap to the v2 target ($12–18 for the Core) and levers
-- **The estimate ($22.7) is above the target.** The largest item is the 4 smart high-side drivers ($5.2).
-- If **D16 = slim 24 V DC interface relays** (coil ≈ 20–40 mA instead of a contactor coil), the drivers can be a cheaper current-limited high-side stage (e.g. a dual-channel driver, or a discrete PMOS + current limit). Estimated saving **$2.5–3.5**.
-- Connectors ($2.5) are the next lever: a pluggable vs fixed terminal choice.
-- AP63203 has no JLC stock: an alternate buck must be chosen (same 3.8–32 V class).
-- **Realistic Core range after levers: $18–21** at 100 units. Higher volume (500+) lowers PCB/assembly further.
-
----
-
-## 10. Open items (must be closed or accepted before Architecture Freeze)
+## 16. Open items before Architecture Freeze
 | # | Item | Owner |
 |---|---|---|
-| O1 | **SVC-200 RoomBus document**: provide it, and decide whether §4.4 or the existing spec governs | Product Owner / Reviewer |
-| O2 | **D16 coil type**: 24 V DC contactor (≈2× the price of an AC-coil contactor) vs slim 24 V DC interface relay + 230 V AC contactor (and direct switching of small loads by the slim relay) | Product Owner / Reviewer |
-| O3 | Contactor / interface-relay coil data (pull-in/hold power, inrush): needed to size the drivers and the PSU | CHINT inquiry |
-| O4 | J_EXP pin 16: merge OUT_FAULT_N into IOX_INT_N, or move to 2 × 9 | Claude (schematic) |
-| O5 | AP63203 alternate (JLC stock 0) | Claude |
-| O6 | S8 "hold through reboot" requirement for any load class | Product Owner |
-| O7 | Room-sensor head definition (mmWave + T/RH, RS-485): CNX accessory or third-party | Product Owner |
-| O8 | Enclosure sizes for Core and Core + Expansion | Claude / mech |
-
----
-
-## 11. Firmware handoff (Codex)
-See `R8_CODEX_HANDOFF_BUS_MANAGER.md`. Summary:
-- port to ESP32-S3;
-- **configurable RS-485 Bus Manager** (3 independent buses);
-- a **device-driver architecture** with per-device bus assignment and register maps;
-- fault containment between buses and from buses to wall-switch control;
-- RoomBus link per §4.4 (or the reconciled spec);
-- output policy per §7.
+| O1 | **SVC-200 RoomBus document** (§12): blocks the protocol freeze | Product Owner |
+| O2 | Real local prices C_AC, C_DC, R_S → finalise §4 | Product Owner |
+| O3 | NCH8-Z 24 V coil pull-in/hold/inrush (CHINT inquiry not sent) → confirm the TPS4H160 current limit and the PSU size | Product Owner (send) / Claude |
+| O4 | AP63203 alternate (stock) | Claude |
+| O5 | 24 V UV supervisor part + threshold vs coil drop-out | Claude |
+| O6 | TPS4H160 THER mode (auto-retry vs latch) for coil loads | Reviewer |
+| O7 | Room-sensor head (RS-485 mmWave + T/RH): CNX accessory or third party | Product Owner |
+| O8 | Enclosures (Core; Core + Expansion) | Claude / mech |
