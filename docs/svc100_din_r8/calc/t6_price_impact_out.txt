@@ -1,0 +1,6 @@
+A5 terminals     SVC-100: terminal parts @5 $2.18 / @100 $1.60 / @500 $1.40
+A5 terminals     SVC-200: terminal parts @5 $2.96 / @100 $2.18 / @500 $1.91
+A6 T6 terminals  SVC-100: terminal parts @5 $30.30 / @100 $22.50 / @500 $18.90
+A6 T6 terminals  SVC-200: terminal parts @5 $40.90 / @100 $30.40 / @500 $25.50
+Housing change BC 107,6 U22 vs generic 6M: +$2.0 @100 / +$2.0 @500 [ESTIMATE]
+All Phoenix T6 prices are [ESTIMATE] (no quote). Request: Phoenix / distributor quote for the 11 PST+PTDA sets and BC 107,6 UT/OT U22.
