@@ -1,0 +1,19 @@
+   0.12 W  buck loss (0.555 A peak load, avg 0.2 A, eta 85 %)
+   0.49 W  ESP32-S3 average (150 mA)
+   0.26 W  TPS4H160 4 x 0.5 A, 165 mOhm x1.6
+   0.46 W  Q1 3.46 A, 24 mOhm x1.6
+   0.61 W  Q2 2.0 A, 96 mOhm x1.6
+   0.36 W  TPS26600 1.26 A, 150 mOhm x1.5
+   0.32 W  F1 3.46 A, 27 mOhm
+   0.15 W  THVD2410 x2 driving (50 % duty)
+   0.12 W  readback, bias, LEDs, misc
+  total full load 2.90 W, typical 1.0 W
+4M: effective area 214 cm2 -> internal rise 19 K full load (7 K typical); at 45 C consumer-unit air: 64 C (ESP32-S3-WROOM-1 max ambient 85 C; electrolytic 105 C life x2 per -10 K)
+6M: effective area 322 cm2 -> internal rise 13 K full load (4 K typical); at 45 C consumer-unit air: 58 C (ESP32-S3-WROOM-1 max ambient 85 C; electrolytic 105 C life x2 per -10 K)
+8M: effective area 425 cm2 -> internal rise 10 K full load (3 K typical); at 45 C consumer-unit air: 55 C (ESP32-S3-WROOM-1 max ambient 85 C; electrolytic 105 C life x2 per -10 K)
+--- cost per board @100 [ESTIMATE, USD]: parts from BOM A2 $17.01 + ECO adders
+  4M Option C    pcb=3.10 smt=1.85 b2b=0.55 term=1.60 enc=4.00 labour=0.80 parts=17.91 | total 29.81
+  4M Option B    pcb=3.10 smt=1.50 b2b=0.55 term=1.60 enc=4.00 labour=0.80 parts=17.91 | total 29.46
+  6M single PCB  pcb=1.90 smt=1.20 b2b=0.00 term=1.40 enc=5.00 labour=0.40 parts=17.91 | total 27.81
+  8M single PCB  pcb=2.20 smt=1.20 b2b=0.00 term=1.40 enc=6.00 labour=0.40 parts=17.91 | total 29.11
+  5-unit order adders: second PCB design (stencil + setup) ~$25, bottom-side SMT setup ~$15 -> +$8/unit for 4M at 5 units [ESTIMATE]

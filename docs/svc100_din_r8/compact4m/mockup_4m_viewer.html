@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVC-100 R8 DIN 4M concept mock-up</title>
+<meta name="claude:search" content="Interactive 3D concept mock-up of a two-board electronics stack inside a 4-module DIN rail housing. Rotate, zoom, explode the boards apart and hover parts to read their names. Looks like a simple CAD box model on a deep blue band. Also called a PCB stack-up viewer or enclosure fit check.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf6);--band:#0b1f4b;--acc:#e0115f;--panel:light-dark(#f3f5fa,#0e1a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1{font:700 clamp(28px,4vw,44px)/1.05 "Red Hat Display",sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:var(--band);color:#fff;padding:22px 16px}header div{max-width:1240px;margin:auto}header p{margin:8px 0 0;max-width:70ch;opacity:.9}</style>
+<header><div><h1>DIN 4-module concept: two 4-layer boards fit, terminals are the limit</h1>
+<p>SVC-100 R8 Core, Option C: power/output/safety board below, CPU/communication board above. Box model from the study data, not a CAD model; housing envelope per Phoenix Contact BC 71,6 (71.6 × 89.7 × 60.7 mm, PCB 81.54 × 67 mm).</p></div></header>
+<style>main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+#view{width:100%;aspect-ratio:4/3;background:var(--panel);border-radius:6px;position:relative;overflow:hidden}
+#tip{position:absolute;left:10px;bottom:10px;background:var(--band);color:#fff;padding:6px 10px;border-radius:4px;font-size:14px;pointer-events:none}
+aside label{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=range]{width:100%;height:44px}input[type=checkbox]{width:20px;height:20px}
+aside h2{font:700 20px/1.2 "Red Hat Display";margin:12px 0 4px}aside p{font-size:14px;margin:4px 0}
+.k{color:var(--acc);font-weight:600}</style>
+<main><div id="view"><div id="tip">Drag to rotate, scroll to zoom, hover a part</div></div>
+<aside><h2>View</h2>
+<label><input type="checkbox" id="hous" checked> Housing envelope</label>
+<label><input type="checkbox" id="pcbb" checked> CPU board (B)</label>
+<label for="exp">Explode boards</label><input type="range" id="exp" min="0" max="40" value="0">
+<h2>Key numbers</h2>
+<p>Terminal ends: <span class="k">58.7 / 61.0 mm used of 67 mm</span> at 3.81 mm pitch, 29 of 32 positions, needs twin-ferrule daisy-chaining on RoomBus and field bus.</p>
+<p>Board gap A top to B: <span class="k">8.9 mm</span>; B top to shoulder: 3.9 mm.</p>
+<p>B shortened to 67 × 64 mm so the pluggable plugs clear it.</p>
+<p>Concept only: rib, latch and holder positions must come from the vendor STEP.</p></aside></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>{
+const B=[{"name": "housing base (DIN 43880 envelope)", "group": "housing", "x": -35.8, "y": -44.85, "z": 0, "dx": 71.6, "dy": 89.7, "dz": 44.0, "color": "#9aa5b1"}, {"name": "housing front (45 mm window)", "group": "housing", "x": -35.8, "y": -22.5, "z": 44.0, "dx": 71.6, "dy": 45.0, "dz": 16.700000000000003, "color": "#9aa5b1"}, {"name": "PCB A Power/Output/Safety 4L", "group": "pcbA", "x": -33.5, "y": -40.77, "z": 8.0, "dx": 67.0, "dy": 81.54, "dz": 1.6, "color": "#1f6f3f"}, {"name": "PCB B CPU/Comms/HMI 4L (67 x 64)", "group": "pcbB", "x": -33.5, "y": -32.0, "z": 30.0, "dx": 67.0, "dy": 64.0, "dz": 1.6, "color": "#1f4f8f"}, {"name": "J1 PWR 4P", "group": "term", "x": -32.5, "y": 33.52, "z": 9.6, "dx": 16.12, "dy": 7.25, "dz": 9.2, "color": "#2e8b57"}, {"name": "J1 PWR 4P plug", "group": "plug", "x": -32.5, "y": 33.02, "z": 18.799999999999997, "dx": 16.12, "dy": 8.25, "dz": 10.0, "color": "#3cb371"}, {"name": "J6 RoomBus 4P (twin-ferrule daisy)", "group": "term", "x": -15.779999999999998, "y": 33.52, "z": 9.6, "dx": 16.12, "dy": 7.25, "dz": 9.2, "color": "#2e8b57"}, {"name": "J6 RoomBus 4P (twin-ferrule daisy) plug", "group": "plug", "x": -15.779999999999998, "y": 33.02, "z": 18.799999999999997, "dx": 16.12, "dy": 8.25, "dz": 10.0, "color": "#3cb371"}, {"name": "J8 Field bus 4P (twin-ferrule daisy)", "group": "term", "x": 0.9400000000000048, "y": 33.52, "z": 9.6, "dx": 16.12, "dy": 7.25, "dz": 9.2, "color": "#2e8b57"}, {"name": "J8 Field bus 4P (twin-ferrule daisy) plug", "group": "plug", "x": 0.9400000000000048, "y": 33.02, "z": 18.799999999999997, "dx": 16.12, "dy": 8.25, "dz": 10.0, "color": "#3cb371"}, {"name": "J10 AUX 2P", "group": "term", "x": 17.660000000000007, "y": 33.52, "z": 9.6, "dx": 8.5, "dy": 7.25, "dz": 9.2, "color": "#2e8b57"}, {"name": "J10 AUX 2P plug", "group": "plug", "x": 17.660000000000007, "y": 33.02, "z": 18.799999999999997, "dx": 8.5, "dy": 8.25, "dz": 10.0, "color": "#3cb371"}, {"name": "J2 OUT1-4 6P", "group": "term", "x": -32.5, "y": -40.77, "z": 9.6, "dx": 23.74, "dy": 7.25, "dz": 9.2, "color": "#2e8b57"}, {"name": "J2 OUT1-4 6P plug", "group": "plug", "x": -32.5, "y": -41.27, "z": 18.799999999999997, "dx": 23.74, "dy": 8.25, "dz": 10.0, "color": "#3cb371"}, {"name": "J4 DI 6P", "group": "term", "x": -8.16, "y": -40.77, "z": 9.6, "dx": 23.74, "dy": 7.25, "dz": 9.2, "color": "#2e8b57"}, {"name": "J4 DI 6P plug", "group": "plug", "x": -8.16, "y": -41.27, "z": 18.799999999999997, "dx": 23.74, "dy": 8.25, "dz": 10.0, "color": "#3cb371"}, {"name": "J5 Water pulse 3P", "group": "term", "x": 16.18, "y": -40.77, "z": 9.6, "dx": 12.31, "dy": 7.25, "dz": 9.2, "color": "#2e8b57"}, {"name": "J5 Water pulse 3P plug", "group": "plug", "x": 16.18, "y": -41.27, "z": 18.799999999999997, "dx": 12.31, "dy": 8.25, "dz": 10.0, "color": "#3cb371"}, {"name": "F1 fuse 1206", "group": "compA", "x": -29.6, "y": 26.2, "z": 9.6, "dx": 3.2, "dy": 1.6, "dz": 0.9, "color": "#7f8c8d"}, {"name": "D1 SMBJ33CA", "group": "compA", "x": -25.7, "y": 25.2, "z": 9.6, "dx": 5.4, "dy": 3.6, "dz": 2.3, "color": "#7f8c8d"}, {"name": "Q1 DMPH6050 SO-8", "group": "compA", "x": -17.5, "y": 24.0, "z": 9.6, "dx": 5.0, "dy": 6.0, "dz": 1.75, "color": "#7f8c8d"}, {"name": "C1 bulk 220uF 10x10", "group": "compA", "x": -31.15, "y": 6.85, "z": 9.6, "dx": 10.3, "dy": 10.3, "dz": 10.5, "color": "#7f8c8d"}, {"name": "U1 LMR51610 + L1 6x6", "group": "compA", "x": -18.0, "y": 8.5, "z": 9.6, "dx": 12, "dy": 9, "dz": 4.5, "color": "#7f8c8d"}, {"name": "D3 SMBJ3V3", "group": "compA", "x": -5.7, "y": 11.2, "z": 9.6, "dx": 5.4, "dy": 3.6, "dz": 2.3, "color": "#7f8c8d"}, {"name": "U20 TPS26600 + RB protection", "group": "compA", "x": 3.0, "y": 22.0, "z": 9.6, "dx": 14, "dy": 8, "dz": 1.2, "color": "#7f8c8d"}, {"name": "Safety logic SFL/KA/AND (12 SOT/SSOP)", "group": "compA", "x": -5.0, "y": 0.0, "z": 9.6, "dx": 22, "dy": 12, "dz": 1.2, "color": "#c0392b"}, {"name": "Q2 rail switch SO-8", "group": "compA", "x": 20.5, "y": 5.0, "z": 9.6, "dx": 5, "dy": 6, "dz": 1.75, "color": "#c0392b"}, {"name": "U14 TPS4H160 HTSSOP-28 + vias", "group": "compA", "x": -5.0, "y": -17.25, "z": 9.6, "dx": 10, "dy": 6.5, "dz": 1.2, "color": "#7f8c8d"}, {"name": "D9-D12 SS110 freewheel", "group": "compA", "x": -33.0, "y": -26.0, "z": 9.6, "dx": 22, "dy": 4, "dz": 2.3, "color": "#7f8c8d"}, {"name": "Readback dividers", "group": "compA", "x": 12.0, "y": -18.0, "z": 9.6, "dx": 12, "dy": 8, "dz": 0.6, "color": "#7f8c8d"}, {"name": "U17 TCA9555 TSSOP-24 (all field I/O local)", "group": "compA", "x": 18.0, "y": -7.0, "z": 9.6, "dx": 8, "dy": 10, "dz": 1.2, "color": "#7f8c8d"}, {"name": "B2B 2x13 socket", "group": "compA", "x": -31.740000000000002, "y": -5.55, "z": 9.6, "dx": 33.0, "dy": 5.1, "dz": 7.0, "color": "#7f8c8d"}, {"name": "bottom-side passives zone (Option C)", "group": "botA", "x": -29.5, "y": -25, "z": 7.0, "dx": 59.0, "dy": 50, "dz": 1.0, "color": "#d4ac0d"}, {"name": "U15 ESP32-S3-WROOM-1 (antenna at +Y edge)", "group": "compB", "x": -14.0, "y": 6.5, "z": 31.6, "dx": 18, "dy": 25.5, "dz": 3.1, "color": "#8e44ad"}, {"name": "RF keep-out (no copper, both boards)", "group": "compB", "x": -20.0, "y": 26.0, "z": 31.6, "dx": 30, "dy": 6.0, "dz": 0.05, "color": "#f1c40f"}, {"name": "U19/U21 THVD2410 x2 + TVS/PTC", "group": "compB", "x": 13.0, "y": 6.0, "z": 31.6, "dx": 14, "dy": 18, "dz": 2.3, "color": "#5d6d7e"}, {"name": "U18 RTC + Y1 + I2C pull-ups", "group": "compB", "x": 14.0, "y": -13.0, "z": 31.6, "dx": 12, "dy": 10, "dz": 1.2, "color": "#5d6d7e"}, {"name": "J3 USB-C service (front)", "group": "compB", "x": -24.5, "y": -9.7, "z": 31.6, "dx": 9, "dy": 7.4, "dz": 3.3, "color": "#5d6d7e"}, {"name": "SW1-SW3, LEDs (front light-pipes)", "group": "compB", "x": -14.0, "y": -17.0, "z": 31.6, "dx": 24, "dy": 6, "dz": 3.5, "color": "#5d6d7e"}, {"name": "J11 J_EXP 2x9 / HBUS option", "group": "compB", "x": -11.5, "y": -29.55, "z": 31.6, "dx": 23, "dy": 5.1, "dz": 8.5, "color": "#5d6d7e"}, {"name": "B2B 2x13 header (stack ~20 mm)", "group": "compB", "x": -31.740000000000002, "y": -5.55, "z": 16.6, "dx": 33.0, "dy": 5.1, "dz": 13.399999999999999, "color": "#e67e22"}];
+const el=document.getElementById('view'),tip=document.getElementById('tip');
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});el.appendChild(r.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,4/3,1,2000);cam.up.set(0,0,1);cam.position.set(150,-170,130);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.target.set(0,0,22);ctl.update();
+sc.add(new THREE.AmbientLight(0xffffff,.65));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(80,-60,150);sc.add(dl);
+const meshes=[];
+B.forEach(b=>{const g=new THREE.BoxGeometry(b.dx,b.dy,Math.max(b.dz,.05));const hous=b.group==='housing';
+const m=new THREE.MeshLambertMaterial({color:b.color,transparent:true,opacity:hous?.08:(b.group==='botA'?.35:.92),depthWrite:!hous});
+const me=new THREE.Mesh(g,m);me.position.set(b.x+b.dx/2,b.y+b.dy/2,b.z+b.dz/2);me.userData=b;me.userData.z0=me.position.z;
+if(hous){const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x8899aa}));me.add(e)}
+sc.add(me);meshes.push(me)});
+const up=g=>g==='pcbB'||g==='compB';
+function lay(){const e=+document.getElementById('exp').value,h=document.getElementById('hous').checked,p=document.getElementById('pcbb').checked;
+meshes.forEach(m=>{const g=m.userData.group;m.position.z=m.userData.z0+(up(g)?e:0);m.visible=g==='housing'?h:(up(g)?p:true)})}
+['exp','hous','pcbb'].forEach(i=>document.getElementById(i).addEventListener('input',lay));
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+r.domElement.addEventListener('pointermove',ev=>{const rc=r.domElement.getBoundingClientRect();mp.x=(ev.clientX-rc.left)/rc.width*2-1;mp.y=-(ev.clientY-rc.top)/rc.height*2+1;
+ray.setFromCamera(mp,cam);const hit=ray.intersectObjects(meshes.filter(m=>m.visible&&m.userData.group!=='housing'))[0];tip.textContent=hit?hit.object.userData.name:'Drag to rotate, scroll to zoom, hover a part'});
+const ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(el);
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(sc,cam)})();
+}</script></body></html>
