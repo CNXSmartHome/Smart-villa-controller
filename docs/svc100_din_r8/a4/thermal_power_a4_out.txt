@@ -1,0 +1,54 @@
+### SVC-100 4CH @ 0.1 A/coil: I_in 1.84 A (outputs 0.40, RB 1.2, AUX 0.2, IR 0.0, buck 40 mA)
+  input fuse F1 27 mOhm (JFC1206-1450FS)                   0.091 W
+  reverse FET DMPH6050 2 halves || 55 mOhm@125C each       0.093 W
+  rail switch A back-to-back 2x55 mOhm                     0.018 W
+  rail switch B back-to-back 2x55 mOhm                     0.000 W
+  TPS4H160 channels (165 mOhm max@25C, x1.6 hot)           0.011 W
+  TPS4H160 quiescent (VS 24 V x ~5 mA per device)          0.120 W
+  TPS26600 RoomBus 150 mOhm x 1.2 A                        0.216 W
+  buck loss                                                0.174 W
+  3V3 loads (ESP32, logic, transceivers)                   0.792 W
+  readback/sense dividers, LEDs, misc                      0.130 W
+  TOTAL 1.64 W -> housing rise ~ +7 K (6M, h=7.0)   | F1 4.5 A: OK
+
+### SVC-100 4CH @ 0.5 A/coil: I_in 3.44 A (outputs 2.00, RB 1.2, AUX 0.2, IR 0.0, buck 40 mA)
+  input fuse F1 27 mOhm (JFC1206-1450FS)                   0.320 W
+  reverse FET DMPH6050 2 halves || 55 mOhm@125C each       0.325 W
+  rail switch A back-to-back 2x55 mOhm                     0.440 W
+  rail switch B back-to-back 2x55 mOhm                     0.000 W
+  TPS4H160 channels (165 mOhm max@25C, x1.6 hot)           0.264 W
+  TPS4H160 quiescent (VS 24 V x ~5 mA per device)          0.120 W
+  TPS26600 RoomBus 150 mOhm x 1.2 A                        0.216 W
+  buck loss                                                0.174 W
+  3V3 loads (ESP32, logic, transceivers)                   0.792 W
+  readback/sense dividers, LEDs, misc                      0.130 W
+  TOTAL 2.78 W -> housing rise ~ +12 K (6M, h=7.0)   | F1 4.5 A: OVER usable (~3.0 A at 55 C derating) - PWR-1
+
+### SVC-200 6CH @ 0.1 A/coil: I_in 2.35 A (outputs 0.60, RB 1.2, AUX 0.4, IR 0.1, buck 54 mA)
+  input fuse F1 27 mOhm (JFC1206-1450FS)                   0.150 W
+  reverse FET DMPH6050 2 halves || 55 mOhm@125C each       0.152 W
+  rail switch A back-to-back 2x55 mOhm                     0.018 W
+  rail switch B back-to-back 2x55 mOhm                     0.004 W
+  TPS4H160 channels (165 mOhm max@25C, x1.6 hot)           0.016 W
+  TPS4H160 quiescent (VS 24 V x ~5 mA per device)          0.240 W
+  TPS26600 RoomBus 150 mOhm x 1.2 A                        0.216 W
+  buck loss                                                0.232 W
+  3V3 loads (ESP32, logic, transceivers)                   1.056 W
+  readback/sense dividers, LEDs, misc                      0.170 W
+  TOTAL 2.25 W -> housing rise ~ +10 K (6M, h=7.0)   | F1 4.5 A: OK
+
+### SVC-200 6CH @ 0.5 A/coil: I_in 4.75 A (outputs 3.00, RB 1.2, AUX 0.4, IR 0.1, buck 54 mA)
+  input fuse F1 27 mOhm (JFC1206-1450FS)                   0.610 W
+  reverse FET DMPH6050 2 halves || 55 mOhm@125C each       0.621 W
+  rail switch A back-to-back 2x55 mOhm                     0.440 W
+  rail switch B back-to-back 2x55 mOhm                     0.110 W
+  TPS4H160 channels (165 mOhm max@25C, x1.6 hot)           0.396 W
+  TPS4H160 quiescent (VS 24 V x ~5 mA per device)          0.240 W
+  TPS26600 RoomBus 150 mOhm x 1.2 A                        0.216 W
+  buck loss                                                0.232 W
+  3V3 loads (ESP32, logic, transceivers)                   1.056 W
+  readback/sense dividers, LEDs, misc                      0.170 W
+  TOTAL 4.09 W -> housing rise ~ +18 K (6M, h=7.0)   | F1 4.5 A: OVER usable (~3.0 A at 55 C derating) - PWR-1
+
+Hot spots: rail switch A at 4x0.5 A = 0.44 W in SO-8 (RthJA ~ 60-90 K/W board dependent) -> +26..40 K local; TPS4H160 EP must be soldered to a copper area.
+Datasheet RthJA values on the final copper are layout-dependent: thermal closure needs layout + bench (B-series).

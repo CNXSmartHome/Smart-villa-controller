@@ -1,0 +1,26 @@
+## 1. Placement area need per board and variant (SMD + B2B; terminals handled in §2)
+  PCB A SVC-100: courtyard   2219 mm2, x1.8 =   3995 of usable single-side   6711 mm2 ->   60 %  
+  PCB A SVC-200: courtyard   2774 mm2, x1.8 =   4993 of usable single-side   6711 mm2 ->   74 %  
+  PCB B SVC-100: courtyard   1253 mm2, x1.8 =   2255 of usable single-side   6223 mm2 ->   36 %  
+  PCB B SVC-200: courtyard   1292 mm2, x1.8 =   2326 of usable single-side   6223 mm2 ->   37 %  
+  Note: PCB A > ~85 % single-side means bottom-side passives (assembly double-side) - decided at layout, not here.
+
+## 2. Terminal fit at the two 107.3 mm ends (one connection level, 1.0 mm end margin each side, 1.0 mm between blocks)
+  T1 A4 schematic as drawn (independent, 5.08 + 3.81)        SVC-100: 37 pos, length  189.1 / 210.6 mm -> FITS (margin +21.5)
+  T2 independent; RB/AUX to 3.81, PWR/OUT/DI stay 5.08       SVC-100: 37 pos, length  176.4 / 210.6 mm -> FITS (margin +34.2)
+  T3 twin-ferrule daisy (RB, Field A/B), pitches as drawn    SVC-100: 29 pos, length  149.7 / 210.6 mm -> FITS (margin +60.9)
+  T4 independent, all 3.5 mm (rating check needed)           SVC-100: 37 pos, length  144.6 / 210.6 mm -> FITS (margin +66.0)
+  T1 A4 schematic as drawn (independent, 5.08 + 3.81)        SVC-200: 55 pos, length  269.7 / 210.6 mm -> NO FIT (margin -59.1)
+  T2 independent; RB/AUX to 3.81, PWR/OUT/DI stay 5.08       SVC-200: 55 pos, length  254.5 / 210.6 mm -> NO FIT (margin -43.9)
+  T3 twin-ferrule daisy (RB, Field A/B), pitches as drawn    SVC-200: 43 pos, length  213.2 / 210.6 mm -> NO FIT (margin -2.6)
+  T4 independent, all 3.5 mm (rating check needed)           SVC-200: 55 pos, length  217.1 / 210.6 mm -> NO FIT (margin -6.5)
+  T2/T4 change terminal size: allowed only if rating, wire range and retention are kept (4M rule) - needs exact MPN data.
+  T5 two-level (stacked) terminal housing: not available in BC 107,6 (one level); needs another housing family - not modelled.
+
+## 3. 6M mock-up access evidence (SVC-200, terminal arrangement T2; geometry = envelope boxes)
+  Plug top Z = 28.8 mm; PCB B bottom Z = 30.0 mm; PCB B ends at |Y| = 29.0 mm, terminal strips start at |Y| = 31.27 mm
+  -> vertical plug withdrawal path above each terminal is clear of PCB B by 2.27 mm in Y (must be >= plug overhang; VERIFY with plug MPN).
+  Housing front block |Y| <= 22.5 mm: terminal zones at |Y| >= 31.3 mm lie under the shoulder -> screw/release access from the shoulder face. Screwdriver path, wire bend radius and label space: NOT proven (needs vendor STEP + plug drawing).
+  DIP switches (RB, FA, FB termination/bias) are on PCB A under PCB B in the A4 schematic: not reachable after assembly.
+  -> LC-1 (open): move the 3 DIP switches + their 120R/604R/560R networks to PCB B front, or make them reachable through a cover slot. Partition change for A5, not done in A4.
+  ESP32 antenna: module edge at board +X edge with keep-out in both boards; metal-free housing area - LC-2 (open, needs RF check in housing).
