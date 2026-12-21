@@ -1,0 +1,16 @@
+--- C 68 nF X7R, fast-OFF 100 R
+Glitch rejection (input held HIGH, cap starts at 0 V): Vth=3.121 V tau=214 us -> reaches VIL 0.8 V after >= 63 us (fast corner)
+  margin vs 30 us reviewer window: 2.1x
+ON delay to VIH 2.0 V (slow corner): Vth=2.987 V tau=324 us -> 359 us
+Fast-OFF with 100 R: discharge to below VIL in <= 19.1 us (C max, Vf 0.4 V, VOL 0.2 V); peak sink per channel 27.3 mA, 4 ch simultaneous 109 mA
+--- C 68 nF X7R, fast-OFF 220 R
+Glitch rejection (input held HIGH, cap starts at 0 V): Vth=3.121 V tau=214 us -> reaches VIL 0.8 V after >= 63 us (fast corner)
+  margin vs 30 us reviewer window: 2.1x
+ON delay to VIH 2.0 V (slow corner): Vth=2.987 V tau=324 us -> 359 us
+Fast-OFF with 220 R: discharge to below VIL in <= 41.1 us (C max, Vf 0.4 V, VOL 0.2 V); peak sink per channel 12.4 mA, 4 ch simultaneous 50 mA
+--- C 100 nF X7R, fast-OFF 220 R
+Glitch rejection (input held HIGH, cap starts at 0 V): Vth=3.121 V tau=314 us -> reaches VIL 0.8 V after >= 93 us (fast corner)
+  margin vs 30 us reviewer window: 3.1x
+ON delay to VIH 2.0 V (slow corner): Vth=2.987 V tau=477 us -> 528 us
+Fast-OFF with 220 R: discharge to below VIL in <= 60.4 us (C max, Vf 0.4 V, VOL 0.2 V); peak sink per channel 12.4 mA, 4 ch simultaneous 50 mA
+74LVC08A abs max continuous output current +-50 mA/pin, VCC/GND current +-100 mA [VERIFY TI SCAS283]: 100 R gives ~4x27 mA = 108 mA with all four channels turning off together -> exceeds GND rating; A8 selection: 100 nF X7R 25 V + 220 R (>= 3x margin at fast corner incl. -20 % DC bias).
