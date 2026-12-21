@@ -1,5 +1,7 @@
 # R8 Schematic Review Record — Corrections C6 (answers to Independent Review of `a66545a`)
 
+> Addendum 2026-12-21: Building Bus / Wired Server Mode → `R8_BUILDING_BUS_PHY_REVIEW.md` (physical layer) and `R8_CODEX_HANDOFF_MODBUS_BUILDING_BUS.md` (firmware).
+
 **Status:** correction record for the conditional schematic phase, 2026-12-21. Branch `hardware/svc100-din-r8-claude`.
 - Per reviewer decision 11, **no further architecture draft** is issued. The corrections and check results below are recorded here, with the schematic review.
 - Precedence: this record > `R8_V5_REVIEW_RESPONSE.md` > `R8_ARCHITECTURE_DECISIONS.md` (v4).
@@ -209,7 +211,7 @@ LOCKED = SFL stays in INHIBIT; release only by an authorised reset.
 Schematic capture may start on this branch now, with these items to be closed **inside the schematic review** (not as new drafts):
 | # | Item | Owner |
 |---|---|---|
-| S1 | RoomBus 24 V bus supply decision RB-04 (V1 needs the RCU to supply the bus) | Product Owner / Reviewer |
+| S1 | RoomBus 24 V bus supply via eFuse (RB-04) — **approved by PO 2026-12-21** (Building Bus brief); MPN at schematic | Claude |
 | S2 | Board-damage-acceptable OVP concept (§5.4) | Reviewer |
 | S3 | Residual stuck-high pulse windows (§6) | Reviewer |
 | S4 | [VERIFY] items: TPS4H160 fault-report delay, DMPH6050SSD SOA Fig. 12, header pulse rating, hold-up time, fuse MPN | Claude (schematic review) |
