@@ -24,5 +24,5 @@ Qty,Value,Footprint,LCSC,References
 1,BAT54WS,D_SOD-323,C168799,D3
 1,0.22F 5.5V supercap,CP_Radial_D6.3mm_P2.50mm,,C4
 3,THVD2410DR,SOIC-8_3.9x4.9mm_P1.27mm,C1849398,U4 U5 U6
-1,J_B2B header 2x20 2.54mm,PinHeader_2x20_P2.54mm_Vertical,,J2
-2,0R,R_0603_1608Metric,,R15 R16
+1,J_B2B header 2x34 2.54mm,PinHeader_2x34_P2.54mm_Vertical,,J2
+2,0R,R_0603_1608Metric,C21189,R15 R16

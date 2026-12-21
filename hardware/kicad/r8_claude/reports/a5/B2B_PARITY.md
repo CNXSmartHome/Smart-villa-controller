@@ -1,0 +1,74 @@
+# A5 B2B pin parity — KiCad 10 netlists (PCB A ['J15'] / PCB B ['J2'] )
+
+| pin | PCB A | PCB B |
+|---|---|---|
+| 1 | CPU_PRES1_N | CPU_PRES1_N |
+| 2 | NC | NC |
+| 3 | NC | NC |
+| 4 | NC | NC |
+| 5 | GND | GND |
+| 6 | GND | GND |
+| 7 | KA_ARM | KA_ARM |
+| 8 | GND | GND |
+| 9 | GND | GND |
+| 10 | GND | GND |
+| 11 | KA_KILL_N | KA_KILL_N |
+| 12 | GND | GND |
+| 13 | GND | GND |
+| 14 | GND | GND |
+| 15 | FLT_REL | FLT_REL |
+| 16 | GND | GND |
+| 17 | GND | GND |
+| 18 | GND | GND |
+| 19 | OUT_FAULT_N | OUT_FAULT_N |
+| 20 | GND | GND |
+| 21 | GND | GND |
+| 22 | GND | GND |
+| 23 | OUT1_CMD | OUT1_CMD |
+| 24 | GND | GND |
+| 25 | GND | GND |
+| 26 | GND | GND |
+| 27 | OUT2_CMD | OUT2_CMD |
+| 28 | GND | GND |
+| 29 | GND | GND |
+| 30 | GND | GND |
+| 31 | OUT3_CMD | OUT3_CMD |
+| 32 | GND | GND |
+| 33 | GND | GND |
+| 34 | GND | GND |
+| 35 | OUT4_CMD | OUT4_CMD |
+| 36 | GND | GND |
+| 37 | GND | GND |
+| 38 | GND | GND |
+| 39 | OUT5_CMD | OUT5_CMD |
+| 40 | GND | GND |
+| 41 | GND | GND |
+| 42 | GND | GND |
+| 43 | OUT6_CMD | OUT6_CMD |
+| 44 | GND | GND |
+| 45 | GND | GND |
+| 46 | GND | GND |
+| 47 | RB_A | RB_A |
+| 48 | RB_B | RB_B |
+| 49 | FA_A | FA_A |
+| 50 | FA_B | FA_B |
+| 51 | FB_A | FB_A |
+| 52 | FB_B | FB_B |
+| 53 | I2C_SDA | I2C_SDA |
+| 54 | I2C_SCL | I2C_SCL |
+| 55 | IOX_INT_N | IOX_INT_N |
+| 56 | GND | GND |
+| 57 | WATER1 | WATER1 |
+| 58 | WATER2 | WATER2 |
+| 59 | IR_TX | IR_TX |
+| 60 | IR_RX | IR_RX |
+| 61 | SVC_BTN | SVC_BTN |
+| 62 | V24_SENSE | V24_SENSE |
+| 63 | +3V3 | +3V3 |
+| 64 | +3V3 | +3V3 |
+| 65 | NC | NC |
+| 66 | NC | NC |
+| 67 | CPU_PRES2_N | CPU_PRES2_N |
+| 68 | NC | NC |
+
+Mismatches: none (68/68 identical)
