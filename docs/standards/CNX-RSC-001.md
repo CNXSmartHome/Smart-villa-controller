@@ -4,7 +4,7 @@
 |---|---|
 | Owner | CNX Smart Solutions Co., Ltd. — Hardware |
 | Applies to | SVC-100, SVC-200, CNX RoomBus devices, and all future CNX hardware |
-| Revision | 1.0 (draft for Independent Reviewer and PO approval) — 2026-12-22 |
+| Revision | 1.0 + amendments A1–A8, written by Claude from the Independent Reviewer disposition on d72a7be (reviewer to confirm the wording); **pending PO approval** — 2026-12-22 |
 | Origin | RD-A8-BOM-REVIEW and the PO Design-for-Sourcing decision (2026-12-22) |
 
 ## 1. Principle
@@ -35,9 +35,13 @@ Cost is optimised only after every requirement in §3 is met. If a regional part
 2. **No prefix or "close enough" matching.** A family stem (e.g. `74LVC1G08`) is accepted only when the MPN's package code matches the footprint.
 3. **Safety-critical parts** may not be substituted for cost without a focused engineering review. These are: TPS4H160B, TPS26600, THVD2410, TPS3700, TPS3808, hardware keep-alive, fault latch, OVP, fuses, TVS, series protection, and mains-adjacent parts.
 4. **Ratings, thermal margin, fault protection, creepage and clearance** are never reduced. DRC and ERC rules are never relaxed to make a BOM or a layout pass.
-5. **Field-wired parts** (terminals, DIP switches on bus lines, protection) must be rated for the miswire cases the product claims (V-7: 24 V and 48 V passive PoE), not only for nominal levels.
+5. **Field-wired parts** (terminals, DIP switches on bus lines, protection) must be rated for the miswire cases the product claims (V-7: 24 V and 48 V passive PoE, and reverse polarity), not only for nominal levels. The analysis must include **faults below the trip threshold** of any series protection, every switch state, contact voltage and current, and TVS energy coordination. A switch rated below the fault voltage does not "cover" that fault (A5).
 6. **Lifetime:** bulk electrolytic and polymer capacitors ≥ 105 °C. Target 5000 h, or a recorded derating calculation. Operating range −20…+70 °C ambient minimum for DIN-rail products **[PO to confirm]**.
-7. **Identity:** the MPN, manufacturer and LCSC code must be the same part. The MPN code is decoded against the listed attributes (the test does this for Samsung CL, Uni-Royal, Yageo CC/RC and FH).
+7. **Identity (A1):** the MPN, manufacturer and LCSC code must be the same part. This is proven from **two independent sources**:
+   - the distributor listing record (`gen/lcsc_identity.csv`, with date);
+   - the MPN code decode (`gen/mpn_decode.py`).
+   The selection catalog is checked against both and is never its own evidence.
+8. **Regression (A2):** every BOM revision must pass `test_bom_integrity.py` (main BOM and every variant BOM, refs against the KiCad netlist, FIT/DNP parity, unresolved-ref allowlist with exact counts). `test_bom_mutations.py` must show every mutation class caught. A test that misses a known mutation is a defect in the test.
 
 ## 4. Second source
 
@@ -61,12 +65,23 @@ Footprints are standard IPC sizes, so substitutes fit. The layout should allow a
 | R500 | 500 | Primary + approved alternate in stock, or manufacturer lead time ≤ 12 weeks recorded |
 | R1000 | 1000 | As R500, plus a quotation from the CM or distributor |
 
+## 6a. Stock type (A3)
+Every AVL line records its stock type:
+
+- JLC Basic;
+- JLC Extended;
+- LCSC only, not in the JLC assembly DB (consign or global sourcing);
+- global authorised distributor.
+
+A part that is not in the assembly DB is a sourcing action, not a silent assumption.
+
 ## 7. Evidence classes (every BOM / AVL line)
 
 - **Verified:** the attributes were read from the maker's datasheet or the distributor listing. The date and URL are recorded. The identity check passed.
 - **Candidate:** a plausible part with partial evidence, such as an unverified code, stock risk or a missing datasheet check.
 - **Rejected:** fails §3.
 - **Not Verified:** no evidence read yet.
+- **OPEN (A4):** any field without evidence (MOQ, lead time, quote, quote date, stock) is written as OPEN, never left blank or guessed. A quote exists only as a dated document from the supplier.
 
 "Verified" means the documents match the requirement. **It does not mean the part was tested.** Bench qualification is a separate gate. AI or CAD checks are not an independent safety approval.
 
@@ -77,6 +92,17 @@ The CNX DIN enclosure is CNX's own design, 3D-printed in Thailand:
 - Volume: Thai SLS/MJF, or an injection-mould decision at ≥ 1000 units.
 
 Material must be V-0 or have a recorded flammability justification **[PO/Reviewer]**. Only standard M3 inserts and screws are used.
+
+## 8a. Cost and quotations (A6, A7)
+- Design-to-cost targets refer to **500 units** and are not a production commitment.
+- Estimate tables and quote tables are kept separate for 5/100/500/1000 units.
+- Quote-only BOM exports carry only Comment / Designator / Footprint / LCSC / Qty, and list unresolved references as OPEN rows.
+- Nothing is uploaded to a manufacturer or distributor without explicit PO authorisation.
+
+## 8b. EVT parts (A8)
+EVT keeps the parts that the reviewed design was analysed with, for example DMPH6050SSDQ-13 and KEFA/B2B 2x36, and obtains them by exact-MPN quote or consignment.
+
+Alternates are qualified in parallel. A substitute for a safety-related part enters the design only through a focused ECO review.
 
 ## 9. Change control
 A change to this standard needs Independent Reviewer review and PO approval. Each project BOM run must pass `test_bom_integrity.py` (or an equivalent) before review.
