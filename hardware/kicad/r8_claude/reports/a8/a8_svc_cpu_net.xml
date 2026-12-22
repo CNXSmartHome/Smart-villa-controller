@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/taweesakaon/Documents/Claude/Projects/svc-100/.worktrees/r7-claude/hardware/kicad/r8_claude/svc_cpu.kicad_sch</source>
-    <date>2026-12-22T01:08:38</date>
+    <source>/Users/taweesakaon/Documents/Claude/Projects/svc-100/.worktrees/r7-claude/hardware/kicad/r8_claude/_a8_refresh/svc_cpu.kicad_sch</source>
+    <date>2026-12-22T12:49:18</date>
     <tool>Eeschema 10.0.4</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -28,17 +28,17 @@
       <value>10uF</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">CL21A106KAYNNNE</field>
-        <field name="Manufacturer">Samsung (Basic)</field>
-        <field name="LCSC">C15850</field>
+        <field name="MPN">CL21B106KOQNNNE</field>
+        <field name="Manufacturer">Samsung</field>
+        <field name="LCSC">C95841</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="CL21A106KAYNNNE"/>
-      <property name="Manufacturer" value="Samsung (Basic)"/>
-      <property name="LCSC" value="C15850"/>
+      <property name="MPN" value="CL21B106KOQNNNE"/>
+      <property name="Manufacturer" value="Samsung"/>
+      <property name="LCSC" value="C95841"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -59,7 +59,7 @@
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">CC0603KRX7R9BB104</field>
-        <field name="Manufacturer">Yageo (Basic)</field>
+        <field name="Manufacturer">YAGEO</field>
         <field name="LCSC">C14663</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -67,7 +67,7 @@
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value="CC0603KRX7R9BB104"/>
-      <property name="Manufacturer" value="Yageo (Basic)"/>
+      <property name="Manufacturer" value="YAGEO"/>
       <property name="LCSC" value="C14663"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -88,17 +88,17 @@
       <value>1uF</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="MPN">CL10A105KB8NNNC</field>
-        <field name="Manufacturer">Samsung (Basic)</field>
-        <field name="LCSC">C15849</field>
+        <field name="MPN">0603B105K500NT</field>
+        <field name="Manufacturer">FH</field>
+        <field name="LCSC">C90540</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="CL10A105KB8NNNC"/>
-      <property name="Manufacturer" value="Samsung (Basic)"/>
-      <property name="LCSC" value="C15849"/>
+      <property name="MPN" value="0603B105K500NT"/>
+      <property name="Manufacturer" value="FH"/>
+      <property name="LCSC" value="C90540"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -148,7 +148,7 @@
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">CC0603KRX7R9BB104</field>
-        <field name="Manufacturer">Yageo (Basic)</field>
+        <field name="Manufacturer">YAGEO</field>
         <field name="LCSC">C14663</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -156,7 +156,7 @@
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value="CC0603KRX7R9BB104"/>
-      <property name="Manufacturer" value="Yageo (Basic)"/>
+      <property name="Manufacturer" value="YAGEO"/>
       <property name="LCSC" value="C14663"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -178,7 +178,7 @@
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">CC0603KRX7R9BB104</field>
-        <field name="Manufacturer">Yageo (Basic)</field>
+        <field name="Manufacturer">YAGEO</field>
         <field name="LCSC">C14663</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -186,7 +186,7 @@
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value="CC0603KRX7R9BB104"/>
-      <property name="Manufacturer" value="Yageo (Basic)"/>
+      <property name="Manufacturer" value="YAGEO"/>
       <property name="LCSC" value="C14663"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -208,7 +208,7 @@
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">CC0603KRX7R9BB104</field>
-        <field name="Manufacturer">Yageo (Basic)</field>
+        <field name="Manufacturer">YAGEO</field>
         <field name="LCSC">C14663</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -216,7 +216,7 @@
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value="CC0603KRX7R9BB104"/>
-      <property name="Manufacturer" value="Yageo (Basic)"/>
+      <property name="Manufacturer" value="YAGEO"/>
       <property name="LCSC" value="C14663"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -239,7 +239,7 @@
       <fields>
         <field name="Variant">SVC-200 only (DNP on SVC-100)</field>
         <field name="MPN">CC0603KRX7R9BB104</field>
-        <field name="Manufacturer">Yageo (Basic)</field>
+        <field name="Manufacturer">YAGEO</field>
         <field name="LCSC">C14663</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -248,7 +248,7 @@
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Variant" value="SVC-200 only (DNP on SVC-100)"/>
       <property name="MPN" value="CC0603KRX7R9BB104"/>
-      <property name="Manufacturer" value="Yageo (Basic)"/>
+      <property name="Manufacturer" value="YAGEO"/>
       <property name="LCSC" value="C14663"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -505,7 +505,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1002T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25804</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -513,7 +513,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1002T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25804"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -535,7 +535,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1002T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25804</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -543,7 +543,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1002T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25804"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -565,7 +565,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1002T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25804</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -573,7 +573,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1002T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25804"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -595,7 +595,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1001T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C21190</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -603,7 +603,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1001T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C21190"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -625,7 +625,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF2201T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C4190</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -633,7 +633,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF2201T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C4190"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -655,7 +655,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF5101T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C23186</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -663,7 +663,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF5101T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C23186"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -685,7 +685,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF5101T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C23186</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -693,7 +693,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF5101T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C23186"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -715,7 +715,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1003T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25803</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -723,7 +723,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1003T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25803"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -745,7 +745,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1001T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C21190</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -753,7 +753,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1001T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C21190"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -775,7 +775,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1002T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25804</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -783,7 +783,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1002T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25804"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -805,7 +805,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1002T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25804</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -813,7 +813,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1002T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25804"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -835,7 +835,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1002T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25804</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -843,7 +843,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1002T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25804"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -865,7 +865,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1003T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25803</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -873,7 +873,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1003T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25803"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -894,17 +894,17 @@
       <value>120R 0805</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">RC0805FR-07120RL</field>
-        <field name="Manufacturer">Yageo</field>
-        <field name="LCSC">C17437</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0805FR-07120RL"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="LCSC" value="C17437"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -924,17 +924,17 @@
       <value>604R 1% 0805</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">RC0805FR-07604RL</field>
-        <field name="Manufacturer">Yageo</field>
-        <field name="LCSC">C17777</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0805FR-07604RL"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="LCSC" value="C17777"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -954,15 +954,15 @@
       <value>560R 0805 (bias; power rating vs miswire = ECO-9R open)</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">RC0805FR-07560RL [VERIFY LCSC]</field>
-        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0805FR-07560RL [VERIFY LCSC]"/>
-      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -982,15 +982,15 @@
       <value>560R 0805 (bias)</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">RC0805FR-07560RL [VERIFY LCSC]</field>
-        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0805FR-07560RL [VERIFY LCSC]"/>
-      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1010,17 +1010,17 @@
       <value>120R 0805</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">RC0805FR-07120RL</field>
-        <field name="Manufacturer">Yageo</field>
-        <field name="LCSC">C17437</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0805FR-07120RL"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="LCSC" value="C17437"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1040,17 +1040,17 @@
       <value>604R 1% 0805</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">RC0805FR-07604RL</field>
-        <field name="Manufacturer">Yageo</field>
-        <field name="LCSC">C17777</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0805FR-07604RL"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="LCSC" value="C17777"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1070,15 +1070,15 @@
       <value>560R 0805 (bias; power rating vs miswire = ECO-9R open)</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">RC0805FR-07560RL [VERIFY LCSC]</field>
-        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0805FR-07560RL [VERIFY LCSC]"/>
-      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1098,15 +1098,15 @@
       <value>560R 0805 (bias)</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="MPN">RC0805FR-07560RL [VERIFY LCSC]</field>
-        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0805FR-07560RL [VERIFY LCSC]"/>
-      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1127,18 +1127,18 @@
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
         <field name="Variant">SVC-200 only (DNP on SVC-100)</field>
-        <field name="MPN">RC0805FR-07120RL</field>
-        <field name="Manufacturer">Yageo</field>
-        <field name="LCSC">C17437</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="Variant" value="SVC-200 only (DNP on SVC-100)"/>
-      <property name="MPN" value="RC0805FR-07120RL"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="LCSC" value="C17437"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1159,18 +1159,18 @@
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
         <field name="Variant">SVC-200 only (DNP on SVC-100)</field>
-        <field name="MPN">RC0805FR-07604RL</field>
-        <field name="Manufacturer">Yageo</field>
-        <field name="LCSC">C17777</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
+        <field name="LCSC"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="Variant" value="SVC-200 only (DNP on SVC-100)"/>
-      <property name="MPN" value="RC0805FR-07604RL"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="LCSC" value="C17777"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
+      <property name="LCSC" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1191,16 +1191,16 @@
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
         <field name="Variant">SVC-200 only (DNP on SVC-100)</field>
-        <field name="MPN">RC0805FR-07560RL [VERIFY LCSC]</field>
-        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="Variant" value="SVC-200 only (DNP on SVC-100)"/>
-      <property name="MPN" value="RC0805FR-07560RL [VERIFY LCSC]"/>
-      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1221,16 +1221,16 @@
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
         <field name="Variant">SVC-200 only (DNP on SVC-100)</field>
-        <field name="MPN">RC0805FR-07560RL [VERIFY LCSC]</field>
-        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">UNASSIGNED</field>
+        <field name="Manufacturer"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="Variant" value="SVC-200 only (DNP on SVC-100)"/>
-      <property name="MPN" value="RC0805FR-07560RL [VERIFY LCSC]"/>
-      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="UNASSIGNED"/>
+      <property name="Manufacturer" value=""/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1251,7 +1251,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF1003T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C25803</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -1259,7 +1259,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF1003T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C25803"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -1281,7 +1281,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF0000T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C21189</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -1289,7 +1289,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF0000T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C21189"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -1311,7 +1311,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF0000T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C21189</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -1319,7 +1319,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF0000T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C21189"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
@@ -1341,7 +1341,7 @@
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
         <field name="MPN">0603WAF0000T5E</field>
-        <field name="Manufacturer">UNI-ROYAL (Basic)</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
         <field name="LCSC">C21189</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
@@ -1349,7 +1349,7 @@
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="MPN" value="0603WAF0000T5E"/>
-      <property name="Manufacturer" value="UNI-ROYAL (Basic)"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
       <property name="LCSC" value="C21189"/>
       <property name="Sheetname" value="svc_cpu"/>
       <property name="Sheetfile" value="svc_cpu.kicad_sch"/>
