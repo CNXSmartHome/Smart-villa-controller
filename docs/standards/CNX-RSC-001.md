@@ -4,7 +4,7 @@
 |---|---|
 | Owner | CNX Smart Solutions Co., Ltd. — Hardware |
 | Applies to | SVC-100, SVC-200, CNX RoomBus devices, and all future CNX hardware |
-| Revision | 1.1 = 1.0 + amendments A1–A8 (disposition on d72a7be) + A9-1…A9-4 (RD-A9-04, disposition on 2217b3e). Wording written by Claude; reviewer to confirm; **pending PO approval** — 2026-12-22 |
+| Revision | 1.1 = 1.0 + amendments A1–A8 (disposition on d72a7be) + reviewer amendments on 2217b3e (A1/A2 changed, R1–R4 added) + A9-1…A9-4. Reviewer: ACCEPT WITH CHANGES, recommended for PO approval; **pending PO approval** — 2026-12-22 |
 | Origin | RD-A8-BOM-REVIEW and the PO Design-for-Sourcing decision (2026-12-22) |
 
 ## 1. Principle
@@ -41,6 +41,7 @@ Cost is optimised only after every requirement in §3 is met. If a regional part
    - the distributor listing record (`gen/lcsc_identity.csv`, with date);
    - the MPN code decode (`gen/mpn_decode.py`).
    The selection catalog is checked against both and is never its own evidence.
+   **Reviewer amendment (2217b3e):** the manufacturer's and the distributor's records are the identity evidence; the MPN decode is a supplementary check only.
    **A9-1:** the native KiCad netlist is the source of truth for Value, Footprint, Manufacturer, MPN, LCSC and the variant/DNP state of every BOM line (main and variant BOMs). Active parts (D, Q, U, L, Y) are checked for function and package against `gen/active_identity.csv` (maker ordering tables). Safety-critical parts carry a frozen required-fit list; a DNP or a lost variant fails.
 8. **Regression (A2):** every BOM revision must pass `test_bom_integrity.py` (main BOM and every variant BOM, refs against the KiCad netlist, FIT/DNP parity, unresolved-ref allowlist with exact counts). `test_bom_mutations.py` must show every mutation class caught. A test that misses a known mutation is a defect in the test.
    **A9-2:** at least 28 mutations, including edits made consistently in the netlist and every BOM (function swap, package change, safety DNP, variant change). The unresolved-ref allowlist may only change when the cause is fixed, never to make the test pass.
@@ -70,9 +71,9 @@ Footprints are standard IPC sizes, so substitutes fit. The layout should allow a
 ## 6b. Stock requirement per FIT quantity (A9-3)
 The quantity in §6 is a number of **units**. The stock needed for a part line is:
 
-`need = (FIT quantity per unit, worst of the variants being built) × units × factor`
+`need = (FIT quantity per unit, worst of the variants being built) × units × factor + spares`
 
-with factor ×2 for R5 (EVT), ×3 for R100 and ×1 for R500 (plus an alternate or a recorded lead time ≤ 12 weeks). Stock is a dated listing snapshot, not a reservation; unknown stock is OPEN. The check is `docs/svc100_din_r8/calc/stock_req_a9.py`.
+with factor ×2 for R5 (EVT), ×3 for R100 and ×1 for R500, and spares = max(2, 3 %) of parts per line (R1) (plus an alternate or a recorded lead time ≤ 12 weeks). Stock is a dated listing snapshot, not a reservation; unknown stock is OPEN. The check is `docs/svc100_din_r8/calc/stock_req_a9.py`.
 
 ## 6a. Stock type (A3)
 Every AVL line records its stock type:
@@ -114,6 +115,12 @@ EVT keeps the parts that the reviewed design was analysed with, for example DMPH
 Alternates are qualified in parallel. A substitute for a safety-related part enters the design only through a focused ECO review.
 
 **A9-4:** for EVT the safety-critical ICs stay as reviewed (TPS4H160B, TPS26600, THVD2410, TPS3700, TPS3808, TPS7B86, LMR51610, keep-alive and fault-latch logic, DMPH6050SSDQ-13). A part short at R100/R500 is solved by exact-MPN sourcing from another authorised source first; a different MPN is an ECO. No RFQ is sent and no BOM is uploaded without PO authorisation.
+
+## 8c. Reviewer amendments R1–R4 (review of 2217b3e)
+- **R1 Stock:** stock need = parts per unit × units **plus spares/attrition**, never the number of units alone (§6b).
+- **R2 Status ladder:** *Verified* (documents match), *Qualified* (passed engineering/bench qualification) and *Approved for Production* are separate states; one never implies the next.
+- **R3 Footprints:** a standard footprint does not prove that parts from different makers are interchangeable; each alternate needs its own datasheet/drawing check.
+- **R4 3D-printed enclosure:** material, wall thickness, print process and properties of the finished part are evaluated; flame or heat performance is never claimed from the material name (PETG, ASA) alone.
 
 ## 9. Change control
 A change to this standard needs Independent Reviewer review and PO approval. Each project BOM run must pass `test_bom_integrity.py` (or an equivalent) before review.

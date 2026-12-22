@@ -2,9 +2,9 @@
 
 Baseline 2217b3e. **No RFQ sent, no BOM uploaded, nothing ordered.** Stock figures are listing snapshots (`calc/stock_req_a9.out`, `R8_A9_STOCK_REQUIREMENT.csv`).
 
-Standard: `docs/standards/CNX-RSC-001.md` rev 1.1, which adds A9-1…A9-4 (netlist truth, ≥ 28 mutations, stock per FIT quantity, EVT keeps safety ICs). **Note:** the reviewer's exact amendment text was not in the A9 instruction, so the A9 wording is Claude's reading of RD-A9-01/04. The reviewer should confirm it or replace it, then the PO approves.
+Standard: `docs/standards/CNX-RSC-001.md` rev 1.1. It now carries the reviewer's amendments from the 2217b3e review (A1: maker/distributor records are the identity evidence, decode supplementary; A2 + IR-BOM-03; R1 stock per part × units + spares; R2 Verified / Qualified / Approved for Production; R3 standard footprint ≠ interchangeable; R4 3D-print enclosure evaluated on the finished part) plus A9-1…A9-4. Pending PO approval.
 
-## Stock check (need = FIT qty/unit, worst variant × units × factor)
+## Stock check (need = FIT qty/unit, worst variant × units × factor + spares max(2, 3 %))
 
 | Level | Met | Short | OPEN |
 |---|---|---|---|

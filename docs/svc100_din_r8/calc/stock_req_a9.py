@@ -32,7 +32,7 @@ for (mpn, lcsc), q in sorted(qty.items()):
     row = dict(MPN=mpn, LCSC=lcsc or 'OPEN', Value=meta[(mpn, lcsc)], QtyPerUnit_SVC100=q['SVC-100'], QtyPerUnit_SVC200=q['SVC-200'],
                Stock=st if st is not None else 'OPEN', StockSource=src)
     for nm, n, f in LEVELS:
-        need = per * n * f
+        need = per * n * f + max(2, -(-per * n * 3 // 100))   # + spares max(2, 3 %) (reviewer R1)
         row[f'Need {nm} (x{f})'] = need
         if unres: res = 'OPEN (part unresolved)'
         elif st is None: res = 'OPEN (no stock record)'
@@ -43,7 +43,7 @@ out = os.path.join(DOC, 'R8_A9_STOCK_REQUIREMENT.csv')
 with open(out, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 lines = [f'# Stock requirement per FIT quantity - {len(rows)} distinct parts (SVC-100 + SVC-200 FIT lines)', '',
-         'Rule (CNX-RSC-001 rev 1.1 §6b): need = max(FIT qty per unit over the two variants) x build qty x factor; '
+         'Rule (CNX-RSC-001 rev 1.1 §6b): need = max(FIT qty per unit over the two variants) x build qty x factor + spares max(2, 3 %); '
          'EVT 5 x2, R100 x3, R500 x1 (+ alternate or lead time <= 12 wk, §6). Stock = dated listing snapshot.', '',
          '| level | met | short | OPEN |', '|---|---|---|---|']
 for nm, _, _ in LEVELS:
