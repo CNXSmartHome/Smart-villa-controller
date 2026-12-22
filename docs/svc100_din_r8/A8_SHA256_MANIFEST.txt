@@ -1,5 +1,7 @@
 # R8-SCH-C6-A8 SHA-256 manifest (files changed since A7 dd2da6a)
 # commits:
+#   58db80a R8 A8: KiCad 10 project files as written by KiCad 10 when the A8 boards were created/synced (default board design settings, unchanged by Claude)
+#   698d86a R8 A8 SHA-256 manifest (after placement + sourcing)
 #   e8bbf6b R8 A8 sourcing review v1 (PO Design-for-Sourcing): 90 BOM lines, 34 critical, JLC stock snapshot, second sources, readiness 5/100/500/1000; DMPH6050SSDQ-13 not in JLC assembly DB (blocks even 5 units via JLC); KEFA 5.08 / B2B socket / TPS7B86 stock limits above 5 units
 #   4439671 R8 A8: record PO Design-for-Sourcing decision (Thai/China sourcing, 2nd source, own 3D-printed DIN enclosure, PCB width 100 mm)
 #   ca1c4dc R8 A8 preliminary KiCad 10 PCB placement: PCB A 100x81.5 (355 parts, 88 top/267 bottom), PCB B 100x35.7 (59 parts); B2B-1 J8 rot90 / J2 bottom rot270 pin-for-pin; ESP32 antenna to +X edge; 0 courtyard overlaps; pad nets rewritten from native netlist after MCP sync put wrong nets on 169 pads (parity 0); DRC remaining = footprint-vs-default-rule items, rules unchanged. No routing.
@@ -78,7 +80,9 @@ bade5965d3acba73a47fcde405c1b4da7ae2611478becb17d6ed4772c3f32f74  hardware/kicad
 0de52493e7559f8b3dafaa4d6ae9ba704db6423ac25b25adcab15cafad1cd46f  hardware/kicad/r8_claude/reports/svc_cpu_bom.csv
 58f675699e8a6e45a681f25df61d77cae1f41f28ff9083b7a6414d1b6e7f6fa6  hardware/kicad/r8_claude/reports/svc_pwr_bom.csv
 c6bce8b96aca57073ea42a8f10febba94b8fdc9fcb76c5850acd91be0fb778ab  hardware/kicad/r8_claude/svc_cpu.kicad_pcb
+c75d2c693f8b44d195b832b56d3e2565a63125a3f07e8a414dabd87520e6d5fa  hardware/kicad/r8_claude/svc_cpu.kicad_pro
 6ef01a00eae75446d2414ef4fb52b5b1de47ab934ea02596521cf9948c9cb480  hardware/kicad/r8_claude/svc_cpu.kicad_sch
 8a049dc1aba1c8c8aebdf6f5d3e5e42d098bc58eee76c7d078ca907cba793c0e  hardware/kicad/r8_claude/svc_pwr.kicad_pcb
+1eebb188e78366ffa6c0529166ea96c7b5134f14a9cce267593ca6b2d558b869  hardware/kicad/r8_claude/svc_pwr.kicad_pro
 50c5394f3b9db193ad0ddb058756f7d99328f88c83dd9f0618d260490b5b6125  hardware/kicad/r8_claude/svc_pwr.kicad_sch
 2b346561cfb069c4dd5215a33c4332c1a50e9a8dd516a25d004bbedb1490d7a6  hardware/kicad/r8_claude/svc_pwr.kicad_sch.intended.json
