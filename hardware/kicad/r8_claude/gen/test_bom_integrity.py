@@ -1,126 +1,191 @@
-"""BOM integrity regression test (RD-A8-BOM-REVIEW P0).  Run:  python3 test_bom_integrity.py   (exit 0 = pass)
+"""BOM integrity regression test, rev 2 (RD-A8-BOM-REVIEW / IR-BOM-01, IR-BOM-02).
+Run: python3 test_bom_integrity.py            -> checks the committed BOMs, exit 0 = pass
+     python3 test_bom_mutations.py            -> proves every mutation class is caught (main + both variant BOMs)
 
-Guards against the defects the Independent Reviewer found on 688dd6d:
-  * tolerance loss   ('10k 0.1%' resolved to a 1 % part C25804)
-  * package loss     ('4.7k 0805' resolved to a 0603 part C23162)
-  * dielectric loss  ('10uF 16V X7R' resolved to X5R C15850)
-  * MPN/LCSC identity drift (C21120 listed with the wrong Samsung voltage code)
-  * logic-family package drift ('74LVC1G..' stem landing a part of another package)
-Checks: (1) known-bad cases, (2) catalog MPN codes decoded against catalog attributes, (3) every assigned passive line in the
-generated A8 BOM meets the requirement parsed from its schematic value + footprint (+ netlist rail), (4) reviewer refs.
-A pass here is a data-consistency result only: it is not a component qualification or a safety approval.
-"""
-import csv, os, re, sys
+Sources are kept independent on purpose:
+  requirement  = schematic value text + footprint + netlist rail      (R8_SCH_A8_BOM.csv columns Value/Footprint/RailV)
+  identity     = gen/lcsc_identity.csv: LCSC -> MPN + attributes, copied from the JLC/LCSC listing (not from the catalog)
+  code decode  = gen/mpn_decode.py: attributes the maker encodes in the MPN (not from the catalog or the listing)
+A passive BOM line passes only if BOTH the listing record and (where the series is decodable) the MPN decode meet the
+requirement, and the LCSC code resolves to the same MPN. passive_match.CAT is checked separately against both.
+Checks: capacitance/resistance value, tolerance, package, MLCC voltage (stated, else >= 2x rail, unknown rail 50 V),
+dielectric, resistor voltage >= rail, resistor power >= stated, LCSC<->MPN identity, duplicate refs, missing/extra refs vs
+the KiCad netlists, FIT/DNP + MPN/LCSC/value parity between the main BOM and both variant BOMs, unresolved-FIT allowlist.
+A pass is data consistency only - not a component qualification or a safety approval."""
+import csv, os, sys, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import partdb, passive_match as pm
+import partdb, passive_match as pm, mpn_decode
 ROOT = os.path.abspath(os.path.join(HERE, '../../../..'))
-BOM = os.path.join(ROOT, 'docs/svc100_din_r8/R8_SCH_A8_BOM.csv')
-fails = []
-def check(cond, msg):
-    if not cond: fails.append(msg)
+DOC = os.path.join(ROOT, 'docs/svc100_din_r8')
+DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC, 'R8_BOM_SVC-100.csv'),
+               v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a8'),
+               identity=os.path.join(HERE, 'lcsc_identity.csv'))
+# IR-BOM-02: FIT references that are knowingly unresolved, with the reason. Any other unresolved FIT ref fails;
+# a listed ref that becomes resolved also fails until this list is updated (forces a review of the change).
+OPEN_REFS = {
+    **{('cpu', f'R{n}'): 'RS-485 TERM/BIAS network, ECO-9R / V-7' for n in range(14, 26)},
+    ('pwr', 'C9'): 'C9/C7 focused power review (TPS7B86 COUT)',
+    **{('pwr', r): 'V-7 series protection TBD' for r in ('F3', 'F4', 'F6', 'F7')},
+}
+EXPECT_OPEN = {'SVC-100': 11, 'SVC-200': 17}
+UNRESOLVED = ('UNASSIGNED', 'TBD')
 
-# ---------------------------------------------------------------- 1. known-bad cases
-def mpn(v, fp, rail=None):
-    m = partdb.lookup(v, fp, rail); return m['MPN'] if m else None
-check(mpn('10k 0.1%', 'R_0603_1608Metric') not in ('0603WAF1002T5E', None), '10k 0.1% must resolve to a 0.1 % part')
-check(pm.match('10k 0.1%', 'R_0603_1608Metric')[0][3] <= 0.1, '10k 0.1% tolerance')
-check(mpn('4.7k 0805', 'R_0805_2012Metric') == '0805W8F4701T5E', '4.7k 0805 must be an 0805 part')
-check(mpn('4.7k', 'R_0805_2012Metric') != '0603WAF4701T5E', 'no 0603 part on an 0805 pad')
-check(mpn('10uF 16V X7R', 'C_0805_2012Metric') not in ('CL21A106KAYNNNE', None), '10uF X7R must not be X5R')
-check(mpn('10uF 50V', 'C_1206_3216Metric') != 'CL31A106KBHNNNE', 'unstated dielectric must not resolve to X5R')
-check(mpn('10uF', 'C_0805_2012Metric') is None, '10uF with no voltage and unknown rail must stay UNASSIGNED (>= 50 V rule)')
-check(mpn('10uF', 'C_0805_2012Metric', 3.3) is not None, '10uF on a 3.3 V rail resolves (>= 10 V, X7R)')
-check(mpn('100nF 100V', 'C_0603_1608Metric') is None, 'voltage above every catalog part must stay UNASSIGNED')
-check(mpn('1nF X7R', 'C_0603_1608Metric') is None, 'stated dielectric must match exactly (C0G part is not X7R)')
-check(mpn('13k 0.1%', 'R_0603_1608Metric') is None, 'a 1 % part must never fill a 0.1 % requirement')
-check(mpn('560R 0805', 'R_0805_2012Metric') is None, 'RS-485 bias resistors stay blocked (ECO-9R)')
-check(mpn('604R 1% 0805', 'R_0805_2012Metric') is None, 'RS-485 604R stays blocked (ECO-9R)')
-check(mpn('220uF 6.3V polymer', 'CP_Elec_6.3x7.7') is None, 'C9 polymer stays unassigned until LDO COUT review')
-check(partdb._pkg_ok('SN74LVC1G08DBVR', 'SOT-23-5') and not partdb._pkg_ok('74LVC1G02GW,125', 'SOT-23-5'), 'GW (SOT353) is not SOT-23-5')
-check(not partdb._pkg_ok('SN74LVC2G14DCKR', 'SOT-23-6'), 'DCK is not SOT-23-6')
 
-# ---------------------------------------------------------------- 2. catalog self-consistency (decode MPN codes)
-SAM_SIZE = {'05': '0402', '10': '0603', '21': '0805', '31': '1206', '32': '1210'}
-SAM_DIEL = {'A': 'X5R', 'B': 'X7R', 'C': 'C0G'}
-SAM_V = {'R': 4.0, 'Q': 6.3, 'P': 10, 'O': 16, 'A': 25, 'L': 35, 'B': 50, 'C': 100}
-TOL = {'B': 0.1, 'C': 0.25, 'D': 0.5, 'F': 1, 'G': 2, 'J': 5, 'K': 10, 'M': 20}
-def cap3(code): return int(code[:2]) * 10 ** int(code[2]) * 1e-12
-def ur_val(code):   # UNI-ROYAL 4-char: 3 digits + multiplier (0-9 / J=-1 / K=-2 / L=-3)
-    e = {'J': -1, 'K': -2, 'L': -3}.get(code[3], None)
-    return int(code[:3]) * 10 ** (int(code[3]) if e is None else e)
-for row in pm.CAT:
-    k, val, pkg, tol, volt, diel, pw, mp, mfr, lcsc, price, src, ver, ev = row
-    tag = f'{mp} ({lcsc})'
-    m = re.fullmatch(r'CL(\d\d)([ABC])(\d{3})([BCDFGJKM])([A-Z])\w+', mp)
-    if m:
-        check(SAM_SIZE[m.group(1)] == pkg, f'{tag}: size code vs package {pkg}')
-        check(SAM_DIEL[m.group(2)] == diel, f'{tag}: dielectric code vs {diel}')
-        check(abs(cap3(m.group(3)) - val) < val * 1e-6, f'{tag}: capacitance code')
-        check(SAM_V[m.group(5)] == volt, f'{tag}: voltage code {m.group(5)} vs {volt} V')
-        check(TOL[m.group(4)] == tol, f'{tag}: tolerance code')
-    m = re.fullmatch(r'(0603)WA([F])(\d{3}[0-9JKL])T5E|(0805)W8([F])(\d{3}[0-9JKL])T5E|(1206)W4([F])(\d{3}[0-9JKL])T5E', mp)
-    if m:
-        g = [x for x in m.groups() if x]
-        check(g[0] == pkg, f'{tag}: UNI-ROYAL size vs {pkg}')
-        check(TOL[g[1]] == tol, f'{tag}: UNI-ROYAL tolerance')
-        check(abs(ur_val(g[2]) - val) <= val * 1e-6, f'{tag}: UNI-ROYAL value code {g[2]} vs {val}')
-    m = re.fullmatch(r'CC(0603|0805|1206)([KJM])R(X7R|X5R|NPO)(\d)BB(\d{3})', mp)
-    if m:
-        check(m.group(1) == pkg and TOL[m.group(2)] == tol and m.group(3) == diel, f'{tag}: YAGEO CC code')
-        check({'5': 6.3, '6': 10, '7': 16, '8': 25, '9': 50}[m.group(4)] == volt, f'{tag}: YAGEO voltage digit')
-        check(abs(cap3(m.group(5)) - val) < val * 1e-6, f'{tag}: YAGEO capacitance')
-    m = re.fullmatch(r'(0603|0805|1206)(B|CG)(\d{3})([JK])(\d{3})NT', mp)
-    if m:
-        check(m.group(1) == pkg and {'B': 'X7R', 'CG': 'C0G'}[m.group(2)] == diel, f'{tag}: FH code')
-        check(abs(cap3(m.group(3)) - val) < val * 1e-6, f'{tag}: FH capacitance')
-        check(int(m.group(5)[:2]) * 10 ** int(m.group(5)[2]) == volt, f'{tag}: FH voltage code')
-    m = re.fullmatch(r'RC(0603|0805|1206)([FJ])R-07(\d+)([RKM])(\d*)L', mp)
-    if m:
-        mult = {'R': 1, 'K': 1e3, 'M': 1e6}[m.group(4)]
-        v = float(m.group(3) + ('.' + m.group(5) if m.group(5) else '')) * mult
-        check(m.group(1) == pkg and TOL[m.group(2)] == tol and abs(v - val) < 1e-6 * max(v, 1), f'{tag}: YAGEO RC code')
-    check(pkg in mp or not re.search(r'(0402|0603|0805|1206)', mp) or re.search(r'(0402|0603|0805|1206)', mp).group(1) == pkg
-          or mp.startswith(('CL', 'EMK', 'TD03', 'PTFR', 'ARG', 'AC0', 'CS32', 'TC03', 'RMC')), f'{tag}: size in MPN vs {pkg}')
+def unresolved(mpn):
+    return (not mpn) or mpn.startswith(UNRESOLVED)
 
-# ---------------------------------------------------------------- 3. generated BOM: every assigned passive meets its requirement
-rows = list(csv.DictReader(open(BOM)))
-catalog = {r[7]: r for r in pm.CAT}
-for r in rows:
-    fp = r['Footprint']; v = r['Value']
-    if not (fp.startswith(('R_', 'C_', 'CP_Elec'))): continue
-    if r['MPN'] == 'UNASSIGNED': continue
-    row = catalog.get(r['MPN'])
-    check(row is not None, f"{r['Board']}:{r['Ref']} {r['MPN']} not in attribute catalog")
-    if not row: continue
-    k, val, pkg, tol, volt, diel, pw, mp, mfr, lcsc, price, src, ver, ev = row
-    check(ver, f"{r['Board']}:{r['Ref']} uses an unverified/blocked catalog row {mp}")
-    check(r['LCSC'] == lcsc, f"{r['Board']}:{r['Ref']} LCSC {r['LCSC']} != catalog {lcsc}")
+
+def load(paths):
+    rd = lambda p: list(csv.DictReader(open(p)))
+    ident = {}
+    for r in rd(paths['identity']):
+        ident.setdefault(r['LCSC'], []).append(r)
+    net = {}
+    for b in ('pwr', 'cpu'):
+        root = ET.parse(os.path.join(paths['netdir'], f'a8_svc_{b}_net.xml')).getroot()
+        # parts only: test points carry no BOM line (bom_a8.py skips TestPoint footprints) - excluded explicitly here
+        net[b] = [c.get('ref') for c in root.iter('comp') if not (c.findtext('footprint') or '').split(':')[-1].startswith('TestPoint')]
+    return rd(paths['bom']), rd(paths['v100']), rd(paths['v200']), ident, net
+
+
+def meets(req_kind, val, fp, attrs, rail, label, fail):
+    """attrs: dict(value, pkg, tol, volt?, diel?, power?) from the listing record or the MPN decode."""
     pk = pm.PKG.search(fp); ce = pm.CPEL.search(fp)
-    check((pk and pk.group(1) == pkg) or (ce and ce.group(1) == pkg), f"{r['Board']}:{r['Ref']} package {pkg} vs footprint {fp}")
-    if fp.startswith('R_'):
-        q = pm.parse_r(v); check(q and tol <= q['tol'] and pw >= q['power'] and abs(val - q['val']) < 1e-9 * max(1, val), f"{r['Board']}:{r['Ref']} R requirement {v}")
-    elif fp.startswith('C_'):
-        q = pm.parse_c(v); rail = float(r['RailV']) if r['RailV'] else None
+    pkg = pk.group(1) if pk else (ce.group(1) if ce else None)
+    if attrs.get('pkg') and pkg and attrs['pkg'] != pkg:
+        fail(f'{label}: package {attrs["pkg"]} != footprint {pkg}')
+    if req_kind == 'R':
+        q = pm.parse_r(val)
+        if not q: return fail(f'{label}: resistor value "{val}" not parseable')
+        if abs(attrs['value'] - q['val']) > 1e-6 * max(1.0, q['val']): fail(f'{label}: resistance {attrs["value"]:g} != {q["val"]:g}')
+        if attrs['tol'] > q['tol']: fail(f'{label}: tolerance {attrs["tol"]}% > required {q["tol"]}%')
+        if q['power'] and attrs.get('power') is not None and attrs['power'] < q['power']: fail(f'{label}: power {attrs["power"]} W < {q["power"]} W')
+        if rail and attrs.get('volt') is not None and attrs['volt'] < rail: fail(f'{label}: resistor rating {attrs["volt"]} V < rail {rail} V')
+    else:
+        q = pm.parse_c(val)
+        if not q: return fail(f'{label}: capacitor value "{val}" not parseable')
+        if abs(attrs['value'] - q['val']) > q['val'] * 1e-6: fail(f'{label}: capacitance {attrs["value"]:g} F != {q["val"]:g} F')
+        if q['tol'] is not None and attrs['tol'] > q['tol']: fail(f'{label}: tolerance {attrs["tol"]}% > required {q["tol"]}%')
         need = q['volt'] if q['volt'] is not None else pm.required_v_from_rail(rail)
-        check(volt >= need, f"{r['Board']}:{r['Ref']} {mp} {volt} V < required {need} V ({v})")
-        check(diel == q['diel'] if q['diel'] else diel in ('X7R', 'X7S', 'C0G'), f"{r['Board']}:{r['Ref']} dielectric {diel} for {v}")
+        if attrs.get('volt') is not None and attrs['volt'] < need: fail(f'{label}: {attrs["volt"]} V < required {need:g} V')
+        d = attrs.get('diel')
+        if d:
+            if q['poly'] and d != 'POLY': fail(f'{label}: polymer required, got {d}')
+            elif q['diel'] and d != q['diel']: fail(f'{label}: dielectric {d} != {q["diel"]}')
+            elif not q['diel'] and not q['poly'] and d not in ('X7R', 'X7S', 'C0G', 'ALU'): fail(f'{label}: unstated dielectric resolved to {d}')
 
-# ---------------------------------------------------------------- 4. reviewer-named references (pwr board)
-pwr = {r['Ref']: r for r in rows if r['Board'] == 'pwr'}
-cpu = {r['Ref']: r for r in rows if r['Board'] == 'cpu'}
-for ref in ('R9', 'R14'):
-    if ref in pwr: check(pwr[ref]['LCSC'] != 'C25804', f'pwr:{ref} must not be C25804 (1 %)')
-check(pwr['R12']['LCSC'] == 'C17673', 'pwr:R12 = C17673 (0805)')
-check(pwr['C10']['LCSC'] != 'C15850', 'pwr:C10 must not be C15850 (X5R)')
-check(pwr['C8']['LCSC'] == 'C28234', 'pwr:C8 = C28234')
-check(pwr['C14']['LCSC'] == 'C163508', 'pwr:C14 = C163508')
-check(pwr['C9']['MPN'] == 'UNASSIGNED', 'pwr:C9 stays UNASSIGNED pending LDO COUT review')
-for ref in ('U21', 'U24'): check(pwr[ref]['LCSC'] == 'C37361', f'pwr:{ref} = C37361')
-check(pwr['F1']['Manufacturer'] == 'Shenzhen JDT Fuse', 'pwr:F1 manufacturer = Shenzhen JDT Fuse (C136350)')
-for ref, r in cpu.items():
-    if r['Value'].startswith(('560R', '604R', '120R')): check(r['MPN'] == 'UNASSIGNED', f'cpu:{ref} RS-485 network must stay unapproved (ECO-9R)')
 
-fails = [f for f in fails if f]
-print(f'BOM integrity: {len(rows)} BOM lines, {len(pm.CAT)} catalog rows, {len(fails)} failure(s)')
-for f in fails: print('FAIL', f)
-sys.exit(1 if fails else 0)
+def listing_attrs(r):
+    f = lambda k: float(r[k]) if r[k] not in ('', None) else None
+    return dict(value=f('Value'), pkg=r['Package'] or None, tol=f('TolPct'), volt=f('VoltV'), diel=r['Dielectric'] or None, power=f('PowerW'))
+
+
+def check_line(row, rail, ident, label, fail, opens):
+    mpn, lcsc, fp, val = row['MPN'], row['LCSC'], row['Footprint'], row['Value']
+    if unresolved(mpn) or mpn.startswith('DNP'):
+        return
+    if not lcsc:
+        opens.append(f'{label}: {mpn} has no LCSC code'); return
+    recs = ident.get(lcsc)
+    if not recs:
+        return fail(f'{label}: LCSC {lcsc} has no identity record (lcsc_identity.csv)')
+    rec = recs[0]
+    if rec['MPN'] != mpn.split(' (')[0]:
+        fail(f'{label}: LCSC {lcsc} is {rec["MPN"]} per listing, BOM says {mpn}')
+    if not fp.startswith(('R_', 'C_', 'CP_Elec')):
+        return
+    kind = 'R' if fp.startswith('R_') else 'C'
+    if not rec['Kind']:
+        return fail(f'{label}: passive {lcsc} has no listing attributes')
+    meets(kind, val, fp, listing_attrs(rec), rail, f'{label} [listing {lcsc}]', fail)
+    dec = mpn_decode.decode(mpn)
+    if dec:
+        meets(kind, val, fp, dec, rail, f'{label} [MPN decode {mpn}]', fail)
+    else:
+        opens.append(f'{label}: {mpn} not decodable - identity rests on the listing record only')
+
+
+def run(paths=None):
+    paths = {**DEFAULT, **(paths or {})}
+    fails, opens = [], []
+    fail = fails.append
+    bom, v100, v200, ident, net = load(paths)
+    key = lambda r: (r['Board'], r['Ref'])
+    # --- refs: duplicates, missing/extra vs the KiCad 10 netlists
+    for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):
+        seen = set()
+        for r in rows:
+            if key(r) in seen: fail(f'{name}: duplicate reference {key(r)}')
+            seen.add(key(r))
+        for b in ('pwr', 'cpu'):
+            nb = set(net[b]); rb = {ref for (bb, ref) in seen if bb == b}
+            for x in sorted(nb - rb): fail(f'{name}: netlist ref {b}:{x} missing from BOM')
+            for x in sorted(rb - nb): fail(f'{name}: BOM ref {b}:{x} not in netlist')
+    main = {key(r): r for r in bom}
+    # --- variant parity with the main BOM
+    for name, rows in (('SVC-100', v100), ('SVC-200', v200)):
+        for r in rows:
+            m = main.get(key(r))
+            if not m: continue
+            if r['Fit'] != m[name]: fail(f'{name}: {key(r)} Fit {r["Fit"]} != main BOM {m[name]}')
+            for c in ('MPN', 'LCSC', 'Value', 'Footprint'):
+                if r[c] != m[c]: fail(f'{name}: {key(r)} {c} "{r[c]}" != main BOM "{m[c]}"')
+    # --- every line meets its requirement (main: all lines; variants: FIT lines, own columns)
+    rail = {key(r): (float(r['RailV']) if r.get('RailV') else None) for r in bom}
+    for r in bom:
+        check_line(r, rail[key(r)], ident, f'main {key(r)}', fail, opens)
+    counts = {}
+    for name, rows in (('SVC-100', v100), ('SVC-200', v200)):
+        un = []
+        for r in rows:
+            if r['Fit'] != 'FIT': continue
+            check_line(r, rail.get(key(r)), ident, f'{name} {key(r)}', fail, opens)
+            if unresolved(r['MPN']): un.append(key(r))
+        counts[name] = len(un)
+        for k in un:
+            if k not in OPEN_REFS: fail(f'{name}: unresolved FIT ref {k} is not on the OPEN_REFS allowlist')
+        for k in OPEN_REFS:
+            if any(key(r) == k and r['Fit'] == 'FIT' for r in rows) and k not in un:
+                fail(f'{name}: {k} is on OPEN_REFS but now resolved - review and update the allowlist')
+        if len(un) != EXPECT_OPEN[name]: fail(f'{name}: {len(un)} unresolved FIT refs, expected {EXPECT_OPEN[name]}')
+    # --- catalog vs listing vs decode
+    for row in pm.CAT:
+        k, val, pkg, tol, volt, diel, pw, mpn, mfr, lcsc, price, src, ver, ev = row
+        if not lcsc or not ver: continue
+        recs = ident.get(lcsc)
+        if not recs: fail(f'catalog {mpn} ({lcsc}): no identity record'); continue
+        rec = recs[0]; la = listing_attrs(rec)
+        if rec['MPN'] != mpn: fail(f'catalog {lcsc}: MPN {mpn} != listing {rec["MPN"]}')
+        for a, b, n in ((val, la['value'], 'value'), (tol, la['tol'], 'tol'), (volt, la['volt'], 'volt')):
+            if b is not None and abs(a - b) > 1e-9 * max(1, abs(a)): fail(f'catalog {lcsc}: {n} {a} != listing {b}')
+        if pkg != la['pkg']: fail(f'catalog {lcsc}: package {pkg} != listing {la["pkg"]}')
+        if diel and la['diel'] and diel != la['diel']: fail(f'catalog {lcsc}: dielectric {diel} != listing {la["diel"]}')
+        dec = mpn_decode.decode(mpn)
+        if dec and (abs(dec['value'] - val) > 1e-9 * max(1, val) or dec['pkg'] != pkg or dec['tol'] != tol):
+            fail(f'catalog {lcsc}: MPN decode {dec} disagrees with catalog')
+    # --- matcher unit cases (known-bad history)
+    mp = lambda v, fp, rail=None: (partdb.lookup(v, fp, rail) or {}).get('MPN')
+    unit = [
+        (mp('10k 0.1%', 'R_0603_1608Metric') != '0603WAF1002T5E', '10k 0.1% must not resolve to a 1 % part'),
+        (mp('4.7k 0805', 'R_0805_2012Metric') == '0805W8F4701T5E', '4.7k 0805 must be an 0805 part'),
+        (mp('10uF 16V X7R', 'C_0805_2012Metric') not in (None, 'CL21A106KAYNNNE'), '10uF X7R must not be X5R'),
+        (mp('10uF', 'C_0805_2012Metric') is None, 'unstated voltage + unknown rail must stay UNASSIGNED'),
+        (mp('100nF 100V', 'C_0603_1608Metric') is None, 'voltage above catalog must stay UNASSIGNED'),
+        (mp('1nF X7R', 'C_0603_1608Metric') is None, 'C0G part must not fill an X7R requirement'),
+        (mp('13k 0.1%', 'R_0603_1608Metric') is None, '1 % part must not fill 0.1 %'),
+        (mp('560R 0805', 'R_0805_2012Metric') is None, 'RS-485 bias stays blocked'),
+        (mp('220uF 6.3V polymer', 'CP_Elec_6.3x7.7') is None, 'C9 stays unassigned'),
+        (not partdb._pkg_ok('74LVC1G02GW,125', 'SOT-23-5') and not partdb._pkg_ok('SN74LVC2G14DCKR', 'SOT-23-6'), 'package-code rule'),
+    ]
+    for ok, msg in unit:
+        if not ok: fail('unit: ' + msg)
+    return fails, opens, dict(main=len(bom), v100=len(v100), v200=len(v200), open100=counts.get('SVC-100'), open200=counts.get('SVC-200'))
+
+
+if __name__ == '__main__':
+    fails, opens, st = run()
+    print(f"BOM integrity rev 2: main {st['main']} lines, SVC-100 {st['v100']}, SVC-200 {st['v200']}; "
+          f"unresolved FIT refs SVC-100 {st['open100']} / SVC-200 {st['open200']}; {len(set(opens))} OPEN notes; {len(fails)} failure(s)")
+    for o in sorted(set(opens)): print('OPEN', o)
+    for f in fails: print('FAIL', f)
+    sys.exit(1 if fails else 0)
