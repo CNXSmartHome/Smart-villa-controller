@@ -1,20 +1,23 @@
 """R8 Schematic A2 part database: value-key + footprint -> (MPN, Manufacturer, LCSC, unit price USD @5/@100/@500, price source).
 Stock figures come from the JLCPCB parts DB (cdfer snapshot downloaded 2026-12-21 on the Mac).
 Price source tags: L = LCSC listing seen 2026-12, B = JLC Basic-part price class, E = [ESTIMATE] (no live quote fetched).
-Matching: first rule whose `key` is a prefix of the symbol value (case-sensitive) and whose fp-substring matches."""
+Matching (RD-A8-BOM-REVIEW P0): passives -> passive_match.py attribute matching; other parts -> exact key or key + space
+(word boundary). The old bare-prefix match ('10k' matched '10k 0.1%') is removed. Passive rows left in RULES are not used."""
 
+# Passive (R/C) rows were moved to passive_match.CAT (attribute catalog).
 # (value prefix, footprint substring or '', MPN, Mfr, LCSC, (p5, p100, p500), src, stock)
+import passive_match
+
 RULES = [
     # ---------- power path
-    ('JFC1206-1450FS', '', 'JFC1206-1450FS', 'Brightking', 'C136350', (0.08, 0.05, 0.04), 'E', None),
-    ('JFC1206-1350FS', '', 'JFC1206-1350FS', 'Brightking', 'C136348', (0.08, 0.05, 0.04), 'E', None),
+    ('JFC1206-1450FS', '', 'JFC1206-1450FS', 'Shenzhen JDT Fuse', 'C136350', (0.08, 0.05, 0.04), 'E', None),
+    ('JFC1206-1350FS', '', 'JFC1206-1350FS', 'Shenzhen JDT Fuse [VERIFY]', 'C136348', (0.08, 0.05, 0.04), 'E', None),
     ('0466.500NRHF', '', '0466.500NRHF', 'Littelfuse', 'C151133', (0.30, 0.22, 0.18), 'E', None),
     ('SMBJ33CA', '', 'SMBJ33CA', 'Littelfuse-equiv (per LCSC)', 'C114000', (0.06, 0.04, 0.03), 'E', 43410),
     ('SMBJ33A', '', 'SMBJ33A', 'per LCSC', 'C10219', (0.06, 0.04, 0.03), 'E', None),
     ('SMBJ3V3', '', 'SMBJ3V3-E3/5B', 'Vishay', 'C1974754', (0.20, 0.14, 0.11), 'E', 2152),
     ('DMPH6050SSD', '', 'DMPH6050SSDQ-13', 'Diodes Inc.', 'C5273044', (0.70, 0.50, 0.4565), 'L', 1647),
     ('BZT52C12', '', 'BZT52C12S', 'per LCSC', 'C14643', (0.02, 0.01, 0.01), 'E', 56974),
-    ('220uF 50V', '', 'VZH221M1HTR-1010', 'Lelon', 'C134819', (0.25, 0.18, 0.15), 'E', None),
     ('LMR51610', '', 'LMR51610XDBVR', 'Texas Instruments', 'C20539658', (0.60, 0.42, 0.35), 'E', 7761),
     ('FNR6045S220MT', '', 'FNR6045S220MT', 'Changjiang Microelectronics', 'C168080', (0.10, 0.07, 0.06), 'E', None),
     ('TLV803S', '', 'TLV803SDBZR', 'Texas Instruments', 'C132016', (0.15, 0.10, 0.08), 'E', 51340),
@@ -78,7 +81,6 @@ RULES = [
     ('AO3400A', '', 'AO3400A', 'AOS (Basic)', 'C20917', (0.03, 0.02, 0.015), 'B', 757862),
     ('BZT52C5V1S', '', 'BZT52C5V1S-7-F', 'Diodes Inc.', 'C151348', (0.03, 0.02, 0.015), 'E', 61656),
     ('TPS3700DDCR', '', 'TPS3700DDCR', 'Texas Instruments', 'C33002', (0.80, 0.55, 0.45), 'E', 13527),
-    ('220uF 6.3V polymer', '', '220 uF 6.3 V polymer Al 6.3x7.7 (MPN TBD) [VERIFY]', '', '', (0.20, 0.12, 0.10), 'E', None),
     ('J_PWR PST', '', 'PST 1,3/ 2-5,0 + PTDA 2,5/ 2-PH-5,0', 'Phoenix Contact', '', (2.6, 1.9, 1.6), 'E', None),
     ('J_OUT PST', '', 'PST 1,3/ 6-5,0 (1933228) + PTDA 2,5/ 6-PH-5,0 (1725549)', 'Phoenix Contact', '', (7.0, 5.2, 4.4), 'E', None),
     ('J_OUT56 PST', '', 'PST 1,3/ 3-5,0 + PTDA 2,5/ 3-PH-5,0', 'Phoenix Contact', '', (3.7, 2.7, 2.3), 'E', None),
@@ -91,8 +93,7 @@ RULES = [
     ('J_PULSE PST', '', 'PST 1,0/ 3-3,5 + PTDA 1,5/ 3-PH-3,5', 'Phoenix Contact', '', (3.1, 2.3, 1.9), 'E', None),
     ('J_IR PST', '', 'PST 1,0/ 4-3,5 + PTDA 1,5/ 4-PH-3,5', 'Phoenix Contact', '', (4.0, 3.0, 2.5), 'E', None),
     ('TPS3700DDCR', '', 'TPS3700DDCR [VERIFY LCSC]', 'Texas Instruments', '', (0.9, 0.6, 0.5), 'E', None),
-    ('SN74LVC2G14DCKR', '', 'SN74LVC2G14DCKR [VERIFY LCSC]', 'Texas Instruments', '', (0.12, 0.08, 0.06), 'E', None),
-    ('1nF C0G', 'C_0603', 'CL10C102JB8NNNC [VERIFY LCSC]', 'Samsung', '', (0.005, 0.003, 0.002), 'E', None),
+    ('SN74LVC2G14DCKR', '', 'SN74LVC2G14DCKR', 'Texas Instruments', 'C37361', (0.131, 0.093, 0.079), 'L', None),
     ('J_EXP', '', 'X5521WV-2X09-C46D46-1220', 'XFCN', 'C2764588', (0.10, 0.07, 0.06), 'E', None),
     ('J_BUS', '', 'WJ15EDGRC-3.81-04P-14-00A', 'Kangnex', 'C7245', (0.21, 0.16, 0.14), 'L', 77406),
     ('J_IR', '', 'WJ15EDGRC-3.81-04P-14-00A', 'Kangnex', 'C7245', (0.21, 0.16, 0.14), 'L', 77406),
@@ -107,46 +108,46 @@ RULES = [
     ('J_B2B', '', 'TBD 2x20 2.54 mm board-to-board pair (stack height after 6M mockup) [VERIFY]', '', '', (0.60, 0.35, 0.28), 'E', None),
     ('J_AUX', '', 'KF2EDGR-5.08-2P (LCSC code TBD)', 'Cixi Kefa', '', (0.15, 0.10, 0.09), 'E', None),
     # ---------- passives (most specific first)
-    ('604R', '', 'RC0805FR-07604RL', 'Yageo', 'C17777', (0.01, 0.005, 0.004), 'B', None),
-    ('120R', '', 'RC0805FR-07120RL', 'Yageo', 'C17437', (0.01, 0.005, 0.004), 'B', None),
-    ('499k', '', 'RC0603FR-07499KL', 'Yageo', 'C131054', (0.01, 0.005, 0.004), 'E', None),
-    ('1M', '', '0603WAF1004T5E', 'UNI-ROYAL (Basic)', 'C22935', (0.005, 0.002, 0.001), 'B', None),
-    ('100k', 'R_', '0603WAF1003T5E', 'UNI-ROYAL (Basic)', 'C25803', (0.005, 0.002, 0.001), 'B', None),
-    ('360k', 'R_', 'RC0603FR-07360KL', 'Yageo', 'C137740', (0.01, 0.005, 0.004), 'E', 20237),
-    ('430k', 'R_', 'RCA03430KFLF', 'Vishay', 'C22369634', (0.01, 0.005, 0.004), 'E', 23018),
-    ('560R 0805', 'R_0805', 'RC0805FR-07560RL [VERIFY LCSC]', 'Yageo', '', (0.01, 0.005, 0.004), 'E', None),
-    ('12k', 'R_', '0603WAF1202T5E', 'UNI-ROYAL (Basic)', 'C22790', (0.005, 0.002, 0.001), 'B', 1020565),
-    ('39k', 'R_', '0603WAF3902T5E', 'UNI-ROYAL (Basic)', 'C23153', (0.005, 0.002, 0.001), 'B', 697678),
-    ('0R', 'R_', '0603WAF0000T5E', 'UNI-ROYAL (Basic)', 'C21189', (0.005, 0.002, 0.001), 'B', 24128786),
-    ('10k', 'R_', '0603WAF1002T5E', 'UNI-ROYAL (Basic)', 'C25804', (0.005, 0.002, 0.001), 'B', None),
-    ('47k', 'R_', '0603WAF4702T5E', 'UNI-ROYAL (Basic)', 'C25819', (0.005, 0.002, 0.001), 'B', None),
-    ('22k', 'R_', '0603WAF2202T5E', 'UNI-ROYAL (Basic)', 'C31850', (0.005, 0.002, 0.001), 'B', None),
-    ('68k', 'R_', '0603WAF6802T5E', 'UNI-ROYAL (Basic)', 'C23231', (0.005, 0.002, 0.001), 'B', None),
-    ('15k', 'R_', '0603WAF1502T5E', 'UNI-ROYAL (Basic)', 'C22809', (0.005, 0.002, 0.001), 'B', None),
-    ('4.7k', 'R_', '0603WAF4701T5E', 'UNI-ROYAL (Basic)', 'C23162', (0.005, 0.002, 0.001), 'B', None),
-    ('1.2k', 'R_', '0603WAF1201T5E', 'UNI-ROYAL (Basic)', 'C22765', (0.005, 0.002, 0.001), 'B', None),
-    ('1k', 'R_', '0603WAF1001T5E', 'UNI-ROYAL (Basic)', 'C21190', (0.005, 0.002, 0.001), 'B', None),
-    ('5.1k', 'R_', '0603WAF5101T5E', 'UNI-ROYAL (Basic)', 'C23186', (0.005, 0.002, 0.001), 'B', None),
-    ('2.2k', 'R_', '0603WAF2201T5E', 'UNI-ROYAL (Basic)', 'C4190', (0.005, 0.002, 0.001), 'B', None),
-    ('100R', 'R_', '0603WAF1000T5E', 'UNI-ROYAL (Basic)', 'C22775', (0.005, 0.002, 0.001), 'B', None),
-    ('560R', 'R_', '0603WAF5600T5E', 'UNI-ROYAL (Basic)', 'C23204', (0.005, 0.002, 0.001), 'B', None),
-    ('100pF C0G', 'C_0603', 'CL10C101JB8NNNC', 'Samsung (Basic)', 'C14858', (0.005, 0.002, 0.001), 'B', 3177165),
-    ('10nF 50V X7R', 'C_0603', '0603B103K500NT', 'FH (Basic)', 'C57112', (0.005, 0.002, 0.001), 'B', 5976362),
-    ('100nF 50V', 'C_0805', 'CL21B104KBCNNNC', 'Samsung (Basic)', 'C49678', (0.01, 0.005, 0.004), 'B', None),
-    ('100nF', 'C_0603', 'CC0603KRX7R9BB104', 'Yageo (Basic)', 'C14663', (0.005, 0.002, 0.001), 'B', None),
-    ('220nF', 'C_0603', 'CL10B224KO8NNNC', 'Samsung (Basic)', 'C21120', (0.005, 0.003, 0.002), 'B', None),
-    ('22nF', 'C_0603', 'CL10B223KB8NNNC', 'Samsung (Basic)', 'C21122', (0.005, 0.003, 0.002), 'B', None),
-    ('1uF 50V', '', 'CL21B105KBFNNNE', 'Samsung', 'C28323', (0.02, 0.01, 0.008), 'E', None),
-    ('1uF', 'C_0603', 'CL10A105KB8NNNC', 'Samsung (Basic)', 'C15849', (0.005, 0.003, 0.002), 'B', None),
-    ('10uF 50V', 'C_1206', 'CL31A106KBHNNNE', 'Samsung', 'C105175', (0.10, 0.06, 0.05), 'E', None),
-    ('10uF', 'C_0805', 'CL21A106KAYNNNE', 'Samsung (Basic)', 'C15850', (0.01, 0.006, 0.005), 'B', None),
-    ('22uF 16V', 'C_1206', 'CL31A226KOHNNNE', 'Samsung', 'C105480', (0.05, 0.03, 0.025), 'E', None),
 ]
 
 
-def lookup(value, fp):
+# Footprint -> package code that the MPN must carry (TI/Nexperia logic & supervisors). A family-stem match is only
+# accepted when the MPN's package code agrees with the footprint, so '74LVC1G08' cannot land a DCK part on a DBV pad.
+PKG_CODE = [('SOT-23-5', ('DBV',)), ('SOT-23-6', ('DBV', 'DDC', 'SC6')),  # GW = SOT353/SC-70-5, NOT SOT-23-5
+            ('VSSOP-8_2.3x2', ('DCU',)), ('SC-70-6', ('DCK',)),
+            ('SOT-363', ('DCK',)), ('TSSOP-14', ('PW',)), ('TSSOP-24', ('PW',)), ('SOIC-8', ('DR', 'D,', 'SSD')),
+            ('DDC', ('DDC',)), ('SOT-23-3', ('DBZ',))]
+
+
+def _pkg_ok(mpn, fp):
+    for sub, codes in PKG_CODE:
+        if sub in fp:
+            return any(c in mpn for c in codes)
+    return True
+
+
+def lookup_detail(value, fp, rail_v=None):
+    """(dict|None, reason). Passives (R_/C_/CP_Elec footprints) go through passive_match (attribute matching:
+    value, tolerance, package, voltage, dielectric, power) - RD-A8-BOM-REVIEW P0. Other parts: a rule key that is a
+    part-number stem must be a prefix of the value's FIRST token (so it cannot reach into a rating suffix), a label key
+    (contains a space) must prefix the value; the MPN's package code must agree with the footprint."""
+    m, why = passive_match.match(value, fp, rail_v)
+    if m is None:
+        return None, why
+    if m != 'NOT_PASSIVE':
+        k, val, p, tol, volt, diel, pw, mpn, mfr, lcsc, price, src, ver, ev = m
+        return dict(MPN=mpn, Manufacturer=mfr, LCSC=lcsc, price=price, src=src, stock=None), ev
     v = value.split(' (')[0]
+    tok = v.split()[0] if v.split() else ''
     for key, fsub, mpn, mfr, lcsc, price, src, stock in RULES:
-        if (v.startswith(key) or value.startswith(key)) and (not fsub or fsub in fp):
-            return dict(MPN=mpn, Manufacturer=mfr, LCSC=lcsc, price=price, src=src, stock=stock)
-    return None
+        if fsub and fsub not in fp: continue
+        hit = v.startswith(key) if ' ' in key else tok.startswith(key)
+        if not hit: continue
+        if not _pkg_ok(mpn, fp):
+            return None, f'rule {key}: MPN {mpn} package code does not match footprint {fp}'
+        return dict(MPN=mpn, Manufacturer=mfr, LCSC=lcsc, price=price, src=src, stock=stock), 'rule ' + key
+    return None, 'no rule'
+
+
+def lookup(value, fp, rail_v=None):
+    return lookup_detail(value, fp, rail_v)[0]

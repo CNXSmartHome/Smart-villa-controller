@@ -179,7 +179,8 @@ class Sheet:
                  [S('property'), 'Datasheet', '~', [S('at'), x, y, 0], effh()]]
         if not fp.startswith('TestPoint') and sd.lib_id.split(':')[-1] not in ('PWR_FLAG',) and not sd.lib_id.startswith('power:'):
             import partdb
-            m = partdb.lookup(value, fp)
+            import passive_match
+            m = partdb.lookup(value, fp, passive_match.rail_of(nets.values()))
             fields = dict(fields or {})
             if m:
                 fields.setdefault('MPN', m['MPN']); fields.setdefault('Manufacturer', m['Manufacturer'])

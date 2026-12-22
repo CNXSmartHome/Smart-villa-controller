@@ -7,20 +7,26 @@ sys.path.insert(0, os.path.join(ROOT, 'hardware/kicad/r8_claude/gen')); import p
 RPT = os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a8')
 QTYS = (5, 100, 500, 1000)
 def p4(p): return tuple(p) + (round(p[2]*0.93, 4),)   # @1000 = @500 x 0.93 [ESTIMATE] (no 1k quote)
+import passive_match
 def comps(board):
     r = ET.parse(os.path.join(RPT, f'a8_svc_{board}_net.xml')).getroot()
+    pinnets = collections.defaultdict(list)
+    for n in r.iter('net'):
+        for nd in n.iter('node'): pinnets[nd.get('ref')].append(n.get('name'))
     for c in r.iter('comp'):
         ref = c.get('ref')
         if ref.startswith('#'): continue
         f = {x.get('name'): (x.text or '') for x in c.iter('field')}
         fp = (c.findtext('footprint') or '').split(':')[-1]
         if fp.startswith('TestPoint'): continue
-        yield dict(board=board, ref=ref, value=c.findtext('value') or '', fn=f.get('Function', ''), fp=fp, var=f.get('Variant', ''), dnp=c.find('property[@name="dnp"]') is not None)
+        yield dict(board=board, ref=ref, value=c.findtext('value') or '', fn=f.get('Function', ''), fp=fp, var=f.get('Variant', ''),
+                   dnp=c.find('property[@name="dnp"]') is not None, rail=passive_match.rail_of(pinnets[ref]), sch_mpn=f.get('MPN', ''), sch_lcsc=f.get('LCSC', ''))
 rows = []
 for b in ('pwr', 'cpu'):
     for c in comps(b):
-        m = partdb.lookup(c['value'], c['fp']) or dict(MPN='UNASSIGNED', Manufacturer='', LCSC='', price=(0, 0, 0), src='E', stock=None)
-        c.update(MPN=m['MPN'], LCSC=m['LCSC'], price=p4(m['price']), src=m['src'])
+        m, why = partdb.lookup_detail(c['value'], c['fp'], c['rail'])
+        m = m or dict(MPN='UNASSIGNED', Manufacturer='', LCSC='', price=(0, 0, 0), src='E', stock=None)
+        c.update(MPN=m['MPN'], Mfr=m['Manufacturer'], LCSC=m['LCSC'], price=p4(m['price']), src=m['src'], why=why)
         c['in100'] = (not c['dnp']) and 'SVC-200 only' not in c['var']
         c['in200'] = (not c['dnp']) and 'SVC-100 only' not in c['var']
         rows.append(c)
@@ -28,7 +34,7 @@ for b in ('pwr', 'cpu'):
 PCB = [('PCB A 81.5x107.3 4L 1.6mm ENIG', (9.0, 2.20, 1.30, 1.15)), ('PCB B 107.3x35.7 4L 1.6mm (A8 depth limit)', (5.0, 1.00, 0.62, 0.55)),
        ('Stack standoffs x4 + screws', (0.40, 0.18, 0.12, 0.10))]
 ASSY = [('JLC SMT both boards (setup amortised + joints)', (25.0, 3.60, 2.60, 2.30)), ('THT/selective solder of KEFA headers', (3.0, 0.90, 0.60, 0.50))]
-ENCL = [('Phoenix BC 107,6 UT + OT U22 + cover [ESTIMATE, PO quote pending]', (12.0, 8.5, 6.8, 6.2))]
+ENCL = [('CNX DIN 6M 3D-printed enclosure, Thailand (EVT: FDM PETG/ASA print; volume: see R8_COST_OPTIMIZATION) [ESTIMATE, no Thai quote yet]', (9.0, 6.0, 4.5, 3.8))]
 # KEFA KF2EDGKC mating plugs (screw). Codes from JLC DB; prices [ESTIMATE] - no live LCSC price read in A8.
 PLUG = {'KF2EDGKC-5.08-2P C2922831': (0.12, 0.09, 0.08, 0.075), 'KF2EDGKC-5.08-3P C2922832': (0.16, 0.12, 0.11, 0.10),
         'KF2EDGKC-5.08-6P C2922835': (0.30, 0.23, 0.20, 0.19), 'KF2EDGKC-3.81-4P C2922805': (0.16, 0.12, 0.11, 0.10)}
@@ -38,9 +44,16 @@ SYSTEM = [('External 24 V DIN PSU ~60 W (e.g. MEAN WELL HDR-60-24 class) [ESTIMA
           ('Interface relay / contactor per output channel (24 V coil, installer-supplied) [ESTIMATE]', (9.0, 7.0, 6.5, 6.0))]
 out = os.path.join(ROOT, 'docs/svc100_din_r8/R8_SCH_A8_BOM.csv')
 with open(out, 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['Board', 'Ref', 'Value', 'Footprint', 'MPN', 'LCSC', 'SVC-100', 'SVC-200', 'Unit@5', 'Unit@100', 'Unit@500', 'Unit@1000', 'Src'])
+    w = csv.writer(f); w.writerow(['Board', 'Ref', 'Value', 'Footprint', 'MPN', 'Manufacturer', 'LCSC', 'SVC-100', 'SVC-200', 'Unit@5', 'Unit@100', 'Unit@500', 'Unit@1000', 'Src', 'RailV', 'MatchEvidence', 'SchematicFieldMPN(stale until regen)'])
     for c in sorted(rows, key=lambda c: (c['board'], c['ref'])):
-        w.writerow([c['board'], c['ref'], c['value'], c['fp'], c['MPN'], c['LCSC'], 'FIT' if c['in100'] else 'DNP', 'FIT' if c['in200'] else 'DNP', *c['price'], c['src']])
+        w.writerow([c['board'], c['ref'], c['value'], c['fp'], c['MPN'], c['Mfr'], c['LCSC'], 'FIT' if c['in100'] else 'DNP', 'FIT' if c['in200'] else 'DNP', *c['price'], c['src'],
+                    '' if c['rail'] is None else c['rail'], c['why'], c['sch_mpn'] if c['sch_mpn'] != c['MPN'] else ''])
+# RD-A8-BOM-REVIEW: one BOM per variant, every reference listed, DNP explicit per reference
+for v, name in (('in100', 'SVC-100'), ('in200', 'SVC-200')):
+    with open(os.path.join(ROOT, f'docs/svc100_din_r8/R8_BOM_{name}.csv'), 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['Board', 'Ref', 'Fit', 'Value', 'Footprint', 'MPN', 'Manufacturer', 'LCSC', 'Unit@100', 'Src', 'MatchEvidence'])
+        for c in sorted(rows, key=lambda c: (c['board'], c['ref'])):
+            w.writerow([c['board'], c['ref'], 'FIT' if c[v] else 'DNP', c['value'], c['fp'], c['MPN'], c['Mfr'], c['LCSC'], c['price'][1] if c[v] else 0, c['src'], c['why']])
 def s(lines, i): return sum(p[i] for _, p in lines)
 print('# A8 BOM / cost summary (RD-A8-10). Parts from gen/partdb.py on the KiCad 10 A8 netlists; every other line [ESTIMATE]. Not a quote.\n')
 for v, nch in (('in100', 4), ('in200', 6)):
