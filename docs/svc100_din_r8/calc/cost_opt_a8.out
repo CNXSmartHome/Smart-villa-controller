@@ -1,0 +1,35 @@
+# A8 cost table (RD-A8-BOM-REVIEW). Parts = this round BOM; all other lines [ESTIMATE]. Not a quote.
+
+## SVC-100 (4 CH) - 57 unique extended/non-basic SMT parts; 9 placed refs still UNASSIGNED (not costed)
+| qty | SMT parts | THT parts | PCB A+B + stack | SMT assy | THT assy | ext. part fee | **PCBA** | plugs | enclosure (TH 3D print) | shipping CN->TH | **controller delivered** | V-7 range (not incl.) | ext. PSU | relays x4 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | 26.90 | 4.55 | 14.40 | 25.00 | 3.00 | 34.20 | **108.05** | 1.64 | 9.00 | 12.00 | **130.69** | +0.30..4.40 | 16.00 | 36.00 |
+| 100 | 20.05 | 3.49 | 3.38 | 3.60 | 0.90 | 1.71 | **33.13** | 1.24 | 6.00 | 1.20 | **41.57** | +0.30..4.40 | 13.00 | 28.00 |
+| 500 | 17.03 | 3.12 | 2.04 | 2.60 | 0.60 | 0.34 | **25.74** | 1.11 | 4.50 | 0.60 | **31.95** | +0.30..4.40 | 12.00 | 26.00 |
+| 1000 | 15.84 | 2.91 | 1.80 | 2.30 | 0.50 | 0.17 | **23.52** | 1.03 | 3.80 | 0.52 | **28.87** | +0.30..4.40 | 11.50 | 24.00 |
+
+## SVC-200 (6 CH) - 60 unique extended/non-basic SMT parts; 13 placed refs still UNASSIGNED (not costed)
+| qty | SMT parts | THT parts | PCB A+B + stack | SMT assy | THT assy | ext. part fee | **PCBA** | plugs | enclosure (TH 3D print) | shipping CN->TH | **controller delivered** | V-7 range (not incl.) | ext. PSU | relays x6 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | 34.71 | 5.55 | 14.40 | 25.00 | 3.00 | 36.00 | **118.66** | 2.44 | 9.00 | 12.00 | **142.10** | +0.50..6.60 | 16.00 | 54.00 |
+| 100 | 25.95 | 4.28 | 3.38 | 3.60 | 0.90 | 1.80 | **39.91** | 1.84 | 6.00 | 1.20 | **48.95** | +0.50..6.60 | 13.00 | 42.00 |
+| 500 | 22.08 | 3.84 | 2.04 | 2.60 | 0.60 | 0.36 | **31.52** | 1.66 | 4.50 | 0.60 | **38.28** | +0.50..6.60 | 12.00 | 39.00 |
+| 1000 | 20.53 | 3.57 | 1.80 | 2.30 | 0.50 | 0.18 | **28.88** | 1.53 | 3.80 | 0.52 | **34.73** | +0.50..6.60 | 11.50 | 36.00 |
+
+## Optimisation levers (screening @100, no function / rating / safety reduction)
+
+| lever | SVC-100 | SVC-200 | safety impact | status |
+|---|---|---|---|---|
+| L1 Move non-critical passives to JLC Basic codes (same or better rating, CNX-RSC-001 §3) - cuts unique extended fee | -$0.45 | -$0.45 | none (ratings kept; test_bom_integrity must pass) | Candidate |
+| L2 Order >= 2 boards-sets per panel/order (fee + setup amortised); EVT buy 10 instead of 5 | -$0.00 | -$0.00 | none | Candidate (affects @5 only: ~-40 %) |
+| L3 TPS4H160BQPWPRQ1 via Thai distributor consignment (DigiKey TH THB 63.31 @100 = ~$1.84 vs $2.60 booked) | -$0.76 | -$1.52 | none - same MPN (restricted part unchanged) | Candidate (consignment handling fee to quote) |
+| L4 PCB B area: 100 x 35.7 mm already minimum for B2B + ESP32 keep-out; no saving without architecture change | -$0.00 | -$0.00 | - | Rejected (architecture freeze) |
+| L5 THVD2410 -> THVD2450 (higher stock, possibly lower price) | -$0.00 | -$0.00 | restricted part - focused review; EMI | Not Verified (price not read) |
+| L6 Thai enclosure: FDM farm at 100 instead of SLS (PETG/ASA, V-0 justification needed) | -$1.50 | -$1.50 | flammability rating must be justified (CNX-RSC-001 §8) | Candidate |
+| L7 Consolidate KEFA plugs/headers on one pitch where current allows (3.81 for <= 8 A lines) | -$0.00 | -$0.00 | current/creepage review per terminal | Not Verified |
+
+SVC-100 PCBA @100: 33.13 now -> 31.92 with L1+L3 -> 32.22..36.32 incl. V-7 (PTC..TBU). Target 27-30: NOT reached.
+
+SVC-200 PCBA @100: 39.91 now -> 37.94 with L1+L3 -> 38.44..44.54 incl. V-7 (PTC..TBU). Target 33-36: NOT reached.
+
+PCBA at 500 pcs (from table) is the realistic basis for the target; @100 depends on L3 and V-7 option. Nothing here is a quote.
