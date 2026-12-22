@@ -11,6 +11,9 @@ from common import *
 s = Sheet('SVC R8 - A9 candidate V-7: RS-485 series protection + fault-tolerant termination/bias (RB, FA, FB)', 'A10-V7-CAND-2',
           'CNX Smart Solutions Co., Ltd.', paper='A2', project='svc_v7_candidate')
 H.s = s
+# TBU-CA footprint (Fuse:Fuse_Bourns_TBU-CA): terminals are pads 1 and 3, pad 2 is the centre pad (not connected).
+# A 2-pin Polyfuse symbol would map pin 2 to the centre pad, so a 3-pin symbol is used (A10 footprint-mapping finding).
+TBU_ = boxsym('TBU-CA065-200-WH', left=[('1', 'T1', 'passive')], right=[('3', 'T2', 'passive')], bottom=[('2', 'NC', 'no_connect')], ref='F')
 V200 = {'Variant': 'SVC-200 only (DNP on SVC-100)'}
 OPT = 'TBU-CA065-200-WH Bourns (C913221) - primary EVT candidate; Itrig 200/300/400 mA, Rdev <= 9.8 ohm, Vreset 16 V typ'
 COLW = 330
@@ -19,7 +22,7 @@ for i, (bus, var) in enumerate((('RB', {}), ('FA', {}), ('FB', V200))):
     X = 20 + i * (COLW + 20)
     P = Placer(s, X, 20, X + COLW, f'{bus}: PCB A line side (terminal -> S -> TVS) | PCB B bus side (THVD2410, DIP, AC term, bias DNP)')
     for leg in 'AB':
-        P.put(PTC_, s.ref('F'), f'S_{bus}_{leg} {OPT}', {'1': f'{bus}_{leg}_T', '2': f'{bus}_{leg}'}, 'Fuse:Fuse_Bourns_TBU-CA', dict(var, LCSC='C913221', MPN='TBU-CA065-200-WH', Manufacturer='BOURNS'))
+        P.put(TBU_, s.ref('F'), f'S_{bus}_{leg} {OPT}', {'1': f'{bus}_{leg}_T', '3': f'{bus}_{leg}', '2': None}, 'Fuse:Fuse_Bourns_TBU-CA', dict(var, LCSC='C913221', MPN='TBU-CA065-200-WH', Manufacturer='BOURNS'))
         TVSb(P, 'SMAJ54CA candidate (VBR 60 V min: no 57 V DC conduction; clamp ~68 V at 0.4 A) [VERIFY]', f'{bus}_{leg}', 'GND', FP['SMA'], **var)
         TPt(P, f'{bus}_{leg}_T')
     P.put(RS485_, s.ref('U'), 'THVD2410DR (open/short/idle-bus failsafe, SLLSF20B 8.3.5)', {'1': f'{bus}_RX', '2': 'GND', '3': f'{bus}_DE', '4': f'{bus}_TX', '5': 'GND', '6': f'{bus}_A', '7': f'{bus}_B', '8': '+3V3'}, FP['SO8'], dict(var))
