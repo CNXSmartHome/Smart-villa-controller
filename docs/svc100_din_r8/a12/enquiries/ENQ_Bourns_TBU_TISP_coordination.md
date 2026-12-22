@@ -9,3 +9,8 @@
 4. **57 V DC miswire at −20 °C.** Is breakdown conduction of a few mA to ≈ 20 mA (≈ 1 W) at 57 V allowed continuously for the SMB package? If not, which standoff would you recommend (e.g. a 64 V-class part)?
 5. **TBU reset.** What is the reset time after |V| < Vreset (typ 16 V), and the min/max Vreset spread?
 6. **Land pattern.** Please confirm the TBU-CA DFN pad-2 requirements (no traces or vias under the pad, stencil aperture), and the 2036-15-SM-RPLF land pattern / holdover at 80 V.
+
+## Added A13 (TISP4040L1 as a low-voltage "SIDAC" per TI TIDA-060027)
+7. TISP4040L1AJ: what are the minimum and typical I(BO)? The datasheet gives ±0.8 A max at 0.8 A/ms. At currents of 0.05–0.8 A the device stays in breakdown at ~26–40 V.
+8. What breakdown-region dissipation and energy can the SMA package withstand vs time (0.1–10 s)? Is there a curve?
+9. Is there a VLV thyristor with I(BO) below ~50 mA, or a recommended PPTC (Vmax ≥ 72 V DC) to coordinate with it for a 57 V DC fault from a 10–500 Ω source?
