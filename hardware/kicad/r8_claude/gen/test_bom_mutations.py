@@ -96,6 +96,13 @@ M = [
      [(t, (lambda fields, data: data + [dict(data[0], Board='ghost', Ref='R999')])) for t in ('bom', 'v100', 'v200')]),
     ('IR-BOM-04 extra: clone maker - U9 LCSC back to C19829660 (TECH PUBLIC) with TI as Manufacturer, netlist + all BOMs',
      [net_edit('pwr', 'U9', LCSC='C19829660')] + [edit(t, 'pwr', 'U9', LCSC='C19829660') for t in ('bom', 'v100', 'v200')]),
+    # --- RD-A11-01 / IR-AVL-01 (reviewer case on 031c134): clone substitution with the TRUE maker everywhere
+    ('IR-AVL-01 reviewer: U9 -> C19829660 with Manufacturer TECH PUBLIC in netlist + all BOMs (identity consistent)',
+     [net_edit('pwr', 'U9', LCSC='C19829660', Manufacturer='TECH PUBLIC')] +
+     [edit(t, 'pwr', 'U9', LCSC='C19829660', Manufacturer='TECH PUBLIC') for t in ('bom', 'v100', 'v200')]),
+    ('IR-AVL-01 extra: TPS4H160 U41 replaced by a same-function part with true data in netlist + all BOMs',
+     [net_edit('pwr', 'U41', MPN='TPS4H160AQPWPRQ1', LCSC='C000000', Manufacturer='Texas Instruments')] +
+     [edit(t, 'pwr', 'U41', MPN='TPS4H160AQPWPRQ1', LCSC='C000000', Manufacturer='Texas Instruments') for t in ('bom', 'v100', 'v200')]),
     # --- RD-A9-01 additional cases (Claude)
     ('IR-BOM-03-1 netlist truth: Manufacturer changed in all three BOMs, netlist unchanged',
      [edit(t, 'pwr', 'C10', Manufacturer='Murata') for t in ('bom', 'v100', 'v200')]),
@@ -122,7 +129,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for name, muts in M:
             paths = {}
-            for k in ('bom', 'v100', 'v200', 'identity', 'active'):
+            for k in ('bom', 'v100', 'v200', 'identity', 'active', 'approved'):
                 dst = os.path.join(tmp, k + '.csv'); shutil.copy(T.DEFAULT[k], dst); paths[k] = dst
             nd = os.path.join(tmp, 'net'); os.makedirs(nd, exist_ok=True); paths['netdir'] = nd
             for b in ('pwr', 'cpu'):
@@ -134,7 +141,7 @@ def main():
             fails, _, _ = T.run(paths)
             print(f"{'CAUGHT' if fails else 'MISSED'}  {name}  ({len(fails)} failure(s); first: {fails[0][:110] if fails else '-'})")
             if not fails: missed.append(name)
-    assert len(M) >= 37, 'RD-A10-01 requires >= 37 mutations'
+    assert len(M) >= 40, 'RD-A11-01 requires >= 40 mutations'
     print(f'\n{len(M)} mutations, {len(M) - len(missed)} caught, {len(missed)} missed; baseline 0 failures')
     sys.exit(1 if missed else 0)
 

@@ -1,4 +1,4 @@
-"""BOM integrity regression test, rev 4 (RD-A10-01 / IR-BOM-04; rev 3 = IR-BOM-03; rev 2 = IR-BOM-01/02).
+"""BOM integrity regression test, rev 5 (RD-A11-01: IR-AVL-01 approved safety-part gate) / rev 4 (RD-A10-01 / IR-BOM-04; rev 3 = IR-BOM-03; rev 2 = IR-BOM-01/02).
 Rev 4: the rail used for every rating check is recomputed from the fresh native netlist (BOM RailV must agree); the BOM
 Manufacturer must equal the maker in the distributor identity record (aliases only for spelling); Board must be pwr or cpu;
 the netlists are the A10 exports (reports/a10/a10_svc_*_net.xml).
@@ -27,7 +27,7 @@ DOC = os.path.join(ROOT, 'docs/svc100_din_r8')
 DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC, 'R8_BOM_SVC-100.csv'),
                v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a10'), netprefix='a10',
                identity=os.path.join(HERE, 'lcsc_identity.csv'),
-               active=os.path.join(HERE, 'active_identity.csv'))
+               active=os.path.join(HERE, 'active_identity.csv'), approved=os.path.join(HERE, 'approved_safety_parts.csv'))
 # IR-BOM-02: FIT references that are knowingly unresolved, with the reason. Any other unresolved FIT ref fails;
 # a listed ref that becomes resolved also fails until this list is updated (forces a review of the change).
 OPEN_REFS = {
@@ -170,6 +170,18 @@ def run(paths=None):
             for x in sorted(nb - rb): fail(f'{name}: netlist ref {b}:{x} missing from BOM')
             for x in sorted(rb - nb): fail(f'{name}: BOM ref {b}:{x} not in netlist')
     main = {key(r): r for r in bom}
+    # --- RD-A11-01 / IR-AVL-01: safety-critical parts must match the approved list (maker + MPN + LCSC); a change needs an ECO
+    appr = {(r['Board'], r['Ref']): r for r in csv.DictReader(open(paths['approved']))}
+    for k in SAFETY_REQUIRED:
+        if k not in appr: fail(f'IR-AVL-01: safety ref {k} has no approved-parts record')
+    for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):
+        for r in rows:
+            a = appr.get(key(r))
+            if not a: continue
+            if name != 'main' and r['Fit'] != 'FIT': continue
+            for c in ('MPN', 'Manufacturer', 'LCSC'):
+                if r[c] != a[c]: fail(f'IR-AVL-01: {name} {key(r)} {c} "{r[c]}" != approved "{a[c]}" (change needs an approved ECO)')
+            if a['Status'].startswith('OPEN'): opens.append(f'IR-AVL-01: {key(r)} {a["MPN"]} {a["Status"]}')
     # --- RD-A10-01 / IR-BOM-04: board names, rail from the netlist, manufacturer vs identity record
     for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):
         for r in rows:
@@ -284,7 +296,7 @@ def run(paths=None):
 
 if __name__ == '__main__':
     fails, opens, st = run()
-    print(f"BOM integrity rev 4: main {st['main']} lines, SVC-100 {st['v100']}, SVC-200 {st['v200']}; "
+    print(f"BOM integrity rev 5: main {st['main']} lines, SVC-100 {st['v100']}, SVC-200 {st['v200']}; "
           f"unresolved FIT refs SVC-100 {st['open100']} / SVC-200 {st['open200']}; {len(set(opens))} OPEN notes; {len(fails)} failure(s)")
     for o in sorted(set(opens)): print('OPEN', o)
     for f in fails: print('FAIL', f)
