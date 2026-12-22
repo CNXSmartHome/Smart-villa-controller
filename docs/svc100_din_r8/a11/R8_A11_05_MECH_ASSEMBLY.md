@@ -28,4 +28,4 @@ Evidence: `calc/mech_a11.py` → `.out`. Status: **OPEN — study only**. The 2 
 5. Selective-solder keep-out for THT next to SMD (current courtyard-to-THT margin 1.15 mm, A10) → check with the CM when contact is approved. Until then, hand solder.
 
 ## Package for the secondary protector
-- The TISP4070H3BJ is SMB only. The H3 surge rating is tied to the package, so the choice is made by electrical performance.
+- The TISP4070H3BJ is SMB only. The H3 surge rating (ITSP 300 A 8/20, 100 A 10/1000 — corrected A12) is tied to the package, so the choice is made by electrical performance.

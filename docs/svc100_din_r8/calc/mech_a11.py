@@ -42,6 +42,6 @@ p('- Requirement for layout: **no copper routing and no vias under pad 2 or betw
 p('- Stencil: follow the Bourns recommended aperture (typ. 1:1 on signal pads, reduced/windowed on the large pad) - to be taken from the '
   'datasheet drawing, not assumed here.\n')
 p('## 5. Package choice for the secondary protector (electrical first)\n')
-p('- TISP4070H3BJ is SMB (DO-214AA) only; the H3 rating (100 A 8/20) is tied to the package - SMB is selected by performance. '
+p('- TISP4070H3BJ is SMB (DO-214AA) only; the H3 rating (ITSP 300 A 8/20, 100 A 10/1000 per Bourns datasheet; corrected A12) is tied to the package - SMB is selected by performance. '
   'SMA/SMF TVS options were rejected in A11-02 on clamp voltage, not size.\n')
 txt = '\n'.join(out) + '\n'; open(__file__.replace('.py', '.out'), 'w').write(txt); print(txt)

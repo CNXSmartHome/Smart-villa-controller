@@ -37,5 +37,5 @@ Result: a 100 mm board in a 100 mm cavity can interfere (worst -0.8 mm); 99 mm g
 
 ## 5. Package choice for the secondary protector (electrical first)
 
-- TISP4070H3BJ is SMB (DO-214AA) only; the H3 rating (100 A 8/20) is tied to the package - SMB is selected by performance. SMA/SMF TVS options were rejected in A11-02 on clamp voltage, not size.
+- TISP4070H3BJ is SMB (DO-214AA) only; the H3 rating (ITSP 300 A 8/20, 100 A 10/1000 per Bourns datasheet; corrected A12) is tied to the package - SMB is selected by performance. SMA/SMF TVS options were rejected in A11-02 on clamp voltage, not size.
 

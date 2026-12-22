@@ -8,7 +8,7 @@ Baseline 031c134. Status: **OPEN — candidate only**, separate from baseline. N
 |---|---|---|---|
 | TBU-CA065-200-WH (Bourns) | C913221 | Bourns, 2,089 pcs | reference (kept) |
 | TBU-CA065-100-WH (Bourns) | C840527 | Bourns, 100–200 mA, 13.2 Ω, Vreset 20 V, 490 pcs | candidate |
-| TISP4070H3BJ (Bourns) | C2650097 | **code not in DB**. In DB: **C911387 TISP4070H3BJR-S**, Bourns, SMB, 100 A, IH 150 mA, VT 3 V, V(BO) 70 V, **91 pcs**; also C2650078 TISP4070M3BJR-S (50 A), 160 pcs | **candidate secondary** |
+| TISP4070H3BJ (Bourns) | C2650097 | **code not in DB**. In DB: **C911387 TISP4070H3BJR-S**, Bourns, SMB, ITSP 300 A 8/20 + 100 A 10/1000 (corrected A12; A11 text said "100 A"), IH 150 mA, VT 3 V, V(BO) 70 V, **91 pcs**; also C2650078 TISP4070M3BJR-S (50 A), 160 pcs | **candidate secondary** |
 | P0640SALRP (Littelfuse) | C126821 | not in DB. In DB: C223948 P0640SCLRP Littelfuse (VS 77 V, 103 pcs); C2901312 "P0640SC" = **TECH PUBLIC** (clone, 7,619 pcs) | VS 77 V > 70 V; the clone is rejected (IR-AVL-01) |
 | TVS5800VEBR (TI) | C53354305 | not in DB | not evaluated further (reviewer: unidirectional, guaranteed clamp not enough, stock 0) |
 | MAX13442EASA+ (±80 V transceiver) | C1544035 | ADI/Maxim, 250 kbps, 4.75–5.25 V, 70 pcs | fallback only (5 V supply, level interface, re-review) |
