@@ -18,21 +18,24 @@ The allowlist `OPEN_REFS` and `EXPECT_OPEN` (SVC-100 = 11, SVC-200 = 17) are **u
 
 ## Mutation tests (`gen/test_bom_mutations.py`)
 
-The harness now also copies both netlists and can edit them (value, footprint, fields, `dnp`), so a change made consistently in netlist and all BOMs is tested too.
+The harness now also copies both netlists and can edit them (value, footprint, fields, `dnp`), so a change made consistently in the netlist and all BOMs is tested too.
 
-| # | New case | Caught by |
-|---|---|---|
-| 25 | Manufacturer changed in all three BOMs, netlist unchanged | netlist field truth |
-| 26 | SVC-200-only D7 marked FIT on SVC-100 (main + SVC-100 BOM agree with each other) | netlist variant truth |
-| 27 | U9 74LVC1G08 → SN74LVC1G32DBVR (OR, same SOT-23-5) in netlist and all BOMs | active function |
-| 28 | TVS D28 set `dnp` in netlist and DNP in all BOMs | safety-critical DNP |
-| 29 | U2 TPS7B86 footprint → SOT-223 in netlist and all BOMs | active package |
-| 30 | U41 TPS4H160 made SVC-200-only in netlist and BOMs | safety-critical variant |
+| # | Case | Source | Caught by |
+|---|---|---|---|
+| 25 | C10 10 µF → 2.2 µF C28234, with MPN, LCSC and Value changed in all three BOMs | Independent Reviewer (2217b3e review) | netlist field truth + listing check |
+| 26 | Rail safety switch Q5 set DNP on both variants in all three BOMs | Independent Reviewer | netlist variant truth + SAFETY_REQUIRED |
+| 27 | LCSC code of C10 deleted in all three BOMs | Independent Reviewer | netlist field truth |
+| 28 | ESP32 U1 MPN/LCSC replaced by TPS26600PWPR / C544399 in all three BOMs | Independent Reviewer | netlist field truth + active function |
+| 29 | Manufacturer changed in all three BOMs | Claude | netlist field truth |
+| 30 | SVC-200-only D7 marked FIT on SVC-100 | Claude | netlist variant truth |
+| 31 | U9 AND → OR (same package) in netlist and all BOMs | Claude | active function |
+| 32 | TVS D28 `dnp` in netlist and DNP in all BOMs | Claude | safety-critical DNP |
+| 33 | U2 footprint → SOT-223 in netlist and all BOMs | Claude | active package |
+| 34 | U41 TPS4H160 made SVC-200-only in netlist and BOMs | Claude | safety-critical variant |
 
-Result: **30/30 caught**, baseline 0 failures (`a9_01_mutations.out`). Integrity: 0 failures, 8 OPEN notes (not decodable: VZH221M1HTR-1010, RCA03430KFLF) (`a9_01_integrity.out`).
-
-**Note:** the Independent Reviewer report that defines the "4 cases" was not in this repo or in the message. Cases 25–28 are taken from the RD-A9-01 wording (netlist field truth, variant/DNP, active function/package, safety DNP); 29–30 are extra. If the reviewer's 4 cases differ, they will be added as given.
+Result: **34/34 caught**, baseline 0 failures (`a9_01_mutations.out`). Integrity: 0 failures, 8 OPEN notes (not decodable: VZH221M1HTR-1010, RCA03430KFLF) (`a9_01_integrity.out`). `OPEN_REFS` / `EXPECT_OPEN` unchanged.
 
 ## Limits
 - The netlist is the truth for *what the schematic says*; it cannot detect a wrong value chosen in the schematic itself. That remains a design-review item.
 - A consistent edit of the netlist, the BOMs **and** `SAFETY_REQUIRED` / `active_identity.csv` together is not detectable by a self-test; those two files are review-controlled.
+- Per CNX-RSC-001 A1 (as amended by the reviewer), maker and distributor records are the identity evidence; the MPN decode is a supplementary check.

@@ -22,6 +22,10 @@ CAUGHT  unresolved: new UNASSIGNED FIT ref (all BOMs)  (10 failure(s); first: ma
 CAUGHT  unresolved: C9 silently assigned a wrong part  (28 failure(s); first: main: ('pwr', 'C9') MPN "CL10C102JB8NNNC" != netlist "UNASSIGNED")
 CAUGHT  unresolved: RS-485 560R assigned (all BOMs)  (16 failure(s); first: main: ('cpu', 'R16') MPN "0603WAF5600T5E" != netlist "UNASSIGNED")
 CAUGHT  variant value drift: SVC-200 value text differs  (2 failure(s); first: SVC-200: ('pwr', 'C8') Value "2.2uF 6.3V X7R" != netlist "2.2uF 16V X7R (LDO IN)")
+CAUGHT  IR-BOM-03 reviewer 1: C10 10uF -> 2.2uF C28234 with MPN + LCSC + Value in all three BOMs  (9 failure(s); first: main: ('pwr', 'C10') Value "2.2uF 16V X7R" != netlist "10uF 16V X7R (LDO OUT)")
+CAUGHT  IR-BOM-03 reviewer 2: rail safety switch Q5 set DNP on both variants (all three BOMs)  (5 failure(s); first: main: ('pwr', 'Q5') fit ('DNP', 'DNP') != netlist ('FIT', 'FIT'))
+CAUGHT  IR-BOM-03 reviewer 3: LCSC code of C10 deleted (all three BOMs)  (3 failure(s); first: main: ('pwr', 'C10') LCSC "" != netlist "C95841")
+CAUGHT  IR-BOM-03 reviewer 4: ESP32 U1 MPN/LCSC replaced by TPS26600PWPR / C544399 (all three BOMs)  (9 failure(s); first: main: ('cpu', 'U1') MPN "TPS26600PWPR" != netlist "ESP32-S3-WROOM-1-N8")
 CAUGHT  IR-BOM-03-1 netlist truth: Manufacturer changed in all three BOMs, netlist unchanged  (3 failure(s); first: main: ('pwr', 'C10') Manufacturer "Murata" != netlist "Samsung")
 CAUGHT  IR-BOM-03-2 netlist truth: SVC-200-only part D7 marked FIT on SVC-100 in main + SVC-100 BOM  (2 failure(s); first: main: ('pwr', 'D7') fit ('FIT', 'FIT') != netlist ('DNP', 'FIT'))
 CAUGHT  IR-BOM-03-3 active function: U9 AND -> SN74LVC1G32DBVR (OR, same SOT-23-5) in netlist + all BOMs  (4 failure(s); first: active: pwr:U9 function - value "74LVC1G08DBVR" is not 74LVC1G32 (single 2-input OR) per MPN SN74LVC1G32DBVR)
@@ -29,4 +33,4 @@ CAUGHT  IR-BOM-03-4 safety DNP: TVS D28 SMAJ30CA set dnp in netlist and DNP in a
 CAUGHT  IR-BOM-03-5 active package: U2 LDO footprint changed to SOT-223 in netlist + all BOMs  (1 failure(s); first: active: pwr:U2 package - TPS7B8633QKVURQ1 is KVU=TO-252-5, footprint SOT-223-3_TabPin2)
 CAUGHT  IR-BOM-03-6 safety variant: TPS4H160 U41 made SVC-200-only in netlist + BOMs (lost on SVC-100)  (2 failure(s); first: safety: ('pwr', 'U41') is safety-critical and must be FIT on SVC-100, netlist gives DNP)
 
-30 mutations, 30 caught, 0 missed; baseline 0 failures
+34 mutations, 34 caught, 0 missed; baseline 0 failures

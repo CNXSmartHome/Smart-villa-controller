@@ -78,7 +78,16 @@ M = [
     ('unresolved: C9 silently assigned a wrong part', [edit(t, 'pwr', 'C9', MPN='CL10C102JB8NNNC', LCSC='C163508') for t in ('bom', 'v100', 'v200')]),
     ('unresolved: RS-485 560R assigned (all BOMs)', [edit(t, 'cpu', 'R16', MPN='0603WAF5600T5E', LCSC='C23204') for t in ('bom', 'v100', 'v200')]),
     ('variant value drift: SVC-200 value text differs', [edit('v200', 'pwr', 'C8', Value='2.2uF 6.3V X7R')]),
-    # --- RD-A9-01 / IR-BOM-03 (Independent Reviewer cases 25-28, plus 29)
+    # --- RD-A9-01 / IR-BOM-03: the four Independent Reviewer cases (review of 2217b3e), applied to all three BOMs
+    ('IR-BOM-03 reviewer 1: C10 10uF -> 2.2uF C28234 with MPN + LCSC + Value in all three BOMs',
+     [edit(t, 'pwr', 'C10', Value='2.2uF 16V X7R', MPN='CL21B225KOFNNNE', LCSC='C28234') for t in ('bom', 'v100', 'v200')]),
+    ('IR-BOM-03 reviewer 2: rail safety switch Q5 set DNP on both variants (all three BOMs)',
+     [edit('bom', 'pwr', 'Q5', **{'SVC-100': 'DNP', 'SVC-200': 'DNP'}), edit('v100', 'pwr', 'Q5', Fit='DNP'), edit('v200', 'pwr', 'Q5', Fit='DNP')]),
+    ('IR-BOM-03 reviewer 3: LCSC code of C10 deleted (all three BOMs)',
+     [edit(t, 'pwr', 'C10', LCSC='') for t in ('bom', 'v100', 'v200')]),
+    ('IR-BOM-03 reviewer 4: ESP32 U1 MPN/LCSC replaced by TPS26600PWPR / C544399 (all three BOMs)',
+     [edit(t, 'cpu', 'U1', MPN='TPS26600PWPR', LCSC='C544399', Manufacturer='Texas Instruments') for t in ('bom', 'v100', 'v200')]),
+    # --- RD-A9-01 additional cases (Claude)
     ('IR-BOM-03-1 netlist truth: Manufacturer changed in all three BOMs, netlist unchanged',
      [edit(t, 'pwr', 'C10', Manufacturer='Murata') for t in ('bom', 'v100', 'v200')]),
     ('IR-BOM-03-2 netlist truth: SVC-200-only part D7 marked FIT on SVC-100 in main + SVC-100 BOM',
