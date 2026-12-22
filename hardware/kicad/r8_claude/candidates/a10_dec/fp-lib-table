@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "CNX")(type "KiCad")(uri "${KIPRJMOD}/footprints/CNX.pretty")(options "")(descr "CNX manufacturer-specific footprints (generated, see footprints/cnx_fp_gen.py)"))
+)

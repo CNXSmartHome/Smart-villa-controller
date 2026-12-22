@@ -1,0 +1,4 @@
+baseline comps 355, candidate 380, new 25 (C62..C86), removed 0, value/footprint changes 0
+nets differing after removing new parts: 0; new-part pins on +3V3 0, GND 0
++3V3 pins on C62..C86: 25
+GND pins on C62..C86: 25
