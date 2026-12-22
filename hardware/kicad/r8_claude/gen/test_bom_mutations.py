@@ -87,6 +87,15 @@ M = [
      [edit(t, 'pwr', 'C10', LCSC='') for t in ('bom', 'v100', 'v200')]),
     ('IR-BOM-03 reviewer 4: ESP32 U1 MPN/LCSC replaced by TPS26600PWPR / C544399 (all three BOMs)',
      [edit(t, 'cpu', 'U1', MPN='TPS26600PWPR', LCSC='C544399', Manufacturer='Texas Instruments') for t in ('bom', 'v100', 'v200')]),
+    # --- RD-A10-01 / IR-BOM-04: the three Independent Reviewer cases (review of 1728d87)
+    ('IR-BOM-04 reviewer 1: RailV of pwr R26 changed from 30 V to 0 V in the main BOM',
+     [edit('bom', 'pwr', 'R26', RailV='0')]),
+    ('IR-BOM-04 reviewer 2: Manufacturer in the LCSC identity table changed to another maker (C25804)',
+     [edit('identity', None, 'C25804', Manufacturer='YAGEO')]),
+    ('IR-BOM-04 reviewer 3: ghost part on a non-existent board added to all three BOMs',
+     [(t, (lambda fields, data: data + [dict(data[0], Board='ghost', Ref='R999')])) for t in ('bom', 'v100', 'v200')]),
+    ('IR-BOM-04 extra: clone maker - U9 LCSC back to C19829660 (TECH PUBLIC) with TI as Manufacturer, netlist + all BOMs',
+     [net_edit('pwr', 'U9', LCSC='C19829660')] + [edit(t, 'pwr', 'U9', LCSC='C19829660') for t in ('bom', 'v100', 'v200')]),
     # --- RD-A9-01 additional cases (Claude)
     ('IR-BOM-03-1 netlist truth: Manufacturer changed in all three BOMs, netlist unchanged',
      [edit(t, 'pwr', 'C10', Manufacturer='Murata') for t in ('bom', 'v100', 'v200')]),
@@ -117,15 +126,15 @@ def main():
                 dst = os.path.join(tmp, k + '.csv'); shutil.copy(T.DEFAULT[k], dst); paths[k] = dst
             nd = os.path.join(tmp, 'net'); os.makedirs(nd, exist_ok=True); paths['netdir'] = nd
             for b in ('pwr', 'cpu'):
-                shutil.copy(os.path.join(T.DEFAULT['netdir'], f'a8_svc_{b}_net.xml'), os.path.join(nd, f'a8_svc_{b}_net.xml'))
+                fn = f"{T.DEFAULT['netprefix']}_svc_{b}_net.xml"; shutil.copy(os.path.join(T.DEFAULT['netdir'], fn), os.path.join(nd, fn))
             for target, fn in muts:
                 if target.startswith('net_'):
-                    fn(os.path.join(nd, f'a8_svc_{target[4:]}_net.xml')); continue
+                    fn(os.path.join(nd, f"{T.DEFAULT['netprefix']}_svc_{target[4:]}_net.xml")); continue
                 fields, data = rows(paths[target]); write(paths[target], fields, fn(fields, data))
             fails, _, _ = T.run(paths)
             print(f"{'CAUGHT' if fails else 'MISSED'}  {name}  ({len(fails)} failure(s); first: {fails[0][:110] if fails else '-'})")
             if not fails: missed.append(name)
-    assert len(M) >= 28, 'RD-A9-01 requires >= 28 mutations'
+    assert len(M) >= 37, 'RD-A10-01 requires >= 37 mutations'
     print(f'\n{len(M)} mutations, {len(M) - len(missed)} caught, {len(missed)} missed; baseline 0 failures')
     sys.exit(1 if missed else 0)
 

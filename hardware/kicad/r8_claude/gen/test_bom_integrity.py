@@ -1,4 +1,7 @@
-"""BOM integrity regression test, rev 3 (RD-A9-01 / IR-BOM-03; rev 2 = IR-BOM-01, IR-BOM-02).
+"""BOM integrity regression test, rev 4 (RD-A10-01 / IR-BOM-04; rev 3 = IR-BOM-03; rev 2 = IR-BOM-01/02).
+Rev 4: the rail used for every rating check is recomputed from the fresh native netlist (BOM RailV must agree); the BOM
+Manufacturer must equal the maker in the distributor identity record (aliases only for spelling); Board must be pwr or cpu;
+the netlists are the A10 exports (reports/a10/a10_svc_*_net.xml).
 Rev 3 adds: the native KiCad 10 netlist is the source of truth for Value, Footprint, Manufacturer, MPN, LCSC and the
 variant/DNP state (Variant field + dnp property) of every BOM line in the main BOM and both variant BOMs; active parts are
 checked for function and package against gen/active_identity.csv (maker ordering tables, independent of the catalog);
@@ -22,7 +25,7 @@ import partdb, passive_match as pm, mpn_decode
 ROOT = os.path.abspath(os.path.join(HERE, '../../../..'))
 DOC = os.path.join(ROOT, 'docs/svc100_din_r8')
 DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC, 'R8_BOM_SVC-100.csv'),
-               v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a8'),
+               v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a10'), netprefix='a10',
                identity=os.path.join(HERE, 'lcsc_identity.csv'),
                active=os.path.join(HERE, 'active_identity.csv'))
 # IR-BOM-02: FIT references that are knowingly unresolved, with the reason. Any other unresolved FIT ref fails;
@@ -42,7 +45,13 @@ _S_BOTH = ('pwr:D1 pwr:D4 pwr:D27 pwr:D28 pwr:D29 pwr:D30 pwr:D31 pwr:F1 pwr:F2 
 _S_200 = 'pwr:D33 pwr:D34 pwr:D36 pwr:F6 pwr:F7 pwr:F8 pwr:F9 pwr:Q7 pwr:Q8 pwr:U24 pwr:U25 pwr:U26 pwr:U33 pwr:U42 pwr:U43 pwr:U44 pwr:U45 cpu:U6'
 SAFETY_REQUIRED = {**{tuple(x.split(':')): ('FIT', 'FIT') for x in _S_BOTH.split()},
                    **{tuple(x.split(':')): ('DNP', 'FIT') for x in _S_200.split()}}
-FUNC_REFS = ('D', 'Q', 'U', 'L', 'Y')   # refs whose function/package is checked against active_identity.csv
+FUNC_REFS = ('D', 'Q', 'U', 'L', 'Y')
+BOARDS = ('pwr', 'cpu')
+# maker-name spelling aliases only (same company); anything else must match the identity record exactly (IR-BOM-04)
+MFR_ALIAS = {'cixi kefa elec': 'cixi kefa', 'espressif systems': 'espressif', 'nxp semicon': 'nxp', 'global connector technology': 'gct',
+             'diodes inc.': 'diodes', 'diodes incorporated': 'diodes'}
+norm_mfr = lambda m: MFR_ALIAS.get(m.strip().lower(), m.strip().lower())
+UNKNOWN_MFR = ('', '(not given in db)')   # refs whose function/package is checked against active_identity.csv
 UNRESOLVED = ('UNASSIGNED', 'TBD')
 
 
@@ -57,7 +66,10 @@ def load(paths):
         ident.setdefault(r['LCSC'], []).append(r)
     net, ncomp = {}, {}
     for b in ('pwr', 'cpu'):
-        root = ET.parse(os.path.join(paths['netdir'], f'a8_svc_{b}_net.xml')).getroot()
+        root = ET.parse(os.path.join(paths['netdir'], f"{paths['netprefix']}_svc_{b}_net.xml")).getroot()
+        pinnets = {}
+        for n in root.iter('net'):
+            for nd in n.iter('node'): pinnets.setdefault(nd.get('ref'), []).append(n.get('name'))
         # parts only: test points carry no BOM line (bom_a8.py skips TestPoint footprints) - excluded explicitly here
         comps = [c for c in root.iter('comp') if not (c.findtext('footprint') or '').split(':')[-1].startswith('TestPoint')]
         net[b] = [c.get('ref') for c in comps]
@@ -66,7 +78,7 @@ def load(paths):
             P = {p.get('name'): p.get('value') for p in c.iter('property')}
             ncomp[(b, c.get('ref'))] = dict(Value=c.findtext('value') or '', Footprint=(c.findtext('footprint') or '').split(':')[-1],
                                             MPN=F.get('MPN', ''), LCSC=F.get('LCSC', ''), Manufacturer=F.get('Manufacturer', ''),
-                                            Variant=F.get('Variant', ''), dnp='dnp' in P)
+                                            Variant=F.get('Variant', ''), dnp='dnp' in P, rail=pm.rail_of(pinnets.get(c.get('ref'), [])))
     active = {r['MPN']: r for r in rd(paths['active'])}
     return rd(paths['bom']), rd(paths['v100']), rd(paths['v200']), ident, net, ncomp, active
 
@@ -158,6 +170,22 @@ def run(paths=None):
             for x in sorted(nb - rb): fail(f'{name}: netlist ref {b}:{x} missing from BOM')
             for x in sorted(rb - nb): fail(f'{name}: BOM ref {b}:{x} not in netlist')
     main = {key(r): r for r in bom}
+    # --- RD-A10-01 / IR-BOM-04: board names, rail from the netlist, manufacturer vs identity record
+    for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):
+        for r in rows:
+            if r['Board'] not in BOARDS: fail(f'{name}: unknown board "{r["Board"]}" for ref {r["Ref"]}')
+    for r in bom:
+        nc = ncomp.get(key(r))
+        if not nc: continue
+        bv = float(r['RailV']) if r.get('RailV') not in ('', None) else None
+        if bv != nc['rail']: fail(f'main: {key(r)} RailV {bv} != netlist rail {nc["rail"]}')
+    for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):
+        for r in rows:
+            rec = (ident.get(r['LCSC']) or [None])[0]
+            if not rec or unresolved(r['MPN']): continue
+            im = rec['Manufacturer']
+            if im.strip().lower() in UNKNOWN_MFR: opens.append(f'{name}: {key(r)} LCSC {r["LCSC"]} maker not in the listing record'); continue
+            if norm_mfr(r['Manufacturer']) != norm_mfr(im): fail(f'{name}: {key(r)} Manufacturer "{r["Manufacturer"]}" != identity record "{im}" ({r["LCSC"]})')
     # --- RD-A9-01: native netlist is the source of truth for fields and variant/DNP state
     for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):
         for r in rows:
@@ -203,9 +231,9 @@ def run(paths=None):
             for c in ('MPN', 'LCSC', 'Value', 'Footprint'):
                 if r[c] != m[c]: fail(f'{name}: {key(r)} {c} "{r[c]}" != main BOM "{m[c]}"')
     # --- every line meets its requirement (main: all lines; variants: FIT lines, own columns)
-    rail = {key(r): (float(r['RailV']) if r.get('RailV') else None) for r in bom}
+    rail = {k: v['rail'] for k, v in ncomp.items()}   # IR-BOM-04: from the fresh netlist, not from the BOM CSV
     for r in bom:
-        check_line(r, rail[key(r)], ident, f'main {key(r)}', fail, opens)
+        check_line(r, rail.get(key(r)), ident, f'main {key(r)}', fail, opens)
     counts = {}
     for name, rows in (('SVC-100', v100), ('SVC-200', v200)):
         un = []
@@ -256,7 +284,7 @@ def run(paths=None):
 
 if __name__ == '__main__':
     fails, opens, st = run()
-    print(f"BOM integrity rev 3: main {st['main']} lines, SVC-100 {st['v100']}, SVC-200 {st['v200']}; "
+    print(f"BOM integrity rev 4: main {st['main']} lines, SVC-100 {st['v100']}, SVC-200 {st['v200']}; "
           f"unresolved FIT refs SVC-100 {st['open100']} / SVC-200 {st['open200']}; {len(set(opens))} OPEN notes; {len(fails)} failure(s)")
     for o in sorted(set(opens)): print('OPEN', o)
     for f in fails: print('FAIL', f)

@@ -1,0 +1,18 @@
+BOM integrity rev 4: main 374 lines, SVC-100 374, SVC-200 374; unresolved FIT refs SVC-100 11 / SVC-200 17; 17 OPEN notes; 0 failure(s)
+OPEN SVC-100 ('pwr', 'C1'): VZH221M1HTR-1010 not decodable - identity rests on the listing record only
+OPEN SVC-100 ('pwr', 'R43'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN SVC-100: ('pwr', 'J8') LCSC C49569848 maker not in the listing record
+OPEN SVC-100: ('pwr', 'R43') LCSC C22369634 maker not in the listing record
+OPEN SVC-100: ('pwr', 'R46') LCSC C22369634 maker not in the listing record
+OPEN SVC-200 ('pwr', 'C1'): VZH221M1HTR-1010 not decodable - identity rests on the listing record only
+OPEN SVC-200 ('pwr', 'R43'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN SVC-200 ('pwr', 'R46'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN SVC-200: ('pwr', 'J8') LCSC C49569848 maker not in the listing record
+OPEN SVC-200: ('pwr', 'R43') LCSC C22369634 maker not in the listing record
+OPEN SVC-200: ('pwr', 'R46') LCSC C22369634 maker not in the listing record
+OPEN main ('pwr', 'C1'): VZH221M1HTR-1010 not decodable - identity rests on the listing record only
+OPEN main ('pwr', 'R43'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN main ('pwr', 'R46'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN main: ('pwr', 'J8') LCSC C49569848 maker not in the listing record
+OPEN main: ('pwr', 'R43') LCSC C22369634 maker not in the listing record
+OPEN main: ('pwr', 'R46') LCSC C22369634 maker not in the listing record
