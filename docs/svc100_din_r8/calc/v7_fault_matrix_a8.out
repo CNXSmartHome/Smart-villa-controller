@@ -1,0 +1,91 @@
+# V-7 fault matrix (steady state, one port)
+
+| source | DIP 120/600/BA/BB | series | DC current | worst resistor P | series element behaviour |
+|---|---|---|---|---|---|
+| 24 V A-GND | 0000 | none (A8 RB) | 0 mA | 0.00 W | no limit |
+| 24 V A-GND | 0000 | PTC 50 mA hold (B) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V A-GND | 0000 | PTC 100 mA hold (B, [VERIFY]) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V A-GND | 0000 | TBU 200 mA (A) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V A-GND | 1111 | none (A8 RB) | 133 mA | 1.16 W | no limit |
+| 24 V A-GND | 1111 | PTC 50 mA hold (B) | 133 mA | 1.16 W | UNCERTAIN (hold..trip window) |
+| 24 V A-GND | 1111 | PTC 100 mA hold (B, [VERIFY]) | 133 mA | 1.16 W | UNCERTAIN (hold..trip window) |
+| 24 V A-GND | 1111 | TBU 200 mA (A) | 133 mA | 1.16 W | SUB-TRIP: never trips |
+| 24 V B-GND | 0000 | none (A8 RB) | 0 mA | 0.00 W | no limit |
+| 24 V B-GND | 0000 | PTC 50 mA hold (B) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V B-GND | 0000 | PTC 100 mA hold (B, [VERIFY]) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V B-GND | 0000 | TBU 200 mA (A) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V B-GND | 1111 | none (A8 RB) | 129 mA | 1.48 W | no limit |
+| 24 V B-GND | 1111 | PTC 50 mA hold (B) | 129 mA | 1.48 W | UNCERTAIN (hold..trip window) |
+| 24 V B-GND | 1111 | PTC 100 mA hold (B, [VERIFY]) | 129 mA | 1.48 W | UNCERTAIN (hold..trip window) |
+| 24 V B-GND | 1111 | TBU 200 mA (A) | 129 mA | 1.48 W | SUB-TRIP: never trips |
+| 24 V A-B | 0000 | none (A8 RB) | 0 mA | 0.00 W | no limit |
+| 24 V A-B | 0000 | PTC 50 mA hold (B) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V A-B | 0000 | PTC 100 mA hold (B, [VERIFY]) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V A-B | 0000 | TBU 200 mA (A) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| 24 V A-B | 1111 | none (A8 RB) | 333 mA | 6.91 W | no limit |
+| 24 V A-B | 1111 | PTC 50 mA hold (B) | 333 mA | 6.91 W | trips (>= Itrip max) |
+| 24 V A-B | 1111 | PTC 100 mA hold (B, [VERIFY]) | 333 mA | 6.91 W | trips (>= Itrip max) |
+| 24 V A-B | 1111 | TBU 200 mA (A) | 333 mA | 6.91 W | UNCERTAIN (hold..trip window) |
+| 48 V PoE A-GND | 0000 | none (A8 RB) | 0 mA | 0.00 W | no limit |
+| 48 V PoE A-GND | 0000 | PTC 50 mA hold (B) | 0 mA | 0.00 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-GND | 0000 | PTC 100 mA hold (B, [VERIFY]) | 0 mA | 0.00 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-GND | 0000 | TBU 200 mA (A) | 0 mA | 0.00 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-GND | 1111 | none (A8 RB) | 269 mA | 5.15 W | no limit |
+| 48 V PoE A-GND | 1111 | PTC 50 mA hold (B) | 269 mA | 5.15 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-GND | 1111 | PTC 100 mA hold (B, [VERIFY]) | 269 mA | 5.15 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-GND | 1111 | TBU 200 mA (A) | 269 mA | 5.15 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-B | 0000 | none (A8 RB) | 0 mA | 0.00 W | no limit |
+| 48 V PoE A-B | 0000 | PTC 50 mA hold (B) | 0 mA | 0.00 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-B | 0000 | PTC 100 mA hold (B, [VERIFY]) | 0 mA | 0.00 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-B | 0000 | TBU 200 mA (A) | 0 mA | 0.00 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-B | 1111 | none (A8 RB) | 665 mA | 27.07 W | no limit |
+| 48 V PoE A-B | 1111 | PTC 50 mA hold (B) | 665 mA | 27.07 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-B | 1111 | PTC 100 mA hold (B, [VERIFY]) | 665 mA | 27.07 W | TVS conducts -> S must trip (see coordination) |
+| 48 V PoE A-B | 1111 | TBU 200 mA (A) | 665 mA | 27.07 W | TVS conducts -> S must trip (see coordination) |
+| reverse 24 V A=-24 | 0000 | none (A8 RB) | 0 mA | 0.00 W | no limit |
+| reverse 24 V A=-24 | 0000 | PTC 50 mA hold (B) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| reverse 24 V A=-24 | 0000 | PTC 100 mA hold (B, [VERIFY]) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| reverse 24 V A=-24 | 0000 | TBU 200 mA (A) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| reverse 24 V A=-24 | 1111 | none (A8 RB) | 133 mA | 1.16 W | no limit |
+| reverse 24 V A=-24 | 1111 | PTC 50 mA hold (B) | 133 mA | 1.16 W | UNCERTAIN (hold..trip window) |
+| reverse 24 V A=-24 | 1111 | PTC 100 mA hold (B, [VERIFY]) | 133 mA | 1.16 W | UNCERTAIN (hold..trip window) |
+| reverse 24 V A=-24 | 1111 | TBU 200 mA (A) | 133 mA | 1.16 W | SUB-TRIP: never trips |
+| reverse 24 V B=-24 | 0000 | none (A8 RB) | 0 mA | 0.00 W | no limit |
+| reverse 24 V B=-24 | 0000 | PTC 50 mA hold (B) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| reverse 24 V B=-24 | 0000 | PTC 100 mA hold (B, [VERIFY]) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| reverse 24 V B=-24 | 0000 | TBU 200 mA (A) | 0 mA | 0.00 W | SUB-TRIP: never trips |
+| reverse 24 V B=-24 | 1111 | none (A8 RB) | 129 mA | 1.48 W | no limit |
+| reverse 24 V B=-24 | 1111 | PTC 50 mA hold (B) | 129 mA | 1.48 W | UNCERTAIN (hold..trip window) |
+| reverse 24 V B=-24 | 1111 | PTC 100 mA hold (B, [VERIFY]) | 129 mA | 1.48 W | UNCERTAIN (hold..trip window) |
+| reverse 24 V B=-24 | 1111 | TBU 200 mA (A) | 129 mA | 1.48 W | SUB-TRIP: never trips |
+
+## Count of DIP states (of 16) where a 0805 resistor exceeds 0.125 W and the series element does NOT trip
+| source | none (A8 RB) | PTC 50 mA hold (B) | PTC 100 mA hold (B, [VERIFY]) | TBU 200 mA (A) |
+|---|---|---|---|---|
+| 24 V A-GND | 11/16 | 11/16 | 11/16 | 11/16 |
+| 24 V B-GND | 11/16 | 11/16 | 11/16 | 11/16 |
+| 24 V A-B | 14/16 | 6/16 | 12/16 | 14/16 |
+| 48 V PoE A-GND | 11/16 | 0/16 | 0/16 | 0/16 |
+| 48 V PoE A-B | 14/16 | 0/16 | 0/16 | 0/16 |
+| reverse 24 V A=-24 | 11/16 | 11/16 | 11/16 | 11/16 |
+| reverse 24 V B=-24 | 11/16 | 11/16 | 11/16 | 11/16 |
+
+## DIP contact stress (switch closed, worst state per source)
+- DSIC04TSGET (24 V/25 mA): exceeded for 24 V A-GND: 28.8 V / 46 mA; 24 V B-GND: 28.8 V / 51 mA; 24 V A-B: 28.8 V / 240 mA; 48 V PoE A-GND: 57 V / 96 mA; 48 V PoE A-B: 57 V / 475 mA; reverse 24 V A=-24: 28.8 V / 46 mA; reverse 24 V B=-24: 28.8 V / 51 mA
+- DSIC-4P-TP (50 V/100 mA): exceeded for 24 V A-B: 28.8 V / 240 mA; 48 V PoE A-GND: 57 V / 96 mA; 48 V PoE A-B: 57 V / 475 mA
+
+## TVS / series coordination at 48 V PoE (57 V), A-GND, all DIP OFF
+- PTC 50 mA, R 3.6 ohm, trip ~[VERIFY] 10 ms at this current: TVS current ~5.6 A (limited by source too), TVS energy ~2.065 J vs SMAJ30CA 400 W x 1 ms = 0.4 J -> **exceeds** (source impedance ignored = worst case)
+- PTC 100 mA, R ~1.5 ohm [VERIFY], ~20 ms: TVS current ~13.5 A (limited by source too), TVS energy ~9.911 J vs SMAJ30CA 400 W x 1 ms = 0.4 J -> **exceeds** (source impedance ignored = worst case)
+- TBU 200 mA, blocks in ~1 us: TVS current ~2.5 A (limited by source too), TVS energy ~0.000 J vs SMAJ30CA 400 W x 1 ms = 0.4 J -> inside (source impedance ignored = worst case)
+
+## Signal integrity with series elements (driver Vod min 1.5 V into 54 ohm, two nodes each with 2 legs)
+- PTC 50 mA cold 1.6-3.6 ohm: received |Vod| ~1.18 V (THVD2410 threshold +-0.2 V) -> margin OK
+- PTC 50 mA R1max after trip 15-50 ohm: received |Vod| ~0.32 V (THVD2410 threshold +-0.2 V) -> **marginal**
+- PTC 100 mA ~1.5 ohm [VERIFY]: received |Vod| ~1.35 V (THVD2410 threshold +-0.2 V) -> margin OK
+- TBU 200 mA ~5-12 ohm: received |Vod| ~0.79 V (THVD2410 threshold +-0.2 V) -> margin OK
+- Legitimate bus current: driver into 54 ohm ~ 1.5-3.3 V / 54 ohm = 28-61 mA per transmitting node -> a 50 mA-hold PTC can heat/trip on long frames: **conflict**.
+
+## Recovery
+- PTC: resets after fault removal + cooling (seconds); resistance stays near R1max (up to 50 ohm) for up to ~1 h -> degraded SI after a trip.
+- TBU: stays blocked while line voltage > Vreset (12..20 V); auto-resets when the fault is removed; no resistance drift.

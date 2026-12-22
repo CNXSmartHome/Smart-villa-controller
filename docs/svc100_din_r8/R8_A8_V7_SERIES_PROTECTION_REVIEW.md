@@ -1,68 +1,76 @@
-# R8 A8 — V-7 RS-485 series protection: focused engineering review (RD-A8-BOM-REVIEW)
+# R8 A8 — V-7 RS-485 port protection: focused investigation, rev 2
 
-Status: **OPEN — proposal for review. V-7 is not closed by this document.**
-Baseline: 688dd6d (A8 netlists, KiCad 10). Date: 2026-12-22. Author: Claude (hardware). Reviewer: Independent Reviewer.
-No schematic, PCB, R7I or firmware file is changed by this review.
-This review uses arithmetic on rated values and vendor listings only. It has no bench data, and an AI or CAD check is not an independent safety approval.
+Status: **OPEN. Neither option is qualified.**
 
-## 1. What the A8 netlist contains
+| | |
+|---|---|
+| Disposition | Reviewer on d72a7be: Option B is the primary investigation and Option A the fallback |
+| Calculation | `calc/v7_fault_matrix_a8.py` → `calc/v7_fault_matrix_a8.out`. Steady state, rated values, no bench data |
+| Scope | One port. RB, FA and FB are identical. **RB currently has no series element** |
+| Changes in this round | None to schematic, PCB, R7I or firmware |
 
-The topology was taken from `reports/a8/a8_svc_pwr_net.xml`.
+## 1. Inputs and evidence
 
-| Bus | Terminal | Series element (PCB A) | Clamp (PCB A) | Variant |
+| Item | Value used | Source / status |
+|---|---|---|
+| Option B PTC | 60 V, Ihold 50 mA, Itrip 150 mA, R 1.6–15 Ω (R1max up to 50 Ω), 1206 (fits the existing F3/F4 Fuse_1206 pads) | JLC DB: C20797 SMD1206P005TF (146,236 in stock), C181348 FSMD005-1206-R, C194141 0ZCJ0005FF2E. Time-to-trip curve **[VERIFY]** |
+| Option B PTC, 100 mA class | 60 V, Ihold 100 mA, Itrip 300 mA | Part not yet identified **[OPEN]** |
+| PTCs already in A8 | 1206L010/48NRT, 1206L020/48NR are **48 V parts** | Cannot be reused for 57 V faults |
+| Option A TBU | TBU-CA065-200: Itrigger 200 / 300 / 400 mA (min/typ/max), Vreset 12–20 V, blocking in about 1 µs | Bourns datasheet. Rdevice for the -200 grade **[VERIFY]**. LCSC C913221 / C720642, **not in the JLC assembly DB** (consigned only) |
+| TVS | SMAJ30CA: VRWM 30 V, VBR max 36.8 V, VC 48.4 V @ 8.3 A, 400 W 10/1000 µs | JLC C110043 |
+| THVD2410 | bus pins ±70 V abs max; receivers fail-safe | TI SLLSF20B |
+| DIP | DSIC04TSGET: 24 V / 25 mA. DSIC-4P-TP: 50 V / 100 mA | Listings |
+
+## 2. Results (all 16 DIP states × 7 miswire sources × 4 series options)
+
+| Source | No series element (RB today) | PTC 50 mA | PTC 100 mA | TBU 200 mA |
 |---|---|---|---|---|
-| RB (RoomBus) | J5 | **none** | D28/D29 SMAJ30CA | both |
-| FA (Field A) | J6 | F3/F4 "TBD (V-7)" on Fuse_1206 | D30/D31 SMAJ30CA | both |
-| FB (Field B) | J7 | F6/F7 "TBD (V-7)" on Fuse_1206 | D33/D34 SMAJ30CA | SVC-200 only |
+| 24 V A-GND | 11/16 states overload an 0805 | 11/16 | 11/16 | 11/16 |
+| 24 V A-B | 14/16 | 6/16 | 12/16 | 14/16 |
+| 48 V PoE A-GND or A-B | 11–14/16 | 0/16 | 0/16 | 0/16 |
+| Reverse 24 V (A or B = −24 V) | 11/16 | 11/16 | 11/16 | 11/16 |
 
-On PCB B, each bus also has a DIP4 switch (TERM120 / TERM600 / BIAS_A / BIAS_B), 120R, 604R and 2× 560R (0805), and a THVD2410 transceiver.
+"x/16" counts the DIP states in which a bias or termination 0805 resistor exceeds 0.125 W **while the series element does not trip**. Every such state is a sub-trip fault. In the 48 V rows the TVS conducts, so the series element is assumed to trip, but see §2.2.
 
-**New finding:** RB has no series element at all. A V-7 solution must cover RB, FA and FB.
+### 2.1 Sub-trip faults are the main finding
+- Bias A ON at 24 V gives 46 mA. Bias B ON gives 51 mA. TERM120 at 24 V A-B gives 240 mA.
+- At 24 V all of these sit **below or inside** the trip window of every candidate: PTC 50 mA (150 mA trip), PTC 100 mA, and TBU 200 mA (400 mA max).
+- **No series element alone can protect the DIP-selected networks.**
+- A PTC with a hold current low enough to protect them (about 15 mA, the 0805 limit for 560R) would trip on normal bus traffic. A transmitting node drives 28–61 mA into 54 Ω.
 
-## 2. Sustained miswire screening (`calc/rs485_miswire_a8.py` → `.out`)
+### 2.2 TVS coordination at 57 V
+- Before a PTC trips, the TVS carries (57 − 36.8 V)/R_PTC. That is about 5.6 A with the 50 mA PTC and about 13 A with the 100 mA PTC. Over a time-to-trip of about 10–20 ms **[VERIFY]**, this is 2–10 J. The SMAJ30CA rating is about 0.4 J at 1 ms.
+- **The PTC option overloads the TVS unless the source impedance limits the current.**
+- The TBU blocks in about 1 µs, so the TVS energy is negligible.
 
-Two miswire cases were screened, with the series element treated as a short:
+### 2.3 DIP contact rating
+- DSIC04TSGET is exceeded in every miswire case.
+- DSIC-4P-TP (50 V / 100 mA) is exceeded at 24 V A-B (240 mA) and in both 57 V cases.
+- **A 50 V DIP switch does not cover 57 V faults.**
 
-- 24 V SELV, up to 28.8 V;
-- 48 V passive PoE, up to 57 V.
+### 2.4 Signal integrity and recovery
+- Received |Vod| with the minimum driver (1.5 V into 54 Ω) and two nodes:
+  - PTC cold: about 1.18 V.
+  - PTC after a trip at R1max 50 Ω: about 0.32 V. This is marginal against the ±0.2 V threshold, and it can last up to about 1 h after a fault.
+  - TBU: about 0.79 V.
+- Recovery:
+  - A PTC resets after the fault is removed and the part cools, but its resistance drifts upward.
+  - A TBU stays blocked while the line voltage is above Vreset, then auto-resets with no drift.
+- Pulse power of the 0805 resistors in surge (IEC 61000-4-5 via the TVS) needs the vendor pulse-load curve **[OPEN]**.
 
-Results:
+## 3. Directions for the next focused review (none selected, none qualified)
+1. **Make the networks fault-tolerant by themselves.** Neither series option can do it (§2.1). Candidates:
+   - (a) AC termination: 120R + series C, so a DC miswire draws no DC current through the termination.
+   - (b) Bias by default DNP or OFF. THVD2410 is fail-safe, so bias may be unnecessary. This is a PO/system decision; Codex owns the firmware idle state.
+   - (c) If bias stays, each bias leg gets its own limiter, or resistors rated for the full fault power, or a fusible flame-proof part whose failure mode is open.
+2. **Series element on all three buses, RB included** (ECO).
+   - Option B needs a TVS rated for the PTC let-through, or a source-impedance argument.
+   - Option A solves TVS coordination but must be consigned (not in the JLC DB). Its ~5–12 Ω adds to the bus.
+3. **DIP switch** rated ≥ 60 V and ≥ the worst closed-contact current after item 1. Otherwise the switch must not carry the fault path.
+4. **Bench evidence:** B-9 (miswire matrix: 28.8 V, 57 V, reverse), B-10 (surge), recovery and SI after a trip. These run only after energizing is approved, which is still NO-GO.
 
-- **Any DIP position ON at 24 V:** the 0805 resistors run 9× to 55× over their 0.125 W rating. The DIP switch exceeds its rating (DSIC04TSGET class, 24 V / 25 mA).
-- **BIAS_A ON:** about 46 mA flows into +3V3. The LDO cannot sink it, so +3V3 rises and the A8 OVP latch and crowbar trip. The end state is safe, but the controller drops off.
-- **All DIP positions OFF at 24 V:**
-  - THVD2410 is inside its ±70 V bus abs max (TI SLLSF20B).
-  - The SMAJ30CA stays below its 33.3 V VBR minimum.
-  - Nothing is stressed.
-- **All DIP positions OFF at 48 V:**
-  - The SMAJ30CA conducts.
-  - Current is limited only by the series element.
-  - On RB there is no series element, so the TVS is the only load on the miswire source.
-
-THVD2410 receivers are fail-safe for open, short and idle bus (TI SLLSF20B §8.3.5). Bias is therefore optional for the transceiver itself. Whether it can be dropped also depends on the other devices on the bus, so this is a system decision.
-
-## 3. Options (all Candidate — none selected)
-
-| Option | Per leg | Stock / price evidence (2026-12-22) | Covers 24 V DIP-ON | Covers 48 V | Cost per unit (@100): SVC-100 = 4 legs (RB+FA), SVC-200 = 6 legs |
-|---|---|---|---|---|---|
-| **A. TBU + inner SMAJ30CA** | Bourns TBU-CA065-200-WH | LCSC C913221, about 5.2k in stock. TBU-CA085-300-WH C720642: 3,360 in stock, $1.26 @10 | Yes (blocks above trip) **[VERIFY trip min/max vs bus current]** | Yes **[VERIFY Vimp, V_reset]** | ≈ $4.4 / $6.6 **[ESTIMATE]** |
-| **B. ≥ 60 V-rated PTC + DIP rated ≥ 50 V + bias default OFF** | e.g. 1206 PTC, hold ≈ 50 mA, Vmax ≥ 60 V **[VERIFY part exists at 60 V]** | Not yet sourced | Partly. A PTC trips in seconds, so resistor and DIP survival needs time–current data | Yes, if Vmax ≥ 57 V | ≈ $0.3 / $0.5 **[ESTIMATE]** |
-| **C. Rating upsizing only** (TERM/BIAS resistors → 2512 1 W, DIP 50 V) | — | DIP alternative: BXCONN DSIC-4P-TP, 50 V / 100 mA, C54582439 | No. 120R at 24 V needs 6.9 W | No | low |
-
-Recommendation for review: **Option B as the primary candidate, with Option A as the fallback** if a ≥ 60 V PTC with usable time–current data cannot be verified.
-
-Both options need:
-
-1. A series element on **RB** as well as on FA/FB. This is an ECO on the PCB A schematic.
-2. BIAS default OFF on every bus. This is a PO/system decision; firmware idle handling goes to Codex.
-3. A DIP switch rated ≥ 50 V on all three buses.
-4. Bench tests B-9 and B-10 after energizing is approved. They are not authorised today.
-
-## 4. Effect on the BOM
-
-- The 120R, 604R and 560R networks stay **UNASSIGNED** in `R8_SCH_A8_BOM.csv`. `test_bom_integrity.py` fails if they are assigned.
-- F3/F4/F6/F7 stay "TBD (V-7)".
-- No cost is booked for V-7 in the A8 cost table. Its range ($0.3–$6.6 per unit) appears as a separate line in `R8_COST_OPTIMIZATION.md`.
-
-## 5. Gates
-V-7 stays OPEN. Schematic Freeze, PCB fabrication, energizing and 230 VAC all remain **NO-GO**.
+## 4. BOM effect
+- F3/F4/F6/F7 stay **TBD**.
+- The cpu R14–R25 network stays **UNASSIGNED**.
+- Unresolved FIT refs: SVC-100 = 11, SVC-200 = 17. These are listed in `test_bom_integrity.py` OPEN_REFS.
+- The cost range is unchanged ($0.3–$6.6 per unit) and excludes the network changes from item 1.
