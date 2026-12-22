@@ -1,0 +1,840 @@
+{
+  "board": "/Users/taweesakaon/Documents/Claude/Projects/svc-100/.worktrees/r7-claude/hardware/kicad/r8_claude/svc_cpu.kicad_pcb",
+  "timestamp": "2026-12-23T00:23:13",
+  "total_violations": 82,
+  "violation_counts": {
+    "hole_clearance": 4,
+    "drill_out_of_range": 12,
+    "silk_edge_clearance": 8,
+    "lib_footprint_mismatch": 1,
+    "silk_overlap": 22,
+    "silk_over_copper": 35
+  },
+  "severity_counts": {
+    "error": 16,
+    "warning": 66,
+    "info": 0
+  },
+  "violations": [
+    {
+      "type": "hole_clearance",
+      "severity": "error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+      "location": {
+        "x": 121.33,
+        "y": 114.07,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+      "location": {
+        "x": 121.33,
+        "y": 114.07,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+      "location": {
+        "x": 127.73,
+        "y": 114.07,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "hole_clearance",
+      "severity": "error",
+      "message": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)",
+      "location": {
+        "x": 127.73,
+        "y": 114.07,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 185.49,
+        "y": 107.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 184.09,
+        "y": 107.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 186.19,
+        "y": 108.3,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 184.79,
+        "y": 108.3,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 183.39,
+        "y": 108.3,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 185.49,
+        "y": 109.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 184.09,
+        "y": 109.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 186.19,
+        "y": 109.7,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 184.79,
+        "y": 109.7,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 183.39,
+        "y": 109.7,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 185.49,
+        "y": 110.4,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "drill_out_of_range",
+      "severity": "error",
+      "message": "Hole size out of range (board setup constraints min hole 0.3000 mm; actual 0.2000 mm)",
+      "location": {
+        "x": 184.09,
+        "y": 110.4,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.5,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.5,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.5,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.5,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.5,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.5,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.5,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_edge_clearance",
+      "severity": "warning",
+      "message": "Silkscreen clipped by board edge",
+      "location": {
+        "x": 100.5,
+        "y": 100.0,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "lib_footprint_mismatch",
+      "severity": "warning",
+      "message": "Footprint 'ESP32-S3-WROOM-1' does not match copy in library 'RF_Module'",
+      "location": {
+        "x": 187.25,
+        "y": 110.5,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 137.25,
+        "y": 105.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 133.35,
+        "y": 105.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 133.35,
+        "y": 105.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 113.08,
+        "y": 112.24,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 157.95,
+        "y": 105.05,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 157.95,
+        "y": 105.05,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 124.53,
+        "y": 112.25,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 143.05,
+        "y": 104.85,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 137.25,
+        "y": 105.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 133.35,
+        "y": 105.6,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 150.9,
+        "y": 104.85,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 157.95,
+        "y": 105.05,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 154.25,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 157.762742,
+        "y": 102.5075,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 154.69,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 158.0,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 161.31,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 122.56,
+        "y": 105.75,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 118.882936,
+        "y": 106.215,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 115.172936,
+        "y": 106.215,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 111.86,
+        "y": 104.4,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 146.542742,
+        "y": 103.5075,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 150.898748,
+        "y": 102.545,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 148.795,
+        "y": 104.795,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 143.86,
+        "y": 103.55,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 140.78,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "message": "Silkscreen clearance",
+      "location": {
+        "x": 140.542742,
+        "y": 102.5075,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 154.25,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 154.25,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 157.56,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 160.87,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 160.87,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 154.69,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 154.69,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 158.0,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 158.0,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 161.31,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 161.31,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 122.56,
+        "y": 105.75,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 118.85,
+        "y": 105.75,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 118.85,
+        "y": 105.75,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 135.27,
+        "y": 103.198,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 115.14,
+        "y": 105.75,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 115.14,
+        "y": 105.75,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 111.86,
+        "y": 106.048,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 111.86,
+        "y": 106.048,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 147.86,
+        "y": 103.198,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 150.94,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 150.94,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 151.16,
+        "y": 104.96,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 144.79,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 135.27,
+        "y": 103.198,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 140.78,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 140.78,
+        "y": 104.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 141.48,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 141.48,
+        "y": 102.46,
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "message": "Silkscreen clipped by solder mask",
+      "location": {
+        "x": 122.56,
+        "y": 105.75,
+        "unit": "mm"
+      }
+    }
+  ]
+}
