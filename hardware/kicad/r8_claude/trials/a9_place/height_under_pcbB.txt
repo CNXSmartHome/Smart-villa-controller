@@ -1,0 +1,16 @@
+PCB A top parts under PCB B (gap 11.0 mm): clearance = 11.0 - h(A top) - h(PCB B bottom part above it)
+C9    CP_Elec_6.3x7.7              hA=7.7 hB_above=0 clearance=3.3 mm
+U47   TSSOP-24_4.4x7.8mm_P0.65mm   hA=1.2 hB_above=1.45 clearance=8.4 mm
+D1    D_SMB                        hA=2.45 hB_above=0 clearance=8.6 mm
+D27   D_SMB                        hA=2.45 hB_above=0 clearance=8.6 mm
+D4    D_SMB                        hA=2.45 hB_above=0 clearance=8.6 mm
+D12   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+D13   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+D14   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+D15   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+D19   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+D28   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+D29   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+D32   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+D35   D_SMA                        hA=2.3 hB_above=0 clearance=8.7 mm
+PCB B bottom parts: 44  max h 2.5

@@ -33,7 +33,7 @@ for i, (bus, var) in enumerate((('RB', {}), ('FA', {}), ('FB', V200))):
     P.put(R_, s.ref('R'), 'BIAS_A DNP default (option: 4.7k 1W 2512)', {'1': '+3V3', '2': f'{bus}_BA'}, 'Resistor_SMD:R_2512_6332Metric', dict(var), dnp=True)
     P.put(R_, s.ref('R'), 'BIAS_B DNP default (option: 4.7k 1W 2512)', {'1': f'{bus}_BB', '2': 'GND'}, 'Resistor_SMD:R_2512_6332Metric', dict(var), dnp=True)
     for n in (f'{bus}_RX', f'{bus}_TX', f'{bus}_DE'): TPt(P, n)
-PFLAG(Placer(s, 20, 300, 400, 'power flags (candidate sheet only)'), '+3V3')
+_PF = Placer(s, 20, 300, 400, 'power flags (candidate sheet only)'); PFLAG(_PF, '+3V3'); PFLAG(_PF, 'GND')
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'candidates', 'a9_v7', 'svc_v7_candidate.kicad_sch')
 s.write(out, comments=('Generated from gen/a9_v7_candidate.py - RD-A9-02 candidate, NOT baseline', 'Not linked to any PCB',
                        'PCB fabrication NO-GO / Energizing NO-GO / No production tag', ''))
