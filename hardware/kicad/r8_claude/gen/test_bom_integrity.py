@@ -1,4 +1,4 @@
-"""BOM integrity regression test, rev 5 (RD-A11-01: IR-AVL-01 approved safety-part gate) / rev 4 (RD-A10-01 / IR-BOM-04; rev 3 = IR-BOM-03; rev 2 = IR-BOM-01/02).
+"""BOM integrity regression test, rev 6 (RD-A12-01: AVL duplicate/status/baseline+ECO change control) / rev 5 (RD-A11-01: IR-AVL-01 approved safety-part gate) / rev 4 (RD-A10-01 / IR-BOM-04; rev 3 = IR-BOM-03; rev 2 = IR-BOM-01/02).
 Rev 4: the rail used for every rating check is recomputed from the fresh native netlist (BOM RailV must agree); the BOM
 Manufacturer must equal the maker in the distributor identity record (aliases only for spelling); Board must be pwr or cpu;
 the netlists are the A11 exports (reports/a11/a11_svc_*_net.xml; A11-04 ECO-DEC-1 merged).
@@ -27,7 +27,12 @@ DOC = os.path.join(ROOT, 'docs/svc100_din_r8')
 DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC, 'R8_BOM_SVC-100.csv'),
                v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a11'), netprefix='a11',
                identity=os.path.join(HERE, 'lcsc_identity.csv'),
-               active=os.path.join(HERE, 'active_identity.csv'), approved=os.path.join(HERE, 'approved_safety_parts.csv'))
+               active=os.path.join(HERE, 'active_identity.csv'), approved=os.path.join(HERE, 'approved_safety_parts.csv'),
+               avlbase=os.path.join(HERE, 'approved_safety_parts_baseline.csv'), eco=os.path.join(HERE, 'eco_register.csv'))
+# RD-A12-01: SHA-256 of the reviewer-accepted AVL baseline (5d8ce63). Changing the baseline file needs a reviewed edit of this constant.
+AVL_BASELINE_SHA256 = '460f2c3c5582f4bf843d6c0de72914208de3c902413787bff9386c68d54e10d8'
+ECO_APPROVED_SHA256 = 'dabf3040040564954a71d10734ad839fd131968e40fbbb34e3e21e8754eb81d2'   # RD-A12-01: hash of the Approved ECO set; a new approval needs a reviewed edit
+AVL_STATUS_OK = ('Approved for EVT design', 'Approved candidate', 'OPEN')
 # IR-BOM-02: FIT references that are knowingly unresolved, with the reason. Any other unresolved FIT ref fails;
 # a listed ref that becomes resolved also fails until this list is updated (forces a review of the change).
 OPEN_REFS = {
@@ -171,7 +176,27 @@ def run(paths=None):
             for x in sorted(rb - nb): fail(f'{name}: BOM ref {b}:{x} not in netlist')
     main = {key(r): r for r in bom}
     # --- RD-A11-01 / IR-AVL-01: safety-critical parts must match the approved list (maker + MPN + LCSC); a change needs an ECO
-    appr = {(r['Board'], r['Ref']): r for r in csv.DictReader(open(paths['approved']))}
+    arows = list(csv.DictReader(open(paths['approved']))); appr = {}
+    for r in arows:   # RD-A12-01: duplicate approval records and invalid status
+        k = (r['Board'], r['Ref'])
+        if k in appr: fail(f'IR-AVL-01: duplicate approved-parts record {k}')
+        appr[k] = r
+        if not r['Status'].startswith(AVL_STATUS_OK): fail(f'IR-AVL-01: {k} invalid status "{r["Status"][:40]}"')
+    import hashlib
+    if hashlib.sha256(open(paths['avlbase'], 'rb').read()).hexdigest() != AVL_BASELINE_SHA256:
+        fail('IR-AVL-01: approved-parts BASELINE file changed without updating the reviewed hash constant')
+    base = {(r['Board'], r['Ref']): r for r in csv.DictReader(open(paths['avlbase']))}
+    eco = {r['ECO']: r for r in csv.DictReader(open(paths['eco']))}
+    if hashlib.sha256('\n'.join(sorted(f"{e}|{r['Status']}" for e, r in eco.items() if r['Status'] == 'Approved')).encode()).hexdigest() != ECO_APPROVED_SHA256:
+        fail('IR-AVL-01: ECO register Approved set changed without updating the reviewed hash constant')
+    for k in sorted(set(base) | set(appr)):   # RD-A12-01: unauthorized AVL change
+        a, b = appr.get(k), base.get(k)
+        if a is None: fail(f'IR-AVL-01: approved record {k} removed from the AVL'); continue
+        if b is not None and all(a[c] == b[c] for c in ('MPN', 'Manufacturer', 'LCSC', 'Status')): continue
+        e = (a.get('ECO') or '').strip()
+        if not e: fail(f'IR-AVL-01: AVL record {k} differs from the accepted baseline without an ECO reference')
+        elif e not in eco: fail(f'IR-AVL-01: AVL record {k} cites unknown ECO "{e}"')
+        elif eco[e]['Status'] != 'Approved': fail(f'IR-AVL-01: AVL record {k} cites ECO {e} with status {eco[e]["Status"]} (not Approved)')
     for k in SAFETY_REQUIRED:
         if k not in appr: fail(f'IR-AVL-01: safety ref {k} has no approved-parts record')
     for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):

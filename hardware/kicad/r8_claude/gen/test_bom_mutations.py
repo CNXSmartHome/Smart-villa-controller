@@ -119,6 +119,22 @@ M = [
     ('IR-BOM-03-6 safety variant: TPS4H160 U41 made SVC-200-only in netlist + BOMs (lost on SVC-100)',
      [net_edit('pwr', 'U41', Variant='SVC-200 only (DNP on SVC-100)'), edit('bom', 'pwr', 'U41', **{'SVC-100': 'DNP'}),
       edit('v100', 'pwr', 'U41', Fit='DNP')]),
+    ('IR-AVL-01 A12: duplicate approved record for U41', [dup('approved', 'pwr', 'U41')]),
+    ('IR-AVL-01 A12: invalid status text on U9', [edit('approved', 'pwr', 'U9', Status='ok')]),
+    ('IR-AVL-01 A12: U2 AVL + netlist + BOMs changed consistently, no ECO',
+     [edit('approved', 'pwr', 'U2', MPN='LT3086EFE#TRPBF', Manufacturer='Analog Devices', LCSC='C670380'),
+      net_edit('pwr', 'U2', MPN='LT3086EFE#TRPBF', Manufacturer='Analog Devices', LCSC='C670380')] +
+     [edit(t, 'pwr', 'U2', MPN='LT3086EFE#TRPBF', Manufacturer='Analog Devices', LCSC='C670380') for t in ('bom', 'v100', 'v200')]),
+    ('IR-AVL-01 A12: same change citing a Proposed ECO',
+     [edit('approved', 'pwr', 'U2', MPN='LT3086EFE#TRPBF', Manufacturer='Analog Devices', LCSC='C670380', ECO='ECO-PWR-1'),
+      net_edit('pwr', 'U2', MPN='LT3086EFE#TRPBF', Manufacturer='Analog Devices', LCSC='C670380')] +
+     [edit(t, 'pwr', 'U2', MPN='LT3086EFE#TRPBF', Manufacturer='Analog Devices', LCSC='C670380') for t in ('bom', 'v100', 'v200')]),
+    ('IR-AVL-01 A12: OPEN status upgraded to Approved with a fake ECO', [edit('approved', 'pwr', 'F5', Status='Approved for EVT design', ECO='ECO-FAKE')]),
+    ('IR-AVL-01 A12: approved record removed', [drop('approved', 'pwr', 'U41')]),
+    ('IR-AVL-01 A12: baseline file tampered to match a change', [edit('avlbase', 'pwr', 'U9', LCSC='C19829660')]),
+    ('IR-AVL-01 A12: ECO register self-approves ECO-V7 and F3 is upgraded citing it (AVL only)',
+     [('eco', lambda f, d: [dict(r, Status='Approved') if r['ECO'] == 'ECO-V7' else r for r in d]),
+      edit('approved', 'pwr', 'F3', Status='Approved for EVT design', ECO='ECO-V7')]),
 ]
 
 
@@ -129,7 +145,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for name, muts in M:
             paths = {}
-            for k in ('bom', 'v100', 'v200', 'identity', 'active', 'approved'):
+            for k in ('bom', 'v100', 'v200', 'identity', 'active', 'approved', 'avlbase', 'eco'):
                 dst = os.path.join(tmp, k + '.csv'); shutil.copy(T.DEFAULT[k], dst); paths[k] = dst
             nd = os.path.join(tmp, 'net'); os.makedirs(nd, exist_ok=True); paths['netdir'] = nd
             for b in ('pwr', 'cpu'):
@@ -141,7 +157,7 @@ def main():
             fails, _, _ = T.run(paths)
             print(f"{'CAUGHT' if fails else 'MISSED'}  {name}  ({len(fails)} failure(s); first: {fails[0][:110] if fails else '-'})")
             if not fails: missed.append(name)
-    assert len(M) >= 40, 'RD-A11-01 requires >= 40 mutations'
+    assert len(M) >= 48, 'RD-A12-01 requires >= 48 mutations'
     print(f'\n{len(M)} mutations, {len(M) - len(missed)} caught, {len(missed)} missed; baseline 0 failures')
     sys.exit(1 if missed else 0)
 
