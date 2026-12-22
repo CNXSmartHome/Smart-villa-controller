@@ -1,0 +1,16 @@
+# C9 / TPS7B86 COUT screening (RD-A8-BOM-REVIEW)
+
+C_5V worst-case max (C7+C8, +10 %, no DC-bias derating) = 26.6 uF -> rule needs C_3V3 min >= 133 uF
+
+| C9 option | C_3V3 min | nominal | max | <= 200 uF (rev C text) | <= 220 uF (rev D table) | >= 5 x C_5V |
+|---|---|---|---|---|---|---|
+| 220 uF +-20 % | 189 | 242 | 290 | NO | NO | yes |
+| 180 uF +-20 % | 157 | 202 | 242 | NO | NO | yes |
+| 150 uF +-20 % | 133 | 172 | 206 | NO | yes | NO |
+| 120 uF +-20 % | 109 | 142 | 170 | yes | yes | NO |
+| 100 uF +-20 % | 93 | 122 | 146 | yes | yes | NO |
+
+Result: the A8 value 220 uF fails the TPS7B86 maximum at nominal already (C9 + C10 + PCB B C1 + 20 x 100 nF).
+No single C9 value meets both limits with C7 = 22 uF; a focused power review must change C9 AND C7 (or the rule).
+Example screened pair (not approved): C9 120 uF + C7 10 uF -> C_5V max 13.4 uF, rule needs 67 uF, C_3V3 min 109 / max 170 uF -> rule met, <=200 met
+C7 at 10 uF still needs the LMR51610 output-ripple / loop check (datasheet COUT range) - not done here.

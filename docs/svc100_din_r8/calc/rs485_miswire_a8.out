@@ -1,0 +1,23 @@
+# RS-485 sustained miswire screening (A8 topology, series element = short, i.e. TBD)
+
+| miswire | path | DIP pos | current | resistor power | 0805 0.125 W | DIP 24 V/25 mA | SMAJ30CA |
+|---|---|---|---|---|---|---|---|
+| 24 V supply 28.8 V | A to GND, bias A ON (560R to +3V3) | BIAS_A | 46 mA | 1.16 W | **9x over** | **over rating** | below VBR: leakage only |
+| 24 V supply 28.8 V | B to GND, bias B ON (560R to GND) | BIAS_B | 51 mA | 1.48 W | **12x over** | **over rating** | below VBR: leakage only |
+| 24 V supply 28.8 V | A-B differential, TERM120 ON | TERM120 | 240 mA | 6.91 W | **55x over** | **over rating** | below VBR: leakage only |
+| 24 V supply 28.8 V | A-B differential, TERM600 ON | TERM600 | 48 mA | 1.37 W | **11x over** | **over rating** | below VBR: leakage only |
+| 24 V supply 28.8 V | A or B to GND, all DIP OFF | - | 0 mA | 0.00 W | ok | - | below VBR: leakage only |
+| 48 V passive PoE 57 V | A to GND, bias A ON (560R to +3V3) | BIAS_A | 96 mA | 5.15 W | **41x over** | **over rating** | conducts (V > VBR min) -> current set only by the series element |
+| 48 V passive PoE 57 V | B to GND, bias B ON (560R to GND) | BIAS_B | 102 mA | 5.80 W | **46x over** | **over rating** | conducts (V > VBR min) -> current set only by the series element |
+| 48 V passive PoE 57 V | A-B differential, TERM120 ON | TERM120 | 475 mA | 27.07 W | **217x over** | **over rating** | conducts (V > VBR min) -> current set only by the series element |
+| 48 V passive PoE 57 V | A-B differential, TERM600 ON | TERM600 | 94 mA | 5.38 W | **43x over** | **over rating** | conducts (V > VBR min) -> current set only by the series element |
+| 48 V passive PoE 57 V | A or B to GND, all DIP OFF | - | 0 mA | 0.00 W | ok | - | conducts (V > VBR min) -> current set only by the series element |
+
+Bias A ON also injects 46 mA (24 V case) into +3V3 through 560R: the LDO cannot sink it ->
++3V3 rises -> TPS3700 OV latch + crowbar (A8 OVP) trips. Safe-state result, but the whole controller drops on a bus miswire.
+
+Conclusions (screening):
+1. With the series element shorted (TBD), every DIP-ON state fails the 0805 resistor and the DIP contact rating at 24 V already.
+2. With all DIP OFF, 24 V is inside THVD2410 +-70 V abs max and below SMAJ30CA VBR; 48 V exceeds VBR -> the TVS conducts and
+   only a series element can limit it. A series element is therefore required for the 48 V case regardless of DIP state.
+3. The DIP switch rating (24 V / 25 mA) is below the 48 V miswire even when the resistors survive -> 50 V-rated switch needed (alt).
