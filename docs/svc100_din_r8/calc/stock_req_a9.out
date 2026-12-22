@@ -1,0 +1,29 @@
+# Stock requirement per FIT quantity - 98 distinct parts (SVC-100 + SVC-200 FIT lines)
+
+Rule (CNX-RSC-001 rev 1.1 §6b): need = max(FIT qty per unit over the two variants) x build qty x factor; EVT 5 x2, R100 x3, R500 x1 (+ alternate or lead time <= 12 wk, §6). Stock = dated listing snapshot.
+
+| level | met | short | OPEN |
+|---|---|---|---|
+| EVT 5 | 91 | 0 | 7 |
+| R100 | 83 | 8 | 7 |
+| R500 | 82 | 9 | 7 |
+
+Short or OPEN at EVT 5:
+- TBD (V-7 open) / Series protection A: TBD (OPEN, Series protection A: TBD): per unit 1/2, stock OPEN -> OPEN (part unresolved)
+- TBD (V-7 open) / Series protection B: TBD (OPEN, Series protection B: TBD): per unit 1/2, stock OPEN -> OPEN (part unresolved)
+- TD03G7682BT (C667134, 76.8k 0.1%): per unit 1/1, stock OPEN -> OPEN (no stock record)
+- UNASSIGNED / 120R 0805 (OPEN, 120R 0805): per unit 2/3, stock OPEN -> OPEN (part unresolved)
+- UNASSIGNED / 220uF 6.3V polymer (OPEN, 220uF 6.3V polymer): per unit 1/1, stock OPEN -> OPEN (part unresolved)
+- UNASSIGNED / 560R 0805 (OPEN, 560R 0805): per unit 4/6, stock OPEN -> OPEN (part unresolved)
+- UNASSIGNED / 604R 1% 0805 (OPEN, 604R 1% 0805): per unit 2/3, stock OPEN -> OPEN (part unresolved)
+
+Short at R500 (stock < 1x need):
+- 2044-2X36G00SA (2.54 mm 2x36 female, 8.5 mm, gold, square hole) (C49569848): need 500, stock 17
+- BAT54WS (C168799): need 8000, stock 2898
+- DSIC04TSGET (C126850): need 1500, stock 734
+- KF2EDGRH-3.81-2*4P (C577686): need 2000, stock 956
+- KF2EDGRH-5.08-2*2P (C577720): need 500, stock 97
+- KF2EDGRH-5.08-2*3P (C577721): need 500, stock 54
+- KF2EDGRH-5.08-2*6P (C577724): need 500, stock 54
+- THVD2410DR (C1849398): need 1500, stock 1088
+- TPS7B8633QKVURQ1 (C2864823): need 500, stock 30

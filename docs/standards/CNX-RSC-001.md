@@ -4,7 +4,7 @@
 |---|---|
 | Owner | CNX Smart Solutions Co., Ltd. — Hardware |
 | Applies to | SVC-100, SVC-200, CNX RoomBus devices, and all future CNX hardware |
-| Revision | 1.0 + amendments A1–A8, written by Claude from the Independent Reviewer disposition on d72a7be (reviewer to confirm the wording); **pending PO approval** — 2026-12-22 |
+| Revision | 1.1 = 1.0 + amendments A1–A8 (disposition on d72a7be) + A9-1…A9-4 (RD-A9-04, disposition on 2217b3e). Wording written by Claude; reviewer to confirm; **pending PO approval** — 2026-12-22 |
 | Origin | RD-A8-BOM-REVIEW and the PO Design-for-Sourcing decision (2026-12-22) |
 
 ## 1. Principle
@@ -41,7 +41,9 @@ Cost is optimised only after every requirement in §3 is met. If a regional part
    - the distributor listing record (`gen/lcsc_identity.csv`, with date);
    - the MPN code decode (`gen/mpn_decode.py`).
    The selection catalog is checked against both and is never its own evidence.
+   **A9-1:** the native KiCad netlist is the source of truth for Value, Footprint, Manufacturer, MPN, LCSC and the variant/DNP state of every BOM line (main and variant BOMs). Active parts (D, Q, U, L, Y) are checked for function and package against `gen/active_identity.csv` (maker ordering tables). Safety-critical parts carry a frozen required-fit list; a DNP or a lost variant fails.
 8. **Regression (A2):** every BOM revision must pass `test_bom_integrity.py` (main BOM and every variant BOM, refs against the KiCad netlist, FIT/DNP parity, unresolved-ref allowlist with exact counts). `test_bom_mutations.py` must show every mutation class caught. A test that misses a known mutation is a defect in the test.
+   **A9-2:** at least 28 mutations, including edits made consistently in the netlist and every BOM (function swap, package change, safety DNP, variant change). The unresolved-ref allowlist may only change when the cause is fixed, never to make the test pass.
 
 ## 4. Second source
 
@@ -64,6 +66,13 @@ Footprints are standard IPC sizes, so substitutes fit. The layout should allow a
 | R100 | 100 | Stock ≥ 3× the quantity at the primary, or primary + approved alternate |
 | R500 | 500 | Primary + approved alternate in stock, or manufacturer lead time ≤ 12 weeks recorded |
 | R1000 | 1000 | As R500, plus a quotation from the CM or distributor |
+
+## 6b. Stock requirement per FIT quantity (A9-3)
+The quantity in §6 is a number of **units**. The stock needed for a part line is:
+
+`need = (FIT quantity per unit, worst of the variants being built) × units × factor`
+
+with factor ×2 for R5 (EVT), ×3 for R100 and ×1 for R500 (plus an alternate or a recorded lead time ≤ 12 weeks). Stock is a dated listing snapshot, not a reservation; unknown stock is OPEN. The check is `docs/svc100_din_r8/calc/stock_req_a9.py`.
 
 ## 6a. Stock type (A3)
 Every AVL line records its stock type:
@@ -103,6 +112,8 @@ Material must be V-0 or have a recorded flammability justification **[PO/Reviewe
 EVT keeps the parts that the reviewed design was analysed with, for example DMPH6050SSDQ-13 and KEFA/B2B 2x36, and obtains them by exact-MPN quote or consignment.
 
 Alternates are qualified in parallel. A substitute for a safety-related part enters the design only through a focused ECO review.
+
+**A9-4:** for EVT the safety-critical ICs stay as reviewed (TPS4H160B, TPS26600, THVD2410, TPS3700, TPS3808, TPS7B86, LMR51610, keep-alive and fault-latch logic, DMPH6050SSDQ-13). A part short at R100/R500 is solved by exact-MPN sourcing from another authorised source first; a different MPN is an ECO. No RFQ is sent and no BOM is uploaded without PO authorisation.
 
 ## 9. Change control
 A change to this standard needs Independent Reviewer review and PO approval. Each project BOM run must pass `test_bom_integrity.py` (or an equivalent) before review.
