@@ -25,7 +25,7 @@ import partdb, passive_match as pm, mpn_decode
 ROOT = os.path.abspath(os.path.join(HERE, '../../../..'))
 DOC = os.path.join(ROOT, 'docs/svc100_din_r8')
 DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC, 'R8_BOM_SVC-100.csv'),
-               v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a11'), netprefix='a11',
+               v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a13'), netprefix='a13',
                identity=os.path.join(HERE, 'lcsc_identity.csv'),
                active=os.path.join(HERE, 'active_identity.csv'), approved=os.path.join(HERE, 'approved_safety_parts.csv'),
                avlbase=os.path.join(HERE, 'approved_safety_parts_baseline.csv'), eco=os.path.join(HERE, 'eco_register.csv'))
