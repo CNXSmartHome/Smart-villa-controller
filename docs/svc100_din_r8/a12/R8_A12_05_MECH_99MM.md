@@ -1,0 +1,24 @@
+# RD-A12-05 — PCB width 99 mm (preliminary layout)
+
+- Edge.Cuts outline on **both boards** changed from x 100–200 to **100.5–199.5 (99.0 mm)**. Heights are unchanged: PCB A 81.5 mm, PCB B 35.7 mm.
+- Mounting holes are **unchanged** (x 103.5 / 168 / 195 / 196.5), so they stay aligned with the enclosure bosses.
+  - Hole-to-edge distance is now 3.0 mm.
+  - Copper-free annulus to the edge is about 1.4 mm with the 3.2 mm hole [VERIFY CM edge rule].
+- PCB A parts moved, all on B.Cu, by +0.5 mm toward the board centre except R20:
+  - C18, C41, C59, R132 (left edge).
+  - R20, moved −0.5 mm (right edge).
+  - Their column neighbours C11, C16 and R145, moved +0.5 mm to avoid new courtyard overlaps.
+  - No other footprint moved.
+- Checks after the change:
+  - 0 parts within 0.5 mm of the new edge on PCB A.
+  - 0 **new** same-side courtyard overlaps compared with the pre-move board.
+  - Pad-net parity 0 / 1,152.
+  - PCB B: only U1 (ESP32 module courtyard incl. antenna area) crosses the edge, as before. Antenna-to-wall check stays OPEN [VERIFY].
+- 98.5 mm evaluated:
+  - 7 more parts would need to move: F4, Q4 and R25 on the right edge, plus the left column again by 0.25 mm.
+  - That is feasible but not "minor", so it is deferred until placement converges.
+  - Worst-case gap at 98.5 mm is +0.7 mm, versus +0.2 mm at 99 mm.
+- Enclosure envelope model (`hardware/mechanical/a10_envelope`):
+  - Board width is now a parameter (99 mm) inside the 100 mm cavity; the 2 mm wall is kept.
+  - OpenSCAD render result: board 99 in cavity 100, inner 100 × 81.5 × 20 mm, outer ≥ 104 × 85.5 × 24 mm.
+- Still OPEN: antenna clearance, B2B alignment, terminal mating (needs PO drawings/STEP), printed-sample tolerance.
