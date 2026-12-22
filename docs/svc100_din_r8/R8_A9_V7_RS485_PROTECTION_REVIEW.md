@@ -50,7 +50,9 @@ Candidate result: **0/256** sub-trip overloads for all four series choices, at e
 | B2: PTC + SMBJ30CA / SMCJ30CA | More energy margin; needs the PTC time-to-trip at 4–6 A and the tripped-state hand-off | OPEN |
 | PTC 50 mA hold, any variant | Normal driver current 28–61 mA → self-heating / trip on long frames | **Conflict** — needs ≥ 100 mA hold |
 
-A 50 V DIP does **not** cover 57 V: with option B the leg sits at about 33–37 V while the PTC is tripped, so the DIP needs a ≥ 50 V non-switching rating, and 57 V itself is never applied to the DIP only because the TVS clamps. With option A the leg is about 0 V.
+Per the reviewer, the 400 W rating holds only for its test waveform. 0.58 J (10/1000 µs) is used here as a reference point, not a universal limit. The real check uses the maker's peak-pulse-power vs pulse-width curve at the actual time-to-trip, together with the real source impedance; both are **OPEN**.
+
+A 50 V DIP does **not** cover 57 V (reviewer: **Reject** as a 57 V solution): with option B the leg sits at about 33–37 V while the PTC is tripped, so the DIP needs a ≥ 50 V non-switching rating, and 57 V itself is never applied to the DIP only because the TVS clamps. With option A the leg is about 0 V.
 
 ## 5. DIP contact, SI, thermal, recovery
 
