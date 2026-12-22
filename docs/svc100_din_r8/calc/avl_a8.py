@@ -22,7 +22,7 @@ AVL = [
  ('Window supervisor', 'pwr U4/U8', 'YES (restricted)', 'TPS3700DDCR', 'TI', 'LCSC/JLC', 'C33002', 13527, '', 'n/r', 'n/r', 'Verified', J('C33002'), 'J'),
  ('Supervisor', 'pwr U7/U32/U33', 'YES (restricted)', 'TPS3808G01DBVR', 'TI', 'LCSC/JLC', 'C19653', 14904, '', 'n/r', 'n/r', 'Verified', J('C19653'), 'J'),
  ('Reset supervisor', 'pwr U6', 'yes', 'TLV803SDBZR', 'TI', 'LCSC/JLC', 'C132016', 51340, '', 'n/r', 'n/r', 'Verified', J('C132016'), 'J'),
- ('Dual P-MOSFET 60 V', 'pwr Q1/Q5/Q7 rev-pol + rail switch', 'YES (rail switch)', 'DMPH6050SSDQ-13', 'Diodes', 'DigiKey (~2,300, 12 wk); NOT in JLC assembly DB', 'C5273044', 0, '', 'n/r', '12 wk (mfr)', 'Candidate - JLC assembly BLOCKER', L('C5273044'), 'J/W'),
+ ('Dual P-MOSFET 60 V', 'pwr Q1/Q5/Q7 rev-pol + rail switch', 'YES (rail switch)', 'DMPH6050SSDQ-13', 'Diodes', 'LCSC 17,210 (MOQ 1); DigiKey ~2,1xx-2,329 (EUR 0.628 @100); Future 0 (MOQ 2,500); NOT in JLC assembly DB', 'C5273044', 17210, '~0.68 (DigiKey EUR 0.628)', '1 (LCSC) / 1 (DigiKey CT)', '40 wk (mfr, DigiKey/Future)', 'Verified identity - kept for EVT; consignment/JLC global-sourcing feasibility OPEN; quote OPEN', L('C5273044'), 'J/W'),
  ('P-MOSFET', 'pwr crowbar/OVP', 'yes (OVP)', 'AO3401A', 'AOS', 'LCSC/JLC', 'C15127', 587250, '', 'n/r', 'n/r', 'Verified', J('C15127'), 'J'),
  ('N-MOSFET', 'pwr crowbar/OVP', 'yes (OVP)', 'AO3400A', 'AOS', 'LCSC/JLC', 'C20917', 757862, '', 'n/r', 'n/r', 'Verified', J('C20917'), 'J'),
  ('Zener 5.1 V', 'pwr +5V_LATCH', 'yes (latch supply)', 'BZT52C5V1S-7-F', 'Diodes', 'LCSC/JLC', 'C151348', 61656, '', 'n/r', 'n/r', 'Verified', J('C151348'), 'J'),
@@ -56,9 +56,26 @@ for row in pm.CAT:
     st = 'Verified' if ver else ('Rejected / blocked' if 'BLOCKED' in ev or 'REVIEW' in ev else 'Not Verified')
     if 'Not available now' in ev: st = 'Candidate (LCSC "Not available now")'
     AVL.append((f'{"Resistor" if k == "R" else "Capacitor"} {val:g} {pkg} {rat}', 'see BOM', 'no', mp, mfr, 'LCSC/JLC', lcsc, '', price[1], 'n/r', 'n/r', st, ev, 'C'))
+IDENT = {r['LCSC']: r for r in csv.DictReader(open(os.path.join(ROOT, 'hardware/kicad/r8_claude/gen/lcsc_identity.csv')))}
+BOM_LCSC = {r['LCSC'] for r in csv.DictReader(open(os.path.join(ROOT, 'docs/svc100_din_r8/R8_SCH_A8_BOM.csv')))}
+def stype(lcsc):
+    rec = IDENT.get(lcsc)
+    if not lcsc: return 'OPEN (no part)'
+    if not rec: return 'OPEN (identity not read)'
+    lt = rec['LibType']
+    return {'Basic': 'JLC Basic', 'Extended': 'JLC Extended'}.get(lt, 'LCSC only - not in JLC assembly DB (consign / global sourcing)' if 'NOT IN' in lt else lt)
+O = lambda v: 'OPEN' if v in ('n/r', '', None) else v
 with open(os.path.join(ROOT, 'docs/svc100_din_r8/R8_APPROVED_VENDOR_LIST.csv'), 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['Item', 'Refs / function', 'Safety-critical', 'Primary MPN', 'Manufacturer', 'Supplier', 'LCSC', 'Stock', 'Price@100 USD', 'MOQ', 'Lead time', 'Status', 'Evidence', 'Source', 'Check date'])
-    for r in AVL: w.writerow(list(r) + [D])
+    w = csv.writer(f)
+    w.writerow(['Item', 'Refs / function', 'Safety-critical', 'Exact MPN', 'Manufacturer', 'Supplier', 'LCSC', 'Stock type', 'Stock (listing)', 'Price@100 USD (listing/estimate)',
+                'MOQ', 'Lead time', 'Quote', 'Quote date', 'In A8 BOM', 'Status', 'Evidence', 'Source', 'Check date'])
+    for r in AVL:
+        item, refs, sc, mpn, mfr, sup, lcsc, stock, price, moq, lead, st, ev, src = r
+        rec = IDENT.get(lcsc)
+        stock = rec['Stock'] if rec and rec['Stock'] else stock
+        mfr = mfr or (rec['Manufacturer'] if rec else '')
+        w.writerow([item, refs, sc, mpn, O(mfr), sup, lcsc, stype(lcsc), O(stock), O(price), O(moq), O(lead), 'OPEN (no quote requested; PO authorisation needed)', 'OPEN',
+                    'yes' if lcsc in BOM_LCSC else 'no', st, ev, src, D])
 
 # primary, alternate MPN, mfr, LCSC, stock, status, compatibility note, evidence
 ALT = [
@@ -73,7 +90,7 @@ ALT = [
  ('AO3401A', 'AO3401A (HXY)', 'HXY', 'C22367235', 'n/r', 'Candidate', 'Regional second source; Vgs(th)/Rds(on) to compare for crowbar timing', J('C22367235')),
  ('AO3401A', 'AO3401A (JSM)', 'JSM', 'C18189250', 'n/r', 'Candidate', 'as above', J('C18189250')),
  ('AO3400A', 'AO3400A (MS)', 'MSKSEMI', 'C19632011', 'n/r', 'Candidate', 'Regional second source', J('C19632011')),
- ('DMPH6050SSDQ-13', '(none found)', '', '', '', 'Not Verified', 'P0 sourcing blocker: dual P 60 V SO-8 rail switch; search for a JLC-assemblable pin-compatible part + focused review (ECO-7)', ''),
+ ('DMPH6050SSDQ-13', '(none qualified)', '', '', '', 'Not Verified', 'Kept for EVT per reviewer; any substitute (e.g. DMPH6050SPDWQ, single DMP6050) needs ECO-7 focused review; no substitute proposed', ''),
  ('FNR6045S220MT', 'SWPA6045S220MT', 'Sunlord', 'C83454', '27627-31900', 'Rejected (rating)', 'Isat 1.8 A < schematic requirement 2 A (value "Isat 2A")', L('C83454')),
  ('FNR6045S220MT', 'SNR6045TYD220M', 'SOREDE', 'C2827405', 5973, 'Not Verified', 'Isat not read', 'https://lcsc.com/datasheet/lcsc_datasheet_2105242007_SOREDE-SNR6045TYD220M_C2827405.pdf'),
  ('DSIC04TSGET', 'DSIC-4P-TP', 'BXCONN', 'C54582439', 'n/r', 'Candidate (preferred for V-7)', '50 V / 100 mA rating; SMD 2.54 mm; footprint/height check', L('C54582439')),

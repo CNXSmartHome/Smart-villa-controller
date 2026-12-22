@@ -10,7 +10,7 @@ TLV431BIDBZR,TLV431BIDBZR-TP,MCC,C48586699,n/r,Candidate,Same grade B; reference
 AO3401A,AO3401A (HXY),HXY,C22367235,n/r,Candidate,Regional second source; Vgs(th)/Rds(on) to compare for crowbar timing,https://jlcpcb.com/partdetail/C22367235,2026-12-22
 AO3401A,AO3401A (JSM),JSM,C18189250,n/r,Candidate,as above,https://jlcpcb.com/partdetail/C18189250,2026-12-22
 AO3400A,AO3400A (MS),MSKSEMI,C19632011,n/r,Candidate,Regional second source,https://jlcpcb.com/partdetail/C19632011,2026-12-22
-DMPH6050SSDQ-13,(none found),,,,Not Verified,P0 sourcing blocker: dual P 60 V SO-8 rail switch; search for a JLC-assemblable pin-compatible part + focused review (ECO-7),,2026-12-22
+DMPH6050SSDQ-13,(none qualified),,,,Not Verified,"Kept for EVT per reviewer; any substitute (e.g. DMPH6050SPDWQ, single DMP6050) needs ECO-7 focused review; no substitute proposed",,2026-12-22
 FNR6045S220MT,SWPA6045S220MT,Sunlord,C83454,27627-31900,Rejected (rating),"Isat 1.8 A < schematic requirement 2 A (value ""Isat 2A"")",https://www.lcsc.com/product-detail/C83454.html,2026-12-22
 FNR6045S220MT,SNR6045TYD220M,SOREDE,C2827405,5973,Not Verified,Isat not read,https://lcsc.com/datasheet/lcsc_datasheet_2105242007_SOREDE-SNR6045TYD220M_C2827405.pdf,2026-12-22
 DSIC04TSGET,DSIC-4P-TP,BXCONN,C54582439,n/r,Candidate (preferred for V-7),50 V / 100 mA rating; SMD 2.54 mm; footprint/height check,https://www.lcsc.com/product-detail/C54582439.html,2026-12-22
