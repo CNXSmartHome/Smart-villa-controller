@@ -1,0 +1,38 @@
+# C9/C7 focused power review - screening
+
+1. Buck: D = 0.177 at 28.8 V, inductor ripple 0.48 A p-p. LMR51610 peak current limit max 1.95 A vs FNR6045S220MT Isat 2.0 A -> margin 2.6 % at 25 C; Isat over temperature [VERIFY vendor curve] -> **OPEN, tight**.
+
+2. +3V3 peak budget (coincident worst case):
+   - ESP32-S3 TX burst (802.11b peak): 340 mA
+   - 3x THVD2410 transmitting into 54 ohm (~37 mA load + ~5 mA Icc each) [ESTIMATE]: 126 mA
+   - logic + supervisors + 2x TCA9555 + LEDs [ESTIMATE]: 35 mA
+   = 501 mA vs TPS7B86 IOUT max 500 mA -> **exceeds ROC if all coincide**; with one bus transmitting: 417 mA
+   holdup if LDO limited at 500 mA: C9 220 uF (-20 %), 1 ms burst -> droop 6 mV
+   holdup if LDO limited at 500 mA: C9 220 uF (-20 %), 5 ms burst -> droop 28 mV
+   holdup if LDO limited at 500 mA: C9 120 uF (-20 %), 1 ms burst -> droop 10 mV
+   holdup if LDO limited at 500 mA: C9 120 uF (-20 %), 5 ms burst -> droop 52 mV
+3. LDO dissipation at 250 mA: 0.45 W -> Tj rise 13 C (KVU RthJA 29.7 C/W [VERIFY layout]); at Ta 70 C inside enclosure Tj 83 C (max 150)
+3. LDO dissipation at 420 mA: 0.76 W -> Tj rise 22 C (KVU RthJA 29.7 C/W [VERIFY layout]); at Ta 70 C inside enclosure Tj 92 C (max 150)
+3. LDO dissipation at 520 mA: 0.94 W -> Tj rise 28 C (KVU RthJA 29.7 C/W [VERIFY layout]); at Ta 70 C inside enclosure Tj 98 C (max 150)
+   LDO headroom: VIN 5.1 V - dropout 0.63 V = 4.47 V >= 3.3 V OK
+4. C7 22 uF X7R (DC-bias 85% at 5 V [ASSUMPTION]) + C8 2.2 uF: ripple ~7 mV p-p (PFM light load: larger, bursts) ; LMR51610 internal-compensation COUT range for 5 V [VERIFY datasheet table] -> **OPEN**
+4. C7 10 uF X7R (DC-bias 80% at 5 V [ASSUMPTION]) + C8 2.2 uF: ripple ~15 mV p-p (PFM light load: larger, bursts) ; LMR51610 internal-compensation COUT range for 5 V [VERIFY datasheet table] -> **OPEN**
+
+5. TPS7B86 COUT and A8 rule C_3V3 >= 5 x C_5V:
+| C9 | C7 | C_3V3 min / nom / max (uF) | <= 220 uF (SBVS362D ROC) | <= 200 uF (older text) | C_5V max (uF) | rule met |
+|---|---|---|---|---|---|---|
+| 220 | 22 | 190 / 242 / 288 | NO | NO | 26.6 | yes |
+| 220 | 10 | 190 / 242 / 288 | NO | NO | 13.4 | yes |
+| 150 | 22 | 134 / 172 / 204 | yes | NO | 26.6 | yes |
+| 150 | 10 | 134 / 172 / 204 | yes | NO | 13.4 | yes |
+| 120 | 22 | 110 / 142 / 168 | yes | yes | 26.6 | NO |
+| 120 | 10 | 110 / 142 / 168 | yes | yes | 13.4 | yes |
+| 100 | 22 | 94 / 122 / 144 | yes | yes | 26.6 | NO |
+| 100 | 10 | 94 / 122 / 144 | yes | yes | 13.4 | yes |
+
+6. ESR window 1 mOhm..2 Ohm: polymer 18-34 mOhm and X7R MLCC ~3-10 mOhm in parallel -> inside [VERIFY total ESR at 100 kHz].
+7. Candidate parts (JLC DB 2026-12-22): KEMET A768EB127M1DLAE034 C1517637 120 uF 20 V polymer 34 mOhm D6.3x6, 2000 h @125 C, 749 pcs (footprint CP_Elec_6.3x7.7 -> 6.3x6 class land pattern change, placement check); C7 10 uF 16 V X7R 1206: GCM31CR71C106KA64L C126600 (20,485 pcs).
+
+Screening verdict: C9 120 uF + C7 10 uF stays a CANDIDATE. Open: LMR51610 COUT/compensation table, inductor Isat vs temperature,
+3V3 coincident peak > 500 mA (needs measured ESP32-S3 + bus profile or a firmware transmit-coincidence limit), PFM ripple/burst at light load,
+LDO thermal on the real layout, polymer life at enclosure temperature, transient load-step simulation/measurement.
