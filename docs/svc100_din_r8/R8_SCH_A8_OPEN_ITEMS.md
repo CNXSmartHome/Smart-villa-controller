@@ -27,8 +27,15 @@ Owner: H = Claude hardware, PO = product owner, R = independent reviewer, FW = C
 | OI-A8-20 | KEFA 5.08 board-side stock 54–97 pcs; TPS7B8633QKVURQ1 stock 30 (JLC DB) | supply risk for >5 units | PO | quotes / alternates |
 | OI-A8-21 | PCB B depth ≤ 35.7 mm (62 % of A7 area) — density risk | open | H | KiCad placement pass with real courtyards |
 | OI-A8-27 | B2B-1: socket C49569848 + header C2883970, board gap 11.0 mm — mating length/seating from drawings, socket stock 17 pcs (second source), 11.0 mm standoffs, C1 10×10 moved out of the PCB B band | decided by PO; data [VERIFY] | H / PO | read both drawings; confirm second source; layout keeps the height rule |
-| OI-A8-22 | KiCad .kicad_pcb preliminary placement not yet created (only dimension placement + SVG) | open | H | sync netlist to PCB, place connectors/B2B, courtyard check |
+| OI-A8-22 | KiCad .kicad_pcb preliminary placement | **done (preliminary)**: 355/59 parts placed, 0 courtyard overlaps, pad-net parity 0 (`a8/R8_A8_PCB_PLACEMENT.md`) | H | manual refinement before routing |
 | OI-A8-23 | HTSSOP-28 / HTSSOP-16 exposed pad mismatch vs TI drawings | open | H | CNX footprints from full TI land patterns |
 | OI-A8-24 | 9 BOM line items without MPN (precision dividers, 220 Ω, 13 k, 1 Ω, 2.2 µF, polymer 220 µF, V-7 series parts); B2B pair now assigned | open | H | assign MPN/LCSC |
 | OI-A8-25 | Cost figures mostly [ESTIMATE]; @1000 = @500 × 0.93 | open | PO | live quotes (JLC BOM upload needs PO approval) |
 | OI-A8-26 | Firmware proposals FW-A8-1..4 | handed over | FW / R | Codex review |
+| OI-A8-28 | Own 3D-printed DIN 43880 6M enclosure (PO decision 2026-12-22): terminal openings, cover openings for buttons/DIP/USB/LEDs, standoffs, DIN clip | open | H | draw after placement refinement |
+| OI-A8-29 | Flame-retardant, heat-resistant filament (no PLA) with rating evidence, Thai/China source | open | H / PO | material choice + safety review |
+| OI-A8-30 | Sourcing BOM v1: second source for critical parts, Thai distributor check | in progress | H | `R8_A8_SOURCING_BOM.csv` |
+| OI-A8-31 | PCB A needs double-sided SMT (267 bottom parts) — assembly cost and a second reflow | open | H / PO | JLC double-side quote; or move parts after refinement |
+| OI-A8-32 | Board design rules must be set from the fab's documented capability (VSSOP 0.15 mm pad gap, ESP32 EP via drill, USB4105 hole clearance) — not changed in A8 | open | H | JLC capability sheet → rules → DRC again |
+| OI-A8-33 | MCP sync put wrong nets on 169 pads; fixed from the native netlist; parity check must run after every sync | process rule | H | keep `a8_pcb_net_parity.py` in the flow |
+| OI-A8-34 | B2B pins 69–72 near the ESP32 antenna end — RF review in layout | open | H | layout check |
