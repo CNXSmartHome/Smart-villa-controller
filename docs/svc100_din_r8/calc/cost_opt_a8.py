@@ -22,9 +22,10 @@ PSU = (16.0, 13.0, 12.0, 11.5)             # external 24 V DIN PSU, separate
 COIL = (9.0, 7.0, 6.5, 6.0)                # interface relay/contactor per channel, separate
 
 def table(v, nch):
-    sel = [r for r in rows if fit(r, v)]
+    sel_all = [r for r in rows if fit(r, v)]
+    sel = [r for r in sel_all if not r['MPN'].startswith(('UNASSIGNED', 'TBD'))]   # unresolved refs are not costed
     smt = [r for r in sel if not r['MPN'].startswith(THT)]; tht = [r for r in sel if r['MPN'].startswith(THT)]
-    ext = {r['MPN'] for r in sel if r['Src'] != 'B' and r['MPN'] not in ('UNASSIGNED',) and not r['MPN'].startswith(THT)}
+    ext = {r['MPN'] for r in sel if r['Src'] != 'B' and not r['MPN'].startswith(('UNASSIGNED', 'TBD')) and not r['MPN'].startswith(THT)}
     out = []
     for i, q in enumerate(Q):
         col = f'Unit@{q}'
@@ -33,12 +34,12 @@ def table(v, nch):
         pcba = p_smt + p_tht + PCB[i] + STACK[i] + SMT[i] + THT_ASSY[i] + fee
         out.append(dict(q=q, smt=p_smt, tht=p_tht, pcb=PCB[i] + STACK[i], smta=SMT[i], thta=THT_ASSY[i], fee=fee, pcba=pcba,
                         plug=PLUGS[v][i], enc=ENC_VOL[i], ship=SHIP[i] / q, psu=PSU[i], coil=COIL[i] * nch))
-    return out, len(ext), sum(1 for r in sel if r['MPN'] == 'UNASSIGNED')
+    return out, len(ext), len(sel_all) - len(sel)
 
 print('# A8 cost table (RD-A8-BOM-REVIEW). Parts = this round BOM; all other lines [ESTIMATE]. Not a quote.\n')
 for v, nch in ((100, 4), (200, 6)):
     t, next_, una = table(v, nch)
-    print(f'## SVC-{v} ({nch} CH) - {next_} unique extended/non-basic SMT parts; {una} placed refs still UNASSIGNED (not costed)')
+    print(f'## SVC-{v} ({nch} CH) - {next_} unique extended/non-basic SMT parts; {una} FIT refs unresolved (UNASSIGNED or TBD, not costed)')
     print('| qty | SMT parts | THT parts | PCB A+B + stack | SMT assy | THT assy | ext. part fee | **PCBA** | plugs | enclosure (TH 3D print) | shipping CN->TH | **controller delivered** | V-7 range (not incl.) | ext. PSU | relays x%d |' % nch)
     print('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|')
     for c in t:

@@ -1,78 +1,58 @@
-# R8 A8 — Cost optimisation study (RD-A8-BOM-REVIEW §5)
+# R8 A8 — Cost study, rev 2 (design-to-cost basis: 500 units)
 
-Date: 2026-12-22.
+| | |
+|---|---|
+| Date | 2026-12-22 |
+| Disposition | Reviewer: 500 units is the design-to-cost **target**, not a production commitment. Keep separate estimate and quote tables |
+| Sources | `calc/cost_opt_a8.py` → `.out` (estimate); `calc/quote_bom_a8.py` → `R8_QUOTE_BOM_SVC-*.csv` (quote-only exports, **not uploaded**) |
 
-Sources:
+Nothing here is a quote. No function, rating or safety feature was reduced to reach any number.
 
-- Tables: `calc/cost_opt_a8.py` → `calc/cost_opt_a8.out`.
-- Parts: the attribute-matched BOM from this round (`R8_SCH_A8_BOM.csv`).
+## 1. Estimate table — PCBA (USD per unit)
 
-Every line other than parts is **[ESTIMATE]**, for two reasons:
-
-- No JLC, Thai print-shop or forwarder quote was requested, because a BOM upload needs PO approval.
-- About 40 % of part prices are estimates (`Src = E`).
-
-**This is not a quote.** No function, rating or safety feature was removed to reach any number below.
-
-## 1. Cost table @100 (full table for 5 / 100 / 500 / 1000 is in the `.out` file)
-
-| Line | SVC-100 (4 CH) | SVC-200 (6 CH) |
-|---|---|---|
-| SMT parts | 20.05 | 25.95 |
-| THT parts (KEFA headers, B2B) | 3.49 | 4.28 |
-| PCB A + B (4L ENIG) + M3 stack | 3.38 | 3.38 |
-| SMT assembly | 3.60 | 3.60 |
-| THT assembly | 0.90 | 0.90 |
-| Extended-part loading fee (57 / 60 unique × $3 / 100) | 1.71 | 1.80 |
-| **PCBA** | **33.13** | **39.91** |
-| Mating plugs KF2EDGKC | 1.24 | 1.84 |
-| Enclosure: CNX DIN 6M, 3D-printed in Thailand | 6.00 | 6.00 |
-| Shipping CN → TH (per order / qty) | 1.20 | 1.20 |
-| **Controller delivered** | **41.57** | **48.95** |
-| Not included: V-7 series protection (PTC … TBU) | +0.30 … 4.40 | +0.50 … 6.60 |
-| Separate: external 24 V PSU / relays × channels | 13.00 / 28.00 | 13.00 / 42.00 |
-
-Not costed: 9 placed references on SVC-100 and 13 on SVC-200 are still UNASSIGNED. These are the RS-485 network (ECO-9R), C9, and the F3/F4/F6/F7 V-7 elements.
-
-### Enclosure (Phoenix BC → CNX Thai 3D print)
-
-| | EVT (5–10 pcs) | 100 | 500 | 1000 |
+| Qty | SVC-100 parts SMT+THT | SVC-100 PCBA | SVC-200 parts SMT+THT | SVC-200 PCBA |
 |---|---|---|---|---|
-| Process | FDM, PETG/ASA, 2 parts + 4 M3 heat-set inserts | FDM farm or SLS/MJF | SLS/MJF | SLS, or decide on an injection mould |
-| Per unit [ESTIMATE] | 9.0 | 6.0 (4.5 with FDM farm, L6) | 4.5 | 3.8 |
+| 5 | 30.78 | 106.78 | 38.99 | 116.79 |
+| 100 | 23.10 | 32.67 | 29.39 | 39.04 |
+| **500 (target basis)** | **19.82** | **25.40** | **25.29** | **30.88** |
+| 1000 | 18.44 | 23.20 | 23.51 | 28.29 |
 
-The flammability rating (V-0, or a recorded justification) must be settled before the material is chosen (CNX-RSC-001 §8). The previous Phoenix estimate was $8.5 @100.
+What each PCBA figure contains:
 
-## 2. Levers (no reduction of function, rating or safety)
+- Included:
+  - PCB A + B (4-layer ENIG) and the M3 stack;
+  - SMT and THT assembly;
+  - JLC loading fee of $3 per unique extended part per order (56 unique parts on SVC-100, 59 on SVC-200).
+- Not included: the unresolved references (SVC-100 = 11, SVC-200 = 17).
+- Separate lines per unit, in the `.out` file: plugs, Thai 3D-printed enclosure, shipping CN → TH, external PSU and relays.
+- V-7 protection is extra: +$0.30 … 4.40 on SVC-100 and +$0.50 … 6.60 on SVC-200, and it excludes the network rework from the V-7 rev 2 review.
 
-| Lever | SVC-100 | SVC-200 | Status |
-|---|---|---|---|
-| L1: non-critical passives → JLC Basic codes with the same or better rating | −0.45 | −0.45 | Candidate (must pass `test_bom_integrity.py`) |
-| L3: TPS4H160B through a Thai distributor (DigiKey TH ฿63.31 @100 ≈ $1.84) | −0.76 | −1.52 | Candidate (same MPN; consignment fee to be quoted) |
-| L6: FDM farm enclosure at 100 pcs | −1.50 (controller) | −1.50 | Candidate (flammability) |
-| L5: THVD2410 → THVD2450 | ? | ? | Not Verified (restricted part, needs focused review) |
-| L4: smaller PCB B | — | — | Rejected (architecture R8-A8 frozen) |
-| Removing the USB service port, dropping the bias/termination DIP, or cheaper protection | — | — | **Rejected**: reduces function or safety |
+Change from rev 1: parts moved into the JLC assembly DB (C95841, C90540, C137796, C131054). The unresolved TBD lines are no longer costed.
 
-## 3. Result against the study targets (PCBA @100)
+## 2. Quote table — empty until PO authorises RFQs
 
-| | Now | With L1 + L3 | Including V-7 (PTC … TBU) | Target | Verdict |
-|---|---|---|---|---|---|
-| SVC-100 | 33.13 | 31.92 | 32.22 … 36.32 | 27–30 | **Not reached @100** |
-| SVC-200 | 39.91 | 37.94 | 38.44 … 44.54 | 33–36 | **Not reached @100** |
+| Qty | SVC-100 PCBA quote | SVC-200 PCBA quote | Enclosure quote (TH) | Forwarder quote | DMPH6050SSDQ-13 quote | Quote date |
+|---|---|---|---|---|---|---|
+| 5 | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 100 | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 500 | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 1000 | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
 
-At 500 pcs the PCBA is 25.74 (SVC-100) and 31.52 (SVC-200) before V-7. Both are within target with V-7 Option B (PTC) and above target with Option A (TBU).
+## 3. Against the study targets (500-unit basis)
 
-The gap at 100 comes mainly from three things:
+| | PCBA @500 | + V-7 (PTC … TBU) | Target | Verdict |
+|---|---|---|---|---|
+| SVC-100 | 25.40 | 25.70 … 29.80 | 27–30 | Inside the target band at the top end. Unknown: the V-7 network rework and the C9/C7 change |
+| SVC-200 | 30.88 | 31.38 … 37.48 | 33–36 | Below the band with PTC, above it with TBU |
 
-- The safety-restricted ICs, which cannot be swapped without a focused review.
-- The ESP32-S3 module.
-- Fixed SMT setup and extended-part fees.
+At 100 units both variants stay above target (SVC-100 32.67, SVC-200 39.04).
 
-Recommendation for PO: use 500 pcs as the cost basis for the targets. Alternatively, accept the @100 figures for EVT/pilot.
+## 4. Levers (unchanged, no safety or function reduction)
 
-## 4. What would make these numbers real
-1. PO approval to upload the BOM to the JLC BOM tool, to get a quote and a list of Basic and Extended parts.
-2. Quotes from Thai 3D-print shops (FDM/SLS) for the DIN 6M enclosure STEP.
-3. A forwarder quote CN → Chiang Mai.
-4. Decisions on V-7 and C9/C7, which change about 4 lines.
+| Lever | Estimated saving |
+|---|---|
+| L1: JLC Basic consolidation | about −$0.45 |
+| L3: TPS4H160B through a Thai distributor | −$0.76 / −$1.52 |
+| L6: FDM-farm enclosure | −$1.50 |
+
+Rejected: removing the USB port, the DIP options or any protection, and making PCB B smaller (architecture is frozen).

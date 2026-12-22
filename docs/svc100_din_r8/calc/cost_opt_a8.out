@@ -1,20 +1,20 @@
 # A8 cost table (RD-A8-BOM-REVIEW). Parts = this round BOM; all other lines [ESTIMATE]. Not a quote.
 
-## SVC-100 (4 CH) - 57 unique extended/non-basic SMT parts; 9 placed refs still UNASSIGNED (not costed)
+## SVC-100 (4 CH) - 56 unique extended/non-basic SMT parts; 11 FIT refs unresolved (UNASSIGNED or TBD, not costed)
 | qty | SMT parts | THT parts | PCB A+B + stack | SMT assy | THT assy | ext. part fee | **PCBA** | plugs | enclosure (TH 3D print) | shipping CN->TH | **controller delivered** | V-7 range (not incl.) | ext. PSU | relays x4 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5 | 26.90 | 4.55 | 14.40 | 25.00 | 3.00 | 34.20 | **108.05** | 1.64 | 9.00 | 12.00 | **130.69** | +0.30..4.40 | 16.00 | 36.00 |
-| 100 | 20.05 | 3.49 | 3.38 | 3.60 | 0.90 | 1.71 | **33.13** | 1.24 | 6.00 | 1.20 | **41.57** | +0.30..4.40 | 13.00 | 28.00 |
-| 500 | 17.03 | 3.12 | 2.04 | 2.60 | 0.60 | 0.34 | **25.74** | 1.11 | 4.50 | 0.60 | **31.95** | +0.30..4.40 | 12.00 | 26.00 |
-| 1000 | 15.84 | 2.91 | 1.80 | 2.30 | 0.50 | 0.17 | **23.52** | 1.03 | 3.80 | 0.52 | **28.87** | +0.30..4.40 | 11.50 | 24.00 |
+| 5 | 26.23 | 4.55 | 14.40 | 25.00 | 3.00 | 33.60 | **106.78** | 1.64 | 9.00 | 12.00 | **129.42** | +0.30..4.40 | 16.00 | 36.00 |
+| 100 | 19.61 | 3.49 | 3.38 | 3.60 | 0.90 | 1.68 | **32.67** | 1.24 | 6.00 | 1.20 | **41.11** | +0.30..4.40 | 13.00 | 28.00 |
+| 500 | 16.70 | 3.12 | 2.04 | 2.60 | 0.60 | 0.34 | **25.40** | 1.11 | 4.50 | 0.60 | **31.61** | +0.30..4.40 | 12.00 | 26.00 |
+| 1000 | 15.53 | 2.91 | 1.80 | 2.30 | 0.50 | 0.17 | **23.20** | 1.03 | 3.80 | 0.52 | **28.55** | +0.30..4.40 | 11.50 | 24.00 |
 
-## SVC-200 (6 CH) - 60 unique extended/non-basic SMT parts; 13 placed refs still UNASSIGNED (not costed)
+## SVC-200 (6 CH) - 59 unique extended/non-basic SMT parts; 17 FIT refs unresolved (UNASSIGNED or TBD, not costed)
 | qty | SMT parts | THT parts | PCB A+B + stack | SMT assy | THT assy | ext. part fee | **PCBA** | plugs | enclosure (TH 3D print) | shipping CN->TH | **controller delivered** | V-7 range (not incl.) | ext. PSU | relays x6 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5 | 34.71 | 5.55 | 14.40 | 25.00 | 3.00 | 36.00 | **118.66** | 2.44 | 9.00 | 12.00 | **142.10** | +0.50..6.60 | 16.00 | 54.00 |
-| 100 | 25.95 | 4.28 | 3.38 | 3.60 | 0.90 | 1.80 | **39.91** | 1.84 | 6.00 | 1.20 | **48.95** | +0.50..6.60 | 13.00 | 42.00 |
-| 500 | 22.08 | 3.84 | 2.04 | 2.60 | 0.60 | 0.36 | **31.52** | 1.66 | 4.50 | 0.60 | **38.28** | +0.50..6.60 | 12.00 | 39.00 |
-| 1000 | 20.53 | 3.57 | 1.80 | 2.30 | 0.50 | 0.18 | **28.88** | 1.53 | 3.80 | 0.52 | **34.73** | +0.50..6.60 | 11.50 | 36.00 |
+| 5 | 33.44 | 5.55 | 14.40 | 25.00 | 3.00 | 35.40 | **116.79** | 2.44 | 9.00 | 12.00 | **140.23** | +0.50..6.60 | 16.00 | 54.00 |
+| 100 | 25.11 | 4.28 | 3.38 | 3.60 | 0.90 | 1.77 | **39.04** | 1.84 | 6.00 | 1.20 | **48.08** | +0.50..6.60 | 13.00 | 42.00 |
+| 500 | 21.45 | 3.84 | 2.04 | 2.60 | 0.60 | 0.35 | **30.88** | 1.66 | 4.50 | 0.60 | **37.64** | +0.50..6.60 | 12.00 | 39.00 |
+| 1000 | 19.94 | 3.57 | 1.80 | 2.30 | 0.50 | 0.18 | **28.29** | 1.53 | 3.80 | 0.52 | **34.14** | +0.50..6.60 | 11.50 | 36.00 |
 
 ## Optimisation levers (screening @100, no function / rating / safety reduction)
 
@@ -28,8 +28,8 @@
 | L6 Thai enclosure: FDM farm at 100 instead of SLS (PETG/ASA, V-0 justification needed) | -$1.50 | -$1.50 | flammability rating must be justified (CNX-RSC-001 §8) | Candidate |
 | L7 Consolidate KEFA plugs/headers on one pitch where current allows (3.81 for <= 8 A lines) | -$0.00 | -$0.00 | current/creepage review per terminal | Not Verified |
 
-SVC-100 PCBA @100: 33.13 now -> 31.92 with L1+L3 -> 32.22..36.32 incl. V-7 (PTC..TBU). Target 27-30: NOT reached.
+SVC-100 PCBA @100: 32.67 now -> 31.46 with L1+L3 -> 31.76..35.86 incl. V-7 (PTC..TBU). Target 27-30: NOT reached.
 
-SVC-200 PCBA @100: 39.91 now -> 37.94 with L1+L3 -> 38.44..44.54 incl. V-7 (PTC..TBU). Target 33-36: NOT reached.
+SVC-200 PCBA @100: 39.04 now -> 37.07 with L1+L3 -> 37.57..43.67 incl. V-7 (PTC..TBU). Target 33-36: NOT reached.
 
 PCBA at 500 pcs (from table) is the realistic basis for the target; @100 depends on L3 and V-7 option. Nothing here is a quote.
