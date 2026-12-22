@@ -33,7 +33,7 @@ pwr,U1,LMR51610XDBVR,Texas Instruments,C20539658,Approved for EVT design (review
 pwr,U2,TPS7B8633QKVURQ1,Texas Instruments,C2864823,Approved for EVT design (reviewed A8-A11),
 pwr,U3,TLV431BIDBZR,Texas Instruments,C398375,Approved for EVT design (reviewed A8-A11),
 pwr,U4,TPS3700DDCR,Texas Instruments,C33002,Approved for EVT design (reviewed A8-A11),
-pwr,U5,SN74LVC1G74DCUR,Texas Instruments,C70285,Approved for EVT design (reviewed A8-A11),
+pwr,U5,SN74LVC1G74DCTR,Texas Instruments,C840104,Approved for EVT design (reviewed A8-A11),ECO-PKG-1
 pwr,U6,TLV803SDBZR,Texas Instruments,C132016,Approved for EVT design (reviewed A8-A11),
 pwr,U7,TPS3808G01DBVR,Texas Instruments,C19653,Approved for EVT design (reviewed A8-A11),
 pwr,U8,TPS3700DDCR,Texas Instruments,C33002,Approved for EVT design (reviewed A8-A11),
@@ -43,17 +43,17 @@ pwr,U11,SN74LVC1G11DBVR,Texas Instruments,C22046,Approved for EVT design (review
 pwr,U12,SN74LVC1G123DCTR,Texas Instruments,C123302,Approved for EVT design (reviewed A8-A11),
 pwr,U13,SN74LVC1G123DCTR,Texas Instruments,C123302,Approved for EVT design (reviewed A8-A11),
 pwr,U14,SN74LVC1G11DBVR,Texas Instruments,C22046,Approved for EVT design (reviewed A8-A11),
-pwr,U15,SN74LVC1G74DCUR,Texas Instruments,C70285,Approved for EVT design (reviewed A8-A11),
+pwr,U15,SN74LVC1G74DCTR,Texas Instruments,C840104,Approved for EVT design (reviewed A8-A11),ECO-PKG-1
 pwr,U16,SN74LVC1G08DBVR,Texas Instruments,C7666,"Approved candidate (TI original, reviewer A10 decision)",
 pwr,U17,SN74LVC1G11DBVR,Texas Instruments,C22046,Approved for EVT design (reviewed A8-A11),
 pwr,U18,SN74LVC1G11DBVR,Texas Instruments,C22046,Approved for EVT design (reviewed A8-A11),
-pwr,U19,SN74LVC1G74DCUR,Texas Instruments,C70285,Approved for EVT design (reviewed A8-A11),
+pwr,U19,SN74LVC1G74DCTR,Texas Instruments,C840104,Approved for EVT design (reviewed A8-A11),ECO-PKG-1
 pwr,U20,SN74LVC1G32DBVR,Texas Instruments,C10096,Approved for EVT design (reviewed A8-A11),
 pwr,U21,SN74LVC2G14DCKR,Texas Instruments,C37361,Approved for EVT design (reviewed A8-A11),
-pwr,U22,SN74LVC1G74DCUR,Texas Instruments,C70285,Approved for EVT design (reviewed A8-A11),
+pwr,U22,SN74LVC1G74DCTR,Texas Instruments,C840104,Approved for EVT design (reviewed A8-A11),ECO-PKG-1
 pwr,U23,SN74LVC1G32DBVR,Texas Instruments,C10096,Approved for EVT design (reviewed A8-A11),
 pwr,U24,SN74LVC2G14DCKR,Texas Instruments,C37361,Approved for EVT design (reviewed A8-A11),
-pwr,U25,SN74LVC1G74DCUR,Texas Instruments,C70285,Approved for EVT design (reviewed A8-A11),
+pwr,U25,SN74LVC1G74DCTR,Texas Instruments,C840104,Approved for EVT design (reviewed A8-A11),ECO-PKG-1
 pwr,U26,SN74LVC1G32DBVR,Texas Instruments,C10096,Approved for EVT design (reviewed A8-A11),
 pwr,U27,SN74LVC1G08DBVR,Texas Instruments,C7666,"Approved candidate (TI original, reviewer A10 decision)",
 pwr,U28,SN74LVC1G14DBVR,Texas Instruments,C7835,"Approved candidate (TI original, reviewer A10 decision)",

@@ -40,3 +40,4 @@ PCF85063ATT/AJ,NXP,RTC,PCF85063A,"RTC I2C",TSSOP-8,TT=TSSOP8,N,NXP PCF85063A ord
 THVD2410DR,Texas Instruments,RS485_XCVR,THVD2410,"RS-485 half-duplex, +-70 V bus fault protected",SOIC-8,D=SOIC-8,Y,TI THVD24x0 ordering table (D)
 CJK08-327680720B20,CJK,CRYSTAL,CJK08-32768,"32.768 kHz crystal 7 pF 2012",Crystal_SMD_2012,2012,N,maker listing
 KT-0603R,Kingbright-type,LED,LED,"red LED 0603",LED_0603_1608Metric,0603,N,maker listing (KT-0603R = 0603 red)
+SN74LVC1G74DCTR,Texas Instruments,LOGIC_DFF,74LVC1G74,"D flip-flop with set/clear",SSOP-8,DCT=SSOP-8 (DCT0008A 0.65 mm),Y,TI SN74LVC1G74 datasheet (DCT package; ECO-PKG-1 A13)

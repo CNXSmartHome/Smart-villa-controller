@@ -25,6 +25,7 @@ RULES = [
     # ---------- logic
     ('SN74LVC1G123DCTR', '', 'SN74LVC1G123DCTR', 'Texas Instruments', 'C123302', (0.30, 0.20, 0.16), 'E', 13260),
     ('74LVC1G11', '', 'SN74LVC1G11DBVR', 'Texas Instruments', 'C22046', (0.10, 0.07, 0.05), 'E', 11854),
+    ('SN74LVC1G74DCTR', '', 'SN74LVC1G74DCTR', 'Texas Instruments', 'C840104', (0.20, 0.14, 0.11), 'E', 1148),   # ECO-PKG-1 (A13): DCT SSOP-8 0.65 mm
     ('74LVC1G74', '', 'SN74LVC1G74DCUR', 'Texas Instruments', 'C70285', (0.15, 0.10, 0.08), 'E', 10342),
     ('74LVC1G14', '', 'SN74LVC1G14DBVR', 'Texas Instruments', 'C7835', (0.06, 0.04, 0.03), 'E', 313290),
     ('74LVC1G32', '', 'SN74LVC1G32DBVR', 'Texas Instruments', 'C10096', (0.06, 0.04, 0.03), 'E', 139703),
@@ -114,7 +115,7 @@ RULES = [
 # Footprint -> package code that the MPN must carry (TI/Nexperia logic & supervisors). A family-stem match is only
 # accepted when the MPN's package code agrees with the footprint, so '74LVC1G08' cannot land a DCK part on a DBV pad.
 PKG_CODE = [('SOT-23-5', ('DBV',)), ('SOT-23-6', ('DBV', 'DDC', 'SC6')),  # GW = SOT353/SC-70-5, NOT SOT-23-5
-            ('VSSOP-8_2.3x2', ('DCU',)), ('SC-70-6', ('DCK',)),
+            ('VSSOP-8_2.3x2', ('DCU',)), ('SSOP-8_2.95x2.8', ('DCT',)), ('SC-70-6', ('DCK',)),
             ('SOT-363', ('DCK',)), ('TSSOP-14', ('PW',)), ('TSSOP-24', ('PW',)), ('SOIC-8', ('DR', 'D,', 'SSD')),
             ('DDC', ('DDC',)), ('SOT-23-3', ('DBZ',))]
 

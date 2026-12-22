@@ -31,7 +31,7 @@ DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC
                avlbase=os.path.join(HERE, 'approved_safety_parts_baseline.csv'), eco=os.path.join(HERE, 'eco_register.csv'))
 # RD-A12-01: SHA-256 of the reviewer-accepted AVL baseline (5d8ce63). Changing the baseline file needs a reviewed edit of this constant.
 AVL_BASELINE_SHA256 = '460f2c3c5582f4bf843d6c0de72914208de3c902413787bff9386c68d54e10d8'
-ECO_APPROVED_SHA256 = 'dabf3040040564954a71d10734ad839fd131968e40fbbb34e3e21e8754eb81d2'   # RD-A12-01: hash of the Approved ECO set; a new approval needs a reviewed edit
+ECO_APPROVED_SHA256 = 'c07c863bbd36258fba60ee044738265fc3daebd6837cd2f7ba16e915a0c1589e'   # RD-A12-01: hash of the Approved ECO set; a new approval needs a reviewed edit (A13: + ECO-PKG-1, reviewer RD-A12)
 AVL_STATUS_OK = ('Approved for EVT design', 'Approved candidate', 'OPEN')
 # IR-BOM-02: FIT references that are knowingly unresolved, with the reason. Any other unresolved FIT ref fails;
 # a listed ref that becomes resolved also fails until this list is updated (forces a review of the change).

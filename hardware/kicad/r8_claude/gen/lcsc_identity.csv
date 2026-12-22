@@ -101,3 +101,4 @@ C15850,CL21A106KAYNNNE,Samsung,C,1e-05,0805,10,25,X5R,,Basic,3710191,JLC parts D
 C105480,1206X226K160NT,FH,C,2.2e-05,1206,10,16,X5R,,Extended,89653,JLC parts DB via KiCad MCP get_jlcpcb_part (Mac) 2026-12-22,2026-12-22
 C7666,SN74LVC1G08DBVR,Texas Instruments,,,SOT-23-5,,,,,Extended,72536,"JLC parts DB via KiCad MCP get_jlcpcb_part (Mac) 2026-12-22 (A10, TI original)",2026-12-22
 C7835,SN74LVC1G14DBVR,Texas Instruments,,,SOT-23-5,,,,,Extended,313290,"JLC parts DB via KiCad MCP get_jlcpcb_part (Mac) 2026-12-22 (A10, TI original)",2026-12-22
+C840104,SN74LVC1G74DCTR,Texas Instruments,,,,,,,,Extended,1148,"JLC parts DB snapshot 2026-12-23 (get_jlcpcb_part: maker Texas Instruments, MSOP-8 listing = TI DCT SSOP-8)",2026-12-23

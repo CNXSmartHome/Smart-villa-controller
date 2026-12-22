@@ -3,4 +3,4 @@ ECO-DEC-1,Local 100 nF decoupling C62-C86,Approved,Reviewer RD-A11 (merge into e
 ECO-IR-BOM-04,74LVC1G08/14 clones replaced by TI originals C7666/C7835,Approved,Reviewer RD-A11 (IR-BOM-04 closed data scope),2026-12-22
 ECO-V7,RS-485 V-7 protection (TBU + secondary + GDT),Proposed,OPEN - RD-A12-02,2026-12-22
 ECO-PWR-1,Single 3V3 rail LT3086 / IR-PWR-01 capacitor ratings,Proposed,OPEN - RD-A12-03/04,2026-12-22
-ECO-PKG-1,74LVC1G74 DCU (VSSOP-8 0.5 mm) -> SN74LVC1G74DCTR C840104 TI (SSOP-8 0.65 mm) for U5/U15/U19/U22/U25 - removes 25 DRC clearance errors without rule change,Proposed,OPEN - RD-A12-06,2026-12-23
+ECO-PKG-1,74LVC1G74 DCU (VSSOP-8 0.5 mm) -> SN74LVC1G74DCTR C840104 TI (SSOP-8 0.65 mm) for U5/U15/U19/U22/U25 - removes 25 DRC clearance errors without rule change,Approved,"Reviewer RD-A12 disposition (511f3b9): ACCEPT WITH CHECKS - TI original, footprint per TI drawing, pin mapping, parity, DRC without clearance change",2026-12-23
