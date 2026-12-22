@@ -46,3 +46,6 @@ Not merged into the baseline (reviewer: do not merge an unresolved protection ca
 1. Accept TISP4070 as the secondary direction, with the ≈ 78 V / < 1 µs impulse question routed to TI or a bench test?
 2. VDRM 1 V margin: accept with a temperature check, or require a 64 V-class thyristor? A higher VDRM raises V(BO) above 70 V and needs MAX13442E.
 3. GDT 2036-15 sourcing (not in JLC DB): consignment or another 3-pole GDT with ≥ 80 V holdover.
+
+## 6. ERC (KiCad 10, Mac, 2026-12-22)
+Candidate rev 3: **0 errors, 3 warnings**. All three warnings are footprint library 'CNX' on the three GDT symbols (E1–E3, DNP). Their footprint `CNX:GDT_Bourns_2036-SM` does not exist yet, so the warning is correct. It stays visible until the footprint is drawn from the Bourns drawing; it is not suppressed.
