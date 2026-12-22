@@ -1,0 +1,42 @@
+MPN,Manufacturer,Kind,Stem,Function,FootprintMatch,PkgCode,SafetyCritical,Source
+SMBJ33CA,Littelfuse-type,TVS,SMBJ33CA,"TVS 33 V stand-off, bidirectional, 600 W",D_SMB,SMB,Y,maker part-number scheme (SMBJ + VR + C=bidir + A=5%)
+BZT52C12S,generic,ZENER,BZT52C12,"Zener 12 V, SOD-323",D_SOD-323,S=SOD-323,N,maker part-number scheme (BZT52Cxx + S = SOD-323)
+BZT52C5V1S-7-F,Diodes Inc.,ZENER,BZT52C5V1S,"Zener 5.1 V, SOD-323",D_SOD-323,S=SOD-323,N,Diodes BZT52CxxS ordering table
+SMBJ3V3-E3/5B,Vishay,TVS,SMBJ3V3,"TVS 3.3 V stand-off unidirectional (3V3 crowbar)",D_SMB,SMB,Y,Vishay SMBJ ordering table
+BAT54WS,generic,SCHOTTKY,BAT54WS,"Schottky 30 V 200 mA, SOD-323",D_SOD-323,WS=SOD-323,N,maker part-number scheme (BAT54 + WS = SOD-323)
+SS110-LTP,MCC,SCHOTTKY,SS110,"Schottky 100 V 1 A, SMA",D_SMA,SMA,N,MCC SS12-SS120 ordering table
+SMBJ33A,Littelfuse-type,TVS,SMBJ33A,"TVS 33 V stand-off unidirectional, 600 W",D_SMB,SMB,Y,maker part-number scheme
+SMAJ30CA,Littelfuse-type,TVS,SMAJ30CA,"TVS 30 V stand-off bidirectional, 400 W",D_SMA,SMA,Y,maker part-number scheme
+SMAJ30A,Littelfuse-type,TVS,SMAJ30A,"TVS 30 V stand-off unidirectional, 400 W",D_SMA,SMA,Y,maker part-number scheme
+FNR6045S220MT,Changjiang,INDUCTOR,FNR6045S220,"22 uH shielded power inductor 6x6x4.5",L_Changjiang_FNR6045S,6045,N,maker part-number scheme (6045 size + 220 = 22 uH)
+DMPH6050SSDQ-13,Diodes Inc.,PMOS_DUAL,DMPH6050SSD,"dual P-MOSFET -60 V, automotive",SOIC-8_3.9x4.9mm,SSD=SO-8,Y,Diodes DMPH6050SSD/SSDQ datasheet ordering table
+AO3401A,AOS,PMOS,AO3401A,"P-MOSFET -30 V, SOT-23",SOT-23,SOT-23,Y,AOS AO3401A datasheet
+AO3400A,AOS,NMOS,AO3400A,"N-MOSFET 30 V, SOT-23",SOT-23,SOT-23,Y,AOS AO3400A datasheet
+MMBT3904,generic,NPN,MMBT3904,"NPN 40 V, SOT-23",SOT-23,SOT-23,Y,MMBT = SOT-23 version of 2N3904
+2N7002,generic,NMOS,2N7002,"N-MOSFET 60 V, SOT-23",SOT-23,SOT-23,N,JEDEC 2N7002 SOT-23
+LMR51610XDBVR,Texas Instruments,BUCK,LMR51610,"buck 4-65 V in, 1 A, 400 kHz (X)",SOT-23-6,DBV=SOT-23-6,Y,TI LMR51610 ordering table (DBV)
+TPS7B8633QKVURQ1,Texas Instruments,LDO,TPS7B8633,"LDO 3.3 V 500 mA 40 V, automotive",TO-252-5,KVU=TO-252-5,Y,TI TPS7B86-Q1 ordering table (KVU)
+TLV431BIDBZR,Texas Instruments,SHUNT_REF,TLV431B,"adjustable shunt ref 1.24 V, 0.5 %",SOT-23,DBZ=SOT-23-3,Y,TI TLV431 ordering table (DBZ)
+TPS3700DDCR,Texas Instruments,WINDOW_SUPERVISOR,TPS3700,"window comparator supervisor",SOT-23-6,DDC=SOT-23-6 thin,Y,TI TPS3700 ordering table (DDC)
+SN74LVC1G74DCUR,Texas Instruments,LOGIC_DFF,74LVC1G74,"D flip-flop with set/clear",VSSOP-8,DCU=VSSOP-8,Y,TI SN74LVC1G74 ordering table (DCU)
+TLV803SDBZR,Texas Instruments,SUPERVISOR,TLV803S,"reset supervisor 2.93 V, open-drain",SOT-23,DBZ=SOT-23-3,Y,TI TLV803 ordering table (DBZ)
+TPS3808G01DBVR,Texas Instruments,SUPERVISOR,TPS3808G01,"adjustable supervisor, programmable delay",SOT-23-6,DBV=SOT-23-6,Y,TI TPS3808 ordering table (DBV)
+SN74LVC1G08DBVR,Texas Instruments,LOGIC_AND2,74LVC1G08,"single 2-input AND",SOT-23-5,DBV=SOT-23-5,Y,TI SN74LVC1G08 ordering table (DBV)
+"74LVC1G02GW,125",Nexperia,LOGIC_NOR2,74LVC1G02,"single 2-input NOR",SOT-353,GW=SOT353 (SC-88A),Y,Nexperia 74LVC1G02 ordering table (GW)
+SN74LVC1G11DBVR,Texas Instruments,LOGIC_AND3,74LVC1G11,"single 3-input AND",SOT-23-6,DBV=SOT-23-6,Y,TI SN74LVC1G11 ordering table (DBV)
+SN74LVC1G123DCTR,Texas Instruments,LOGIC_MONOSTABLE,74LVC1G123,"retriggerable monostable",SSOP-8_2.95x2.8mm,DCT=SSOP-8,Y,TI SN74LVC1G123 ordering table (DCT)
+SN74LVC1G32DBVR,Texas Instruments,LOGIC_OR2,74LVC1G32,"single 2-input OR",SOT-23-5,DBV=SOT-23-5,Y,TI SN74LVC1G32 ordering table (DBV)
+SN74LVC2G14DCKR,Texas Instruments,LOGIC_SCHMITT_INV2,74LVC2G14,"dual Schmitt inverter",SOT-363,DCK=SC70-6,Y,TI SN74LVC2G14 ordering table (DCK)
+SN74LVC1G14DBVR,Texas Instruments,LOGIC_SCHMITT_INV,74LVC1G14,"single Schmitt inverter",SOT-23-5,DBV=SOT-23-5,Y,TI SN74LVC1G14 ordering table (DBV)
+"74LVC08APW,118",Nexperia,LOGIC_AND2_QUAD,74LVC08A,"quad 2-input AND",TSSOP-14,PW=TSSOP14,Y,Nexperia 74LVC08A ordering table (PW)
+"74LVC32APW,118",Nexperia,LOGIC_OR2_QUAD,74LVC32A,"quad 2-input OR",TSSOP-14,PW=TSSOP14,Y,Nexperia 74LVC32A ordering table (PW)
+TPS4H160BQPWPRQ1,Texas Instruments,HIGH_SIDE_SWITCH,TPS4H160,"quad 40 V 160 mOhm smart high-side switch",HTSSOP-28,PWP=HTSSOP-28,Y,TI TPS4H160-Q1 ordering table (PWP)
+SN74LVC2G08DCTR,Texas Instruments,LOGIC_AND2_DUAL,74LVC2G08,"dual 2-input AND",SSOP-8_2.95x2.8mm,DCT=SSOP-8,Y,TI SN74LVC2G08 ordering table (DCT)
+TCA9555PWR,Texas Instruments,IO_EXPANDER,TCA9555,"16-bit I2C I/O expander",TSSOP-24,PW=TSSOP-24,N,TI TCA9555 ordering table (PW)
+TPS26600PWPR,Texas Instruments,EFUSE,TPS26600,"60 V 0.8 A industrial eFuse",HTSSOP-16,PWP=HTSSOP-16,Y,TI TPS2660 ordering table (PWP)
+ESP32-S3-WROOM-1-N8,Espressif,MCU_MODULE,ESP32-S3-WROOM-1,"ESP32-S3 module 8 MB flash",ESP32-S3-WROOM-1,module,N,Espressif ordering information
+USBLC6-2SC6,STMicroelectronics,ESD_ARRAY,USBLC6-2,"USB ESD array",SOT-23-6,SC6=SOT-23-6,N,ST USBLC6-2 ordering table (SC6)
+PCF85063ATT/AJ,NXP,RTC,PCF85063A,"RTC I2C",TSSOP-8,TT=TSSOP8,N,NXP PCF85063A ordering table (TT)
+THVD2410DR,Texas Instruments,RS485_XCVR,THVD2410,"RS-485 half-duplex, +-70 V bus fault protected",SOIC-8,D=SOIC-8,Y,TI THVD24x0 ordering table (D)
+CJK08-327680720B20,CJK,CRYSTAL,CJK08-32768,"32.768 kHz crystal 7 pF 2012",Crystal_SMD_2012,2012,N,maker listing
+KT-0603R,Kingbright-type,LED,LED,"red LED 0603",LED_0603_1608Metric,0603,N,maker listing (KT-0603R = 0603 red)

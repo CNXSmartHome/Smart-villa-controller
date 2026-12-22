@@ -1,7 +1,7 @@
-"""Negative mutation tests for test_bom_integrity.py (IR-BOM-01). Each mutation is applied to a temporary copy of the
+"""Negative mutation tests for test_bom_integrity.py (IR-BOM-01 + RD-A9-01 / IR-BOM-03). Each mutation is applied to a temporary copy of the
 main BOM, one of the two variant BOMs, or the identity table; the integrity test MUST report >= 1 failure for every
 mutation and 0 for the unmodified baseline. Run: python3 test_bom_mutations.py (exit 0 = every mutation caught)."""
-import csv, os, shutil, sys, tempfile
+import csv, os, shutil, sys, tempfile, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import test_bom_integrity as T
 
@@ -33,6 +33,22 @@ def drop(target, board, ref):
     return target, lambda fields, data: [r for r in data if (r['Board'], r['Ref']) != (board, ref)]
 
 
+def net_edit(board, ref, value=None, footprint=None, **fields):
+    """Edit the native netlist copy: value/footprint and named fields (MPN, LCSC, Manufacturer, Variant, dnp=True)."""
+    def f(path):
+        tree = ET.parse(path); c = next(c for c in tree.getroot().iter('comp') if c.get('ref') == ref)
+        if value is not None: c.find('value').text = value
+        if footprint is not None: c.find('footprint').text = footprint
+        for k, v in fields.items():
+            if k == 'dnp':
+                c.append(ET.Element('property', name='dnp')); continue
+            fl = c.find('fields'); x = next((e for e in fl if e.get('name') == k), None)
+            if x is None: x = ET.SubElement(fl, 'field', name=k)
+            x.text = v
+        tree.write(path)
+    return ('net_' + board, f)
+
+
 def both(*muts):   # same edit in main and both variant BOMs (a consistent but wrong change)
     return list(muts)
 
@@ -62,6 +78,22 @@ M = [
     ('unresolved: C9 silently assigned a wrong part', [edit(t, 'pwr', 'C9', MPN='CL10C102JB8NNNC', LCSC='C163508') for t in ('bom', 'v100', 'v200')]),
     ('unresolved: RS-485 560R assigned (all BOMs)', [edit(t, 'cpu', 'R16', MPN='0603WAF5600T5E', LCSC='C23204') for t in ('bom', 'v100', 'v200')]),
     ('variant value drift: SVC-200 value text differs', [edit('v200', 'pwr', 'C8', Value='2.2uF 6.3V X7R')]),
+    # --- RD-A9-01 / IR-BOM-03 (Independent Reviewer cases 25-28, plus 29)
+    ('IR-BOM-03-1 netlist truth: Manufacturer changed in all three BOMs, netlist unchanged',
+     [edit(t, 'pwr', 'C10', Manufacturer='Murata') for t in ('bom', 'v100', 'v200')]),
+    ('IR-BOM-03-2 netlist truth: SVC-200-only part D7 marked FIT on SVC-100 in main + SVC-100 BOM',
+     [edit('bom', 'pwr', 'D7', **{'SVC-100': 'FIT'}), edit('v100', 'pwr', 'D7', Fit='FIT')]),
+    ('IR-BOM-03-3 active function: U9 AND -> SN74LVC1G32DBVR (OR, same SOT-23-5) in netlist + all BOMs',
+     [net_edit('pwr', 'U9', MPN='SN74LVC1G32DBVR')] + [edit(t, 'pwr', 'U9', MPN='SN74LVC1G32DBVR') for t in ('bom', 'v100', 'v200')]),
+    ('IR-BOM-03-4 safety DNP: TVS D28 SMAJ30CA set dnp in netlist and DNP in all BOMs',
+     [net_edit('pwr', 'D28', dnp=True), edit('bom', 'pwr', 'D28', **{'SVC-100': 'DNP', 'SVC-200': 'DNP'}),
+      edit('v100', 'pwr', 'D28', Fit='DNP'), edit('v200', 'pwr', 'D28', Fit='DNP')]),
+    ('IR-BOM-03-5 active package: U2 LDO footprint changed to SOT-223 in netlist + all BOMs',
+     [net_edit('pwr', 'U2', footprint='Package_TO_SOT_SMD:SOT-223-3_TabPin2')] +
+     [edit(t, 'pwr', 'U2', Footprint='SOT-223-3_TabPin2') for t in ('bom', 'v100', 'v200')]),
+    ('IR-BOM-03-6 safety variant: TPS4H160 U41 made SVC-200-only in netlist + BOMs (lost on SVC-100)',
+     [net_edit('pwr', 'U41', Variant='SVC-200 only (DNP on SVC-100)'), edit('bom', 'pwr', 'U41', **{'SVC-100': 'DNP'}),
+      edit('v100', 'pwr', 'U41', Fit='DNP')]),
 ]
 
 
@@ -72,13 +104,19 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for name, muts in M:
             paths = {}
-            for k in ('bom', 'v100', 'v200', 'identity'):
+            for k in ('bom', 'v100', 'v200', 'identity', 'active'):
                 dst = os.path.join(tmp, k + '.csv'); shutil.copy(T.DEFAULT[k], dst); paths[k] = dst
+            nd = os.path.join(tmp, 'net'); os.makedirs(nd, exist_ok=True); paths['netdir'] = nd
+            for b in ('pwr', 'cpu'):
+                shutil.copy(os.path.join(T.DEFAULT['netdir'], f'a8_svc_{b}_net.xml'), os.path.join(nd, f'a8_svc_{b}_net.xml'))
             for target, fn in muts:
+                if target.startswith('net_'):
+                    fn(os.path.join(nd, f'a8_svc_{target[4:]}_net.xml')); continue
                 fields, data = rows(paths[target]); write(paths[target], fields, fn(fields, data))
             fails, _, _ = T.run(paths)
             print(f"{'CAUGHT' if fails else 'MISSED'}  {name}  ({len(fails)} failure(s); first: {fails[0][:110] if fails else '-'})")
             if not fails: missed.append(name)
+    assert len(M) >= 28, 'RD-A9-01 requires >= 28 mutations'
     print(f'\n{len(M)} mutations, {len(M) - len(missed)} caught, {len(missed)} missed; baseline 0 failures')
     sys.exit(1 if missed else 0)
 

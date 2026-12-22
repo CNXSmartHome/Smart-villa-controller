@@ -1,4 +1,8 @@
-"""BOM integrity regression test, rev 2 (RD-A8-BOM-REVIEW / IR-BOM-01, IR-BOM-02).
+"""BOM integrity regression test, rev 3 (RD-A9-01 / IR-BOM-03; rev 2 = IR-BOM-01, IR-BOM-02).
+Rev 3 adds: the native KiCad 10 netlist is the source of truth for Value, Footprint, Manufacturer, MPN, LCSC and the
+variant/DNP state (Variant field + dnp property) of every BOM line in the main BOM and both variant BOMs; active parts are
+checked for function and package against gen/active_identity.csv (maker ordering tables, independent of the catalog);
+safety-critical parts must not be DNP or lose a variant they are required on (SAFETY_REQUIRED, frozen from A8).
 Run: python3 test_bom_integrity.py            -> checks the committed BOMs, exit 0 = pass
      python3 test_bom_mutations.py            -> proves every mutation class is caught (main + both variant BOMs)
 
@@ -19,7 +23,8 @@ ROOT = os.path.abspath(os.path.join(HERE, '../../../..'))
 DOC = os.path.join(ROOT, 'docs/svc100_din_r8')
 DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC, 'R8_BOM_SVC-100.csv'),
                v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a8'),
-               identity=os.path.join(HERE, 'lcsc_identity.csv'))
+               identity=os.path.join(HERE, 'lcsc_identity.csv'),
+               active=os.path.join(HERE, 'active_identity.csv'))
 # IR-BOM-02: FIT references that are knowingly unresolved, with the reason. Any other unresolved FIT ref fails;
 # a listed ref that becomes resolved also fails until this list is updated (forces a review of the change).
 OPEN_REFS = {
@@ -28,6 +33,16 @@ OPEN_REFS = {
     **{('pwr', r): 'V-7 series protection TBD' for r in ('F3', 'F4', 'F6', 'F7')},
 }
 EXPECT_OPEN = {'SVC-100': 11, 'SVC-200': 17}
+# RD-A9-01: safety-critical parts and the variants they are required on (frozen from the A8 netlist; a change here
+# needs a focused review). Basis: active_identity.csv SafetyCritical=Y, plus every pwr fuse/PTC.
+_S_BOTH = ('pwr:D1 pwr:D4 pwr:D27 pwr:D28 pwr:D29 pwr:D30 pwr:D31 pwr:F1 pwr:F2 pwr:F3 pwr:F4 pwr:F5 pwr:Q1 pwr:Q2 pwr:Q3 '
+           'pwr:Q4 pwr:Q5 pwr:Q6 pwr:U1 pwr:U2 pwr:U3 pwr:U4 pwr:U5 pwr:U6 pwr:U7 pwr:U8 pwr:U9 pwr:U10 pwr:U11 pwr:U12 pwr:U13 '
+           'pwr:U14 pwr:U15 pwr:U16 pwr:U17 pwr:U18 pwr:U19 pwr:U20 pwr:U21 pwr:U22 pwr:U23 pwr:U27 pwr:U28 pwr:U29 pwr:U30 '
+           'pwr:U31 pwr:U32 pwr:U34 pwr:U35 pwr:U36 pwr:U37 pwr:U38 pwr:U39 pwr:U40 pwr:U41 pwr:U48 cpu:U4 cpu:U5')
+_S_200 = 'pwr:D33 pwr:D34 pwr:D36 pwr:F6 pwr:F7 pwr:F8 pwr:F9 pwr:Q7 pwr:Q8 pwr:U24 pwr:U25 pwr:U26 pwr:U33 pwr:U42 pwr:U43 pwr:U44 pwr:U45 cpu:U6'
+SAFETY_REQUIRED = {**{tuple(x.split(':')): ('FIT', 'FIT') for x in _S_BOTH.split()},
+                   **{tuple(x.split(':')): ('DNP', 'FIT') for x in _S_200.split()}}
+FUNC_REFS = ('D', 'Q', 'U', 'L', 'Y')   # refs whose function/package is checked against active_identity.csv
 UNRESOLVED = ('UNASSIGNED', 'TBD')
 
 
@@ -40,12 +55,33 @@ def load(paths):
     ident = {}
     for r in rd(paths['identity']):
         ident.setdefault(r['LCSC'], []).append(r)
-    net = {}
+    net, ncomp = {}, {}
     for b in ('pwr', 'cpu'):
         root = ET.parse(os.path.join(paths['netdir'], f'a8_svc_{b}_net.xml')).getroot()
         # parts only: test points carry no BOM line (bom_a8.py skips TestPoint footprints) - excluded explicitly here
-        net[b] = [c.get('ref') for c in root.iter('comp') if not (c.findtext('footprint') or '').split(':')[-1].startswith('TestPoint')]
-    return rd(paths['bom']), rd(paths['v100']), rd(paths['v200']), ident, net
+        comps = [c for c in root.iter('comp') if not (c.findtext('footprint') or '').split(':')[-1].startswith('TestPoint')]
+        net[b] = [c.get('ref') for c in comps]
+        for c in comps:
+            F = {f.get('name'): (f.text or '') for f in c.iter('field')}
+            P = {p.get('name'): p.get('value') for p in c.iter('property')}
+            ncomp[(b, c.get('ref'))] = dict(Value=c.findtext('value') or '', Footprint=(c.findtext('footprint') or '').split(':')[-1],
+                                            MPN=F.get('MPN', ''), LCSC=F.get('LCSC', ''), Manufacturer=F.get('Manufacturer', ''),
+                                            Variant=F.get('Variant', ''), dnp='dnp' in P)
+    active = {r['MPN']: r for r in rd(paths['active'])}
+    return rd(paths['bom']), rd(paths['v100']), rd(paths['v200']), ident, net, ncomp, active
+
+
+def netlist_fit(nc):
+    """(SVC-100, SVC-200) fit state derived from the native netlist only."""
+    if nc['dnp']: return ('DNP', 'DNP')
+    v = nc['Variant']
+    if v.startswith('SVC-200 only'): return ('DNP', 'FIT')
+    if v.startswith('SVC-100 only'): return ('FIT', 'DNP')
+    if v: return ('?', '?')
+    return ('FIT', 'FIT')
+
+
+_norm = lambda x: __import__('re').sub(r'[^A-Z0-9]', '', x.upper()).removeprefix('SN')
 
 
 def meets(req_kind, val, fp, attrs, rail, label, fail):
@@ -109,7 +145,7 @@ def run(paths=None):
     paths = {**DEFAULT, **(paths or {})}
     fails, opens = [], []
     fail = fails.append
-    bom, v100, v200, ident, net = load(paths)
+    bom, v100, v200, ident, net, ncomp, active = load(paths)
     key = lambda r: (r['Board'], r['Ref'])
     # --- refs: duplicates, missing/extra vs the KiCad 10 netlists
     for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):
@@ -122,6 +158,42 @@ def run(paths=None):
             for x in sorted(nb - rb): fail(f'{name}: netlist ref {b}:{x} missing from BOM')
             for x in sorted(rb - nb): fail(f'{name}: BOM ref {b}:{x} not in netlist')
     main = {key(r): r for r in bom}
+    # --- RD-A9-01: native netlist is the source of truth for fields and variant/DNP state
+    for name, rows in (('main', bom), ('SVC-100', v100), ('SVC-200', v200)):
+        for r in rows:
+            nc = ncomp.get(key(r))
+            if not nc: continue
+            for c in ('Value', 'Footprint', 'MPN', 'LCSC', 'Manufacturer'):
+                if r[c] != nc[c]: fail(f'{name}: {key(r)} {c} "{r[c]}" != netlist "{nc[c]}"')
+            nf = netlist_fit(nc)
+            if '?' in nf: fail(f'netlist: {key(r)} unknown Variant "{nc["Variant"]}"')
+            if name == 'main':
+                if (r['SVC-100'], r['SVC-200']) != nf: fail(f'main: {key(r)} fit {(r["SVC-100"], r["SVC-200"])} != netlist {nf}')
+            elif r['Fit'] != nf[0 if name == 'SVC-100' else 1]:
+                fail(f'{name}: {key(r)} Fit {r["Fit"]} != netlist {nf}')
+    # --- RD-A9-01: safety-critical parts must stay fitted where required (netlist and BOMs)
+    for k, req in SAFETY_REQUIRED.items():
+        nc = ncomp.get(k)
+        if not nc: fail(f'safety: {k} missing from netlist'); continue
+        nf = netlist_fit(nc)
+        for i, var in enumerate(('SVC-100', 'SVC-200')):
+            if req[i] == 'FIT' and nf[i] != 'FIT': fail(f'safety: {k} is safety-critical and must be FIT on {var}, netlist gives {nf[i]}')
+        m = main.get(k)
+        if m:
+            for i, var in enumerate(('SVC-100', 'SVC-200')):
+                if req[i] == 'FIT' and m[var] != 'FIT': fail(f'safety: {k} must be FIT on {var}, main BOM gives {m[var]}')
+    # --- RD-A9-01: active parts - function and package vs the maker ordering tables (active_identity.csv)
+    for (b, ref), nc in ncomp.items():
+        if not ref.startswith(FUNC_REFS) or unresolved(nc['MPN']): continue
+        a = active.get(nc['MPN'].split(' (')[0])
+        if not a: fail(f'active: {b}:{ref} MPN {nc["MPN"]} has no active_identity record'); continue
+        tok = nc['Value'].split(' (')[0].split()[0] if nc['Value'].split() else ''
+        if not _norm(tok).startswith(_norm(a['Stem'])):
+            fail(f'active: {b}:{ref} function - value "{tok}" is not {a["Stem"]} ({a["Function"]}) per MPN {nc["MPN"]}')
+        if a['FootprintMatch'] not in nc['Footprint']:
+            fail(f'active: {b}:{ref} package - {nc["MPN"]} is {a["PkgCode"]}, footprint {nc["Footprint"]}')
+        if a['SafetyCritical'] == 'Y' and (b, ref) not in SAFETY_REQUIRED:
+            fail(f'safety: {b}:{ref} {nc["MPN"]} is safety-critical but not in SAFETY_REQUIRED (review the list)')
     # --- variant parity with the main BOM
     for name, rows in (('SVC-100', v100), ('SVC-200', v200)):
         for r in rows:
@@ -179,12 +251,12 @@ def run(paths=None):
     ]
     for ok, msg in unit:
         if not ok: fail('unit: ' + msg)
-    return fails, opens, dict(main=len(bom), v100=len(v100), v200=len(v200), open100=counts.get('SVC-100'), open200=counts.get('SVC-200'))
+    return fails, opens, dict(safety=len(SAFETY_REQUIRED), actives=sum(1 for k in ncomp if k[1].startswith(FUNC_REFS)), main=len(bom), v100=len(v100), v200=len(v200), open100=counts.get('SVC-100'), open200=counts.get('SVC-200'))
 
 
 if __name__ == '__main__':
     fails, opens, st = run()
-    print(f"BOM integrity rev 2: main {st['main']} lines, SVC-100 {st['v100']}, SVC-200 {st['v200']}; "
+    print(f"BOM integrity rev 3: main {st['main']} lines, SVC-100 {st['v100']}, SVC-200 {st['v200']}; "
           f"unresolved FIT refs SVC-100 {st['open100']} / SVC-200 {st['open200']}; {len(set(opens))} OPEN notes; {len(fails)} failure(s)")
     for o in sorted(set(opens)): print('OPEN', o)
     for f in fails: print('FAIL', f)

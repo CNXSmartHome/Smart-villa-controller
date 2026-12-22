@@ -1,0 +1,9 @@
+BOM integrity rev 3: main 374 lines, SVC-100 374, SVC-200 374; unresolved FIT refs SVC-100 11 / SVC-200 17; 8 OPEN notes; 0 failure(s)
+OPEN SVC-100 ('pwr', 'C1'): VZH221M1HTR-1010 not decodable - identity rests on the listing record only
+OPEN SVC-100 ('pwr', 'R43'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN SVC-200 ('pwr', 'C1'): VZH221M1HTR-1010 not decodable - identity rests on the listing record only
+OPEN SVC-200 ('pwr', 'R43'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN SVC-200 ('pwr', 'R46'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN main ('pwr', 'C1'): VZH221M1HTR-1010 not decodable - identity rests on the listing record only
+OPEN main ('pwr', 'R43'): RCA03430KFLF not decodable - identity rests on the listing record only
+OPEN main ('pwr', 'R46'): RCA03430KFLF not decodable - identity rests on the listing record only
