@@ -1,0 +1,41 @@
+Primary / requirement,Alternate MPN,Manufacturer,LCSC,Stock,Status,Compatibility / reason,Evidence,Check date
+TPS7B8633QKVURQ1,TPS7B8633QDDARQ1,TI,n/r,n/r,Candidate,"Same die, HSOIC-8 (DDA): footprint change; COUT/thermal re-check (RthJA 41.8 vs 29.7 C/W)",https://ti.com/product/TPS7B86-Q1,2026-12-22
+TPS7B8633QKVURQ1,TPS7B8833 (TPS7B88-Q1),TI,n/r,n/r,Rejected,"3-pin DPAK, no EN pin: A8 gates EN from the seen latch (RD-A8-02)",https://ti.com/product/TPS7B88-Q1,2026-12-22
+THVD2410DR,THVD2450DR,TI,C2672621,27946,Candidate (restricted part - focused review),Same pinout and +-70 V protection; 50 Mbps edges -> EMI / cable review,https://jlcpcb.com/partdetail/C2672621,2026-12-22
+TCA9555PWR,"PCA9555PW,118",NXP,C128392,15615,Candidate,Pin-compatible TSSOP-24; compare POR/reset and input thresholds,https://jlcpcb.com/partdetail/C128392,2026-12-22
+TCA9555PWR,PCA9555PW (UMW),UMW,C42420607,n/r,Candidate,Regional maker; datasheet comparison pending,https://jlcpcb.com/partdetail/C42420607,2026-12-22
+TPS3700DDCR,TLV6700DDCR,TI,C2868382,1239,Candidate (restricted part - focused review),Same package; threshold accuracy / hysteresis differ,https://jlcpcb.com/partdetail/C2868382,2026-12-22
+TPS26600PWPR,TPS26602PWPR,TI,C2872872,235,Candidate (restricted part - focused review),Variant: fault response differs (latch vs retry) - affects A8 MODE options,https://jlcpcb.com/partdetail/C2872872,2026-12-22
+TLV431BIDBZR,TLV431BIDBZR-TP,MCC,C48586699,n/r,Candidate,Same grade B; reference tolerance to compare,https://jlcpcb.com/partdetail/C48586699,2026-12-22
+AO3401A,AO3401A (HXY),HXY,C22367235,n/r,Candidate,Regional second source; Vgs(th)/Rds(on) to compare for crowbar timing,https://jlcpcb.com/partdetail/C22367235,2026-12-22
+AO3401A,AO3401A (JSM),JSM,C18189250,n/r,Candidate,as above,https://jlcpcb.com/partdetail/C18189250,2026-12-22
+AO3400A,AO3400A (MS),MSKSEMI,C19632011,n/r,Candidate,Regional second source,https://jlcpcb.com/partdetail/C19632011,2026-12-22
+DMPH6050SSDQ-13,(none found),,,,Not Verified,P0 sourcing blocker: dual P 60 V SO-8 rail switch; search for a JLC-assemblable pin-compatible part + focused review (ECO-7),,2026-12-22
+FNR6045S220MT,SWPA6045S220MT,Sunlord,C83454,27627-31900,Rejected (rating),"Isat 1.8 A < schematic requirement 2 A (value ""Isat 2A"")",https://www.lcsc.com/product-detail/C83454.html,2026-12-22
+FNR6045S220MT,SNR6045TYD220M,SOREDE,C2827405,5973,Not Verified,Isat not read,https://lcsc.com/datasheet/lcsc_datasheet_2105242007_SOREDE-SNR6045TYD220M_C2827405.pdf,2026-12-22
+DSIC04TSGET,DSIC-4P-TP,BXCONN,C54582439,n/r,Candidate (preferred for V-7),50 V / 100 mA rating; SMD 2.54 mm; footprint/height check,https://www.lcsc.com/product-detail/C54582439.html,2026-12-22
+DSIC04TSGET,DSIC04LSGET,Kingtek,C54950,n/r,Candidate,Same 24 V / 25 mA rating as primary (V-7 limit),https://jlcpcb.com/partdetail/C54950,2026-12-22
+6SVPC220MV (C9 cand.),PCS0J221MCL1GS,Nichicon,C2875233,n/r,Candidate,220 uF 6.3 V 20 mOhm 5000 h D6.3x6: still 220 uF -> C9 value must change first,https://jlcpcb.com/partdetail/C2875233,2026-12-22
+2044-2X36G00SA (B2B socket),HC-PM254-8.5H-2x18PZ x2,Hong Cheng,C22373923,489,Candidate (study),"Two 2x18 THT 8.5 mm sockets end-to-end: must keep all GND contacts, guard pins and CPU_PRESENT; mating check vs header drawing",https://lcsc.com/product-detail/Female-Headers_Hong-Cheng-HC-PM254-8-5H-2x18PZ_C22373923.html,2026-12-22
+2044-2X36G00SA (B2B socket),X5521FV-2x36 (7.0 mm),XKB,C2682215,60,Rejected,Body 7.0 mm vs 8.5 mm: board gap 11.0 mm (B2B-1) would change,https://jlcpcb.com/partdetail/C2682215,2026-12-22
+X6521WV-2x36H (B2B header),861400722YO10LF,Amphenol,C464661,40,Candidate,Mating length / plating to check against socket drawing,https://jlcpcb.com/partdetail/C464661,2026-12-22
+KF2EDGRH-5.08-2*xP,DEGSON 2-level 5.08 header,DEGSON,n/r,n/r,Not Verified,No 2-level DEGSON 5.08 header found on LCSC in this round; single-level 2EDGR-5.08 (e.g. C699495) needs 2x edge length,https://www.lcsc.com/product-detail/C699495.html,2026-12-22
+KF2EDGRH-3.81-2*4P,KANGNEX 2-level 3.81 header,KANGNEX,n/r,n/r,Not Verified,"Only single-level WJ15EDGRC-3.81 found (C8387, C8406); 2-level needs a vendor drawing",https://www.lcsc.com/product-detail/C8406.html,2026-12-22
+Series protection (V-7),TBU-CA065-200-WH,Bourns,C913221,~5178,Candidate,Option A of V-7 review,https://www.lcsc.com/products/Surge-Suppressors_11314.html?brand=377,2026-12-22
+Series protection (V-7),TBU-CA085-300-WH,Bourns,C720642,3360,Candidate,Option A of V-7 review; $1.26 @10,https://www.lcsc.com/product-detail/C720642.html,2026-12-22
+10k 0.1% 0603,TC0325B1002T5E,UNI-ROYAL,C39050,n/a,Candidate,"Reviewer candidate; LCSC ""Not available now""",https://www.lcsc.com/product-detail/C39050.html,2026-12-22
+13k 1% 0603 (R7),C2780040 (reviewer),,C2780040,,Not Verified,Code not found by web search 2026-12-22; used C144700,,2026-12-22
+18.7k 0.1% 0603 (R8),C860168 (reviewer),,C860168,,Not Verified,Code not found; nearby YAGEO RT0603 codes are other values (C860169 = 18k); used C2686443,https://www.lcsc.com/product-detail/C860169.html,2026-12-22
+76.8k 0.1% 0603 (R13),C1729419 (reviewer),,C1729419,,Not Verified,Code not found; used C667134,,2026-12-22
+76.8k 0.1% 0603 (R13),RT0603BRD0776K8L,YAGEO,n/r,n/r,Candidate,RS UK listing; LCSC code to find,https://uk.rs-online.com/web/p/surface-mount-resistors/1991615,2026-12-22
+10uF 16V X7R 0805,0805B106K160NT,FH,C92341,5710,Candidate,X7R +-10% (better than primary +-20%),https://www.lcsc.com/product-detail/C92341.html,2026-12-22
+2.2uF 16V X7R 0805,CC0805KKX7R7BB225,YAGEO,C107128,n/r,Candidate,Same rating,https://www.lcsc.com/product-detail/C107128.html,2026-12-22
+1nF 50V C0G 0603,0603CG102J500NT,FH,C1636,n/r,Candidate,"Same rating, JLC",https://jlcpcb.com/partdetail/C1636,2026-12-22
+220nF 25V X7R 0603,0603B224K250NT,FH,C1606,n/r,Candidate,Same rating,https://jlcpcb.com/partdetail/C1606,2026-12-22
+1uF 50V X7R 0603,CC0603KRX7R9BB105,YAGEO,C559769,1242020,Candidate,Same rating,https://www.lcsc.com/product-detail/C559769.html,2026-12-22
+10uF 50V X7R 1206,(none read),,,,Not Verified,Second maker to find,,2026-12-22
+22uF 16V X7R 1206,1206B226K160NT,FH,C31847,n/r,Candidate,Same rating,https://jlcpcb.com/partdetail/C31847,2026-12-22
+4.7k 1% 0805,RC0805FR-074K7L,YAGEO,n/r,n/r,Not Verified,Code to read,,2026-12-22
+220R 1% 0603,AECR0603F220RK9,RESI,C328349,n/r,Candidate,Same rating,https://www.lcsc.com/product-detail/C328349.html,2026-12-22
+1R 1% 1206,CR1206F1R00P05Z,EVER OHMS,C880596,n/r,Candidate,TCR 400 ppm (better than primary 800 ppm),https://www.lcsc.com/product-detail/C880596.html,2026-12-22
+499k 1% 0603,TD03G4993BT,FH,C667226,n/r,Candidate,"0.1 % part, over-spec",https://www.lcsc.com/product-detail/C667226.html,2026-12-22

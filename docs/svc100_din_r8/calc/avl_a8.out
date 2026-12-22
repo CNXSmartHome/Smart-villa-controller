@@ -1,0 +1,3 @@
+AVL rows 88 alternative rows 40
+AVL status: {'Verified': 74, 'Candidate': 7, 'Candidate - JLC assembly BLOCKER': 1, 'Rejected': 1, 'Not Verified': 1, 'Rejected / blocked': 4}
+ALT status: {'Candidate': 28, 'Rejected': 3, 'Not Verified': 9}
