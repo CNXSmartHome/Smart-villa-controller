@@ -10,7 +10,36 @@
 Evidence classes follow CNX-RSC-001 §7: **Verified / Candidate / Rejected / Not Verified.**
 "Verified" means the vendor documents match the requirement. It does not mean a bench test. Every line below has its URL, stock and date in `R8_APPROVED_VENDOR_LIST.csv` or `R8_COMPONENT_ALTERNATIVES.csv`.
 
-## 1. P0 — BOM integrity (done in this round)
+## Rev 2 — response to reviewer disposition on d72a7be (ACCEPT WITH REQUIRED CHANGES, Engineering GO only)
+
+| # | Item | Done in this round | Status | Evidence |
+|---|---|---|---|---|
+| 1 | IR-BOM-01 | Test rev 2 checks capacitance and tolerance, resistor voltage against the rail, and power. Identity is proven from two sources independent of the catalog: listing records (`gen/lcsc_identity.csv`, 100 rows read from the JLC DB through the Mac on 2026-12-22) and the MPN decode (`gen/mpn_decode.py`). It also checks duplicate, missing and extra refs against the KiCad netlists, and FIT/DNP + MPN/LCSC/Value parity for both variants. 24 mutations over the main BOM, both variant BOMs and the identity table: **24/24 caught**, including the reviewer's C10 case | Closed, pending reviewer | `test_bom_integrity.py`, `test_bom_mutations.py` |
+| 1a | Findings from the identity check | Catalog MPNs were wrong for C49678 (YAGEO CC0805KRX7R9BB104), C105175 (Taiyo MSASU31LBB5106KTNA01) and C105480 (FH 1206X226K160NT). C328421 is 100 V. Parts not in the JLC assembly DB or low on stock were replaced by in-DB parts of the same or better rating: C95841, C90540, C137796, C131054 | Done | commit 74fd4b2 |
+| 2 | IR-BOM-02 | Unresolved FIT refs are now counted exactly: **SVC-100 = 11, SVC-200 = 17** (TBD included), with an allowlist and reasons. The cost study no longer costs them | Closed, pending reviewer | OPEN_REFS |
+| 3 | V-7 | Full matrix: 16 DIP states × 7 sources × 4 series options. Sub-trip faults overload 11–14 of 16 states at 24 V with **any** series element. PTC at 57 V puts 2–10 J into the TVS (rated about 0.4 J). The 50 V DIP does not cover the fault. RB needs a series element | **OPEN**, nothing qualified | `R8_A8_V7_SERIES_PROTECTION_REVIEW.md` rev 2 |
+| 4 | C9/C7 | TPS7B86 SBVS362D (Rev E not found). Inductor Isat margin is 2.6 %. The 3V3 coincident peak (about 501 mA) is above the 500 mA LDO rating. Thermal, ESR and charge sharing were screened. 120 µF + 10 µF stays a candidate | **OPEN** | `R8_A8_C9_LDO_COUT_REVIEW.md` rev 2 |
+| 5 | DMPH6050SSDQ-13 | Kept for EVT. LCSC 17,210 in stock (MOQ 1) but not in the JLC DB. DigiKey about 2.1–2.3k (€0.628 @100), 40-week manufacturer lead time. RFQ text prepared, **not sent** | **OPEN** (quote) | `R8_A8_EVT_SOURCING_ACTIONS.md` |
+| 6 | KEFA / B2B 2x36 | Kept for EVT. Drawing, mating stack-up and incoming inspection listed | **OPEN** | same |
+| 7 | AVL | Exact MPN, stock type, MOQ, lead time, quote and quote date. Every missing field is OPEN | Done | `R8_APPROVED_VENDOR_LIST.csv` |
+| 8 | CNX-RSC-001 | Rev 1.0 + amendments A1–A8 (wording for the reviewer to confirm) | Pending PO | `docs/standards/CNX-RSC-001.md` |
+| 9 | Placement | Reserved zones for V-7 and C9/C7. Found: protection parts 20–60 mm from the terminals, and C10/C9 14–25 mm from U2 OUT. No moves this round | Partial | `a8/R8_A8_PLACEMENT_STATUS_P0.md` |
+| 10 | Stale schematic fields | Edited in place, no UUID or connectivity change. KiCad 10 ERC 0/0. Netlist, PCB and B2B parity proven | Done | `reports/a8/A8_FIELD_REFRESH_PARITY.md` |
+| 11 | Cost | 500-unit design-to-cost basis. Estimate and quote tables kept separate (all quotes OPEN) | Done | `R8_COST_OPTIMIZATION.md` rev 2 |
+| 12 | Quote-only BOM | `R8_QUOTE_BOM_SVC-100/200.csv`, **not uploaded** | Done | `calc/quote_bom_a8.py` |
+
+LCSC-only parts in the BOM (consignment or global sourcing): C5273044 DMPH6050, C5252682 (22 µF 16 V X7R 1206; no X7R 16 V 1206 found in the JLC DB), C667134 (76.8k 0.1 %; none found in the JLC DB).
+
+Low-stock items to watch:
+
+- R23 → C131054 (resolved);
+- C2686443 18.7k 0.1 %: 2,171 in stock;
+- B2B socket: 17 in stock;
+- TPS7B8633: 30 in stock.
+
+---
+
+## 1. P0 — BOM integrity (rev 1, done on d72a7be)
 
 ### 1.1 Root cause and fix
 `gen/partdb.py` picked the first rule whose value-prefix matched. Because of that, "10k 0.1%" matched the "10k" rule and inherited a 1 % part, and the same happened for package and dielectric.
