@@ -1,0 +1,35 @@
+lines 90 critical 34
+USB4105-GF-A-060                         q=1 stock=2994 5:yes 100:yes 500:yes 1000:yes
+X6521WV-2x36H-C60D30 (2.54 mm 2x36 male, q=1 stock=983 5:yes 100:yes 500:yes 1000:NO (983 < 1000)
+ESP32-S3-WROOM-1-N8                      q=1 stock=4694 5:yes 100:yes 500:yes 1000:yes
+PCF85063ATT/AJ                           q=1 stock=6953 5:yes 100:yes 500:yes 1000:yes
+THVD2410DR                               q=3 stock=1088 5:yes 100:yes 500:NO (1088 < 1500) 1000:NO (1088 < 3000)
+VZH221M1HTR-1010                         q=1 stock=59825 5:yes 100:yes 500:yes 1000:yes
+KF2EDGRH-5.08-2*2P                       q=1 stock=97 5:yes 100:NO (97 < 100) 500:NO (97 < 500) 1000:NO (97 < 1000)
+KF2EDGRH-5.08-2*6P                       q=1 stock=54 5:yes 100:NO (54 < 100) 500:NO (54 < 500) 1000:NO (54 < 1000)
+KF2EDGRH-5.08-2*3P                       q=1 stock=54 5:yes 100:NO (54 < 100) 500:NO (54 < 500) 1000:NO (54 < 1000)
+KF2EDGRH-3.81-2*4P                       q=4 stock=956 5:yes 100:yes 500:NO (956 < 2000) 1000:NO (956 < 4000)
+2044-2X36G00SA (2.54 mm 2x36 female, 8.5 q=1 stock=17 5:yes 100:NO (17 < 100) 500:NO (17 < 500) 1000:NO (17 < 1000)
+FNR6045S220MT                            q=1 stock=13972 5:yes 100:yes 500:yes 1000:yes
+DMPH6050SSDQ-13                          q=3 stock=None 5:NO (not in JLC DB) 100:NO (not in JLC DB) 500:NO (not in JLC DB) 1000:NO (not in JLC DB)
+AO3401A                                  q=1 stock=587250 5:yes 100:yes 500:yes 1000:yes
+AO3400A                                  q=1 stock=757862 5:yes 100:yes 500:yes 1000:yes
+LMR51610XDBVR                            q=1 stock=7761 5:yes 100:yes 500:yes 1000:yes
+74LVC1G02GW,125                          q=1 stock=11642 5:yes 100:yes 500:yes 1000:yes
+SN74LVC1G11DBVR                          q=6 stock=11854 5:yes 100:yes 500:yes 1000:yes
+SN74LVC1G123DCTR                         q=2 stock=13260 5:yes 100:yes 500:yes 1000:yes
+SN74LVC1G74DCUR                          q=5 stock=10342 5:yes 100:yes 500:yes 1000:yes
+SN74LVC1G08DBVR                          q=7 stock=14825 5:yes 100:yes 500:yes 1000:yes
+TPS7B8633QKVURQ1                         q=1 stock=30 5:yes 100:NO (30 < 100) 500:NO (30 < 500) 1000:NO (30 < 1000)
+SN74LVC1G32DBVR                          q=5 stock=139703 5:yes 100:yes 500:yes 1000:yes
+SN74LVC1G14DBVR                          q=3 stock=177741 5:yes 100:yes 500:yes 1000:yes
+TLV431BIDBZR                             q=1 stock=14822 5:yes 100:yes 500:yes 1000:yes
+TPS3808G01DBVR                           q=3 stock=14904 5:yes 100:yes 500:yes 1000:yes
+74LVC08APW,118                           q=1 stock=16818 5:yes 100:yes 500:yes 1000:yes
+74LVC32APW,118                           q=1 stock=24518 5:yes 100:yes 500:yes 1000:yes
+TPS3700DDCR                              q=2 stock=13527 5:yes 100:yes 500:yes 1000:yes
+TPS4H160BQPWPRQ1                         q=2 stock=8423 5:yes 100:yes 500:yes 1000:yes
+SN74LVC2G08DCTR                          q=1 stock=33524 5:yes 100:yes 500:yes 1000:yes
+TCA9555PWR                               q=2 stock=34916 5:yes 100:yes 500:yes 1000:yes
+TPS26600PWPR                             q=1 stock=5992 5:yes 100:yes 500:yes 1000:yes
+TLV803SDBZR                              q=1 stock=51340 5:yes 100:yes 500:yes 1000:yes
