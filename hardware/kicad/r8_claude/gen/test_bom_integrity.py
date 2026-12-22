@@ -1,7 +1,7 @@
 """BOM integrity regression test, rev 5 (RD-A11-01: IR-AVL-01 approved safety-part gate) / rev 4 (RD-A10-01 / IR-BOM-04; rev 3 = IR-BOM-03; rev 2 = IR-BOM-01/02).
 Rev 4: the rail used for every rating check is recomputed from the fresh native netlist (BOM RailV must agree); the BOM
 Manufacturer must equal the maker in the distributor identity record (aliases only for spelling); Board must be pwr or cpu;
-the netlists are the A10 exports (reports/a10/a10_svc_*_net.xml).
+the netlists are the A11 exports (reports/a11/a11_svc_*_net.xml; A11-04 ECO-DEC-1 merged).
 Rev 3 adds: the native KiCad 10 netlist is the source of truth for Value, Footprint, Manufacturer, MPN, LCSC and the
 variant/DNP state (Variant field + dnp property) of every BOM line in the main BOM and both variant BOMs; active parts are
 checked for function and package against gen/active_identity.csv (maker ordering tables, independent of the catalog);
@@ -25,7 +25,7 @@ import partdb, passive_match as pm, mpn_decode
 ROOT = os.path.abspath(os.path.join(HERE, '../../../..'))
 DOC = os.path.join(ROOT, 'docs/svc100_din_r8')
 DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC, 'R8_BOM_SVC-100.csv'),
-               v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a10'), netprefix='a10',
+               v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a11'), netprefix='a11',
                identity=os.path.join(HERE, 'lcsc_identity.csv'),
                active=os.path.join(HERE, 'active_identity.csv'), approved=os.path.join(HERE, 'approved_safety_parts.csv'))
 # IR-BOM-02: FIT references that are knowingly unresolved, with the reason. Any other unresolved FIT ref fails;
