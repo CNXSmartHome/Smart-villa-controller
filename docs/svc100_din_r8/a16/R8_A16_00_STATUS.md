@@ -22,3 +22,11 @@ When the Mac reconnects: sync → PCB B DRC (A14-04) → candidate `svc_cpu_var1
 - **PCB B DRC (native KiCad 10, A14-04 follow-up):** 1 error, 66 warnings (silk only: 35 silk_over_copper, 22 silk_overlap, 8 silk_edge_clearance; 1 lib_footprint_mismatch = CNX ESP32 footprint, expected). Report `hardware/kicad/r8_claude/reports/a16/a16_svc_cpu_drc_before_J1move.rpt`.
 - The error: **courtyards_overlap J1 (HRO TYPE-C-31-M-12) ↔ SW5**, 0.16 mm. Fix committed (4362036): J1 moved +0.25 mm in Y to (124.53, 118.0); board unrouted, nothing else touched; housing USB opening to re-check by 0.25 mm.
 - **DRC re-run after the move, candidate ERC/netlist and R30/R31 placement: blocked** — the KiCad MCP scripting process on the Mac stopped ("Python process for KiCAD scripting is not running") after the first DRC; needs a restart of the KiCad MCP / Claude desktop app.
+
+### PCB B DRC re-run after J1 +0.25 mm (native KiCad 10 on the Mac, 2026-12-23)
+Report: `hardware/kicad/r8_claude/reports/a16/a16_svc_cpu_drc_after_J1move.rpt` (board file = commit 4362036, J1 at (124.530, 118.000)).
+- Errors: **0** (before: 1 = courtyards_overlap J1 ↔ SW5, 0.16 mm; after the move the courtyards are ≈0.09 mm apart).
+- Warnings unchanged item by item (compared with coordinates removed): 35 silk_over_copper, 22 silk_overlap, 8 silk_edge_clearance, 1 lib_footprint_mismatch (CNX ESP32, expected). No new clearance, courtyard or footprint finding.
+- 206 unconnected_items in both reports: the board is unrouted, same set before and after.
+- No DRC rule, severity or footprint was changed.
+- **Still open:** the housing USB opening, plug insertion and mechanical tolerance check for the 0.25 mm shift. This is a mechanical check, not covered by DRC.
