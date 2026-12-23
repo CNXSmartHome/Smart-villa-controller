@@ -1,0 +1,38 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+C1,151.160mm,-103.280mm,bottom,0
+C2,161.210mm,-105.030mm,bottom,0
+C3,128.880mm,-101.030mm,bottom,0
+C5,108.780mm,-101.030mm,bottom,0
+C6,161.310mm,-103.030mm,bottom,0
+C7,154.590mm,-105.030mm,bottom,0
+D1,150.280mm,-105.530mm,bottom,0
+D2,138.280mm,-101.030mm,bottom,0
+D3,112.210mm,-101.250mm,bottom,0
+J1,124.530mm,-117.750mm,top,0
+J2,104.050mm,-129.600mm,bottom,270
+R1,146.780mm,-104.030mm,bottom,0
+R2,132.190mm,-101.030mm,bottom,0
+R3,108.780mm,-103.880mm,bottom,0
+R4,157.560mm,-101.030mm,bottom,0
+R5,157.900mm,-105.030mm,bottom,0
+R6,118.950mm,-101.030mm,bottom,0
+R7,122.260mm,-101.030mm,bottom,0
+R8,125.570mm,-101.030mm,bottom,0
+R9,115.640mm,-101.030mm,bottom,0
+R10,141.480mm,-101.030mm,bottom,0
+R11,144.790mm,-101.030mm,bottom,0
+R12,140.780mm,-103.030mm,bottom,0
+R13,150.940mm,-101.030mm,bottom,0
+R26,154.690mm,-103.030mm,bottom,0
+R27,158.000mm,-103.030mm,bottom,0
+R28,154.250mm,-101.030mm,bottom,0
+R29,140.780mm,-105.030mm,bottom,0
+SW1,135.050mm,-103.100mm,top,0
+SW2,143.050mm,-108.600mm,top,0
+SW3,150.900mm,-108.600mm,top,0
+U1,186.750mm,-110.500mm,top,270
+U2,133.350mm,-108.000mm,top,0
+U3,157.950mm,-107.600mm,top,0
+Y1,137.250mm,-107.400mm,top,0
+R30,NOT PLACED,NOT PLACED,,
+R31,NOT PLACED,NOT PLACED,,
