@@ -4,12 +4,14 @@ Prices: gen/partdb.py (L = LCSC/JLC listed 2026-12, B = JLC basic, E = [ESTIMATE
 import sys, os, csv, collections, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../..'))
 sys.path.insert(0, os.path.join(ROOT, 'hardware/kicad/r8_claude/gen')); import partdb
-RPT = os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a13')  # A13-03: ECO-DEC-1 + ECO-PKG-1 netlists
+RPT = os.path.join(ROOT, 'hardware/kicad/r8_claude/reports')
+# A16: freshest native KiCad 10 netlists per board (cpu: A14-04 USB-C HRO + CNX ESP32 footprint; pwr: A14)
+NET = {'cpu': 'a16/a16_svc_cpu_net.xml', 'pwr': 'a14/a14_svc_pwr_net.xml'}
 QTYS = (5, 100, 500, 1000)
 def p4(p): return tuple(p) + (round(p[2]*0.93, 4),)   # @1000 = @500 x 0.93 [ESTIMATE] (no 1k quote)
 import passive_match
 def comps(board):
-    r = ET.parse(os.path.join(RPT, f'a13_svc_{board}_net.xml')).getroot()
+    r = ET.parse(os.path.join(RPT, NET[board])).getroot()
     pinnets = collections.defaultdict(list)
     for n in r.iter('net'):
         for nd in n.iter('node'): pinnets[nd.get('ref')].append(n.get('name'))

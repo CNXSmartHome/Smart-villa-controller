@@ -26,6 +26,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '../../../..'))
 DOC = os.path.join(ROOT, 'docs/svc100_din_r8')
 DEFAULT = dict(bom=os.path.join(DOC, 'R8_SCH_A8_BOM.csv'), v100=os.path.join(DOC, 'R8_BOM_SVC-100.csv'),
                v200=os.path.join(DOC, 'R8_BOM_SVC-200.csv'), netdir=os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a13'), netprefix='a13',
+               # A16: freshest native KiCad 10 netlist per board (same files bom_a8.py reads)
+               netfiles={'cpu': os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a16/a16_svc_cpu_net.xml'),
+                         'pwr': os.path.join(ROOT, 'hardware/kicad/r8_claude/reports/a14/a14_svc_pwr_net.xml')},
                identity=os.path.join(HERE, 'lcsc_identity.csv'),
                active=os.path.join(HERE, 'active_identity.csv'), approved=os.path.join(HERE, 'approved_safety_parts.csv'),
                avlbase=os.path.join(HERE, 'approved_safety_parts_baseline.csv'), eco=os.path.join(HERE, 'eco_register.csv'))
@@ -71,7 +74,8 @@ def load(paths):
         ident.setdefault(r['LCSC'], []).append(r)
     net, ncomp = {}, {}
     for b in ('pwr', 'cpu'):
-        root = ET.parse(os.path.join(paths['netdir'], f"{paths['netprefix']}_svc_{b}_net.xml")).getroot()
+        nf = paths.get('netfiles', {}).get(b) or os.path.join(paths['netdir'], f"{paths['netprefix']}_svc_{b}_net.xml")
+        root = ET.parse(nf).getroot()
         pinnets = {}
         for n in root.iter('net'):
             for nd in n.iter('node'): pinnets.setdefault(nd.get('ref'), []).append(n.get('name'))
