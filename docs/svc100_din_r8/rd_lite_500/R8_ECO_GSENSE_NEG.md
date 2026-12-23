@@ -39,3 +39,29 @@ Open actions:
 - **SP-06c:** split into global 3V3 loss, U8 VDD loss, U8 GND open, OUTA/OUTB Hi-Z (TI: below POR both outputs may be Hi-Z), and comparator failure while keep-alive still runs. Firmware plausibility alone cannot close it.
 - 3V3: keep the ±1.5 % assumption (TPS7B86 ±0.85 % datasheet) until ripple, transients, layout and PG_3V3 brownout behaviour are included.
 - SP-06b and SP-06c stay OPEN for Standard and Lite until each schematic freeze.
+
+## 6. P0 input protection: Schottky clamp (A) vs level shift on both inputs (B)
+Calculator: `eco_gsense_inputprot_calc.py` → `.out`. Criterion (reviewer): for every offset inside the claimed detection range, **both** TPS3700 inputs stay inside the 0–6.5 V recommended range.
+
+**(A) Schottky clamp (GND → INB−/INA+) + series R: does not meet the criterion.**
+- A clamp limits the input at −Vf; it never holds the input ≥ 0 V. Between 0 V and the trip point the input would still be outside the operating range.
+- Small-signal Schottky Vf at 0.1–1 mA is about 0.2–0.35 V at 25 °C (BAT54-class datasheet values) [VERIFY on the chosen part], and Vf rises when cold. So even the −0.3 V absolute maximum cannot be guaranteed over −40 °C.
+- Leakage of tens of µA at hot temperature (rising with temperature) [VERIFY] would load the 1 k/1 nF node.
+- Keep (A) only as a **secondary** abs-max guard for faults beyond the claimed range, not as the means of coverage.
+
+**(B) Level shift on both inputs: meets the criterion over −0.87 … +3.3 V.**
+- **INB−:** a three-resistor network replaces R30 1 k: +3V3 —Rt— INB− —Rg— GSENSE, INB− —Rd— U8 GND, giving V_INB = c + k·Vg.
+- **INA+:** keeps 100k / 27.4k.
+
+| Option B network (Rt / Rg / Rd) | INB− at Vg = 0 / gain | positive trip (worst case) | negative trip (worst case) | input range | GSENSE open, INB− margin (R29 1 M) | same (R29 100k) |
+|---|---|---|---|---|---|---|
+| **B1: 36.5k / 10.0k / 5.11k (proposed)** | 0.280 V / 0.310 | +0.345 … +0.431 V | −0.441 … −0.365 V | both ≥ 0 V down to −0.87 V | +87 mV | +167 mV |
+| B2: 33.2k / 10.0k / 4.53k | 0.283 V / 0.285 | +0.362 … +0.457 V | −0.441 … −0.365 V | INB− to −0.96 V, INA+ to −0.87 V | +68 mV | +140 mV |
+
+**Trade-offs and findings**
+- The positive trip window widens from +0.396…0.404 V (direct input today) to +0.345…0.431 V. The cause is the bias, which depends on the 3V3 tolerance. The reviewer must accept this window, or ask for 0.1 % resistors or a reference-derived bias.
+- **GSENSE open:** with the network, the open node no longer rises to +3V3; it sits at about 0.7 V. INB− still trips, with only +87 mV worst-case margin at R29 = 1 M. Proposal: **R29 → 100k** (+167 mV margin) [candidate change].
+- **Filter:** Rg 10 k with the existing 1 nF gives τ ≈ 3 µs (network Thevenin ≈ 3.1 k at INB−), about the same speed as today.
+- Above −0.87 V both inputs are valid, so OUTA/OUTB behaviour is guaranteed. Below −0.87 V, coverage relies on the latched state if the trip already happened, plus guard (A) for abs max.
+- A step fault straight to below −0.87 V is a residual risk → V-3 test, and disposition with SP-06b.
+- Proposed: **(B1) + R29 100k + (A) as secondary guard**, single-PCB candidate only. Standard is not modified; SP-06b stays OPEN.

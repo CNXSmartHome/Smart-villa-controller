@@ -1,0 +1,4 @@
+| Option B network (Rt / Rg / Rd) | INB− at Vg = 0 / gain k | positive trip (worst case) | negative trip (worst case) | input range check | GSENSE open: INB− margin over VIT+max, R29 = 1 M | same, R29 = 100k |
+|---|---|---|---|---|---|---|
+| B1: 36.5k / 10.0k / 5.11k | 0.280 V / 0.310 | **+0.345 … +0.431 V** | **-0.441 … -0.365 V** | INB− ≥ 0 V down to -0.87 V; INA+ down to -0.87 V → claimed coverage -0.87 … +3.3 V | +87 mV | +167 mV |
+| B2: 33.2k / 10.0k / 4.53k | 0.283 V / 0.285 | **+0.362 … +0.457 V** | **-0.441 … -0.365 V** | INB− ≥ 0 V down to -0.96 V; INA+ down to -0.87 V → claimed coverage -0.87 … +3.3 V | +68 mV | +140 mV |
