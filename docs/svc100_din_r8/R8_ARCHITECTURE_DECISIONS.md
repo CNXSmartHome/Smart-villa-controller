@@ -352,7 +352,7 @@ See `R8_CODEX_HANDOFF_BUS_MANAGER.md` (v2):
 |---|---|---|
 | O1 | **SVC-200 RoomBus document** (§12): blocks the protocol freeze | Product Owner |
 | O2 | Real local prices C_AC, C_DC, R_S → finalise §4 | Product Owner |
-| O3 | NCH8-Z 24 V coil pull-in/hold/inrush (CHINT inquiry not sent) → confirm the TPS4H160 current limit and the PSU size | Product Owner (send) / Claude |
+| O3 | [RD-A16: replaced by the multi-brand qualification requirement, dc_contactor/R8_DC_CONTACTOR_STUDY.md §10 — OPEN] NCH8-Z 24 V coil pull-in/hold/inrush (CHINT inquiry not sent) → confirm the TPS4H160 current limit and the PSU size | Product Owner (send) / Claude |
 | O4 | AP63203 alternate (stock) | Claude |
 | O5 | 24 V UV supervisor part + threshold vs coil drop-out | Claude |
 | O6 | TPS4H160 THER mode (auto-retry vs latch) for coil loads | Reviewer |

@@ -34,9 +34,9 @@ Calculator: `dc_contactor_calc.py` → `dc_contactor_calc.out`.
 | Candidate | Exact ordering code to confirm | Coil | Published coil data | Certificates found | Width | Status |
 |---|---|---|---|---|---|---|
 | **CNC Electric YCCH6Z-25/20 24 V AC/DC** | YCCH6Z-25/20 + 24 V AC/DC code (maker catalogue) | AC/DC, 12–230 V options | 230 V AC coil only (≈ 2.0–2.1 VA, 2P 16–32 A); **no 24 V data** | IEC/EN 61095 named; no CE/CB/TÜV/CCC on the product page | "2 modules" given per model; mm not stated | **Not Verified** |
-| **"NewTrend OCT1-25Z"** | not found under this name | — | — | — | — | **Not found** → PO to confirm the maker / ordering code |
+| **NewTrend OCT1-25Z** | maker code to confirm | — | [A16] reviewer reports maker data at sntelec.com; not read by Claude yet [VERIFY] | — | — | **Not Qualified** |
 | TOMZN TOCT1-25Z DC 24 V (closest match) | TOCT1-25Z-DC-24V-2NO | DC 12 / 24 V | no coil power found; listing claims < 15 dB | CE claimed by sellers only | — | Not Verified |
-| **ABB ESB25-20N-01** | 1SAE231111R0120 | 24 V AC/DC, hum-free, integrated overvoltage protection | ESB25 coil power not read (datasheet download); ESB40-20N-01: 5 W DC pull-in and hold, 0.85–1.1 U_C | IEC/EN 60947-4-1, 61095, UL (ESB40 datasheet) | **36 mm (2 modules)** | Candidate (global reference) |
+| **ABB ESB25-20N-01** | 1SAE231111R0120 | 24 V AC/DC, hum-free, integrated overvoltage protection | [A16 corrected] **ESB25-20N-01: average holding 4 W DC, pull-in 4 W DC** (ABB product data via distributor) → **fails E2 (≤ 2.5 W)**; ESB40: 5 W | IEC/EN 60947-4-1, 61095, UL (ESB40 datasheet) | **36 mm (2 modules)** | **Rejected for SVC outputs (E2)** |
 | CHINT NCH8-25Z (NCH8-Z) 24 V AC/DC | NCH8-252/20 AC/DC 24V class (code to confirm) | universal AC/DC | "≤ 2.5 VA (AC) / ≤ 1.2 W (DC)"; no inrush, no release time | IEC/EN 61095, GB 17885, CE | 1 module per 2P (NCH8 family drawing) [VERIFY drawing] | Candidate |
 | Finder 22.32.0.024.4320 | 22.32.0.024.4320 | 24 V AC/DC silent coil, varistor | 2 VA / 2.2 W, operate 0.8–1.1 U_N, hold 0.4 U_N, drop-out 0.1 U_N, operate/release 30/20 ms | Finder datasheet; RS lists EU approvals | 17.5 mm | Candidate (EU reference, expensive) |
 | Hager ESD/ERD …SDC 24 V DC | ESD425SDC / ERD225SDC | 24 V DC silent | not read | — | — | Reference only |
@@ -88,7 +88,7 @@ Not double-counted: the PCBA is identical (Load A sizing exists since R3); no SV
 |---|---|---|---|---|
 | 24 V load, hold | 7.3–11.3 W | 3.8 W | 10.2–16.2 W | 5.0 W |
 | 24 V peak, all pull in together (stagger lost) | 22.5 W | 3.8 W | 33.0 W | 5.0 W |
-| PSU class (+25 %) | 30 W | 15 W | 60 W | 15 W |
+| PSU class (+25 %) | [A16] 60 W (stagger-lost peak 26.5 W with E3b) | 15 W | 60 W (39 W) | 15 W |
 | Cabinet heat (coils + PSU loss) | 8.3–12.8 W | 12.4–16.4 W | 11.6–18.4 W | 17.7–23.7 W |
 | DIN width, switching parts | 4 × 18 mm = 72 mm | ≈ 97 mm | 6 × 18 mm = 108 mm | ≈ 145 mm |
 | Hum | none | AC coils may hum | none | AC coils may hum |
@@ -124,7 +124,7 @@ DIN budget check (PO targets): SVC-100 6M controller + 4 × 1M contactors = 10 M
 - TOMZN TOCT1-25Z listings (AliExpress, Epicentr) ; Heschen CT1-25 DC24V (Domadoo)
 - LCSC CHINT NCH8-25/20 220/230V C4254756 ; Hongfa 41F-1Z-C2-1-24 (Rapid) ; Murrelektronik MIRO 6.2 (RS)
 
-## 9. Multi-brand acceptance envelope (replaces brand selection, PO decision 2026-12-23)
+## 9. Multi-brand acceptance envelope (replaces brand selection, PO decision 2026-12-23) — **superseded by §10 (Rev A16)**
 Any 24 V DC or 24 V AC/DC modular contactor may be installed on an SVC output if **all** rows hold. The SVC hardware (limit, freewheel, keep-alive, fault latch, inhibit) does not change per brand.
 
 | # | Parameter | Limit | Why | How it is checked |
@@ -145,3 +145,56 @@ Not allowed on an SVC output: AC-only coils (230 V or 24 V AC-only), latching/im
 - **T-C2 release:** with the SS110 freewheel across the coil, cut the supply; time from cut to contact open (contact continuity). Pass ≤ 50 ms.
 - One sample per brand/model, record in `contactor_register.csv` (brand, model, ordering code, coil type, T-C1, T-C2, date). A brand that fails E3/E4 is not installed on SVC outputs.
 Field rule (installer guide): any listed brand that has passed T-C1/T-C2 may be mixed in one cabinet.
+
+## 10. Rev A16 — reviewer disposition on d5e30ee (ACCEPT WITH REQUIRED CHANGES, engineering GO only)
+Multi-brand envelope accepted; cost comparison closed (PO). No hardware revision for the contactor change. Prototype-5 stays SVC-100 Standard. PCBA delta = 0, not counted in RD-LITE-500.
+
+### 10.1 Envelope Rev A16 (replaces §9 table)
+Conditions for every limit: U = 20.4–26.4 V at the SVC input (24 V −15 % / +10 %), ambient −20…+55 °C, unless stated.
+
+| # | Parameter | Limit (Rev A16) | Status |
+|---|---|---|---|
+| E1 | Coil | 24 V DC or 24 V AC/DC on the label; AC-only coils rejected | accepted |
+| E2 | Hold | **≤ 2.5 W at 24 V (= 104.2 mA)** and **I_hold ≤ 140 mA worst case**: resistive DC coil 104.2 mA × 1.1 (26.4 V) / 0.843 (copper at −20 °C) = 136 mA; constant-power electronic coil 2.5 W / 20.4 V = 123 mA | changed |
+| E3 | Pull-in | **(a)** peak ≤ 1.0 A for ≤ 1 ms (capacitive / rectifier spike); **(b)** plateau ≤ 0.25 A (6 W) for ≤ 200 ms; **(c)** steady hold within E2 after ≤ 200 ms | changed (reconciled with the 6 W used in the PSU / PWR-1 calculation) |
+| E4 | Release | engineering target **≤ 50 ms** from cutting the SVC output (driver OFF or rail switch OFF) to **physical opening of the main contacts**, measured with the SS110 freewheel fitted, at 26.4 V and +55 °C. This is a component limit, separate from the end-to-end fail-safe response time (SFL trip → contacts open), which is budgeted and tested on its own (T-C5) | changed (clarified) |
+| E5 | Drop-out / pick-up | contacts open at ≥ 0.1 U_N (2.4 V) at −20 °C; pick-up ≤ 0.85 U_N (20.4 V) at +55 °C; holding voltage ≤ the SVC UV trip (17.8 V proposed PWR-2) so the contactor never drops before the UV detector, or drops cleanly without chatter (T-C6) | changed |
+| E6 | **Load and insulation (replaces the contact-rating row)** | (1) utilization category matches the load: AC-1/AC-7a resistive, AC-7b/AC-3 motor, lamp / LED-driver loads only with the maker's lamp or inrush rating; (2) load inrush (LED drivers, capacitive, motor start) within the maker's making capacity; (3) short-circuit coordination: maker-stated conditional short-circuit current and the upstream MCB / fuse rating it is valid with (no contact welding at the prospective fault current of the installation); (4) insulation coil ↔ main contacts: **reinforced / protective separation** for a SELV 24 V coil next to 230 V contacts, Uimp ≥ 4 kV, pollution degree 2, as stated by the maker | changed |
+| E7 | Standard | IEC/EN 61095 or IEC/EN 60947-4-1 with a **certificate or test report traceable to the exact ordering code** (a "CE" mark or a listing claim alone is not evidence) | changed |
+| E8 | Duty | continuous (100 % ED) at +55 °C in a closed consumer unit | accepted |
+| E9 | Width | 1 module per 2P preferred; 2-module parts only where the cabinet layout has room | accepted |
+
+### 10.2 PWR-1 reconciliation (candidate only)
+| Case (worst-case currents) | SVC-100 (OUT1–4 on Q5) | SVC-200 (OUT1–4 on Q5, OUT5–6 on Q7) |
+|---|---|---|
+| Steady, all ON: n × 0.14 A + RoomBus 1.26 + AUX 0.2 (+0.2 Field B) + buck 0.14 | **2.16 A** | **2.84 A** |
+| F1 usable continuous (4.5 A × 0.75 × 0.9, A2 §8.3) | 3.04 A → margin +29 % | 3.04 A → margin +7 % |
+| Stagger lost, plateau: n × 0.25 A for ≤ 200 ms on top of the non-output loads | 2.6 A for 200 ms → I²t ≈ 1.4 A²s | 3.5 A for 200 ms → I²t ≈ 2.5 A²s |
+| Stagger lost, spike: n × 1.0 A for ≤ 1 ms | ≤ 5.6 A, I²t ≈ 0.03 A²s | ≤ 7.8 A, I²t ≈ 0.06 A²s |
+| F1 JFC1206-1450FS melting I²t | **OPEN** (maker curve not read) — requirement: ≥ 2 × the sum above (pulse derating), i.e. ≥ 5 A²s for SVC-200 | |
+| Rail switch Q5 / Q7 (DMPH6050SSD) | already ON when outputs switch → conduction only: 1 A (Q5, SVC-100 plateau) / 6 A·ms spike; check ID / IDM pulse rating and the 1 ms spike against SOA | **OPEN** |
+| PSU transient | must deliver the stagger-lost peak (26.5 W / 39 W) for 200 ms without dropping below 20.4 V; if not, UV trip → outputs OFF (safe, but a nuisance trip) | per PSU datasheet; T-C4 |
+| Envelope violation (a contactor limited at 1.33–2.0 A per channel) | 4 × 2.0 A = 8 A → F1 may open (fail-safe: board loses 24 V) | this is why E3 is enforced by the register, not by the board |
+Result: with E2/E3 Rev A16 the steady case fits F1 for SVC-100 and SVC-200, so **PWR-1 option (a) = engineering candidate**. F1, the J1 connector, the rail switches and the copper widths are **not** de-rated. Open items: F1 I²t curve, DMPH6050 pulse SOA, PSU peak capability (T-C4).
+
+### 10.3 Qualification tests (after the energizing gate; none authorized now)
+| Test | What | Pass |
+|---|---|---|
+| T-C1 inrush (screening) | scope + 0.1 Ω shunt on the SVC output at 20.4 / 24 / 26.4 V, −20 / +25 / +55 °C | E3 a/b/c |
+| T-C2 release (screening) | cut via driver IN and via rail switch, SS110 fitted; time to physical main-contact opening (contact continuity on the main poles) | E4 ≤ 50 ms, E5 |
+| **T-C3 thermal** | all outputs ON, all contactors at rated contact current, closed consumer unit, +55 °C equivalent, until stable (≥ 4 h) | coil and terminal temperatures within the maker limits; SVC board within its rating; no drift of E2 |
+| **T-C4 simultaneous switching** | stagger disabled (test firmware), all channels ON together at 20.4 V and 26.4 V; then all OFF together | no UV trip, no F1 operation, no TPS4H160B latch-off, rail switch within SOA; PSU stays ≥ 20.4 V |
+| **T-C5 hardware shutdown** | SFL trip, keep-alive loss, rail inhibit (Q5/Q7), CPU reset — each with all channels ON | every main contact opens; end-to-end time recorded against the fail-safe budget (separate from E4) |
+| **T-C6 brownout** | slow ramp 24 → 0 → 24 V (1 V/s), 50 % dips 10–500 ms, 15 % sag held 60 s | no chatter; contactor state = SVC output state after recovery; no restart without the firmware restore policy |
+Screening (T-C1/T-C2) = one sample. **Qualification = T-C1…T-C6 on ≥ 3 samples of the exact ordering code, per SVC hardware revision.** A brand name is never qualified as a whole.
+
+### 10.4 Register
+`contactor_register.csv` (Rev A16 columns): manufacturer, model, exact ordering code, coil type, SVC hardware revision, sample count, E1–E9 evidence (document / certificate reference), T-C1…T-C6 results, status (Screened / Qualified / Rejected), date, notes. One row per exact ordering code and SVC hardware revision.
+
+### 10.5 SD-6 / O3
+The CHINT-specific items SD-6 (contactor coil data) and O3 (NCH8-Z coil data) are replaced by the **multi-brand qualification requirement §10.1–§10.4**. Status stays **OPEN** until at least one ordering code is Qualified on the EVT hardware revision.
+
+### 10.6 Evidence corrections
+- ABB ESB25-20N-01: 4 W DC holding (and 4 W pull-in) → **Rejected (E2)**; also 2 modules wide.
+- NewTrend OCT1-25Z: maker data reported by the reviewer at sntelec.com; not yet read here → **Not Qualified**.
+- All other candidates remain Not Verified / Candidate; none is Qualified.

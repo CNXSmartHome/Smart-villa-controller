@@ -48,7 +48,7 @@ Branch `hardware/svc100-din-r1.3b`, no release tag. Details: `docs/svc100_din_r1
 | Schematic freeze (RG-D-SCH) | CONDITIONAL | RD-09 pull-up decision (47k vs 100k/47 nF); acceptance of RD-08 (DP retained); EVT-06/06c/06d results |
 | Final PCB routing (RG-D-LAY) | NO-GO | RG-D-SCH; DRC with proposed rules |
 | Production | NO-GO | all gates; vendor data (VENDOR-DATA-REQUESTS.md) |
-| 230 VAC (RG-D-MAINS) | NO-GO | SD-1 (FR10GG50V2 coordination evidence, coil inrush), SD-2, SD-6 (CHINT data or lab EVT-14), EVT-10..15 in an approved laboratory |
+| 230 VAC (RG-D-MAINS) | NO-GO | SD-1 (FR10GG50V2 coordination evidence, coil inrush), SD-2, SD-6 (CHINT data or lab EVT-14; [RD-A16, 2026-12-23] replaced by the multi-brand contactor qualification requirement in docs/svc100_din_r8/dc_contactor/R8_DC_CONTACTOR_STUDY.md §10 — OPEN), EVT-10..15 in an approved laboratory |
 
 ## SVC-100 DIN — release stages from R1.3c (RD-19, 2026-12-15) — supersedes the DIN gate tables above
 

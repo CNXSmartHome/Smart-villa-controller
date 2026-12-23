@@ -17,8 +17,8 @@ LAB = 60        # extra install labour per Option-B channel (2 terminations + 23
 PSU = {15: 350, 30: 450, 60: 650}   # 24 V DIN PSU class price (THB) [ESTIMATE]
 # coil / load power (W)
 P_RELAY = 24 * 0.014        # slim relay coil, 14 mA class
-P_DC_HOLD = (1.2, 2.2)      # NCH8-Z <= 1.2 W DC (CHINT page) ... Finder 22.32 2.2 W (datasheet)
-P_DC_PULL = (2.2, 5.0)      # pull-in: Finder rated 2.2 W ... ABB ESB40 5 W (datasheet; ESB25 to be read) -> worst case 5 W
+P_DC_HOLD = (1.2, 2.5)      # NCH8-Z <= 1.2 W DC (CHINT page) ... envelope E2 max 2.5 W
+P_DC_PULL = (2.2, 6.0)      # pull-in plateau: Finder 2.2 W ... envelope E3b max 0.25 A x 24 V = 6 W
 P_AC_HOLD = (2.0, 3.0)      # 230 V AC modular contactor coil hold, dissipated in the cabinet [ESTIMATE, NCH8 VA not published]
 P_CTRL = {4: 2.5, 6: 3.0}   # SVC-100 / SVC-200 logic incl. Wi-Fi average [ESTIMATE, to measure on Prototype-5]
 P_RB = 1.26 * 24            # SVC-200 RoomBus device budget (A2 §8.3) - kept separate

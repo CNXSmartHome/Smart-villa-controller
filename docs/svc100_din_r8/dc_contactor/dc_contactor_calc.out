@@ -2,20 +2,20 @@
 
 | quantity | Option A: DC contactor direct | Option B: slim relay + AC contactor |
 |---|---|---|
-| 24 V load, all ON (hold) | 7.3–11.3 W | 3.8 W |
-| 24 V peak, one channel pulling in (FW-OUT-4 stagger ≥ 150 ms) | 14.1 W | 3.8 W |
-| 24 V peak if all pull in together (stagger lost) | 22.5 W | 3.8 W |
-| PSU class (25 % margin over the stagger-lost peak) | 30 W | 15 W |
-| Cabinet heat, all ON (coils + PSU loss) | 8.3–12.8 W | 12.4–16.4 W |
+| 24 V load, all ON (hold) | 7.3–12.5 W | 3.8 W |
+| 24 V peak, one channel pulling in (FW-OUT-4 stagger ≥ 150 ms) | 16.0 W | 3.8 W |
+| 24 V peak if all pull in together (stagger lost) | 26.5 W | 3.8 W |
+| PSU class (25 % margin over the stagger-lost peak) | 60 W | 15 W |
+| Cabinet heat, all ON (coils + PSU loss) | 8.3–14.2 W | 12.4–16.4 W |
 | Coil noise | none (electronic / DC coil) | AC coil hum possible (PO field experience) |
 | DIN width for the switching parts | 4 × 1 module (2P 25 A modular, 17.5–18 mm) | 4 × (1 module + 6.2 mm relay) ≈ 97 mm |
 
 | qty (sets) | A: contactors | A: PSU | **A total / set** | B: contactors + relays + labour | B: PSU | **B total / set** | A − B |
 |---|---|---|---|---|---|---|---|
-| 5 | 880–2080 | 450 | **1330–2530** | 1040–1880 | 350 | **1390–2230** | -900 … +1140 |
-| 100 | 748–1768 | 382 | **1130–2150** | 884–1598 | 298 | **1182–1896** | -765 … +969 |
-| 500 | 660–1560 | 338 | **998–1898** | 780–1410 | 262 | **1042–1672** | -675 … +855 |
-| 1000 | 616–1456 | 315 | **931–1771** | 728–1316 | 245 | **973–1561** | -630 … +798 |
+| 5 | 880–2080 | 650 | **1530–2730** | 1040–1880 | 350 | **1390–2230** | -700 … +1340 |
+| 100 | 748–1768 | 552 | **1300–2320** | 884–1598 | 298 | **1182–1896** | -595 … +1139 |
+| 500 | 660–1560 | 488 | **1148–2048** | 780–1410 | 262 | **1042–1672** | -525 … +1005 |
+| 1000 | 616–1456 | 455 | **1071–1911** | 728–1316 | 245 | **973–1561** | -490 … +938 |
 
 Branded reference: 4 × Finder 22.32 24 V AC/DC at the RS Thailand single-unit listing = 5,996 THB per set (not used in the totals).
 
@@ -23,11 +23,11 @@ Branded reference: 4 × Finder 22.32 24 V AC/DC at the RS Thailand single-unit l
 
 | quantity | Option A: DC contactor direct | Option B: slim relay + AC contactor |
 |---|---|---|
-| 24 V load, all ON (hold) | 10.2–16.2 W | 5.0 W |
-| 24 V peak, one channel pulling in (FW-OUT-4 stagger ≥ 150 ms) | 19.0 W | 5.0 W |
-| 24 V peak if all pull in together (stagger lost) | 33.0 W | 5.0 W |
+| 24 V load, all ON (hold) | 10.2–18.0 W | 5.0 W |
+| 24 V peak, one channel pulling in (FW-OUT-4 stagger ≥ 150 ms) | 21.5 W | 5.0 W |
+| 24 V peak if all pull in together (stagger lost) | 39.0 W | 5.0 W |
 | PSU class (25 % margin over the stagger-lost peak) | 60 W | 15 W |
-| Cabinet heat, all ON (coils + PSU loss) | 11.6–18.4 W | 17.7–23.7 W |
+| Cabinet heat, all ON (coils + PSU loss) | 11.6–20.5 W | 17.7–23.7 W |
 | Coil noise | none (electronic / DC coil) | AC coil hum possible (PO field experience) |
 | DIN width for the switching parts | 6 × 1 module (2P 25 A modular, 17.5–18 mm) | 6 × (1 module + 6.2 mm relay) ≈ 145 mm |
 
