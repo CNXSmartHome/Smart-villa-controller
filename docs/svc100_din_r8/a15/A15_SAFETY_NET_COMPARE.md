@@ -4,7 +4,9 @@ Core safety parts compared: **47** (SAFETY_REQUIRED FIT-on-SVC-100 minus the Lit
 
 Nets touching a core safety part: 116. Signal nets whose FIT connection set differs between Standard and Lite: **0**. Supply/return nets that differ only by pins of declared Lite-DNP parts or MODEL straps: pwr:+3V3 (−1 pins), pwr:24V_RAIL (−4 pins), pwr:GND (−18 pins, +R116); supply nets with undeclared changes: **0**
 
-Result: identical. Every SFL / keep-alive / seen-latch / supervisor / OVP / crowbar / inhibit / CPU_PRESENT / GND-sense net has the same fitted connections on Lite as on SVC-100 Standard, so the hardware safety truth table is unchanged by the variant (connectivity argument; not a substitute for the bench truth-table test in DFT).
+Result (connectivity only): on the netlists used, every net that touches a core safety part has the same fitted connections on Lite as on SVC-100 Standard, and every core safety part keeps the same manifest line (value, MPN).
+
+**Scope of this proof [A16 item 4].** It shows topological equivalence of the fitted circuit for the listed nets, nothing more. It does **not** show: (1) electrical equivalence — supply loading, rail sequencing, ripple, thermal and timing change when U48, transceivers and TVS are removed; (2) that the netlists match the final KiCad 10 export (A13 cpu / A14 pwr netlists, R30/R31 added from the candidate intended.json; native export pending); (3) PCB-level effects (copper stubs, EMC/ESD, creepage); (4) firmware behaviour; (5) the truth table itself — the safety truth table is not re-derived here, it is only argued to be unaffected for static logic levels. Bench truth-table verification on one Lite unit and the native-netlist re-run remain required before any equivalence claim is used for release.
 
 ## Boundary nets (FIT node set changes on Lite) — unpowered / floating review
 

@@ -6,7 +6,7 @@ Scope: SVC-100 Lite vs SVC-100 Standard (and SVC-200 where a variant mechanism i
 `gen/a15_safety_compare.py` → `A15_SAFETY_NET_COMPARE.md`:
 - 47 core safety parts (SAFETY_REQUIRED, frozen in `test_bom_integrity.py`, minus the RB/FA/AUX2 interface groups), 116 nets touching them.
 - **Signal nets with different fitted connections Lite vs Standard: 0.** Supply/return nets differ only by pins of declared Lite-DNP parts (+3V3 −1, 24V_RAIL −4, GND −18) and the MODEL_ID1 strap (+R116); undeclared supply changes: 0.
-- Conclusion: SFL, keep-alive, seen-latches, supervisors, OVP + latched crowbar, rail inhibit, CPU_PRESENT and GND-sense receive exactly the same circuit on Lite, so the hardware truth table (R8 C6 / A8 DFT tables) is identical by construction.
+- **[A16 item 4, corrected]** Conclusion limited to connectivity: the SFL, keep-alive, seen-latch, supervisor, OVP/crowbar, inhibit, CPU_PRESENT and GND-sense nets have the same fitted connections on Lite as on Standard in the A13/A14 netlists. This is not a proof that the hardware truth table is identical: electrical effects (supply loading, sequencing, timing, thermal), the native KiCad 10 export, PCB effects and the bench truth table are outside this proof (scope list in `A15_SAFETY_NET_COMPARE.md`).
 - Still required: run the existing bench truth-table procedure (DFT plan) on **one Lite unit** at EVT-Lite, after the review gate. Desk evidence does not replace it.
 
 ## 2. Variant FMEA

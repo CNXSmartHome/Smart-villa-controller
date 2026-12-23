@@ -44,9 +44,15 @@ if diff_core:
     out.append('| board | net | only on Standard | only on Lite |'); out.append('|---|---|---|---|')
     for b, nm, a, c in diff_core: out.append(f'| {b} | {nm} | {a} | {c} |')
 else:
-    out.append('Result: identical. Every SFL / keep-alive / seen-latch / supervisor / OVP / crowbar / inhibit / CPU_PRESENT / GND-sense net has the same '
-               'fitted connections on Lite as on SVC-100 Standard, so the hardware safety truth table is unchanged by the variant (connectivity argument; '
-               'not a substitute for the bench truth-table test in DFT).\n')
+    out.append('Result (connectivity only): on the netlists used, every net that touches a core safety part has the same fitted '
+               'connections on Lite as on SVC-100 Standard, and every core safety part keeps the same manifest line (value, MPN).\n')
+    out.append('**Scope of this proof [A16 item 4].** It shows topological equivalence of the fitted circuit for the listed nets, nothing more. '
+               'It does **not** show: (1) electrical equivalence — supply loading, rail sequencing, ripple, thermal and timing change when '
+               'U48, transceivers and TVS are removed; (2) that the netlists match the final KiCad 10 export (A13 cpu / A14 pwr netlists, '
+               'R30/R31 added from the candidate intended.json; native export pending); (3) PCB-level effects (copper stubs, EMC/ESD, '
+               'creepage); (4) firmware behaviour; (5) the truth table itself — the safety truth table is not re-derived here, it is only '
+               'argued to be unaffected for static logic levels. Bench truth-table verification on one Lite unit and the native-netlist '
+               're-run remain required before any equivalence claim is used for release.\n')
 out.append('## Boundary nets (FIT node set changes on Lite) — unpowered / floating review\n')
 out.append('| board | net | Standard FIT nodes | Lite FIT nodes | assessment |'); out.append('|---|---|---|---|---|')
 ASSESS = {'RB_RX': 'held HIGH by R30 (ECO-VAR-1)', 'FA_RX': 'held HIGH by R31 (ECO-VAR-1)', 'RB_DE': 'held LOW by R10', 'FA_DE': 'held LOW by R11',

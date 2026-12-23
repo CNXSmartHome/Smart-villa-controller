@@ -48,7 +48,7 @@ Lite DNP (31 parts, all in three interface groups that are dropped as a whole):
 | MODEL_ID1 strap swap | — | R115 (pull-up) DNP, R116 (pull-down) FIT |
 
 **FIT on every variant (checked by test V2):** **R140** (RB_PWR_FLT pull-up, keeps U47 input defined), **U47** TCA9555 #2 (GND_OK, RAIL_OK_A/B, LATCH_OK, PWR_OK, KA_CLR, CPU_PRESENT readback), **R10 / R11** (RB_DE / FA_DE pull-down), R12, R13, **R30 / R31**, J1, B2B J8/J2, ESP32 U1.
-All SFL, keep-alive, seen-latch, supervisor, OVP/crowbar, inhibit, CPU_PRESENT and GND-sense parts stay FIT — netlist proof in `A15_SAFETY_NET_COMPARE.md` (0 signal-net differences on 116 nets that touch 47 core safety parts).
+All SFL, keep-alive, seen-latch, supervisor, OVP/crowbar, inhibit, CPU_PRESENT and GND-sense parts stay FIT — connectivity check in `A15_SAFETY_NET_COMPARE.md` (0 signal-net differences on 116 nets that touch 47 core safety parts; connectivity only — scope limits listed there, A16 item 4).
 R135 (RoomBus eFuse MODE option) is already DNP on every variant (EVT default) and is listed only for traceability.
 
 ## 4. MODEL_ID (item 4)
