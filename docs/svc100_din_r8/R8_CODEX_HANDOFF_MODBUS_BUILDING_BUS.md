@@ -1,6 +1,7 @@
 # R8 Firmware Handoff → Codex: Wired Server Mode (Modbus RTU Building Bus slave)
 
 **From:** Claude (hardware). **To:** Codex (firmware owner). **Date:** 2026-12-21. **Basis:** `R8_BUILDING_BUS_PHY_REVIEW.md`, `R8_SCH_CORRECTIONS_C6.md`, `R8_CODEX_HANDOFF_BUS_MANAGER.md` v4.
+**Rev C (2026-12-23, reviewer disposition on `9662a90` item 10):** coil / discrete-input ranges corrected to the R8 output count (OUT1–4 SVC-100, OUT1–6 SVC-200), "Expansion present" withdrawn, variant registers 7–9 added, LAN Kit tests IT-17…IT-19 — details `a15/R8_A15_04_CODEX_HANDOFF_VARIANTS.md` (FW-MB-01…06).
 **Rev B (2026-12-21, reviewer decisions on `2ddceb3`):** MB-S4/S7 widened to MB-S8 (forbidden operations); integration tests IT-11…IT-16 added; Modbus Serial Line timing.
 
 **Status: START NOW.** Codex owns the final register map and the integration tests. The map below is the **hardware-side input and proposed structure**, not a frozen contract. Pin mapping is still not frozen (board-config only). ESP-IDF only.
@@ -36,17 +37,17 @@ Addressing: 0-based protocol addresses. Function codes: 01/05/0F coils, 02 discr
 ### 3.1 Coils (FC01/05/0F) — command requests
 | Addr | Name | Notes |
 |---|---|---|
-| 0–7 | OUT1–OUT8 command | OUT5–8 only if Expansion present (else exception 02) |
+| 0–3 / 0–5 | OUT1–OUT4 command (SVC-100) / OUT1–OUT6 (SVC-200) | [Rev C] addresses 4–7 on SVC-100 and 6–7 on SVC-200 → exception 02 (R8 has no output expansion) |
 | 16 | Scene/room "all off" request | goes through supervisor |
 | 17 | DND request / 18 MUR request | mutually exclusive (RoomBus V1 04-firmware) |
 
 ### 3.2 Discrete inputs (FC02) — actual state
 | Addr | Name |
 |---|---|
-| 0–7 | OUT1–8 **actual** (readback), not the command |
+| 0–3 / 0–5 | OUT1–4 / OUT1–6 **actual** (readback), not the command [Rev C ranges as coils] |
 | 16 | Keycard present |
 | 17–20 | Wall DI 1–4 |
-| 24 | SFL tripped (locked) · 25 KA armed · 26 service lock · 27 Expansion present |
+| 24 | SFL tripped (locked) · 25 KA armed · 26 service lock · 27 reserved [Rev C: "Expansion present" withdrawn] |
 | 28 | Wi-Fi enabled · 29 RoomBus OK · 30 Field bus OK |
 
 ### 3.3 Input registers (FC04) — sensors, energy, status
@@ -56,6 +57,7 @@ Addressing: 0-based protocol addresses. Function codes: 01/05/0F coils, 02 discr
 | 1–3 | Firmware major/minor/patch | — |
 | 4–5 | Uptime | s (u32) |
 | 6 | Map version | — |
+| 7 / 8 / 9 | [Rev C] variant (0 Standard, 1 Lite) / raw MODEL_ID1:0 (0–3) / output count (4 or 6) | — |
 | 10–11 / 12–13 | Water pulse 1 / 2 count | u32 |
 | 20–21 | Energy import | 0.01 kWh (u32) |
 | 22 / 23 / 24 | Voltage / current / power | 0.1 V / 0.01 A / 1 W |
@@ -101,6 +103,7 @@ Addressing: 0-based protocol addresses. Function codes: 01/05/0F coils, 02 discr
 | IT-13 [Rev B] | **Duplicate address:** two units with the same address on one bus → collision detected (CRC errors / overlapping replies) and reported by diagnostics on both; commissioning tool refuses duplicate assignment |
 | IT-14 [Rev B] | **Bus flooding:** continuous valid and invalid frames at 115 200 baud for ≥ 1 h → KA_ARM cycle ≤ 5 ms held, wall-switch latency unchanged within its bound, RoomBus polling unaffected, no watchdog reset |
 | IT-15 [Rev B] | **Modbus Serial Line timing (Modbus-IDA Serial Line spec V1.02):** frame end = silence ≥ 3.5 char; inter-character gap > 1.5 char → frame discarded; for baud > 19 200 use fixed t1.5 = 750 µs and t3.5 = 1.750 ms; response turnaround and first-byte delay measured at 9 600 / 19 200 / 38 400 / 115 200; parity/stop-bit framing (2 stop bits when no parity, if configured to spec) |
+| IT-17…IT-19 [Rev C] | LAN Kit gateway path, model address ranges, single-client rule — see `a15/R8_A15_04_CODEX_HANDOFF_VARIANTS.md` |
 | IT-16 [Rev B] | **Reserved / unsupported function codes:** each → exception 01; malformed lengths → exception 03 or discard per spec; no state change |
 
 ## 5. Questions back to hardware/PO
