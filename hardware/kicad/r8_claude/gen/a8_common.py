@@ -34,8 +34,8 @@ FP['SOT353'] = 'Package_TO_SOT_SMD:SOT-353_SC-70-5'
 for _n in (2, 3, 4, 6):
     FP[f'PST50_{_n}'] = f'CNX:PST_1,3_{_n}-5,0'     # placeholder name until CNX footprint generated from Phoenix drawing
     FP[f'PST35_{_n}'] = f'CNX:PST_1,0_{_n}-3,5'
-TPS3700_ = boxsym('TPS3700DDC', left=[('5', 'VDD', 'power_in'), ('4', 'INA+', 'input'), ('3', 'INB-', 'input'), ('2', 'GND', 'power_in')],
-                   right=[('1', 'OUTA', 'open_collector'), ('6', 'OUTB', 'open_collector')])   # DDC pinout [VERIFY SBVS...]
+TPS3700_ = boxsym('TPS3700DDC', left=[('5', 'VDD', 'power_in'), ('3', 'INA+', 'input'), ('4', 'INB-', 'input'), ('2', 'GND', 'power_in')],
+                   right=[('1', 'OUTA', 'open_collector'), ('6', 'OUTB', 'open_collector')])   # DDC: 1 OUTA, 2 GND, 3 INA+, 4 INB-, 5 VDD, 6 OUTB (TI TPS3700 Pin Functions; A14 IR-SYM-01 fix, was 3/4 swapped)
 G2G14_ = libsym('74xGxx', '74LVC2G14')
 FP['SOT363'] = 'Package_TO_SOT_SMD:SOT-363_SC-70-6'
 # ---- A8 additions

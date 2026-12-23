@@ -5634,7 +5634,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "OV_SNS")
+			(net "+5V_LATCH")
 			(uuid "2e747100-1131-4169-b540-5cd4b27d0d69")
 		)
 		(pad "4" smd roundrect
@@ -5642,7 +5642,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "+5V_LATCH")
+			(net "OV_SNS")
 			(uuid "bd4c4faa-fa6b-4be8-93ff-360d37c6b371")
 		)
 		(pad "5" smd roundrect
@@ -6529,7 +6529,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "GSENSE_F")
+			(net "TPS3700_INA")
 			(uuid "bc580e76-c20d-4714-8e55-cd088329a4f4")
 		)
 		(pad "4" smd roundrect
@@ -6537,7 +6537,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TPS3700_INA")
+			(net "GSENSE_F")
 			(uuid "de660b4e-d65c-4877-afac-093d10a99bbc")
 		)
 		(pad "5" smd roundrect
