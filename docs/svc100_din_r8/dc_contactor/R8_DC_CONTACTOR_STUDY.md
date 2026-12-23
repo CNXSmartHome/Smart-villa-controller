@@ -167,9 +167,9 @@ Conditions for every limit: U = 20.4–26.4 V at the SVC input (24 V −15 % / +
 ### 10.2 PWR-1 reconciliation (candidate only)
 | Case (worst-case currents) | SVC-100 (OUT1–4 on Q5) | SVC-200 (OUT1–4 on Q5, OUT5–6 on Q7) |
 |---|---|---|
-| Steady, all ON: n × 0.14 A + RoomBus 1.26 + AUX 0.2 (+0.2 Field B) + buck 0.14 | **2.16 A** | **2.84 A** |
-| F1 usable continuous (4.5 A × 0.75 × 0.9, A2 §8.3) | 3.04 A → margin +29 % | 3.04 A → margin +7 % |
-| Stagger lost, plateau: n × 0.25 A for ≤ 200 ms on top of the non-output loads | 2.6 A for 200 ms → I²t ≈ 1.4 A²s | 3.5 A for 200 ms → I²t ≈ 2.5 A²s |
+| Steady, all ON: n × 0.14 A + RoomBus 1.26 + AUX 0.2 (+0.2 Field B) + buck 0.14 | **2.16 A** | **2.64 A** |
+| F1 usable continuous (4.5 A × 0.75 × 0.9, A2 §8.3) | 3.04 A → headroom 29 % | 3.04 A → headroom 13 % |
+| Stagger lost, plateau: n × 0.25 A for ≤ 200 ms on top of the non-output loads | 2.6 A for 200 ms → I²t ≈ 1.4 A²s | 3.3 A for 200 ms → I²t ≈ 2.2 A²s |
 | Stagger lost, spike: n × 1.0 A for ≤ 1 ms | ≤ 5.6 A, I²t ≈ 0.03 A²s | ≤ 7.8 A, I²t ≈ 0.06 A²s |
 | F1 JFC1206-1450FS melting I²t | **OPEN** (maker curve not read) — requirement: ≥ 2 × the sum above (pulse derating), i.e. ≥ 5 A²s for SVC-200 | |
 | Rail switch Q5 / Q7 (DMPH6050SSD) | already ON when outputs switch → conduction only: 1 A (Q5, SVC-100 plateau) / 6 A·ms spike; check ID / IDM pulse rating and the 1 ms spike against SOA | **OPEN** |
