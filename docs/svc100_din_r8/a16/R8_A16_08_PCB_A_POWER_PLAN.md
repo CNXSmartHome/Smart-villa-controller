@@ -112,7 +112,7 @@ Conditions:
 - **Feasibility is not proven by the area numbers.** It must be confirmed by **trial routing**.
 
 RD-A16-09 steps:
-1. Keep the current placement as a checkpoint.
+1. Keep the current placement as a checkpoint: commit 72ad49e (A8 placement + L2 GND fill); no git tag is used.
 2. Re-floorplan the whole of PCB A.
 3. Trial-route the critical nets on a copy before locking the placement.
 4. Check power, output fanout, safety logic and thermal.
