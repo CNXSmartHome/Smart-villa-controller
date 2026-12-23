@@ -30,3 +30,12 @@ Pad positions are from the current placement (board 100.5…199.5 × 100…181.5
   - fill + plane audit (islands, neck-downs at via fields);
   - drop estimate J1 → Q5/Q7 against the RD-A16.1 budget (≤ 0.3 V shared);
   - via count per transition (≥ 1 A per 0.3 mm via, VERIFY at the fab).
+
+## 3. Placement finding before routing — FIND-RT-3 (blocks routing of the output stage)
+- U41 sits at (111.35, 128.6) and U45 at (119.4, 128.6): both HTSSOP-28, 8.05 mm apart.
+- U41's right pad column (VS 20–23, OUT1…OUT4) ends at x = 114.95. U45's left pad column starts at x = 115.80. The corridor between them is **0.85 mm**.
+- On U41 the VS pins (24V_OUT_SW, 127.6–129.6) and all four OUT pins (124.4–132.8) face that corridor.
+- Fanout needed under the A16-06 rules: VS 1.85 mm (PWR_MAIN) + 4 × OUT 0.55 mm, each with 0.6 mm clearance → **≈ 7 mm**, or the OUTs must go through vias. Vias do not fit in a 0.85 mm corridor either.
+- Q5's 24V_OUT_SW pads (113.7, 137.4–138.7) can reach the VS pins only through the same column, which also holds the OUT3/OUT4 pins (y 130.9–132.8).
+- **Conclusion:** the output stage (U41/U45/Q5/Q7) cannot be routed to the spec as placed. Placement refinement is needed before routing that area, e.g. U45 (+ Q7 and its passives) moved right by ≥ 7 mm, or U41/U45 rotated so the OUT/VS side faces the J2/J3 terminals. Also check the thermal spreading of both EPs.
+- This is an engineering placement change. It will be done as a separate commit with native DRC/parity and reviewed before routing this area. Other areas, e.g. J1 → F1 → Q1, can proceed.
