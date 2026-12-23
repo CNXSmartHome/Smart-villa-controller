@@ -1,6 +1,6 @@
 # RD-LITE-500 RL-R1 — CPU_PRESENT on a single PCB (study, for focused review)
 
-**Status:** study only. Baseline (two-board R8), Prototype-5 (Standard), schematic and firmware unchanged. No hardware revision. Applies only to the RD-LITE-500 scenarios S1/S2 (single PCB).
+**Status:** study only. **Rev 1 (reviewer disposition on 23ae115): P1 accepted, P2 deferred, P3 rejected — corrections in §8; RL-R1 closed as architecture study once §8 is in, implementation and hardware verification OPEN.** Baseline (two-board R8), Prototype-5 (Standard), schematic and firmware unchanged. No hardware revision. Applies only to the RD-LITE-500 scenarios S1/S2 (single PCB).
 **Constraint:** no reduction of CPU_PRESENT protection, ground contacts or guarding (CNX-RSC-001 §4, A9 decisions).
 
 ## 1. What CPU_PRESENT does today (A14 native netlist)
@@ -59,3 +59,46 @@ No new unsafe single fault compared with the two-board design; H1/H2 disappear.
 1. Accept P1 as the single-PCB CPU_PRESENT concept (no reduction of protection; H1/H2 eliminated by construction).
 2. Decide whether P2 (module-presence via isolated GND pads) should be investigated with Espressif, or closed.
 3. Confirm that RL-R1 is then closed for RD-LITE-500, and that S2 stays a post-Prototype-5 option (no hardware revision now).
+
+## 8. Rev 1 — required changes (reviewer disposition on 23ae115)
+### 8.1 Decisions
+- **P1 accepted** for the SVC-100 Lite single PCB: CPU_PRESENT, GSENSE/GND_OK, PWR_OK, hardware keep-alive, fault latch and output inhibit all kept.
+- **P2 deferred**: no contact with Espressif this round. ESP32 ground pads are **never** isolated or removed to save cost.
+- **P3 rejected.**
+
+### 8.2 Two different functions — corrected claims (replaces §2 H6 and §4 SP-02 / SP-06 wording)
+| Function | What P1 gives | What P1 does **not** give |
+|---|---|---|
+| **Ground-continuity monitoring** (PRES1_N/PRES2_N corner ties + GSENSE) | detects an open PRES trace / corner via, and a positive DC offset (> 0.396–0.404 V) between the CPU-section measurement point and the power-section ground at U8 | — |
+| **Module presence / solder integrity** | **nothing**: PRES1/PRES2 tie to the board ground plane, which exists whether or not the ESP32 module is fitted or soldered; GSENSE only sees an offset if the ground return through the module actually carries current and is degraded | missing module, lifted pins, open EP or partial solder are **not** detected by CPU_PRESENT. They are covered by (a) the safe defaults (pull-downs on every safety line → outputs OFF when the module does not drive) and (b) production inspection (§8.6) |
+Corrected FMEA rows:
+| ID | Fault | Effect | Safe? | Detection |
+|---|---|---|---|---|
+| SP-02 (corrected) | corner via to GND open | that PRES line HIGH → CPU_PRESENT 0 → outputs OFF | yes | immediate — detects the via/trace, **not** the module |
+| SP-06 (corrected) | CPU-section ground **positive** offset > 0.4 V at the GSENSE point | GND_OK 0 → outputs OFF | yes | immediate |
+| SP-06b (new) | CPU-section ground **negative** offset (CPU ground below power ground) | **not detected** by U8 OUTB (INB− is the over-voltage comparator); INB− below 0 V is outside the recommended range (abs. max −0.3 V) | gap | see §8.4 |
+| SP-09 (new) | module EP open, module GND pins soldered | ground still returns through the pins; offset ≈ 0 → **not detected** (coverage not claimed) | no unsafe effect expected; thermal/RF degradation | X-ray (§8.6) |
+| SP-10 (new) | module partly soldered (some signal pads open) | an open safety GPIO → its pull-down → that function OFF; an open GND pin → see SP-09 | yes for safety lines | functional test + X-ray |
+| SP-11 (new) | GPIO back-feed: module unpowered (3V3 open at the module) while PCB logic is powered, or the reverse | logic inputs driven through ESP32 protection diodes; module may be phantom-powered through a pull-up | to verify | §8.5 V-2 |
+
+### 8.3 Layout rule 1 corrected (replaces the 60 mm figure)
+PRES1_N and PRES2_N terminate on **two separate GND vias placed as far apart as the real CPU-section area allows**, at least one on each side of the ESP32 module, **outside the antenna RF keep-out** (E12 decision still open), each via inside the module ground region, not on the same via cluster; the separation is recorded in the placement study, no fixed distance.
+
+### 8.4 GSENSE — both polarities and the real measurement point
+- Measurement point: the GSENSE Kelvin trace starts at **one stated via in the ESP32 module GND via field** (named in the placement study) and is compared against **U8 GND pin 2 in the power section**. The detector measures only the DC voltage between those two points.
+- Today (R8 schematic) U8 detects **positive** offset only (INB− over-voltage comparator, OUTB → GND_OK). The unused comparator A (INA+, held high by R32) could detect a **negative** offset if GSENSE were level-shifted: e.g. a divider from +3V3 that biases INA+ at ≈ 0.8 V with GSENSE at 0 V, so a negative ground shift of ≈ −0.4 V pulls INA+ below V_IT and OUTA (open-drain) low, wired-AND with OUTB into GND_OK. **Proposal only** — a schematic change for the single-PCB study, needs focused review (threshold tolerance with the 3V3 tolerance, input range ≥ 0 V, filtering). Not applied.
+- Until that is reviewed, the single-PCB claim is: **positive offset detected; negative offset not detected (gap SP-06b)**; open EP not covered (SP-09).
+
+### 8.5 Single-PCB verification requirements (for the placement study and later EVT-Lite; no testing authorized now)
+| ID | Requirement | Method |
+|---|---|---|
+| V-1 partial solder | outputs stay OFF / trip for every single open safety-GPIO pad and for the module unsoldered | jig with interposer or deliberately unsoldered samples (after the gate); analysis per pad list |
+| V-2 GPIO back-feed | no unsafe state and no latch-up when the module 3V3 is open while the PCB logic is powered, and when PCB logic 3V3 is lost while the module is powered (USB) | analysis of every PCB-logic ↔ module net (pull-up/down values vs ESP32 IO clamp current), then bench |
+| V-3 ground-plane fault | inject resistance between the CPU-section measurement point and the power ground (both polarities) and between corner vias; GND_OK / CPU_PRESENT trip points recorded | jig with a cut-and-strap test coupon or a dedicated test board |
+| V-4 end-to-end shutdown | CPU_PRESENT 0 / GND_OK 0 / PWR_OK 0 → all outputs and rails OFF; time from the trigger to rail switch OFF and to contactor opening recorded against the fail-safe budget | scope, all channels ON |
+
+### 8.6 Hidden-joint inspection
+The ESP32 module EP and any bottom-terminated pads are hidden: **AOI alone cannot confirm them**. Production requires **X-ray** inspection of the module EP and castellated/bottom pads (sample plan to be set with the assembler), plus the electrical tests above. AOI remains for visible joints.
+
+### 8.7 Status
+RL-R1 **closed as architecture study** with §8. Implementation (placement study, the negative-offset proposal), V-1…V-4 and X-ray plan are **OPEN**. No hardware revision; Standard Prototype-5 untouched; the B2B-removal saving is not counted again (RD-LITE-500 unchanged).
