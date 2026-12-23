@@ -101,6 +101,6 @@ These cannot be met at the pins without changing the part. Per the reviewer: rec
 Basis:
 - The pins are the part's own pinout, rated by TI for this package.
 - The OUT-to-OUT voltage difference is ≤ 24 V in normal operation and ≤ 57 V in a miswire.
-- The 0.6 mm value is the IPC-2221B B2 bare-board spacing. The component-lead value B5 (external, component lead/termination, uncoated) for 31–150 V is 0.13 mm [VERIFY table row].
+- The 0.6 mm value is the IPC-2221B B2 bare-board spacing. The standard has a separate column for component leads/terminations (A6, external, uncoated). Its value for 31–57 V is to be read from the standard; I have not checked it [VERIFY]. Without that value the exception rests on the TI package rating only.
 
 The rule is not added until the reviewer accepts it.
