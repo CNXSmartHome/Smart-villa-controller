@@ -40,7 +40,13 @@ p = os.path.join(B, f'svc_{board}.kicad_pro'); j = json.load(open(p)); ns = j['n
 base = next(c for c in ns['classes'] if c['name'] == 'Default')
 ns['classes'] = [base] + [dict(base, name=n, track_width=t, clearance=c, priority=i, diff_pair_width=0.2)
                           for i, (n, (t, c, _)) in enumerate(CLS.items()) if n in MAP]
-ns['netclass_patterns'] = [{'netclass': c, 'pattern': n} for c, v in MAP.items() for n in v]
+# The PCB stores net names WITHOUT the schematic sheet prefix '/', so patterns use the board names and every one must exist
+# on the board (first version used '/NAME' patterns, matched nothing, and DRC silently ran with Default only).
+import re
+pcb_nets = set(re.findall(r'\(net "([^"]+)"\)', open(os.path.join(B, f'svc_{board}.kicad_pcb')).read()))
+miss_pcb = [n.lstrip('/') for v in MAP.values() for n in v if n.lstrip('/') not in pcb_nets]
+if miss_pcb: sys.exit(f'nets not on the board: {miss_pcb}')
+ns['netclass_patterns'] = [{'netclass': c, 'pattern': n.lstrip('/')} for c, v in MAP.items() for n in v]
 json.dump(j, open(p, 'w'), indent=2)
 rules = ['(version 1)', '# A16-06 Rev B (reviewed): rules ADDED only; board minimums and Default unchanged.']
 for n, (t, c, w) in CLS.items():

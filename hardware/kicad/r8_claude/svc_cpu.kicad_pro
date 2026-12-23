@@ -335,51 +335,51 @@
     "netclass_patterns": [
       {
         "netclass": "FIELD_SIG",
-        "pattern": "/RB_A"
+        "pattern": "RB_A"
       },
       {
         "netclass": "FIELD_SIG",
-        "pattern": "/RB_B"
+        "pattern": "RB_B"
       },
       {
         "netclass": "FIELD_SIG",
-        "pattern": "/FA_A"
+        "pattern": "FA_A"
       },
       {
         "netclass": "FIELD_SIG",
-        "pattern": "/FA_B"
+        "pattern": "FA_B"
       },
       {
         "netclass": "FIELD_SIG",
-        "pattern": "/FB_A"
+        "pattern": "FB_A"
       },
       {
         "netclass": "FIELD_SIG",
-        "pattern": "/FB_B"
+        "pattern": "FB_B"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "/KA_ARM"
+        "pattern": "KA_ARM"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "/KA_KILL_N"
+        "pattern": "KA_KILL_N"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "/CPU_PRES1_N"
+        "pattern": "CPU_PRES1_N"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "/CPU_PRES2_N"
+        "pattern": "CPU_PRES2_N"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "/GSENSE"
+        "pattern": "GSENSE"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "/OUT_FAULT_N"
+        "pattern": "OUT_FAULT_N"
       }
     ]
   },
