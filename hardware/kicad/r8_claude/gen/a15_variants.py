@@ -110,7 +110,7 @@ def write(rows):
                     if r['Board'] != b: continue
                     p = pos.get((b, r['Ref']))
                     if p is None: notplaced.append(f"{b}:{r['Ref']}"); w.writerow([r['Ref'], 'NOT PLACED', 'NOT PLACED', '', '']); continue
-                    w.writerow([r['Ref'], f'{p[0]:.3f}mm', f'{-p[1]:.3f}mm', p[3], f'{p[2]:g}'])
+                    w.writerow([r['Ref'], f'{p[0]:.3f}mm', f'{-p[1]:.3f}mm', p[3], f'{p[2] % 360:g}'])  # A16: rotation normalised to [0, 360)
         summary[v] = dict(fit=len(fit), dnp=len(rows) - len(fit), notplaced=notplaced,
                           unresolved=[f"{r['Board']}:{r['Ref']}" for r in fit if (not r['MPN']) or r['MPN'].startswith(('UNASSIGNED', 'TBD'))])
     return summary

@@ -9,6 +9,12 @@ Checks the committed docs/svc100_din_r8/a15/variants/ files against independent 
   V5 variant mismatch: Lite = SVC-100 except the declared Lite set and the ID1 strap swap; no SVC-200-only part FIT on Lite
   V6 ECO-VAR-1 parts present on every variant with identical MPN/LCSC; candidate schematic carries them on the intended nets
   V7 per-variant BOM/CPL files agree with the manifest (same FIT set, no DNP in BOM, every FIT part has a CPL row)
+  V9  duplicates: no duplicate (board, ref) in the manifest, any BOM or any CPL                                  [A16 item 3]
+  V10 identity: every FIT line has MPN, Manufacturer and LCSC, unless the ref is in the declared OPEN_ID list with a reason
+  V11 BOM fields (Value, Footprint, MPN, Manufacturer, LCSC, price) equal the manifest line for every variant
+  V12 placement: every CPL row (except declared NOT_PLACED_OK refs) has numeric X/Y inside the board outline (Edge.Cuts
+      gr_rect), Layer top/bottom, Rotation numeric in [0, 360), and equals the footprint position in the committed PCB
+  V13 NOT PLACED only for refs in NOT_PLACED_OK (ECO-VAR-1 parts awaiting PCB placement); any other unplaced FIT part fails
   V8 the Lite DNP set is exactly GROUPS (no undeclared DNP), and every Lite-DNP net leaves no FIT input floating
      (RB_RX / FA_RX held by R30/R31; RB_PWR_FLT held by R140)
 Run: python3 gen/test_variant_manifest.py [--mutations]   exit 0 = pass. A pass is data consistency only, not a safety approval."""
@@ -23,6 +29,61 @@ NET = {'pwr': os.path.join(B, 'reports/a14/a14_svc_pwr_net.xml'), 'cpu': os.path
 MCU_OUTPUT_STUBS = {('cpu', 'RB_TX'): 'FW-VAR-02: UART not started, GPIO output LOW', ('cpu', 'FA_TX'): 'FW-VAR-02: UART not started, GPIO output LOW',
                     ('cpu', 'FB_TX'): 'FW-VAR-02 (already the case on SVC-100 Standard: U6 DNP)'}
 INFO = []
+# Declared open identity items (FIT lines without a full MPN/Manufacturer/LCSC), each with its reason. Adding a ref here needs review.
+OPEN_ID = {('cpu', f'R{i}'): 'RS-485 termination/bias value unassigned (A8 open)' for i in range(14, 26)}
+OPEN_ID.update({('pwr', 'C9'): 'value/MPN unassigned (A8 open)', ('pwr', 'F3'): 'V-7 open (A14-03)', ('pwr', 'F4'): 'V-7 open (A14-03)',
+                ('pwr', 'F6'): 'V-7 open (A14-03)', ('pwr', 'F7'): 'V-7 open (A14-03)'})
+NOT_PLACED_OK = set(V.ECO_PARTS)
+
+
+def outline(b):
+    import re
+    t = open(os.path.join(B, f'svc_{b}.kicad_pcb')).read()
+    m = re.search(r'\(gr_rect\s+\(start ([\d.]+) ([\d.]+)\)\s+\(end ([\d.]+) ([\d.]+)\)(?:(?!\(gr_).)*?Edge\.Cuts', t, re.S)
+    x1, y1, x2, y2 = map(float, m.groups()); return min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)
+
+
+def check_files(rows, files):
+    import collections
+    E = []
+    m = {(r['Board'], r['Ref']): r for r in rows}
+    d = [k for k, n in collections.Counter((r['Board'], r['Ref']) for r in rows).items() if n > 1]
+    if d: E.append(f'V9 duplicate refs in manifest: {d[:5]}')
+    pos = V.positions(); box = {b: outline(b) for b in ('pwr', 'cpu')}
+    for v in V.VARIANTS:
+        bom = list(csv.DictReader(open(os.path.join(files, f'BOM_{v}.csv'))))
+        d = [k for k, n in collections.Counter((r['Board'], r['Ref']) for r in bom).items() if n > 1]
+        if d: E.append(f'V9 duplicate refs in BOM_{v}: {d[:5]}')
+        for r in bom:
+            k = (r['Board'], r['Ref']); mr = m.get(k)
+            if not mr: continue
+            for c in ('Value', 'Footprint', 'MPN', 'Manufacturer', 'LCSC', 'Unit@100'):
+                if r[c] != mr[c]: E.append(f'V11 BOM_{v} {k} {c} "{r[c]}" != manifest "{mr[c]}"')
+            miss = [c for c in ('MPN', 'Manufacturer', 'LCSC') if not r[c] or r[c] in ('-',) or r[c].startswith(('UNASSIGNED', 'TBD'))]
+            if miss and k not in OPEN_ID: E.append(f'V10 BOM_{v} {k} missing {miss}')
+        for b in ('pwr', 'cpu'):
+            cpl = list(csv.DictReader(open(os.path.join(files, f'CPL_{v}_{b}.csv'))))
+            d = [k for k, n in collections.Counter(r['Designator'] for r in cpl).items() if n > 1]
+            if d: E.append(f'V9 duplicate designators in CPL_{v}_{b}: {d[:5]}')
+            x1, y1, x2, y2 = box[b]
+            for r in cpl:
+                k = (b, r['Designator'])
+                if r['Mid X'] == 'NOT PLACED':
+                    if k not in NOT_PLACED_OK: E.append(f'V13 CPL_{v}_{b} {k[1]} NOT PLACED but not declared')
+                    continue
+                try:
+                    x = float(r['Mid X'].rstrip('m')); y = -float(r['Mid Y'].rstrip('m')); rot = float(r['Rotation'])
+                except ValueError:
+                    E.append(f'V12 CPL_{v}_{b} {k[1]} non-numeric X/Y/rotation'); continue
+                if not (x1 <= x <= x2 and y1 <= y <= y2): E.append(f'V12 CPL_{v}_{b} {k[1]} ({x:.2f},{y:.2f}) outside outline {box[b]}')
+                if r['Layer'] not in ('top', 'bottom'): E.append(f'V12 CPL_{v}_{b} {k[1]} layer {r["Layer"]}')
+                if not 0 <= rot < 360: E.append(f'V12 CPL_{v}_{b} {k[1]} rotation {rot}')
+                p = pos.get(k)
+                if p and (abs(p[0] - x) > 0.001 or abs(p[1] - y) > 0.001 or abs((p[2] % 360) - rot) > 0.01 or p[3] != r['Layer']):
+                    E.append(f'V12 CPL_{v}_{b} {k[1]} differs from PCB footprint {p}')
+    return E
+
+
 CAND = os.path.join(B, 'candidates/a15_var1/svc_cpu_var1.kicad_sch.intended.json')
 
 
@@ -136,13 +197,32 @@ def mutations(rows):
 if __name__ == '__main__':
     rows = list(csv.DictReader(open(os.path.join(OUT, 'R8_A15_VARIANT_MANIFEST.csv'))))
     fresh = V.build()
-    E = check(rows, OUT)
+    E = check(rows, OUT) + check_files(rows, OUT)
     if [dict(r) for r in rows] != [{k: str(v) for k, v in r.items()} for r in fresh]: E.append('manifest is stale vs generator (run gen/a15_variants.py)')
     for i in sorted(set(INFO)): print('INFO', i)
     for e in E: print('FAIL', e)
     print(f'Variant manifest: {len(rows)} lines x {len(V.VARIANTS)} variants; {len(E)} failure(s)')
     rc = 1 if E else 0
     if '--mutations' in sys.argv:
+        import shutil, tempfile
+        def fmut(name, fname, fn):
+            d = tempfile.mkdtemp(); [shutil.copy(os.path.join(OUT, f), d) for f in os.listdir(OUT)]
+            p = os.path.join(d, fname); lines = list(csv.reader(open(p))); fn(lines)
+            csv.writer(open(p, 'w', newline='')).writerows(lines); return name, d
+        fm = [fmut('duplicate ref in BOM', 'BOM_SVC-100.csv', lambda L: L.append(L[5])),
+              fmut('LCSC missing on a FIT part', 'BOM_SVC-200.csv', lambda L: L[3].__setitem__(6, '')),
+              fmut('manufacturer changed vs manifest', 'BOM_SVC-100-LITE.csv', lambda L: L[4].__setitem__(5, 'Other')),
+              fmut('placement outside outline', 'CPL_SVC-100_pwr.csv', lambda L: L[2].__setitem__(1, '250.000mm')),
+              fmut('rotation 360', 'CPL_SVC-200_cpu.csv', lambda L: L[2].__setitem__(4, '360')),
+              fmut('rotation differs from PCB', 'CPL_SVC-100_cpu.csv', lambda L: L[3].__setitem__(4, '90' if L[3][4] != '90' else '0')),
+              fmut('undeclared NOT PLACED', 'CPL_SVC-100-LITE_pwr.csv', lambda L: L[2].__setitem__(1, 'NOT PLACED')),
+              fmut('duplicate designator in CPL', 'CPL_SVC-200_pwr.csv', lambda L: L.append(L[2])),
+              fmut('layer invalid', 'CPL_SVC-100_pwr.csv', lambda L: L[2].__setitem__(3, 'mid'))]
+        fc = 0
+        for name, d in fm:
+            e = check_files(rows, d); fc += bool(e)
+            print(('CAUGHT ' if e else 'MISSED ') + name + (f'  <- {e[0]}' if e else ''))
+        print(f'file mutations caught {fc}/{len(fm)}'); rc |= fc != len(fm)
         caught = 0
         for name, r in mutations(rows):
             e = check(r)

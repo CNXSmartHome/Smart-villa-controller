@@ -72,9 +72,9 @@ C70,159.938mm,-137.850mm,bottom,90
 C71,162.637mm,-138.100mm,bottom,0
 C72,166.587mm,-139.350mm,bottom,0
 C73,157.688mm,-143.100mm,bottom,90
-C74,163.637mm,-140.600mm,bottom,-90
+C74,163.637mm,-140.600mm,bottom,270
 C75,166.837mm,-141.350mm,bottom,0
-C76,127.562mm,-143.200mm,bottom,-90
+C76,127.562mm,-143.200mm,bottom,270
 C77,157.938mm,-147.600mm,bottom,0
 C78,126.312mm,-130.050mm,top,180
 C79,162.387mm,-146.350mm,bottom,0
