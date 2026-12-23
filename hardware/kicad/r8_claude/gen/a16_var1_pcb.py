@@ -6,7 +6,7 @@ import re, uuid, os
 B = os.path.dirname(os.path.abspath(__file__)) + '/..'
 SRC = f'{B}/svc_cpu.kicad_pcb'; DST = f'{B}/candidates/a15_var1/svc_cpu_var1.kicad_pcb'
 NEW = [('R30', 168.000, 108.500, '+3V3', 'RB_RX', '100k (RB_RX idle high, populated all variants, ECO-VAR-1)'),
-       ('R31', 168.000, 111.000, '+3V3', 'FA_RX', '100k (FA_RX idle high, populated all variants, ECO-VAR-1)')]
+       ('R31', 168.000, 112.000, '+3V3', 'FA_RX', '100k (FA_RX idle high, populated all variants, ECO-VAR-1)')]
 s = open(SRC).read()
 parts = re.split(r'(?=\n\t\(footprint )', s)
 tpl = [p for p in parts if '(property "Reference" "R29"' in p]; assert len(tpl) == 1; tpl = tpl[0]
