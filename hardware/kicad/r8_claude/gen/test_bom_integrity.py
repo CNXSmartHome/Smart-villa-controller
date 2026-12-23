@@ -327,6 +327,9 @@ if __name__ == '__main__':
     fails, opens, st = run()
     print(f"BOM integrity rev 5: main {st['main']} lines, SVC-100 {st['v100']}, SVC-200 {st['v200']}; "
           f"unresolved FIT refs SVC-100 {st['open100']} / SVC-200 {st['open200']}; {len(set(opens))} OPEN notes; {len(fails)} failure(s)")
+    import hashlib   # IR-BOM-05: record which netlists were checked
+    for b, f in sorted(DEFAULT['netfiles'].items()):
+        print(f"netlist {b}: {os.path.relpath(f, ROOT)} sha256 {hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16]}")
     for o in sorted(set(opens)): print('OPEN', o)
     for f in fails: print('FAIL', f)
     sys.exit(1 if fails else 0)

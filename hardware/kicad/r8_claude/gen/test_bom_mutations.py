@@ -135,7 +135,29 @@ M = [
     ('IR-AVL-01 A12: ECO register self-approves ECO-V7 and F3 is upgraded citing it (AVL only)',
      [('eco', lambda f, d: [dict(r, Status='Approved') if r['ECO'] == 'ECO-V7' else r for r in d]),
       edit('approved', 'pwr', 'F3', Status='Approved for EVT design', ECO='ECO-V7')]),
+    # --- IR-BOM-05 (reviewer on f747b8a): netlist-only mutations prove the temporary netlist copies are the files checked
+    ('IR-BOM-05 netlist-only: cpu J1 MPN changed in the netlist, BOMs unchanged', [net_edit('cpu', 'J1', MPN='USB4105-GF-A-060')]),
+    ('IR-BOM-05 netlist-only: pwr U9 LCSC changed in the netlist, BOMs unchanged', [net_edit('pwr', 'U9', LCSC='C19829660')]),
+    ('IR-BOM-05 netlist-only: cpu R13 footprint changed in the netlist, BOMs unchanged', [net_edit('cpu', 'R13', footprint='Resistor_SMD:R_0402_1005Metric')]),
 ]
+
+# IR-BOM-05: required rejection reason per mutation (substring that must appear in at least one failure). For changes made
+# consistently in netlist + BOMs (+ AVL), a plain "!= netlist" mismatch must NOT be the reason: it would mean the
+# temporary netlist was not read.
+EXPECT = {
+    'IR-BOM-04 extra: clone maker': ('change needs an approved ECO', True),
+    'IR-AVL-01 reviewer: U9 -> C19829660': ('change needs an approved ECO', True),
+    'IR-AVL-01 extra: TPS4H160 U41 replaced': ('change needs an approved ECO', True),
+    'IR-BOM-03-3 active function': ('change needs an approved ECO', True),
+    'IR-BOM-03-4 safety DNP': ('netlist gives DNP', True),
+    'IR-BOM-03-5 active package': ('package', True),
+    'IR-BOM-03-6 safety variant': ('netlist gives DNP', True),
+    'IR-AVL-01 A12: U2 AVL + netlist + BOMs changed consistently, no ECO': ('without an ECO reference', True),
+    'IR-AVL-01 A12: same change citing a Proposed ECO': ('status Proposed', True),
+    'IR-BOM-05 netlist-only: cpu J1 MPN': ('MPN "TYPE-C-31-M-12" != netlist "USB4105-GF-A-060"', False),
+    'IR-BOM-05 netlist-only: pwr U9 LCSC': ('LCSC "C7666" != netlist "C19829660"', False),
+    'IR-BOM-05 netlist-only: cpu R13 footprint': ('Footprint "R_0603_1608Metric" != netlist "R_0402_1005Metric"', False),
+}
 
 
 def main():
@@ -147,16 +169,24 @@ def main():
             paths = {}
             for k in ('bom', 'v100', 'v200', 'identity', 'active', 'approved', 'avlbase', 'eco'):
                 dst = os.path.join(tmp, k + '.csv'); shutil.copy(T.DEFAULT[k], dst); paths[k] = dst
-            nd = os.path.join(tmp, 'net'); os.makedirs(nd, exist_ok=True); paths['netdir'] = nd
+            # IR-BOM-05: copy the SAME netlists the integrity test reads (DEFAULT['netfiles']) and pass the temporary copies
+            # explicitly, so a netlist mutation is guaranteed to be the file that is checked.
+            nd = os.path.join(tmp, 'net'); os.makedirs(nd, exist_ok=True); paths['netfiles'] = {}
             for b in ('pwr', 'cpu'):
-                fn = f"{T.DEFAULT['netprefix']}_svc_{b}_net.xml"; shutil.copy(os.path.join(T.DEFAULT['netdir'], fn), os.path.join(nd, fn))
+                dst = os.path.join(nd, f'svc_{b}_net.xml'); shutil.copy(T.DEFAULT['netfiles'][b], dst); paths['netfiles'][b] = dst
             for target, fn in muts:
                 if target.startswith('net_'):
-                    fn(os.path.join(nd, f"{T.DEFAULT['netprefix']}_svc_{target[4:]}_net.xml")); continue
+                    fn(paths['netfiles'][target[4:]]); continue
                 fields, data = rows(paths[target]); write(paths[target], fields, fn(fields, data))
             fails, _, _ = T.run(paths)
-            print(f"{'CAUGHT' if fails else 'MISSED'}  {name}  ({len(fails)} failure(s); first: {fails[0][:110] if fails else '-'})")
-            if not fails: missed.append(name)
+            ok = bool(fails); why = ''
+            exp = next((v for k, v in EXPECT.items() if name.startswith(k)), None)
+            if exp and fails:
+                need, consistent = exp
+                if not any(need in x for x in fails): ok, why = False, f' [expected reason "{need}" not found]'
+                elif consistent and any('!= netlist "' in x for x in fails): ok, why = False, ' [rejected by a plain netlist mismatch: temporary netlist not consumed?]'
+            print(f"{'CAUGHT' if ok else 'MISSED'}  {name}  ({len(fails)} failure(s); first: {fails[0][:110] if fails else '-'}){why}")
+            if not ok: missed.append(name)
     assert len(M) >= 48, 'RD-A12-01 requires >= 48 mutations'
     print(f'\n{len(M)} mutations, {len(M) - len(missed)} caught, {len(missed)} missed; baseline 0 failures')
     sys.exit(1 if missed else 0)

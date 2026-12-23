@@ -30,3 +30,10 @@ Report: `hardware/kicad/r8_claude/reports/a16/a16_svc_cpu_drc_after_J1move.rpt` 
 - 206 unconnected_items in both reports: the board is unrouted, same set before and after.
 - No DRC rule, severity or footprint was changed.
 - **Still open:** the housing USB opening, plug insertion and mechanical tolerance check for the 0.25 mm shift. This is a mechanical check, not covered by DRC.
+
+### IR-BOM-05 (reviewer on f747b8a): mutation harness fixed
+- Finding confirmed: `test_bom_mutations.py` wrote netlist mutations to copies of the old A13 netlists (netdir/netprefix). `run()` merged DEFAULT, whose `netfiles` (A16/A14) took priority, so those mutated copies were never read.
+- Fix: the harness copies `DEFAULT['netfiles']` (cpu `reports/a16/a16_svc_cpu_net.xml` sha256 91585e0529835f39, pwr `reports/a14/a14_svc_pwr_net.xml` sha256 73b019d5c4b365ff) into the temporary directory and passes `paths['netfiles']` explicitly. The integrity test now prints the netlist paths and hashes it read.
+- Three netlist-only mutations added (cpu J1 MPN, pwr U9 LCSC, cpu R13 footprint). Each must fail with the specific "!= netlist" message. Proof: with the old behaviour (mutated copy not passed) all three are MISSED.
+- Required-reason check added for the 9 consistent netlist+BOM(+AVL) mutations. Each must be rejected by its intended rule (approved-ECO, safety DNP, package, AVL without ECO, Proposed ECO), never by a plain netlist mismatch.
+- Result: **51 mutations, 51 caught, 0 missed**; integrity 0 failures (24 OPEN unchanged); variant manifest 0 failures.
