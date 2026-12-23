@@ -1,4 +1,4 @@
-# DRAFT — technical enquiry to Bourns (NOT SENT; needs PO approval before any external contact)
+# DRAFT — technical enquiry to Bourns (NOT SENT; PO approved sending 2026-12-23, channel to be confirmed)
 
 **Subject:** Coordination of TBU-CA065-200-WH with TISP4070H3BJ (and 2036-15-SM GDT) on a 3.3 V RS-485 line with a 57 V DC miswire requirement
 

@@ -1,4 +1,4 @@
-# DRAFT — technical enquiry to Texas Instruments (NOT SENT; needs PO approval before any external contact)
+# DRAFT — technical enquiry to Texas Instruments (NOT SENT; PO approved sending 2026-12-23, channel to be confirmed)
 
 **Subject:** THVD2410 bus-pin transient capability above the ±70 V absolute maximum
 
@@ -11,4 +11,4 @@
 4. What are the bus-pin behaviour and leakage with VCC = 0 V (unpowered node) at 57 V DC on A/B through the TBU?
 5. What is the guaranteed driver short-circuit current (IOS) over temperature? It is needed to rule out nuisance trips of a 200 mA-min TBU.
 
-**What we can provide:** schematic excerpt and model results (calc/v7_dynamic_a12.out). No customer or confidential data.
+**Attachments:** none (generic technical questions only; no project files, per reviewer A13).
