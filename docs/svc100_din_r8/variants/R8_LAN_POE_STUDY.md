@@ -1,5 +1,7 @@
 # SVC LAN / PoE variant — study without new on-board circuits
 
+> **Reviewer disposition (A15):** L1 accepted as LAN Kit candidate, L2 PoE power = HOLD — see `../a15/R8_A15_03_LAN_KIT.md`.
+
 Constraint kept: the PO/reviewer decision of 21 Dec 2026 removed LAN/W5500 from the R8 PCB, and "no LAN / W5500 on the PCB" is a standing rule. Every option below either uses existing interfaces or needs that decision reopened. Study only.
 
 ## Options
