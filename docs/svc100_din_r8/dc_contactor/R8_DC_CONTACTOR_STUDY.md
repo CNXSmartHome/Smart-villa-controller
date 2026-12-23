@@ -88,7 +88,7 @@ Not double-counted: the PCBA is identical (Load A sizing exists since R3); no SV
 |---|---|---|---|---|
 | 24 V load, hold | 7.3–11.3 W | 3.8 W | 10.2–16.2 W | 5.0 W |
 | 24 V peak, all pull in together (stagger lost) | 22.5 W | 3.8 W | 33.0 W | 5.0 W |
-| PSU class (+25 %) | [A16] 60 W (stagger-lost peak 26.5 W with E3b) | 15 W | 60 W (39 W) | 15 W |
+| PSU class (+25 %) | [A16.1] partial load only (controller + coils, no RoomBus/AUX) — **superseded by §10.7 profiles** | 15 W | see §10.7 | 15 W |
 | Cabinet heat (coils + PSU loss) | 8.3–12.8 W | 12.4–16.4 W | 11.6–18.4 W | 17.7–23.7 W |
 | DIN width, switching parts | 4 × 18 mm = 72 mm | ≈ 97 mm | 6 × 18 mm = 108 mm | ≈ 145 mm |
 | Hum | none | AC coils may hum | none | AC coils may hum |
@@ -171,9 +171,9 @@ Conditions for every limit: U = 20.4–26.4 V at the SVC input (24 V −15 % / +
 | F1 usable continuous (4.5 A × 0.75 × 0.9, A2 §8.3) | 3.04 A → headroom 29 % | 3.04 A → headroom 13 % |
 | Stagger lost, plateau: n × 0.25 A for ≤ 200 ms on top of the non-output loads | 2.6 A for 200 ms → I²t ≈ 1.4 A²s | 3.3 A for 200 ms → I²t ≈ 2.2 A²s |
 | Stagger lost, spike: n × 1.0 A for ≤ 1 ms | ≤ 5.6 A, I²t ≈ 0.03 A²s | ≤ 7.8 A, I²t ≈ 0.06 A²s |
-| F1 JFC1206-1450FS melting I²t | **OPEN** (maker curve not read) — requirement: ≥ 2 × the sum above (pulse derating), i.e. ≥ 5 A²s for SVC-200 | |
+| F1 JFC1206-1450FS melting I²t | **OPEN** — ≥ 5 A²s is a **screening criterion only**; acceptance needs §10.7 item F | |
 | Rail switch Q5 / Q7 (DMPH6050SSD) | already ON when outputs switch → conduction only: 1 A (Q5, SVC-100 plateau) / 6 A·ms spike; check ID / IDM pulse rating and the 1 ms spike against SOA | **OPEN** |
-| PSU transient | must deliver the stagger-lost peak (26.5 W / 39 W) for 200 ms without dropping below 20.4 V; if not, UV trip → outputs OFF (safe, but a nuisance trip) | per PSU datasheet; T-C4 |
+| PSU transient | must deliver the **full-system** stagger-lost peak (**62.4 W / 79.2 W**, §10.7 — the 26.5 W / 39 W figures were partial-load estimates) for 200 ms without dropping below 20.4 V; if not, UV trip → outputs OFF (safe, but a nuisance trip) | per PSU datasheet; T-C4 |
 | Envelope violation (a contactor limited at 1.33–2.0 A per channel) | 4 × 2.0 A = 8 A → F1 may open (fail-safe: board loses 24 V) | this is why E3 is enforced by the register, not by the board |
 Result: with E2/E3 Rev A16 the steady case fits F1 for SVC-100 and SVC-200, so **PWR-1 option (a) = engineering candidate**. F1, the J1 connector, the rail switches and the copper widths are **not** de-rated. Open items: F1 I²t curve, DMPH6050 pulse SOA, PSU peak capability (T-C4).
 
@@ -198,3 +198,33 @@ The CHINT-specific items SD-6 (contactor coil data) and O3 (NCH8-Z coil data) ar
 - ABB ESB25-20N-01: 4 W DC holding (and 4 W pull-in) → **Rejected (E2)**; also 2 modules wide.
 - NewTrend OCT1-25Z: maker data reported by the reviewer at sntelec.com; not yet read here → **Not Qualified**.
 - All other candidates remain Not Verified / Candidate; none is Qualified.
+
+### 10.7 Rev A16.1 — minor required changes (reviewer disposition on 1143a62/2c7d208)
+**A. PSU — full-system figures.** The stagger-lost peaks are **2.6 A × 24 V = 62.4 W (SVC-100)** and **3.3 A × 24 V = 79.2 W (SVC-200)** with the full RoomBus/AUX load; the earlier 26.5 W / 39 W excluded RoomBus and AUX and were partial-load estimates.
+
+**B. PSU profiles** (so a customer only pays for the PSU the installation needs). Per channel: hold 0.14 A worst case (E2), plateau 0.25 A (E3b); controller 0.14 A (buck input); external load = what the installer connects (declared at commissioning).
+| Profile | external load | steady A / W (all ON) | stagger-lost peak A / W (200 ms) | PSU class: ≥ 1.25 × steady **and** rated ≥ peak |
+|---|---|---|---|---|
+| SVC-100 Lite | no RoomBus, no AUX2 | 0.70 A / 16.8 W | 1.14 A / 27.4 W | **30 W** |
+| SVC-100 Standard, no RoomBus devices | AUX2 0.2 A | 0.90 A / 21.6 W | 1.34 A / 32.2 W | **60 W** |
+| SVC-100 Standard, full RoomBus | RoomBus 1.26 A + AUX2 0.2 A | 2.16 A / 51.8 W | 2.60 A / 62.4 W | **75 W** |
+| SVC-200 Standard, no RoomBus devices | AUX2 + Field B 0.4 A | 1.38 A / 33.1 W | 2.04 A / 49.0 W | **60 W** |
+| SVC-200 full RoomBus | RoomBus 1.26 + AUX 0.4 A | 2.64 A / 63.4 W | 3.30 A / 79.2 W | **100 W** |
+
+Rule for the installer guide: choose the profile from the devices actually connected; the stagger-lost peak column is what the PSU must deliver for 200 ms (a PSU with a published ≥ 150 % / 200 ms peak rating may be one class smaller, if its datasheet says so). Formulae: steady = n × 0.14 + 0.14 + I_ext; peak = n × 0.25 + 0.14 + I_ext (A, at 24 V).
+
+**C. F1.** ≥ 5 A²s is a screening criterion only. Acceptance requires: (1) the maker's time-current curve at the plateau (2.6 / 3.3 A for 200 ms) and at the steady current (+60 °C derating); (2) repetitive-pulse derating for the expected number of pull-in events over life (Littelfuse/maker pulse-cycle chart, e.g. 100 000 cycles); (3) fault coordination: F1 must open before the J1 connector, copper and rail switch are damaged at the PSU's short-circuit current, and must **not** open for any in-envelope event. F1 size, copper and connector are not changed.
+
+**D. Coil-terminal voltage and release over temperature.**
+- Path at minimum input (20.4 V at J1): F1 + reverse-polarity element + rail switch Q5/Q7 + TPS4H160B R_ON (hot) + terminal + installer wiring (out and return). Budget [ESTIMATE, datasheet values to fill]: board path ≈ 0.4–0.6 Ω hot, wiring 2 × 10 m × 0.75 mm² ≈ 0.47 Ω → ≈ 1 Ω at 0.25 A plateau = **0.25 V** → coil sees ≈ 20.15 V, **below the E5 pick-up limit of 0.85 U_N = 20.4 V**.
+- Required change to E5: **pick-up ≤ 0.80 U_N (19.2 V) at +55 °C at the coil terminals**, plus an installer limit on coil wiring resistance (≤ 1 Ω loop), or the product spec raises the minimum input to 21.6 V (−10 %). Reviewer to choose; proposed: pick-up ≤ 0.80 U_N.
+- T-C1/T-C2 run at −20 / +25 / +55 °C with the coil fed through the SVC and a 1 Ω loop resistor; release (E4) must hold at all three temperatures.
+
+**E. Readback ≠ contact feedback.** OUTx_RB reads the **SVC output voltage** only. The SVC **cannot detect welded or stuck main contacts**, a broken coil wire beyond the divider, or a contactor that did not pull in. No document may claim contact-state monitoring. Optional: an auxiliary contact (NO/NC) wired to a DI gives physical feedback — installer option, not part of the safety claim.
+
+**F. DMPH6050 (Q5/Q7) SOA** — all three cases OPEN, to be checked against the Diodes SOA and transient-thermal curves:
+1. Conduction: steady n × 0.14 A, plateau n × 0.25 A for 200 ms, spike n × 1.0 A for 1 ms (fully enhanced).
+2. Rail ramp: turn-on with the ECO-7 22 nF Miller ramp into C35/C36 (+ any coil already commanded): linear-region energy during the ramp.
+3. Fault switching: turn-off by SFL / inhibit while carrying the worst current (n × 2.0 A if every TPS4H160B channel sits in current limit), and turn-on into a shorted output.
+
+**G. Status.** PWR-1 option (a) = **Candidate**. SD-6 / O3 = **OPEN** until qualification. No hardware revision; F1, copper and connector unchanged. **RD-A16 is closed as an architecture study**; open items continue under EVT qualification (T-C1…T-C6, F1 curve, Q5/Q7 SOA, E5 pick-up decision).
