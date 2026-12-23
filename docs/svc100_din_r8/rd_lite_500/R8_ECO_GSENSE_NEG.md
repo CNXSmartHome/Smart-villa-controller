@@ -30,3 +30,12 @@ Proposed 100k / 27.4k: negative trip −0.37…−0.44 V, roughly symmetric to t
 
 ## 4. Status
 Candidate schematic for the single-PCB study may be drawn after this analysis; **not** merged into Standard. Open: 3V3 tolerance source, clamp part choice and its leakage effect on the 1 k/1 nF filter, common-cause disposition.
+
+## 5. Reviewer disposition (PO Governance / ECO-GSENSE-NEG, on 645c216)
+Governance rules acknowledged. ECO-GSENSE-NEG **ACCEPT as engineering candidate, not schematic freeze**; the reviewer recalculated the trip independently: nominal −0.402 V, worst case −0.441…−0.365 V.
+Open actions:
+- **P0 INB−/INA+ negative input:** series R alone is not sufficient. Compare a guaranteed Schottky clamp (Vf, leakage, temperature, fault current) against a dual-input level shift. Both inputs must stay within the 0–6.5 V operating range for every detection-coverage claim. The −0.3 V absolute maximum is not an operating range.
+- Verify the trip threshold and shutdown timing against the CPU-to-safety-logic VIH/VIL, the GPIO limits and the ground-offset fault scenarios. Do not assume detection at ±0.4 V always comes before undefined logic.
+- **SP-06c:** split into global 3V3 loss, U8 VDD loss, U8 GND open, OUTA/OUTB Hi-Z (TI: below POR both outputs may be Hi-Z), and comparator failure while keep-alive still runs. Firmware plausibility alone cannot close it.
+- 3V3: keep the ±1.5 % assumption (TPS7B86 ±0.85 % datasheet) until ripple, transients, layout and PG_3V3 brownout behaviour are included.
+- SP-06b and SP-06c stay OPEN for Standard and Lite until each schematic freeze.
