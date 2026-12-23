@@ -72,3 +72,24 @@ Pad positions are from the current placement (board 100.5…199.5 × 100…181.5
 **Note (Claude):** the input chain has the same kind of placement problem. F1 (192.5, 134.1) is about 31 mm from J1.1 (171.8, 110.1), and the direct path crosses the buck area (U2/L1). The input chain J1 → F1 → Q1 → C1 is therefore included in the placement refinement.
 
 **Tooling:** Java 21 is installed on the Mac (PO, 2026-12-23) and Freerouting is ready (check_freerouting: execution_mode direct).
+
+## 5. Placement survey before refining — FIND-RT-4 (scope larger than the output stage)
+- The A8 placement of PCB A is the generated "preliminary placement" (OI-A8-22: 0 courtyard overlaps, pad-net parity 0). Its band y 122.5–150 is packed edge to edge on **both** sides with ≈ 0.3 mm courtyard gaps (survey of every courtyard: `/tmp/geo.py`, to be committed with the placement script).
+- Area use:
+  - board 8 068 mm²;
+  - THT courtyards (terminal blocks + J8) 45 %;
+  - top SMD 24 %, bottom SMD 16 %.
+  - So 4-layer routing is feasible **with a routability-driven placement**. The present grid placement was never built for routing.
+- No local move can create the ~7 mm fanout for U41/U45, or put F1 next to J1. Every neighbour is touching.
+- **Proposal — re-floorplan PCB A by function.** Schematic, pins, footprints, B2B pinout and terminal positions stay unchanged.
+  1. **Power entry under J1:** F1 → Q1 → D1/C1 right behind J1.1, short and wide on L1.
+  2. **Output stage A under J2:** U41 with OUT1–4 facing the J2 pins (y ≈ 110), plus Q5, the freewheel diodes and the EP thermal field.
+  3. **Output stage B under J3:** same layout for U45 / Q7 / OUT5–6.
+  4. **Hardware safety-logic block** (SFL / KA / OVP / rail / ground / presence gates) in the middle, top side over solid L2, away from the buck loop and the output clamp loops.
+  5. **Buck and 3V3 protection** stay top-right, as now.
+  6. **Field interfaces** stay next to J4–J7 and J5 at the bottom, as now.
+  7. **24V_RAIL band on L3** connecting 1 → 2/3 → U48.
+- **Method:**
+  - a placement script with explicit coordinates per functional block;
+  - after each block, native DRC with the A16-07 rules (courtyard, 0.6 mm class), pad-net parity, and a check that no footprint, value or net changed;
+  - a separate commit per block, with a reviewer checkpoint after the floorplan and before routing.
