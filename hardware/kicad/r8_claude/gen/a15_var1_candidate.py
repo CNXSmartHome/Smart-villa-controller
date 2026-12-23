@@ -44,6 +44,10 @@ open(DST, 'w').write(out)
 for f in ('svc_cpu.kicad_pro', 'sym-lib-table', 'fp-lib-table', 'CNX.kicad_sym'):
     d = f.replace('svc_cpu.', 'svc_cpu_var1.')
     shutil.copy(os.path.join(B, f), os.path.join(OUT, d))
+# candidate lives two levels below the baseline: point the CNX footprint library back at the baseline copy (no footprint copied)
+fpt = os.path.join(OUT, 'fp-lib-table')
+fpt_txt = open(fpt).read()
+open(fpt, 'w').write(fpt_txt.replace('${KIPRJMOD}/footprints/CNX.pretty', '${KIPRJMOD}/../../footprints/CNX.pretty'))
 it = json.load(open(SRC + '.intended.json'))
 for ref, n1, n2, *_ in NEW:
     assert f'{ref}:1' not in it, f'{ref} already used'
