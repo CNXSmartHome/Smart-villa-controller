@@ -7,3 +7,15 @@
 - No existing item within 6 x 10 mm of the new parts: PASS
 - intended.json: 291 pins (baseline 287 + 4)
 - **Not done here (Mac, KiCad 10): ERC, netlist export, check_netlist.py, PCB placement + DRC.** kicad-cli 7.0.11 in the cloud cannot load these files.
+
+## Native checks on the Mac (KiCad 10, 2026-12-23, commit a1348a2)
+- **ERC** svc_cpu_var1: 0 errors, 1 warning (ESP32-S3-WROOM-1 symbol ≠ RF_Module library copy). Baseline svc_cpu: 0 errors, the same 1 warning → parity.
+  - First run also warned "footprint library CNX not in configuration": the candidate's fp-lib-table pointed at a non-existent local footprints/ folder. Fixed in a1348a2 (points at the baseline CNX.pretty); no footprint copied or changed.
+- **Netlist** reports/a16/a16_svc_cpu_var1_net.xml → check_netlist.py: 61 comps, 83 nets, **0 errors, 0 warnings** (reports/a16/A16_CHECK_NETLIST_cpu_var1.md).
+- **Parity vs baseline netlist** (reports/a16/a16_svc_cpu_net.xml, exported the same way):
+  - baseline: comps 59 pins 284 | var1: comps 61 pins 288
+  - baseline pins moved/removed in var1: none
+  - pins added in var1: [('R30:1', '/+3V3'), ('R30:2', '/RB_RX'), ('R31:1', '/+3V3'), ('R31:2', '/FA_RX')]
+  - component value/footprint changes: none
+  - components added: {'R30': ('100k (RB_RX idle high, populated all variants, ECO-VAR-1)', 'Resistor_SMD:R_0603_1608Metric'), 'R31': ('100k (FA_RX idle high, populated all variants, ECO-VAR-1)', 'Resistor_SMD:R_0603_1608Metric')}
+- Not done yet: R30/R31 placement on PCB B (candidate board) and its DRC.
