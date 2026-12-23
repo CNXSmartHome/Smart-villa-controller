@@ -63610,7 +63610,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "B.Cu")
 		(uuid "c14da3ec-a8d7-4f32-872b-133898845186")
-		(at 177.367 121.790)
+		(at 177.367 121.79)
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP14"
@@ -73979,6 +73979,26 @@
 		(effects
 			(font
 				(size 1.27 1.27)
+			)
+		)
+	)
+	(zone
+		(net "GND")
+		(layer "In1.Cu")
+		(uuid "0f9c352a-1250-493b-a9f9-6dd2849dd0e4")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0.3)
+		)
+		(min_thickness 0.2)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 100.45 99.95) (xy 199.55 99.95) (xy 199.55 181.55) (xy 100.45 181.55)
 			)
 		)
 	)
