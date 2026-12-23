@@ -199,36 +199,36 @@ WATER1,Default,input after series R + clamp
 WATER1_T,FIELD_SIG,field-facing bus/input (57 V miswire)
 WATER2,Default,input after series R + clamp
 WATER2_T,FIELD_SIG,field-facing bus/input (57 V miswire)
-unconnected-(J3-Pin_6-Pad6),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J4-Pin_4-Pad4),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_2-Pad2),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_3-Pad3),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_4-Pad4),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_6-Pad6),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_69-Pad69),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_7-Pad7),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_70-Pad70),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_72-Pad72),Default,"single-pin NC, no copper connection allowed"
-unconnected-(J8-Pin_8-Pad8),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U15-~{Q}-Pad3),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U2-NC-Pad4),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U28-NC-Pad1),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U34-NC-Pad1),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U35-NC-Pad1),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U41-NC-Pad19),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U41-NC-Pad2),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U41-NC-Pad24),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U45-NC-Pad19),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U45-NC-Pad2),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U45-NC-Pad24),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U45-OUT3-Pad17),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U45-OUT3-Pad18),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U45-OUT4-Pad15),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U45-OUT4-Pad16),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U47-P14-Pad17),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U47-P15-Pad18),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U48-IMON-Pad10),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U48-NC-Pad13),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U48-NC-Pad4),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U5-~{Q}-Pad3),Default,"single-pin NC, no copper connection allowed"
-unconnected-(U7-CT-Pad4),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J3-Pin_6-Pad6),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J4-Pin_4-Pad4),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_2-Pad2),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_3-Pad3),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_4-Pad4),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_6-Pad6),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_69-Pad69),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_7-Pad7),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_70-Pad70),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_72-Pad72),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(J8-Pin_8-Pad8),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U15-~{Q}-Pad3),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U2-NC-Pad4),Default,NC pin (no internal connection)
+unconnected-(U28-NC-Pad1),Default,NC pin (no internal connection)
+unconnected-(U34-NC-Pad1),Default,NC pin (no internal connection)
+unconnected-(U35-NC-Pad1),Default,NC pin (no internal connection)
+unconnected-(U41-NC-Pad19),Default,NC pin (no internal connection)
+unconnected-(U41-NC-Pad2),Default,NC pin (no internal connection)
+unconnected-(U41-NC-Pad24),Default,NC pin (no internal connection)
+unconnected-(U45-NC-Pad19),Default,NC pin (no internal connection)
+unconnected-(U45-NC-Pad2),Default,NC pin (no internal connection)
+unconnected-(U45-NC-Pad24),Default,NC pin (no internal connection)
+unconnected-(U45-OUT3-Pad17),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U45-OUT3-Pad18),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U45-OUT4-Pad15),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U45-OUT4-Pad16),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U47-P14-Pad17),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U47-P15-Pad18),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U48-IMON-Pad10),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U48-NC-Pad13),Default,NC pin (no internal connection)
+unconnected-(U48-NC-Pad4),Default,NC pin (no internal connection)
+unconnected-(U5-~{Q}-Pad3),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"
+unconnected-(U7-CT-Pad4),Default,"UNUSED FUNCTIONAL pin (left open by design; no copper, no via)"

@@ -91,10 +91,16 @@ cls_of = {n: c for c, v in MAP.items() for n in v}
 rows, unclassified = [], []
 for n in sorted(nets):
     if n in cls_of: rows.append((n, cls_of[n], REASON[cls_of[n]]))
-    elif n.startswith('unconnected-'): rows.append((n, 'Default', 'single-pin NC, no copper connection allowed'))
-    elif n.startswith('Net-('): rows.append((n, 'Default', 'unnamed local net - reviewed: see audit note'))
+    elif n.startswith('unconnected-'):
+        kind = 'NC pin (no internal connection)' if '-NC-' in n else 'UNUSED FUNCTIONAL pin (left open by design; no copper, no via)'
+        rows.append((n, 'Default', kind))
     elif n in DEFAULT_REASON: rows.append((n, 'Default', DEFAULT_REASON[n]))
     else: unclassified.append(n)
+# reviewer: unnamed nets are never auto-accepted; PCB and schematic net names must match in both directions
+pcb_all = {n for n in pcb_nets if n}
+sch_all = set(nets)
+only_pcb, only_sch = sorted(pcb_all - sch_all), sorted(sch_all - pcb_all)
+if only_pcb or only_sch: sys.exit(f'net name parity PCB vs schematic failed: only PCB {only_pcb[:10]}, only schematic {only_sch[:10]}')
 if unclassified: sys.exit(f'unclassified nets (add a class or a Default reason): {unclassified}')
 with open(os.path.join(B, f'reports/a16/NET_CLASS_AUDIT_{board}.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['Net', 'Class', 'Reason']); w.writerows(rows)
@@ -111,7 +117,7 @@ rules.append('(rule "SAFETY_vs_switching"\n  (condition "A.NetClass == \'SAFETY\
 EXC = {'pwr': {'U41': [(16, 17), (18, 19), (19, 20), (23, 24), (24, 25), (26, 27)], 'U45': [(19, 20), (23, 24), (24, 25), (26, 27)]}}.get(board, {})
 for ref, pairs in EXC.items():
     cond = ' || '.join(f"(A.Pad_Number == '{a}' && B.Pad_Number == '{b}') || (A.Pad_Number == '{b}' && B.Pad_Number == '{a}')" for a, b in pairs)
-    rules.append(f'(rule "EXC_{ref}_adjacent_pins"\n  (condition "A.Parent == \'{ref}\' && B.Parent == \'{ref}\' && ({cond})")\n  (constraint clearance (min 0.25mm)))')
+    rules.append(f'(rule "EXC_{ref}_adjacent_pins"\n  (condition "A.Type == \'Pad\' && B.Type == \'Pad\' && A.Parent == \'{ref}\' && B.Parent == \'{ref}\' && ({cond})")\n  (constraint clearance (min 0.25mm)))')
 open(os.path.join(B, f'svc_{board}.kicad_dru'), 'w').write('\n'.join(rules) + '\n')
 print(f'{board}: {sum(len(v) for v in MAP.values())} nets mapped to {len(MAP)} classes; all present in {NET}')
 for c, v in MAP.items(): print(f'  {c}: {len(v)}')

@@ -36,8 +36,22 @@ So tracks, vias and the width rule near the excepted pads are still enforced, an
 ## 3. FMEA — adjacent-pin short (solder bridge) at the excepted / open pairs
 | ID | Short | Effect | Detection | Existing mitigation | Status |
 |---|---|---|---|---|---|
-| AP-1 | U41/U45 OUTn ↔ OUTm (26–27, 24–25 …) | Commanding one channel also energizes the neighbour's load (an unintended contactor). Both channels are then current-limited together. | Readback OUTn_RB per channel shows the neighbour HIGH while commanded OFF (firmware). Hardware: none. | Firmware fault → KA kill removes the rail (hardware path). Manufacturing: AOI on the HTSSOP, X-ray on the EP. | OPEN: hardware detection absent. Accept only with AOI + the firmware readback check as a release test. |
-| AP-2 | OUT ↔ NC pin (U41 18–19 / 23–24 / 24–25, U45 …) | NC has no internal connection and no copper; no effect. | — | NC pads must stay unconnected (no track/via), checked in DRC by net "unconnected-*" | acceptable |
-| AP-3 | VS (24V_OUT_SW) ↔ NC (19–20, 23–24) | none (NC) | — | as AP-2 | acceptable |
+| AP-1 | OUT ↔ OUT, true pairs only: U41 16–17 (OUT4/OUT3) and 26–27 (OUT2/OUT1); U45 26–27 (OUT6/OUT5) | Commanding one channel also energizes the neighbour's load (an unintended contactor). Both channels are then current-limited together. | Readback OUTn_RB per channel shows the neighbour HIGH while commanded OFF (firmware). Hardware: none. | Firmware fault → KA kill removes the rail (hardware path). Manufacturing: AOI on the HTSSOP, X-ray on the EP. | OPEN: hardware detection absent. Accept only with AOI + the firmware readback check as a release test. |
+| AP-2 | OUT ↔ NC: U41 18–19, 24–25; U45 24–25 | NC has no internal connection and no copper; no effect. | — | NC pads must stay unconnected (no track/via), checked in DRC by net "unconnected-*" | acceptable |
+| AP-3 | VS ↔ NC: U41 19–20, 23–24; U45 19–20, 23–24 | none (NC) | — | as AP-2 | acceptable |
 | AP-4 | 57 V miswire on an OUT pin | TPS4H160 supply range is up to 40 V. 57 V on an OUT is a miswire fault case, not a rated operating point. A 0.25 mm pin gap at 57 V is outside the IPC-2221B A6 51–100 V value (0.50 mm). | — | V-7 / miswire protection scope | **OPEN, tied to V-7.** The exception is accepted for ≤ 30 V only (IPC A6 16–30 V = 0.25 mm). |
 | AP-5 | **U1 EN (BUCK_EN, pad 4) ↔ VIN (24V_BUCK, pad 5)** | BUCK_EN is held at 24 V, so the OV latch can no longer turn the buck off through Q4. When the OV latch fires, Q4 (MMBT3904, base via 10 k) is driven against 24 V directly: collector current is roughly hFE × 0.43 mA ≈ 40–130 mA at ~24 V, far above its 350 mW rating → Q4 fails [ESTIMATE]. | none | The independent paths are the Q3 3V3 crowbar and F2 (0.5 A very fast) on 24V_BUCK. Whether F2 clears with the buck in current limit has not been shown here (see SCH-A3 FMEA CB-1a). | **OPEN, FIND-RT-2 not excepted.** Proposals for focused review: (a) series resistor between Q4 collector and BUCK_EN, so a bridge cannot destroy Q4 and EN stays controllable [schematic change in safety circuitry, needs review]; (b) AOI on the SOT-23-6; (c) show OVP independence (crowbar + F2) with the buck in current limit. |
+
+## 4. Reviewer disposition on 72ad49e (routing GO) and follow-ups
+Changes to the script (this commit):
+- unnamed "Net-(" nets now make the script fail instead of falling into Default;
+- unconnected-* nets are split into NC pins and **unused functional pins** (e.g. U45 OUT3/OUT4, ESP32 IO45/IO46, J8/J2 spare pins); neither may have copper or vias;
+- PCB ↔ schematic net-name parity is checked in both directions (passes: identical sets);
+- the exception rules also require `A.Type == 'Pad' && B.Type == 'Pad'`.
+
+AP-1 pairs corrected to the pinout (above).
+
+Still OPEN, with their required actions:
+- **AP-1** — readback for every channel → fault latch + rail cut, with **no automatic re-arm** (Codex); neighbour-short test at board acceptance; AOI as a production condition. Firmware readback is not independent hardware protection.
+- **AP-5** — merged into the focused review of ECO-PWR-1. A series resistor alone cannot close it. OVP independence must be shown with the F2 time-current curve against the LMR51610 hiccup current.
+- **Pour canary** and the **GND plane audit** after each refill: islands, return-path bottlenecks shared with safety logic, GSENSE Kelvin.
