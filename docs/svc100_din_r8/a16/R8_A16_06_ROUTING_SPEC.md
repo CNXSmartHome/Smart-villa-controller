@@ -79,3 +79,28 @@ Changes applied in this revision:
   4. Buck + field circuits.
   5. Remaining signals.
   6. Native DRC + pad-net parity after each step.
+
+## 6. Net classes applied to the boards (commits c787684, 976b153)
+`gen/a16_netclasses.py` writes the net classes into `svc_pwr.kicad_pro` / `svc_cpu.kicad_pro` and the custom rules into `svc_*.kicad_dru`.
+- PCB A: 64 nets in 7 classes. PCB B: 12 nets in 2 classes.
+- The net lists are explicit and checked against the native netlist and the PCB file.
+- The class clearance applies on every layer, which is stricter than the outer-only spec.
+
+**Self-check that found an error:** the first version used the schematic names ("/24V_IN"). The PCB stores the names without "/", so no pattern matched and DRC ran with Default only, reporting no change. A canary (FIELD_SIG clearance set to 3 mm in a temporary copy) produced 0 violations, which exposed the problem. After the fix the same canary produces 304 clearance errors. So the rules are proven to be active.
+
+**PCB A DRC with the rules** (`reports/a16/a16_svc_pwr_drc_netclasses.rpt`, still unrouted): **11 clearance errors**. All are between adjacent pins of the same IC, where the package pitch is smaller than the new rule:
+- **FIND-RT-1** U41 / U45 TPS4H160B (HTSSOP-28, 0.65 mm pitch, 0.25 mm pad gap): OUT1…OUT4 / OUT5…OUT6, VS (24V_OUT_SW*) and NC pins against the 0.6 mm OUT_CH / PWR_MAIN class clearance. 10 errors.
+- **FIND-RT-2** U1 buck: BUCK_EN (SAFETY) pad 4 next to 24V_BUCK pad 5, 0.35 mm gap against the 0.6 mm SAFETY_vs_switching rule. 1 error.
+
+These cannot be met at the pins without changing the part. Per the reviewer: record them, do not relax the board-wide rule.
+
+**Proposal for review:** a local exception limited to pad-to-pad inside the same footprint for U41, U45 and U1 only, at the pitch the manufacturer specifies:
+- written as a custom rule `A.Parent == B.Parent && A.Parent in (U41, U45, U1)` with clearance min 0.2 mm;
+- copper leaving the pins must reach the class clearance within a fan-out of ≤ 1 mm.
+
+Basis:
+- The pins are the part's own pinout, rated by TI for this package.
+- The OUT-to-OUT voltage difference is ≤ 24 V in normal operation and ≤ 57 V in a miswire.
+- The 0.6 mm value is the IPC-2221B B2 bare-board spacing. The component-lead value B5 (external, component lead/termination, uncoated) for 31–150 V is 0.13 mm [VERIFY table row].
+
+The rule is not added until the reviewer accepts it.
