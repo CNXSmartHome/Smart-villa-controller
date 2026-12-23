@@ -1,0 +1,234 @@
+Net,Class,Reason
++3V3,Default,"logic supply, pour/plane on L3"
++5V_BUCK,BUCK,buck power loop
++5V_LATCH,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+24V_BUCK,BUCK,buck power loop
+24V_F,PWR_MAIN,"F1 input path, 5 A design"
+24V_FIELD,FIELD_PWR,"field 24 V after/before PTC, terminal"
+24V_FIELD3,FIELD_PWR,"field 24 V after/before PTC, terminal"
+24V_FIELD3_P,FIELD_PWR,"field 24 V after/before PTC, terminal"
+24V_FIELD_P,FIELD_PWR,"field 24 V after/before PTC, terminal"
+24V_IN,PWR_MAIN,"F1 input path, 5 A design"
+24V_IR,FIELD_PWR,"field 24 V after/before PTC, terminal"
+24V_OUT_SW,PWR_MAIN,"F1 input path, 5 A design"
+24V_OUT_SW_X,PWR_MAIN,"F1 input path, 5 A design"
+24V_RAIL,PWR_MAIN,"F1 input path, 5 A design"
+24V_RB,RB_PWR,TPS26600 RoomBus 24 V output
+AND_OUT1,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+AND_OUT2,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+AND_OUT3,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+AND_OUT4,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+AND_OUT5,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+AND_OUT6,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+ARM_SEEN_A,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+ARM_SEEN_B,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+BUCK_CB,BUCK,buck power loop
+BUCK_EN,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+BUCK_FB,Default,"buck feedback (keep short, away from SW)"
+BUCK_SW,BUCK,buck power loop
+CLAMP_D,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+CLAMP_G,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+CLAMP_REF,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+CPU_PRES1_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+CPU_PRES2_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+CPU_PRESENT,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+CROWBAR_G,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DI1_IN,Default,DI after series R + clamp
+DI1_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+DI2_IN,Default,DI after series R + clamp
+DI2_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+DI3_IN,Default,DI after series R + clamp
+DI3_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+DI4_IN,Default,DI after series R + clamp
+DI4_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+DROPN_A,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DROPN_B,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DROPN_K,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_CL,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_CL_X,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_CS,Default,driver current sense (diagnostic)
+DRV_CS_X,Default,driver current sense (diagnostic)
+DRV_DIAG,Default,driver diag enable
+DRV_DIAG_X,Default,driver diag enable
+DRV_FLT,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_FLT_X,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_IN1,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_IN2,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_IN3,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_IN4,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_IN5,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_IN6,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_IN_U3,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_IN_U4,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_THER,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+DRV_THER_X,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+EN_A,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+EN_B,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FA_A,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_A_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_B,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_B_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_A,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_A_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_B,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_B_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+FLT_REL,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FLT_REL_F,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FLT_REL_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FOFF1,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FOFF2,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FOFF3,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FOFF4,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FOFF5,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FOFF6,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+FR_OK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+GND,Default,"reference, L2 plane + pours"
+GND_OK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+GSENSE,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+GSENSE_F,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+I2C_SCL,Default,I2C logic
+I2C_SDA,Default,I2C logic
+IN_ANY,Default,input summary to IOX (diagnostic)
+IOX_INT_N,Default,IO expander interrupt (diagnostic)
+IR_G,Default,IR LED FET gate
+IR_LED_K,FIELD_PWR,"field 24 V after/before PTC, terminal"
+IR_RX,Default,IR receiver logic
+IR_RX_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+IR_TX,Default,IR logic
+KA_ARM,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_BOTH,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_CLR,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_DLY_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_DLY_RC,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_EN1,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_EN2,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_KILL_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_TRG,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_TRG_B,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KEYCARD_IN,Default,input after series R + clamp
+KEYCARD_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+LATCH_OK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+MODEL_ID0,Default,variant strap
+MODEL_ID1,Default,variant strap
+MS1_CX,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+MS1_RCX,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+MS2_CX,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+MS2_RCX,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OR12,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OR1234,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OR34,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OR56,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT1,OUT_CH,"TPS4H160B output, I_LIM max 2 A, field terminal"
+OUT1_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT1_RB,Default,output readback divider (diagnostic)
+OUT2,OUT_CH,"TPS4H160B output, I_LIM max 2 A, field terminal"
+OUT2_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT2_RB,Default,output readback divider (diagnostic)
+OUT3,OUT_CH,"TPS4H160B output, I_LIM max 2 A, field terminal"
+OUT3_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT3_RB,Default,output readback divider (diagnostic)
+OUT4,OUT_CH,"TPS4H160B output, I_LIM max 2 A, field terminal"
+OUT4_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT4_RB,Default,output readback divider (diagnostic)
+OUT5,OUT_CH,"TPS4H160B output, I_LIM max 2 A, field terminal"
+OUT5_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT5_RB,Default,output readback divider (diagnostic)
+OUT6,OUT_CH,"TPS4H160B output, I_LIM max 2 A, field terminal"
+OUT6_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT6_RB,Default,output readback divider (diagnostic)
+OUT_FAULT_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OVEN_B,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OVLATCH_OUTA,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OV_LATCH,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OV_POR_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OV_SNS,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OV_TRIP_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+PG_24V,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+PG_3V3,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+PRES_OK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+PWR_OK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAILA_CLK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAILA_CLKN,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAILA_CT,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAILA_SNS,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAILB_CLK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAILB_CLKN,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAILB_CT,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAILB_SNS,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_B,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_B_X,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_DRV,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_DRV_X,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_G,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_G_X,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_OK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_OK_A,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_OK_B,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RAIL_RB,Default,rail readback (diagnostic)
+RAIL_RB_X,Default,rail readback (diagnostic)
+RAIL_S,PWR_MAIN,"F1 input path, 5 A design"
+RAIL_S_X,PWR_MAIN,"F1 input path, 5 A design"
+RB_A,FIELD_SIG,field-facing bus/input (57 V miswire)
+RB_B,FIELD_SIG,field-facing bus/input (57 V miswire)
+RB_DVDT,Default,eFuse local
+RB_ILIM,Default,eFuse local
+RB_MODE,Default,eFuse local
+RB_PWR_FLT,Default,eFuse fault (diagnostic)
+RB_SHDN,Default,eFuse local enable
+RB_UVLO,Default,eFuse local
+REV_G,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SEEN_A,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SEEN_A_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SEEN_B,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SEEN_B_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SEEN_K,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SEEN_K_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SFL_CLK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SFL_CLR_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SFL_D,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SFL_OK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+SHLD2,FIELD_SIG,field-facing bus/input (57 V miswire)
+SHLD3,FIELD_SIG,field-facing bus/input (57 V miswire)
+SVC_BTN,Default,service button
+TPS3700_INA,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+TPS3700_OUTA,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+TRIP_OK,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+UV_SENSE,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+V24_SENSE,Default,24 V divider to ADC (high-impedance)
+WATER1,Default,input after series R + clamp
+WATER1_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+WATER2,Default,input after series R + clamp
+WATER2_T,FIELD_SIG,field-facing bus/input (57 V miswire)
+unconnected-(J3-Pin_6-Pad6),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J4-Pin_4-Pad4),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_2-Pad2),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_3-Pad3),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_4-Pad4),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_6-Pad6),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_69-Pad69),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_7-Pad7),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_70-Pad70),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_72-Pad72),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J8-Pin_8-Pad8),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U15-~{Q}-Pad3),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U2-NC-Pad4),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U28-NC-Pad1),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U34-NC-Pad1),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U35-NC-Pad1),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U41-NC-Pad19),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U41-NC-Pad2),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U41-NC-Pad24),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U45-NC-Pad19),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U45-NC-Pad2),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U45-NC-Pad24),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U45-OUT3-Pad17),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U45-OUT3-Pad18),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U45-OUT4-Pad15),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U45-OUT4-Pad16),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U47-P14-Pad17),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U47-P15-Pad18),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U48-IMON-Pad10),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U48-NC-Pad13),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U48-NC-Pad4),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U5-~{Q}-Pad3),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U7-CT-Pad4),Default,"single-pin NC, no copper connection allowed"

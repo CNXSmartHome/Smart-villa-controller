@@ -490,6 +490,10 @@
       },
       {
         "netclass": "BUCK",
+        "pattern": "BUCK_CB"
+      },
+      {
+        "netclass": "BUCK",
         "pattern": "24V_BUCK"
       },
       {
@@ -502,7 +506,15 @@
       },
       {
         "netclass": "FIELD_PWR",
+        "pattern": "24V_FIELD_P"
+      },
+      {
+        "netclass": "FIELD_PWR",
         "pattern": "24V_FIELD3"
+      },
+      {
+        "netclass": "FIELD_PWR",
+        "pattern": "24V_FIELD3_P"
       },
       {
         "netclass": "FIELD_PWR",
@@ -519,6 +531,22 @@
       {
         "netclass": "FIELD_SIG",
         "pattern": "RB_B"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FA_A"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FA_B"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FB_A"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FB_B"
       },
       {
         "netclass": "FIELD_SIG",
@@ -598,7 +626,19 @@
       },
       {
         "netclass": "SAFETY",
+        "pattern": "KA_DLY_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "KA_TRG"
+      },
+      {
+        "netclass": "SAFETY",
         "pattern": "KA_TRG_B"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "KA_BOTH"
       },
       {
         "netclass": "SAFETY",
@@ -607,6 +647,78 @@
       {
         "netclass": "SAFETY",
         "pattern": "SFL_OK"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SFL_CLK"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SFL_CLR_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SFL_D"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SEEN_A"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SEEN_B"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SEEN_K"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SEEN_A_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SEEN_B_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "SEEN_K_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "ARM_SEEN_A"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "ARM_SEEN_B"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DROPN_A"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DROPN_B"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DROPN_K"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "MS1_CX"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "MS1_RCX"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "MS2_CX"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "MS2_RCX"
       },
       {
         "netclass": "SAFETY",
@@ -626,6 +738,10 @@
       },
       {
         "netclass": "SAFETY",
+        "pattern": "PRES_OK"
+      },
+      {
+        "netclass": "SAFETY",
         "pattern": "GND_OK"
       },
       {
@@ -634,7 +750,23 @@
       },
       {
         "netclass": "SAFETY",
+        "pattern": "GSENSE_F"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "TPS3700_INA"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "TPS3700_OUTA"
+      },
+      {
+        "netclass": "SAFETY",
         "pattern": "OUT_FAULT_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAIL_OK"
       },
       {
         "netclass": "SAFETY",
@@ -646,23 +778,31 @@
       },
       {
         "netclass": "SAFETY",
-        "pattern": "OV_LATCH"
+        "pattern": "TRIP_OK"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "LATCH_OK"
+        "pattern": "FR_OK"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "PG_3V3"
+        "pattern": "FLT_REL"
       },
       {
         "netclass": "SAFETY",
-        "pattern": "PG_24V"
+        "pattern": "FLT_REL_F"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "FLT_REL_N"
       },
       {
         "netclass": "SAFETY",
         "pattern": "EN_A"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "EN_B"
       },
       {
         "netclass": "SAFETY",
@@ -674,7 +814,83 @@
       },
       {
         "netclass": "SAFETY",
+        "pattern": "RAIL_DRV"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAIL_DRV_X"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAIL_B"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAIL_B_X"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAILA_CLK"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAILA_CLKN"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAILA_CT"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAILA_SNS"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAILB_CLK"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAILB_CLKN"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAILB_CT"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "RAILB_SNS"
+      },
+      {
+        "netclass": "SAFETY",
         "pattern": "REV_G"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OV_LATCH"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OVLATCH_OUTA"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OV_TRIP_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OV_POR_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OV_SNS"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OVEN_B"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "CROWBAR_G"
       },
       {
         "netclass": "SAFETY",
@@ -682,7 +898,179 @@
       },
       {
         "netclass": "SAFETY",
+        "pattern": "CLAMP_D"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "CLAMP_REF"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "LATCH_OK"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "+5V_LATCH"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "PG_3V3"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "PG_24V"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "UV_SENSE"
+      },
+      {
+        "netclass": "SAFETY",
         "pattern": "BUCK_EN"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT1_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT2_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT3_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT4_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT5_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT6_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_IN1"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_IN2"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_IN3"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_IN4"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_IN5"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_IN6"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_IN_U3"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_IN_U4"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "AND_OUT1"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "AND_OUT2"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "AND_OUT3"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "AND_OUT4"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "AND_OUT5"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "AND_OUT6"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OR12"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OR34"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OR56"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OR1234"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "FOFF1"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "FOFF2"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "FOFF3"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "FOFF4"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "FOFF5"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "FOFF6"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_FLT"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_FLT_X"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_THER"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_THER_X"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_CL"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "DRV_CL_X"
       }
     ]
   },

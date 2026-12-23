@@ -1,0 +1,84 @@
+Net,Class,Reason
++3V3,Default,"logic supply, pour/plane on L3"
+BOOT_N,Default,ESP32 strap
+CPU_PRES1_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+CPU_PRES2_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+ESP_EN,Default,ESP32 enable/reset
+FA_A,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_B,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_BA,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_BB,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_DE,Default,transceiver logic
+FA_RX,Default,transceiver logic
+FA_T120,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_T600,FIELD_SIG,field-facing bus/input (57 V miswire)
+FA_TX,Default,transceiver logic
+FB_A,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_B,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_BA,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_BB,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_DE,Default,transceiver logic
+FB_RX,Default,transceiver logic
+FB_T120,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_T600,FIELD_SIG,field-facing bus/input (57 V miswire)
+FB_TX,Default,transceiver logic
+FLT_REL,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+GND,Default,"reference, L2 plane + pours"
+GPIO3_STRAP,Default,ESP32 strap
+GSENSE,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+I2C_SCL,Default,I2C logic
+I2C_SDA,Default,I2C logic
+IOX_INT_N,Default,IO expander interrupt (diagnostic)
+IR_RX,Default,IR receiver logic
+IR_TX,Default,IR logic
+KA_ARM,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+KA_KILL_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+LED_PW_A,Default,LED
+LED_ST_A,Default,LED
+OUT1_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT2_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT3_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT4_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT5_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT6_CMD,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+OUT_FAULT_N,SAFETY,hardware safety chain (KA/SFL/OVP/rail/ground/presence/output enable)
+RB_A,FIELD_SIG,field-facing bus/input (57 V miswire)
+RB_B,FIELD_SIG,field-facing bus/input (57 V miswire)
+RB_BA,FIELD_SIG,field-facing bus/input (57 V miswire)
+RB_BB,FIELD_SIG,field-facing bus/input (57 V miswire)
+RB_DE,Default,transceiver logic
+RB_RX,Default,transceiver logic
+RB_T120,FIELD_SIG,field-facing bus/input (57 V miswire)
+RB_T600,FIELD_SIG,field-facing bus/input (57 V miswire)
+RB_TX,Default,transceiver logic
+RTC_CHG,Default,RTC
+RTC_VDD,Default,RTC
+RTC_XI,Default,RTC crystal (short)
+RTC_XO,Default,RTC crystal (short)
+STATUS_LED,Default,LED
+SVC_BTN,Default,service button
+U0RXD,Default,debug UART
+U0TXD,Default,debug UART
+USB_CC1,Default,USB CC
+USB_CC2,Default,USB CC
+USB_DN,USB,USB 2.0 pair
+USB_DP,USB,USB 2.0 pair
+USB_VBUS,Default,USB 5 V (service)
+V24_SENSE,Default,24 V divider to ADC (high-impedance)
+WATER1,Default,input after series R + clamp
+WATER2,Default,input after series R + clamp
+unconnected-(J1-SBU1-PadA8),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J1-SBU2-PadB8),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_2-Pad2),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_3-Pad3),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_4-Pad4),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_6-Pad6),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_69-Pad69),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_7-Pad7),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_70-Pad70),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_72-Pad72),Default,"single-pin NC, no copper connection allowed"
+unconnected-(J2-Pin_8-Pad8),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U1-IO45-Pad26),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U1-IO46-Pad16),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U3-CLKOUT-Pad7),Default,"single-pin NC, no copper connection allowed"
+unconnected-(U3-~{INT}-Pad3),Default,"single-pin NC, no copper connection allowed"

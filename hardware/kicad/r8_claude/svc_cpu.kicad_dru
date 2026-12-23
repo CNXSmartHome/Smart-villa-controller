@@ -6,6 +6,9 @@
 (rule "SAFETY_min_width"
   (condition "A.NetClass == 'SAFETY'")
   (constraint track_width (min 0.2mm)))
+(rule "USB_min_width"
+  (condition "A.NetClass == 'USB'")
+  (constraint track_width (min 0.2mm)))
 (rule "SAFETY_vs_switching"
   (condition "A.NetClass == 'SAFETY' && (B.NetClass == 'BUCK' || B.NetClass == 'OUT_CH' || B.NetClass == 'PWR_MAIN' || B.NetClass == 'FIELD_PWR' || B.NetClass == 'FIELD_SIG')")
   (constraint clearance (min 0.6mm)))

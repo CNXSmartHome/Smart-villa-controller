@@ -325,6 +325,25 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "USB",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 7,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -358,6 +377,54 @@
         "pattern": "FB_B"
       },
       {
+        "netclass": "FIELD_SIG",
+        "pattern": "RB_BA"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "RB_BB"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FA_BA"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FA_BB"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FB_BA"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FB_BB"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "RB_T120"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "RB_T600"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FA_T120"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FA_T600"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FB_T120"
+      },
+      {
+        "netclass": "FIELD_SIG",
+        "pattern": "FB_T600"
+      },
+      {
         "netclass": "SAFETY",
         "pattern": "KA_ARM"
       },
@@ -380,6 +447,42 @@
       {
         "netclass": "SAFETY",
         "pattern": "OUT_FAULT_N"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "FLT_REL"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT1_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT2_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT3_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT4_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT5_CMD"
+      },
+      {
+        "netclass": "SAFETY",
+        "pattern": "OUT6_CMD"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DN"
       }
     ]
   },
