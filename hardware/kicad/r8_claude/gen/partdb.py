@@ -45,7 +45,7 @@ RULES = [
     ('CJK08-327680720B20', '', 'CJK08-327680720B20', 'Jiangsu Changjing', 'C2875269', (0.15, 0.10, 0.08), 'E', 1052),
     ('ESP32-S3-WROOM-1-N8', '', 'ESP32-S3-WROOM-1-N8', 'Espressif', 'C2913198', (3.38, 3.10, 2.95), 'L', 4694),
     ('USBLC6-2SC6', '', 'USBLC6-2SC6', 'STMicroelectronics', 'C7519', (0.12, 0.08, 0.06), 'E', 32269),
-    ('USB-C service', '', 'USB4105-GF-A-060', 'GCT', 'C3025063', (0.60, 0.45, 0.38), 'E', 2994),
+    ('USB-C service', '', 'TYPE-C-31-M-12', 'Korean Hroparts Elec', 'C165948', (0.0975, 0.0975, 0.0975), 'E', 176205),  # A14-04: USB4105 NPTH-pad 0.194 mm < 0.25 rule; HRO land pattern 0.397 mm; LCSC 'from' price only
     ('MMBT3904', '', 'MMBT3904', 'Jiangsu Changjing', 'C20526', (0.01, 0.01, 0.005), 'B', None),
     ('2N7002', '', '2N7002', 'Jiangsu Changjing', 'C8545', (0.01, 0.01, 0.005), 'B', None),
     ('SS110', '', 'SS110-LTP', 'MCC', 'C85691', (0.05, 0.03, 0.025), 'E', 13652),
