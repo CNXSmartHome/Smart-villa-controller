@@ -16,3 +16,9 @@ Baseline (schematics, PCBs, R7I, canonical, firmware) unchanged. Prototype-5 = S
 | RD-LITE-500 | Lite single-PCB study | `../rd_lite_500/R8_RD_LITE_500.md` (`rd_lite_500.py`) | done (study): target not reached at 500 units |
 
 When the Mac reconnects: sync → PCB B DRC (A14-04) → candidate `svc_cpu_var1` ERC / netlist / `check_netlist.py` → place R30/R31, DRC → re-run `a16_iox_map_check.py`, `test_variant_manifest.py`, `a15_safety_compare.py` on the native export → housing inserts + KEFA mating.
+
+## Update 2026-12-23 20:5x — Mac online (EVT blockers)
+- Mac synced to 6c3957a, then 4362036 (bundle).
+- **PCB B DRC (native KiCad 10, A14-04 follow-up):** 1 error, 66 warnings (silk only: 35 silk_over_copper, 22 silk_overlap, 8 silk_edge_clearance; 1 lib_footprint_mismatch = CNX ESP32 footprint, expected). Report `hardware/kicad/r8_claude/reports/a16/a16_svc_cpu_drc_before_J1move.rpt`.
+- The error: **courtyards_overlap J1 (HRO TYPE-C-31-M-12) ↔ SW5**, 0.16 mm. Fix committed (4362036): J1 moved +0.25 mm in Y to (124.53, 118.0); board unrouted, nothing else touched; housing USB opening to re-check by 0.25 mm.
+- **DRC re-run after the move, candidate ERC/netlist and R30/R31 placement: blocked** — the KiCad MCP scripting process on the Mac stopped ("Python process for KiCAD scripting is not running") after the first DRC; needs a restart of the KiCad MCP / Claude desktop app.
