@@ -42,3 +42,40 @@
 - Every step: native DRC 0 errors with the added rules, and a pad-net parity check against the native netlist.
 - No DRC rule may be waived, and no footprint changed.
 - PCB B routing waits for the decision on the USB-C position (MECH-USB-1). Doing PCB A first is also possible.
+
+## 5. Rev B — reviewer disposition on e44c127 (ACCEPT WITH REQUIRED CHANGES, routing GO for PCB A first)
+Accepted:
+- Stackup: 4 layers, 1.6 mm, outer 1 oz; inner 0.5 oz as an assumption. **L2 solid GND is required.** USB 90 Ω to be computed from the real stackup.
+- PWR_MAIN, OUT_CH, RB_PWR: accepted as preliminary values.
+
+Changes applied in this revision:
+- **A. Inner clearance:** minimum stays **0.2 mm** everywhere. The FIELD inner value of 0.1 mm is withdrawn.
+- **B. FIELD split:**
+  - FIELD_SIG: 0.3 mm track, 0.6 mm outer clearance. Nets: RS-485 A/B (+ *_T), DI*_T, KEYCARD_T, WATER*_T, IR_RX_T, SHLD*.
+  - **FIELD_PWR:** width from the limiting part of each circuit, 0.6 mm outer clearance:
+    - 24V_FIELD / 24V_FIELD3 (PTC 0.2 A hold): ≥ 0.3 mm, sized to the PTC trip current;
+    - 24V_IR (PTC 0.1 A) and IR_LED_K: ≥ 0.3 mm;
+    - 24V_IN: belongs to PWR_MAIN.
+- **New SAFETY class** (≥ 0.2 mm track):
+  - Nets: KA_*, SFL_*, TRIP / hardware inhibit, PWR_OK, CPU_PRESENT, GND_OK, GSENSE, OUT_FAULT_N, RAIL_OK_*, OV_LATCH, LATCH_OK, PG_*.
+  - Clearance to FIELD_*, BUCK_SW and the OUT switching paths: **≥ 0.6 mm on the same layer, 1.0 mm target**.
+  - Where this cannot be met at an IC pin, record a finding to fix the placement or assess that point. Never lower a board-wide clearance.
+- **OUT_CLAMP:** the coil-energy discharge path stays short and does not share a narrow ground return with safety logic.
+- **C. PWR_MAIN 5 A is a starting target only.** Still to check:
+  - simultaneous pull-in on all channels;
+  - fault current before F1 clears;
+  - neck-downs at pads and connectors;
+  - via current;
+  - ground return;
+  - drop against the RD-A16.1 budget;
+  - heat inside the DIN cabinet.
+- **D. 0.6 mm is a 57 V miswire starting value, not surge qualification.**
+  - The raw field nodes before the TVS/PTC need spacing set from the real worst-case voltage between each pair of conductors.
+  - V-7 is not closed by clearance.
+- **Routing order (PCB A):**
+  1. Stackup + net classes, with the mapping of every net checked against the native netlist (overlapping rules included).
+  2. Power + ground: pours, rails, vias, returns.
+  3. Safety logic by hand.
+  4. Buck + field circuits.
+  5. Remaining signals.
+  6. Native DRC + pad-net parity after each step.
