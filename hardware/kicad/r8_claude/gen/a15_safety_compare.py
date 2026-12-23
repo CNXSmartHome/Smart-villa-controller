@@ -3,13 +3,13 @@ For every net that touches a core safety part (SAFETY_REQUIRED of test_bom_integ
 group), list the FIT connections per variant. If the sets are equal, the hardware safety logic sees exactly the same circuit on
 both variants, so its truth table is the same; any difference is printed as a finding. Also lists every net whose FIT node set
 changes on Lite (boundary of the DNP region) with the remaining nodes, for the unpowered / floating review.
-Netlists: A14 pwr, A13 cpu (+ ECO-VAR-1 R30/R31 from the candidate intended.json). Output: docs/svc100_din_r8/a15/A15_SAFETY_NET_COMPARE.md"""
+Netlists: A16 native pwr + cpu (+ ECO-VAR-1 R30/R31 from the candidate intended.json). Output: docs/svc100_din_r8/a15/A15_SAFETY_NET_COMPARE.md"""
 import os, sys, json, csv, xml.etree.ElementTree as ET
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import a15_variants as V
 from test_bom_integrity import SAFETY_REQUIRED
 B = V.B
-NET = {'pwr': os.path.join(B, 'reports/a14/a14_svc_pwr_net.xml'), 'cpu': os.path.join(B, 'reports/a13/a13_svc_cpu_net.xml')}
+NET = {'pwr': os.path.join(B, 'reports/a16/a16_svc_pwr_net.xml'), 'cpu': os.path.join(B, 'reports/a16/a16_svc_cpu_net.xml')}  # A16: native KiCad 10 exports (Mac)
 cand = json.load(open(os.path.join(B, 'candidates/a15_var1/svc_cpu_var1.kicad_sch.intended.json')))
 rows = {(r['Board'], r['Ref']): r for r in csv.DictReader(open(os.path.join(V.OUT, 'R8_A15_VARIANT_MANIFEST.csv')))}
 nets = {}

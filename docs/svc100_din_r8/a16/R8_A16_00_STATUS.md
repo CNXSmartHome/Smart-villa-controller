@@ -37,3 +37,12 @@ Report: `hardware/kicad/r8_claude/reports/a16/a16_svc_cpu_drc_after_J1move.rpt` 
 - Three netlist-only mutations added (cpu J1 MPN, pwr U9 LCSC, cpu R13 footprint). Each must fail with the specific "!= netlist" message. Proof: with the old behaviour (mutated copy not passed) all three are MISSED.
 - Required-reason check added for the 9 consistent netlist+BOM(+AVL) mutations. Each must be rejected by its intended rule (approved-ECO, safety DNP, package, AVL without ECO, Proposed ECO), never by a plain netlist mismatch.
 - Result: **51 mutations, 51 caught, 0 missed**; integrity 0 failures (24 OPEN unchanged); variant manifest 0 failures.
+
+### Standard EVT native checks, PCB A (KiCad 10, Mac, 2026-12-23)
+- **svc_pwr ERC: 0 errors, 0 warnings.**
+- **PCB A DRC** (`reports/a16/a16_svc_pwr_drc.rpt`): **0 errors**. Warnings are silk only: 199 silk_over_copper, 199 silk_overlap, 9 silk_edge_clearance. 499 unconnected_items (board unrouted).
+- **Native netlist** `reports/a16/a16_svc_pwr_net.xml` (sha256 a5b6d71352ec641f): 380 comps / 1152 pins, identical in pins, nets, values and footprints to the A14 export (byte hash differs only by export metadata).
+- Re-run on native exports:
+  - `a16_iox_map_check.py`: same single finding ECO-DOC-1 (U47 value text says 0x25; baseline not edited).
+  - `a15_safety_compare.py` (now cpu + pwr A16): output unchanged.
+- **Silk cleanup (408 warnings PCB A, 66 PCB B):** cosmetic, no electrical effect. It must still be done before fabrication, with labels moved and no rule waived. Planned with routing.
