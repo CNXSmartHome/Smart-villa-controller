@@ -65,3 +65,9 @@ Calculator: `eco_gsense_inputprot_calc.py` → `.out`. Criterion (reviewer): for
 - Above −0.87 V both inputs are valid, so OUTA/OUTB behaviour is guaranteed. Below −0.87 V, coverage relies on the latched state if the trip already happened, plus guard (A) for abs max.
 - A step fault straight to below −0.87 V is a residual risk → V-3 test, and disposition with SP-06b.
 - Proposed: **(B1) + R29 100k + (A) as secondary guard**, single-PCB candidate only. Standard is not modified; SP-06b stays OPEN.
+
+## 7. Reviewer disposition on f747b8a
+- **Accepted for the single-PCB candidate schematic:** B1 (36.5k/10k/5.11k) + R29 100k + clamp as a secondary guard. 1 % resistors kept for now; with 0.1 % the trips would be +0.360…+0.416 V and −0.426…−0.379 V.
+- **Correction to §6:** "coverage −0.87 V" is **withdrawn as a guaranteed claim**. At the worst corner the input margin there is only about 1 mV.
+- **Open:** derive a conservative guaranteed envelope that includes clamp leakage, TPS3700 input leakage, PCB leakage and contamination, resistor TCR and temperature drift, transients and source impedance. Also compare the trip points with the VIH/VIL of the real downstream logic (e.g. SN74LVC1G08: VIH min 2 V, VIL max 0.8 V at VCC 3–3.6 V).
+- SP-06b and SP-06c remain OPEN; Standard baseline unchanged.
