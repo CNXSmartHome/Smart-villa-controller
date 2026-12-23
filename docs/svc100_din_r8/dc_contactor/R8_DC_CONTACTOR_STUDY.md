@@ -5,6 +5,10 @@ PCB fabrication / energization / production release = **NO-GO**. Evidence class 
 Origin: PO field experience — AC-coil contactors hum and run warm when energized continuously.
 Calculator: `dc_contactor_calc.py` → `dc_contactor_calc.out`.
 
+## PO decision (2026-12-23 20:22)
+- The contactor cost comparison (§4–§5) is **closed / not used for decisions**: CNX will buy several brands according to stock, so no single brand or price can be specified.
+- Requirement is "works and is acceptable" → the product spec defines an **acceptance envelope** (§9) that any brand must meet, instead of an approved brand. No single-brand AVL entry for contactors.
+
 ## 0. Summary
 1. **The SVC board already supports direct drive.** R8 decision R3 sized every channel for "Load A" (24 V DC or AC/DC contactor coil): TPS4H160B current limit 1.33–2.0 A (R_CL 1.2 k), SS110 freewheel per output, THER = latch-off, readback divider per output. Making DC contactors the **standard** needs **no schematic change** and adds **no PCBA cost**. Fail-safe, keep-alive, fault latch and rail inhibit are untouched.
 2. **What a DC contactor must meet** to be accepted as the standard (§3): 24 V DC or 24 V AC/DC electronic coil, hold ≤ 2.5 W, pull-in ≤ 1.0 A for ≤ 200 ms, release ≤ 50 ms when its supply is cut, drop-out ≥ 0.1 U_N, continuous duty, IEC/EN 61095 (or 60947-4-1) with a certificate traceable to the exact ordering code, 1 module per 2P 25 A.
@@ -119,3 +123,25 @@ DIN budget check (PO targets): SVC-100 6M controller + 4 × 1M contactors = 10 M
 - Finder 22.32 datasheet — https://cdn.findernet.com/app/uploads/T2232_34TEN.pdf ; RS Thailand 789-2708
 - TOMZN TOCT1-25Z listings (AliExpress, Epicentr) ; Heschen CT1-25 DC24V (Domadoo)
 - LCSC CHINT NCH8-25/20 220/230V C4254756 ; Hongfa 41F-1Z-C2-1-24 (Rapid) ; Murrelektronik MIRO 6.2 (RS)
+
+## 9. Multi-brand acceptance envelope (replaces brand selection, PO decision 2026-12-23)
+Any 24 V DC or 24 V AC/DC modular contactor may be installed on an SVC output if **all** rows hold. The SVC hardware (limit, freewheel, keep-alive, fault latch, inhibit) does not change per brand.
+
+| # | Parameter | Limit | Why | How it is checked |
+|---|---|---|---|---|
+| E1 | Coil voltage | 24 V DC or 24 V AC/DC on the label | 24 V-only output family | label |
+| E2 | Hold power | ≤ 2.5 W per coil | PSU / F1 budget (PWR-1 option a) | datasheet or label; else measure hold current ≤ 0.10 A |
+| E3 | Pull-in current | ≤ 1.0 A peak lasting > 1 ms | stays under the TPS4H160B 1.33 A limit | datasheet, else incoming check T-C1 |
+| E4 | Release time with the SVC freewheel | ≤ 50 ms | fail-safe reaction time | incoming check T-C2 (first lot of each new brand) |
+| E5 | Drop-out | contact opens at ≥ 2.4 V (0.1 U_N) | OFF-state voltage on OUT is mV | datasheet or T-C2 |
+| E6 | Contact rating | ≥ the circuit's MCB rating, AC-7a / AC-1 | load | label |
+| E7 | Standard | IEC/EN 61095 or IEC/EN 60947-4-1 marked | basic safety of the contactor | label / datasheet |
+| E8 | Duty | continuous (100 % ED) at the consumer-unit temperature | heat | datasheet |
+| E9 | Width | 1 module per 2P preferred; 2-module parts allowed only if the cabinet layout has room | DIN budget | drawing |
+Not allowed on an SVC output: AC-only coils (230 V or 24 V AC-only), latching/impulse relays without a datasheet, and any coil above E2/E3.
+
+### Incoming check per new brand (bench, only after the energizing gate is approved)
+- **T-C1 inrush:** 24 V lab supply → SVC output (or a 1.33 A current-limited supply), scope across a 0.1 Ω shunt; peak and duration of the pull-in.
+- **T-C2 release:** with the SS110 freewheel across the coil, cut the supply; time from cut to contact open (contact continuity). Pass ≤ 50 ms.
+- One sample per brand/model, record in `contactor_register.csv` (brand, model, ordering code, coil type, T-C1, T-C2, date). A brand that fails E3/E4 is not installed on SVC outputs.
+Field rule (installer guide): any listed brand that has passed T-C1/T-C2 may be mixed in one cabinet.
