@@ -93,3 +93,27 @@ Pad positions are from the current placement (board 100.5…199.5 × 100…181.5
   - a placement script with explicit coordinates per functional block;
   - after each block, native DRC with the A16-07 rules (courtyard, 0.6 mm class), pad-net parity, and a check that no footprint, value or net changed;
   - a separate commit per block, with a reviewer checkpoint after the floorplan and before routing.
+
+## 6. Reviewer disposition on cc68859 — functional re-floorplan APPROVED (RD-A16-09)
+All 7 blocks accepted; block 4 (safety logic) with conditions.
+
+Correction from the reviewer:
+- D1 (SMBJ33CA) is a **parallel TVS on 24V_F to GND**, after F1 and before Q1.
+- C1 is on 24V_RAIL after Q1.
+- Lay out the surge current path accordingly: J1 → F1 → D1 to GND, with a short GND return.
+
+Conditions:
+- **Safety logic:** fast OVP stays next to the supply it protects. Not every safety IC has to sit in the central block.
+- **Output driver:** reserve the power copper and the TI thermal-via field first, then place the small parts.
+- **RS-485:** reserve area for V-7 (open) and keep the terminal → protection path short.
+- **Power supply:** reserve area for ECO-PWR-1 and AP-5.
+- **Mechanical:** terminals, B2B, mounting holes, board edge and all height limits stay fixed.
+- **Routing corridors:** reserve the power, safety and via corridors before the remaining passives are placed.
+- **Feasibility is not proven by the area numbers.** It must be confirmed by **trial routing**.
+
+RD-A16-09 steps:
+1. Keep the current placement as a checkpoint.
+2. Re-floorplan the whole of PCB A.
+3. Trial-route the critical nets on a copy before locking the placement.
+4. Check power, output fanout, safety logic and thermal.
+5. Reviewer checkpoint.
