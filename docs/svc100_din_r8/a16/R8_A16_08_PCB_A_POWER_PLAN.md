@@ -39,3 +39,36 @@ Pad positions are from the current placement (board 100.5…199.5 × 100…181.5
 - Q5's 24V_OUT_SW pads (113.7, 137.4–138.7) can reach the VS pins only through the same column, which also holds the OUT3/OUT4 pins (y 130.9–132.8).
 - **Conclusion:** the output stage (U41/U45/Q5/Q7) cannot be routed to the spec as placed. Placement refinement is needed before routing that area, e.g. U45 (+ Q7 and its passives) moved right by ≥ 7 mm, or U41/U45 rotated so the OUT/VS side faces the J2/J3 terminals. Also check the thermal spreading of both EPs.
 - This is an engineering placement change. It will be done as a separate commit with native DRC/parity and reviewed before routing this area. Other areas, e.g. J1 → F1 → Q1, can proceed.
+
+## 4. Reviewer disposition on 4c9d94f (routing GO, accept with required changes)
+**L3 24V_RAIL band: accepted with conditions.**
+- Reviewer estimate: 80 mm × 15 mm × 17.5 µm ≈ 5.25 mΩ → 26 mV / 0.13 W at 5 A. This excludes vias, neck-downs, fuse, MOSFET, connector and cabinet temperature; it does not close the drop or thermal check.
+- Conditions:
+  - 15 mm means the real copper width **after refill**, not the zone outline;
+  - via count from current, plating thickness and heat (no blanket "1 A per 0.3 mm via");
+  - check the fault current before F1 clears;
+  - use IPC-2152 for the copper temperature;
+  - the 24V_RAIL plane must **never bridge Q5/Q7 onto the switched rails** (no bypass of the hardware inhibit);
+  - safety logic on L1 over L2 wherever possible, avoiding L4 traces that cross the edges of other-net planes.
+
+**FIND-RT-3: placement refinement accepted.**
+- Try rotation and grouping toward the terminals first; shift U45 right only if that fails.
+- U41, U45, Q5, Q7 may be moved together with their decoupling capacitors, flyback diodes and passives.
+- Do not change schematic, pins or footprints.
+- Keep the freewheel path short; same-net VS/OUT pads must be able to carry the full current; do not shrink the EP thermal copper or vias.
+- Separate placement commit, with DRC + parity before the positions are locked.
+
+**Freerouting:** only for general signals. Power, GND, switched rails, OVP / keep-alive / fault latch, buck + decoupling and RS-485 protection are routed by hand. Routed copper is locked before each Freerouting run, and the copper is diffed after every import.
+
+**Order:**
+1. Output-driver placement.
+2. J1 → F1 → Q1.
+3. L3 24V_RAIL plane.
+4. Q5/Q7 + OUT1–6.
+5. Plane / via / drop / thermal checks.
+6. DRC + parity.
+7. **Checkpoint** before safety-logic routing.
+
+**Note (Claude):** the input chain has the same kind of placement problem. F1 (192.5, 134.1) is about 31 mm from J1.1 (171.8, 110.1), and the direct path crosses the buck area (U2/L1). The input chain J1 → F1 → Q1 → C1 is therefore included in the placement refinement.
+
+**Tooling:** Java 21 is installed on the Mac (PO, 2026-12-23) and Freerouting is ready (check_freerouting: execution_mode direct).
