@@ -165,8 +165,8 @@ Interface spec only; no X4 hardware exists yet. Codex owns the protocol and firm
 ## 13. A4 common platform (SVC-100 4CH / SVC-200 6CH, 6M, two PCBs): firmware requirements (2026-12-21, `R8_SCH_A4_ECO_DISPOSITION.md`, `R8_SCH_A4_FMEA.md`)
 Hardware facts Codex can rely on (A4 schematic, not frozen):
 - ESP32 pins unchanged from A3 except **pin 24 → OUT5_CMD** and **pin 29 → OUT6_CMD** (were EXP_DETECT_N / IO36_SPARE; J_EXP 2×9 no longer exists). OUT5/6 exist as GPIOs on both variants; on SVC-100 there is no driver behind them.
-- TCA9555 #1 @0x24 = A3 map unchanged. **TCA9555 #2 @0x25 (both variants, inputs only):** P00 OUT5_RB, P01 OUT6_RB, P02 RAIL_RB_X (rail switch B), P03 MODEL_ID0, P04 MODEL_ID1, P05 CPU_PRESENT, P06 PWR_OK, P07 PG_3V3, P10 KA_CLR, P11 RB_PWR_FLT, P12–P17 unused (configure as inputs). Shared IOX_INT_N.
-- MODEL_ID (ID1,ID0): SVC-100 = (1,0), SVC-200 = (0,1); (1,1) and (0,0) are invalid.
+- TCA9555 #1 @0x24 = A3 map unchanged. **TCA9555 #2 @0x25** **[A16 correction, IR-A15-01]** **the strapped address is 0x21** (A2 = A1 = GND, A0 = +3V3); bit map below is correct; see `a16/R8_A16_01_CODEX_CORRECTIVE_IOX.md` **(both variants, inputs only):** P00 OUT5_RB, P01 OUT6_RB, P02 RAIL_RB_X (rail switch B), P03 MODEL_ID0, P04 MODEL_ID1, P05 CPU_PRESENT, P06 PWR_OK, P07 PG_3V3, P10 KA_CLR, P11 RB_PWR_FLT, P12–P17 unused (configure as inputs). Shared IOX_INT_N.
+- MODEL_ID (ID1,ID0): SVC-100 = (1,0), SVC-200 = (0,1); (1,1) and (0,0) are invalid. **[A16 correction, IR-A15-01]** superseded by A15: (0,0) = SVC-100 Lite, only (1,1) invalid.
 - No expander has output ports. All command lines are ESP32 GPIOs with 100k pull-downs.
 
 Requirements:

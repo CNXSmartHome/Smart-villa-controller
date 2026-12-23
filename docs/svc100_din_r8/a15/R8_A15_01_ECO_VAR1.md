@@ -52,7 +52,7 @@ All SFL, keep-alive, seen-latch, supervisor, OVP/crowbar, inhibit, CPU_PRESENT a
 R135 (RoomBus eFuse MODE option) is already DNP on every variant (EVT default) and is listed only for traceability.
 
 ## 4. MODEL_ID (item 4)
-Straps on PCB A, read through U47 (TCA9555 #2, 0x25): MODEL_ID0 = P07 (pin 7), MODEL_ID1 = P10 (pin 8). 10 kΩ, one strap per bit.
+**[A16 correction, IR-A15-01]** Straps on PCB A, read through U47 (TCA9555 #2, **I²C 0x21** — A2 = GND, A1 = GND, A0 = +3V3; the value text "0x25" is wrong, ECO-DOC-1): **MODEL_ID0 = P03 (pin 7), MODEL_ID1 = P04 (pin 8)**. 10 kΩ, one strap per bit. (A15 text said 0x25 / P07 / P10 — wrong; P07 = PG_3V3, P10 = KA_CLR.) See `../a16/A16_IOX_MAP_CHECK.md`.
 MODEL_ID goes **only** to U47 (netlist: MODEL_ID0 = R113, R114, U47.7; MODEL_ID1 = R115, R116, U47.8) — no hardware safety logic depends on it.
 
 | Variant | ID1 strap | ID0 strap | Code |
@@ -63,7 +63,7 @@ MODEL_ID goes **only** to U47 (netlist: MODEL_ID0 = R113, R114, U47.7; MODEL_ID1
 | invalid | — | — | 11 |
 
 ### MODEL_ID fault cases (single fault)
-TCA9555 input thresholds V_IH = 0.7 × VCC, V_IL = 0.3 × VCC [TI TCA9555 datasheet, VERIFY table row]. Firmware rule FW-VAR-01: read 3 times ≥ 10 ms apart, all reads equal, else INVALID.
+**[A16 correction, IR-A15-01]** **This fault table is superseded by `../a16/R8_A16_02_MODEL_ID_FMEA.md`**: the TCA9555 has an internal I/O pull-up (TI SCPS200E §5), so an open strap reads 1, not floating.
 
 | Assembled | Fault | Read | Firmware sees | Consequence | Safe? |
 |---|---|---|---|---|---|

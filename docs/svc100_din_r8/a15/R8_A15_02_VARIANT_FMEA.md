@@ -21,8 +21,8 @@ Severity S (1–10), occurrence O, detection D; RPN = S×O×D. "Existing" = cont
 | VF-5 | RB_RX / FA_RX | RX floating on Lite | noise start bits, extra current, spurious UART IRQ if firmware starts UART | 3 | transceiver absent | 9 | **R30/R31 100k (ECO-VAR-1)** + FW-VAR-02 | 1 | 27 | accept ECO-VAR-1 |
 | VF-6 | RB_TX / FA_TX | ESP32 TX pin with no load | none (pin stub); input buffer floating only if the pin is left as input | 2 | transceiver absent | 9 | FW-VAR-02: UART not started, GPIO output LOW; same as FB_TX on SVC-100 today | 2 | 36 | FW |
 | VF-7 | RB_DE / FA_DE | DE line | none | 1 | — | — | R10/R11 FIT on all variants | 1 | — | — |
-| VF-8 | RB_PWR_FLT | U47 input floating if R140 removed | random "RoomBus power fault" bit | 3 | DNP of R140 | 1 | **R140 FIT on all variants** (test V2) | 1 | 3 | — |
-| VF-9 | MODEL_ID | strap open / doubled / stuck (table in A15-01 §4) | wrong model or INVALID | 5 | assembly / solder | 3 | 3-read rule, 11 = INVALID, FW-VAR-03 NVS cross-check, T-VAR-1 | 2 | 30 | — |
+| VF-8 | RB_PWR_FLT | **[A16 correction, IR-A15-01]** without R140 the U47 internal pull-up still reads HIGH; R140 kept FIT per reviewer | weak definition only | 3 | DNP of R140 | 1 | **R140 FIT on all variants** (test V2) | 1 | 3 | — |
+| VF-9 | MODEL_ID | strap open / doubled / stuck — **[A16 correction, IR-A15-01]** re-rated in `../a16/R8_A16_02_MODEL_ID_FMEA.md` (internal pull-up) | wrong model or INVALID | 5 | assembly / solder | 3 | 3-read rule, 11 = INVALID, FW-VAR-03 NVS cross-check, T-VAR-1 | 2 | 30 | — |
 | VF-10 | MODEL_ID → safety | wrong code enables an output | — | — | — | — | MODEL_ID feeds U47 only; hardware safety independent (netlist) | — | — | none needed |
 | VF-11 | J1.3 (AUX2) on Lite | installer wires a device to J1.3 expecting 24 V | field device not powered (no hazard) | 3 | documentation / old habit | 3 | AUX2 rear opening closed, label "not available" | 2 | 18 | label + manual |
 | VF-12 | J1.3 on Lite | external 24 V applied to J1.3 | pad isolated (D32/F5 absent) → no path into 24V_RAIL; on Standard D32 blocks back-feed | 2 | miswire | 2 | no source / no sink on the net | 1 | 4 | — |

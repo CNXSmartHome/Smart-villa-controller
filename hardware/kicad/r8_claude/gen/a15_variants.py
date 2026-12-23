@@ -13,7 +13,7 @@ B = os.path.dirname(H); ROOT = os.path.abspath(os.path.join(B, '../../..'))
 DOC = os.path.join(ROOT, 'docs/svc100_din_r8'); OUT = os.path.join(DOC, 'a15/variants')
 VARIANTS = ('SVC-100', 'SVC-200', 'SVC-100-LITE')
 MODEL_CODE = {'SVC-100': '10', 'SVC-200': '01', 'SVC-100-LITE': '00'}   # MODEL_ID1, MODEL_ID0; '11' = invalid
-# MODEL_ID straps (pwr): ID0 = U47 P07 (pin 7), ID1 = U47 P10 (pin 8). One of each pair fitted.
+# MODEL_ID straps (pwr): ID0 = U47 P03 (pin 7), ID1 = U47 P04 (pin 8); U47 I2C 0x21 (A16 IR-A15-01). One of each pair fitted.
 MODEL_STRAPS = {('pwr', 'R113'): ('ID0', '0'), ('pwr', 'R114'): ('ID0', '1'), ('pwr', 'R115'): ('ID1', '1'), ('pwr', 'R116'): ('ID1', '0')}
 
 # Interface groups that a variant may leave unfitted ONLY as a whole: the terminal and every part that exists only to serve /
