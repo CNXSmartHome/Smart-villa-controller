@@ -1,0 +1,135 @@
+# RD-A14-02 ECO-PWR-1 worst-case closure (model output)
+
+## 1. IR-PWR-03: F2 0466.500 vs SMBJ6.0A-Q, buck high-side short
+
+Path: 24V_RAIL bulk (220 uF -20 %) -> ESR -> F2 (0.248 Ohm cold) -> shorted HS switch -> L1 33 uH (Isat 2.4 A, 20 % L above Isat [ASSUMED]) -> +5V_BUCK clamped by SMBJ6.0A (VBR 6.67-7.37 V, Rd 0.057 Ohm). Fuse "opens" when the integral of i^2 reaches the melting I2t (nominal 0.006 A2s, swept x0.5 and x2 for tolerance and clearing [ASSUMED band]). PSU modelled as stiff (Rsrc 0.05 Ohm) or as a current-limited DIN PSU.
+
+| PSU | ESR bulk | R short | VBR | I2t | F2 melts at | i peak | +5V_BUCK max | TVS energy | TVS peak P / capability at that time | result |
+|---|---|---|---|---|---|---|---|---|---|---|
+| stiff 24 V | 0.05 | 0.02 | 6.67 | x2.0 | 0.028 ms | 28.9 A | 8.28 V | 3.6 mJ | 236 W / 3567 W | OK |
+| stiff 24 V | 0.05 | 0.02 | 7.37 | x2.0 | 0.029 ms | 28.0 A | 8.94 V | 3.8 mJ | 247 W / 3516 W | OK |
+| stiff 24 V | 0.05 | 0.2 | 6.67 | x2.0 | 0.035 ms | 23.4 A | 7.99 V | 4.1 mJ | 187 W / 3213 W | OK |
+| stiff 24 V | 0.05 | 0.2 | 7.37 | x2.0 | 0.036 ms | 22.6 A | 8.64 V | 4.5 mJ | 195 W / 3150 W | OK |
+| stiff 24 V | 0.5 | 0.02 | 6.67 | x2.0 | 0.050 ms | 17.3 A | 7.65 V | 5.2 mJ | 133 W / 2674 W | OK |
+| stiff 24 V | 0.5 | 0.02 | 7.37 | x2.0 | 0.053 ms | 16.6 A | 8.31 V | 5.7 mJ | 138 W / 2600 W | OK |
+| stiff 24 V | 0.5 | 0.2 | 6.67 | x2.0 | 0.065 ms | 14.7 A | 7.50 V | 5.9 mJ | 110 W / 2360 W | OK |
+| stiff 24 V | 0.5 | 0.2 | 7.37 | x2.0 | 0.069 ms | 14.1 A | 8.17 V | 6.6 mJ | 115 W / 2287 W | OK |
+| stiff 24 V | 1.5 | 0.02 | 6.67 | x0.5 | 0.046 ms | 8.7 A | 7.16 V | 2.2 mJ | 62 W / 2804 W | OK |
+| stiff 24 V | 1.5 | 0.02 | 6.67 | x1.0 | 0.086 ms | 8.7 A | 7.16 V | 4.7 mJ | 62 W / 2049 W | OK |
+| stiff 24 V | 1.5 | 0.02 | 6.67 | x2.0 | 0.166 ms | 8.7 A | 7.16 V | 9.6 mJ | 62 W / 1474 W | OK |
+| stiff 24 V | 1.5 | 0.02 | 7.37 | x0.5 | 0.049 ms | 8.5 A | 7.84 V | 2.4 mJ | 66 W / 2724 W | OK |
+| stiff 24 V | 1.5 | 0.02 | 7.37 | x1.0 | 0.092 ms | 8.5 A | 7.84 V | 5.2 mJ | 66 W / 1979 W | OK |
+| stiff 24 V | 1.5 | 0.02 | 7.37 | x2.0 | 0.179 ms | 8.5 A | 7.84 V | 10.9 mJ | 66 W / 1419 W | OK |
+| stiff 24 V | 1.5 | 0.2 | 6.67 | x0.5 | 0.053 ms | 8.0 A | 7.12 V | 2.4 mJ | 57 W / 2608 W | OK |
+| stiff 24 V | 1.5 | 0.2 | 6.67 | x1.0 | 0.100 ms | 8.0 A | 7.12 V | 5.1 mJ | 57 W / 1893 W | OK |
+| stiff 24 V | 1.5 | 0.2 | 6.67 | x2.0 | 0.195 ms | 8.0 A | 7.12 V | 10.5 mJ | 57 W / 1357 W | OK |
+| stiff 24 V | 1.5 | 0.2 | 7.37 | x0.5 | 0.056 ms | 7.9 A | 7.81 V | 2.6 mJ | 60 W / 2530 W | OK |
+| stiff 24 V | 1.5 | 0.2 | 7.37 | x1.0 | 0.108 ms | 7.9 A | 7.81 V | 5.7 mJ | 60 W / 1827 W | OK |
+| stiff 24 V | 1.5 | 0.2 | 7.37 | x2.0 | 0.211 ms | 7.9 A | 7.81 V | 11.8 mJ | 60 W / 1306 W | OK |
+| 28.8 V stiff | 0.05 | 0.02 | 6.67 | x2.0 | 0.022 ms | 34.2 A | 8.56 V | 3.0 mJ | 285 W / 4036 W | OK |
+| 28.8 V stiff | 0.05 | 0.02 | 7.37 | x2.0 | 0.022 ms | 33.5 A | 9.22 V | 3.2 mJ | 302 W / 4000 W | OK |
+| 28.8 V stiff | 0.05 | 0.2 | 6.67 | x2.0 | 0.026 ms | 28.9 A | 8.29 V | 3.5 mJ | 237 W / 3724 W | OK |
+| 28.8 V stiff | 0.05 | 0.2 | 7.37 | x2.0 | 0.027 ms | 28.2 A | 8.95 V | 3.7 mJ | 250 W / 3679 W | OK |
+| 28.8 V stiff | 0.5 | 0.02 | 6.67 | x2.0 | 0.035 ms | 22.1 A | 7.92 V | 4.2 mJ | 175 W / 3223 W | OK |
+| 28.8 V stiff | 0.5 | 0.02 | 7.37 | x2.0 | 0.036 ms | 21.4 A | 8.58 V | 4.5 mJ | 184 W / 3166 W | OK |
+| 28.8 V stiff | 0.5 | 0.2 | 6.67 | x2.0 | 0.043 ms | 18.8 A | 7.73 V | 4.8 mJ | 145 W / 2898 W | OK |
+| 28.8 V stiff | 0.5 | 0.2 | 7.37 | x2.0 | 0.045 ms | 18.2 A | 8.40 V | 5.2 mJ | 153 W / 2837 W | OK |
+| 28.8 V stiff | 1.5 | 0.02 | 6.67 | x0.5 | 0.030 ms | 11.1 A | 7.30 V | 1.7 mJ | 81 W / 3458 W | OK |
+| 28.8 V stiff | 1.5 | 0.02 | 6.67 | x1.0 | 0.055 ms | 11.1 A | 7.30 V | 3.7 mJ | 81 W / 2568 W | OK |
+| 28.8 V stiff | 1.5 | 0.02 | 6.67 | x2.0 | 0.104 ms | 11.1 A | 7.30 V | 7.6 mJ | 81 W / 1864 W | OK |
+| 28.8 V stiff | 1.5 | 0.02 | 7.37 | x0.5 | 0.031 ms | 10.8 A | 7.98 V | 1.8 mJ | 86 W / 3394 W | OK |
+| 28.8 V stiff | 1.5 | 0.02 | 7.37 | x1.0 | 0.057 ms | 10.8 A | 7.98 V | 4.0 mJ | 86 W / 2505 W | OK |
+| 28.8 V stiff | 1.5 | 0.02 | 7.37 | x2.0 | 0.110 ms | 10.8 A | 7.98 V | 8.5 mJ | 86 W / 1812 W | OK |
+| 28.8 V stiff | 1.5 | 0.2 | 6.67 | x0.5 | 0.034 ms | 10.2 A | 7.25 V | 1.8 mJ | 74 W / 3238 W | OK |
+| 28.8 V stiff | 1.5 | 0.2 | 6.67 | x1.0 | 0.063 ms | 10.2 A | 7.25 V | 4.0 mJ | 74 W / 2382 W | OK |
+| 28.8 V stiff | 1.5 | 0.2 | 6.67 | x2.0 | 0.122 ms | 10.2 A | 7.25 V | 8.3 mJ | 74 W / 1720 W | OK |
+| 28.8 V stiff | 1.5 | 0.2 | 7.37 | x0.5 | 0.036 ms | 9.9 A | 7.93 V | 1.9 mJ | 78 W / 3173 W | OK |
+| 28.8 V stiff | 1.5 | 0.2 | 7.37 | x1.0 | 0.067 ms | 9.9 A | 7.93 V | 4.4 mJ | 78 W / 2321 W | OK |
+| 28.8 V stiff | 1.5 | 0.2 | 7.37 | x2.0 | 0.129 ms | 9.9 A | 7.93 V | 9.2 mJ | 78 W / 1671 W | OK |
+| DIN PSU 2.5 A CC | 0.05 | 0.02 | 6.67 | x2.0 | 0.029 ms | 27.9 A | 8.24 V | 3.6 mJ | 228 W / 3542 W | OK |
+| DIN PSU 2.5 A CC | 0.05 | 0.02 | 7.37 | x2.0 | 0.030 ms | 27.0 A | 8.89 V | 3.9 mJ | 238 W / 3489 W | OK |
+| DIN PSU 2.5 A CC | 0.05 | 0.2 | 6.67 | x2.0 | 0.036 ms | 22.2 A | 7.93 V | 4.2 mJ | 176 W / 3167 W | OK |
+| DIN PSU 2.5 A CC | 0.05 | 0.2 | 7.37 | x2.0 | 0.038 ms | 21.4 A | 8.58 V | 4.6 mJ | 183 W / 3097 W | OK |
+| DIN PSU 2.5 A CC | 0.5 | 0.02 | 6.67 | x2.0 | 0.054 ms | 16.8 A | 7.62 V | 5.4 mJ | 128 W / 2573 W | OK |
+| DIN PSU 2.5 A CC | 0.5 | 0.02 | 7.37 | x2.0 | 0.058 ms | 16.1 A | 8.28 V | 6.0 mJ | 134 W / 2486 W | OK |
+| DIN PSU 2.5 A CC | 0.5 | 0.2 | 6.67 | x2.0 | 0.073 ms | 14.4 A | 7.48 V | 6.3 mJ | 108 W / 2224 W | OK |
+| DIN PSU 2.5 A CC | 0.5 | 0.2 | 7.37 | x2.0 | 0.079 ms | 13.8 A | 8.15 V | 7.1 mJ | 113 W / 2136 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.02 | 6.67 | x0.5 | 0.047 ms | 8.7 A | 7.16 V | 2.2 mJ | 62 W / 2769 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.02 | 6.67 | x1.0 | 0.094 ms | 8.7 A | 7.16 V | 4.9 mJ | 62 W / 1961 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.02 | 6.67 | x2.0 | 0.212 ms | 8.7 A | 7.16 V | 10.9 mJ | 62 W / 1303 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.02 | 7.37 | x0.5 | 0.050 ms | 8.5 A | 7.84 V | 2.4 mJ | 66 W / 2687 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.02 | 7.37 | x1.0 | 0.101 ms | 8.5 A | 7.84 V | 5.5 mJ | 66 W / 1887 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.02 | 7.37 | x2.0 | 0.233 ms | 8.5 A | 7.84 V | 12.4 mJ | 66 W / 1244 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.2 | 6.67 | x0.5 | 0.055 ms | 8.0 A | 7.12 V | 2.4 mJ | 57 W / 2570 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.2 | 6.67 | x1.0 | 0.110 ms | 8.0 A | 7.12 V | 5.4 mJ | 57 W / 1805 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.2 | 6.67 | x2.0 | 0.252 ms | 8.0 A | 7.12 V | 11.8 mJ | 57 W / 1195 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.2 | 7.37 | x0.5 | 0.058 ms | 7.9 A | 7.80 V | 2.7 mJ | 60 W / 2489 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.2 | 7.37 | x1.0 | 0.120 ms | 7.9 A | 7.80 V | 6.0 mJ | 60 W / 1736 W | OK |
+| DIN PSU 2.5 A CC | 1.5 | 0.2 | 7.37 | x2.0 | 0.276 ms | 7.9 A | 7.80 V | 13.5 mJ | 60 W / 1142 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.02 | 6.67 | x0.5 | 0.015 ms | 22.2 A | 7.86 V | 0.9 mJ | 165 W / 4844 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.02 | 6.67 | x1.0 | 0.021 ms | 25.4 A | 8.07 V | 1.8 mJ | 199 W / 4186 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.02 | 6.67 | x2.0 | 0.029 ms | 27.6 A | 8.22 V | 3.6 mJ | 225 W / 3528 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.02 | 7.37 | x0.5 | 0.015 ms | 21.9 A | 8.54 V | 0.8 mJ | 176 W / 4819 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.02 | 7.37 | x1.0 | 0.021 ms | 24.8 A | 8.74 V | 1.9 mJ | 211 W / 4148 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.02 | 7.37 | x2.0 | 0.030 ms | 26.6 A | 8.87 V | 3.9 mJ | 235 W / 3473 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.2 | 6.67 | x0.5 | 0.017 ms | 19.9 A | 7.75 V | 1.0 mJ | 149 W / 4610 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.2 | 6.67 | x1.0 | 0.024 ms | 21.6 A | 7.88 V | 2.1 mJ | 169 W / 3889 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.2 | 6.67 | x2.0 | 0.036 ms | 21.9 A | 7.91 V | 4.3 mJ | 173 W / 3142 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.2 | 7.37 | x0.5 | 0.017 ms | 19.4 A | 8.43 V | 1.0 mJ | 158 W / 4580 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.2 | 7.37 | x1.0 | 0.024 ms | 20.9 A | 8.54 V | 2.2 mJ | 177 W / 3840 W | OK |
+| small PSU 0.63 A CC | 0.05 | 0.2 | 7.37 | x2.0 | 0.038 ms | 21.0 A | 8.56 V | 4.7 mJ | 180 W / 3070 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.02 | 6.67 | x0.5 | 0.020 ms | 16.4 A | 7.59 V | 1.2 mJ | 123 W / 4222 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.02 | 6.67 | x1.0 | 0.031 ms | 16.6 A | 7.61 V | 2.6 mJ | 126 W / 3395 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.02 | 6.67 | x2.0 | 0.057 ms | 16.6 A | 7.61 V | 5.5 mJ | 126 W / 2522 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.02 | 7.37 | x0.5 | 0.021 ms | 15.8 A | 8.26 V | 1.2 mJ | 130 W / 4174 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.02 | 7.37 | x1.0 | 0.033 ms | 15.9 A | 8.27 V | 2.8 mJ | 132 W / 3322 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.02 | 7.37 | x2.0 | 0.061 ms | 15.9 A | 8.27 V | 6.2 mJ | 132 W / 2427 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.2 | 6.67 | x0.5 | 0.023 ms | 14.2 A | 7.47 V | 1.4 mJ | 106 W / 3943 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.2 | 6.67 | x1.0 | 0.039 ms | 14.2 A | 7.47 V | 3.0 mJ | 106 W / 3054 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.2 | 6.67 | x2.0 | 0.078 ms | 14.2 A | 7.47 V | 6.6 mJ | 106 W / 2150 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.2 | 7.37 | x0.5 | 0.024 ms | 13.7 A | 8.14 V | 1.4 mJ | 111 W / 3883 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.2 | 7.37 | x1.0 | 0.041 ms | 13.7 A | 8.14 V | 3.2 mJ | 111 W / 2969 W | OK |
+| small PSU 0.63 A CC | 0.5 | 0.2 | 7.37 | x2.0 | 0.086 ms | 13.7 A | 8.14 V | 7.4 mJ | 111 W / 2051 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.02 | 6.67 | x0.5 | 0.048 ms | 8.6 A | 7.16 V | 2.3 mJ | 62 W / 2727 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.02 | 6.67 | x1.0 | 0.102 ms | 8.6 A | 7.16 V | 5.1 mJ | 62 W / 1875 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.02 | 6.67 | x2.0 | 0.300 ms | 8.6 A | 7.16 V | 12.7 mJ | 62 W / 1095 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.02 | 7.37 | x0.5 | 0.052 ms | 8.4 A | 7.84 V | 2.5 mJ | 65 W / 2639 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.02 | 7.37 | x1.0 | 0.112 ms | 8.4 A | 7.84 V | 5.8 mJ | 65 W / 1789 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.02 | 7.37 | x2.0 | 0.362 ms | 8.4 A | 7.84 V | 15.0 mJ | 65 W / 998 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.2 | 6.67 | x0.5 | 0.057 ms | 7.9 A | 7.12 V | 2.5 mJ | 56 W / 2521 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.2 | 6.67 | x1.0 | 0.124 ms | 7.9 A | 7.12 V | 5.7 mJ | 56 W / 1706 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.2 | 6.67 | x2.0 | 0.398 ms | 7.9 A | 7.12 V | 14.5 mJ | 56 W / 951 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.2 | 7.37 | x0.5 | 0.061 ms | 7.8 A | 7.80 V | 2.7 mJ | 59 W / 2434 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.2 | 7.37 | x1.0 | 0.136 ms | 7.8 A | 7.80 V | 6.4 mJ | 59 W / 1625 W | OK |
+| small PSU 0.63 A CC | 1.5 | 0.2 | 7.37 | x2.0 | 0.499 ms | 7.8 A | 7.80 V | 17.4 mJ | 59 W / 849 W | OK |
+
+Slowest case: small PSU 0.63 A CC, ESR 1.5 Ohm, Rshort 0.2 Ohm, VBR 7.37 V, I2t x2.0 -> F2 melts at 0.50 ms, TVS energy 17.4 mJ.
+Mechanism: in every case the fuse is opened by the **bulk-capacitor dump** within the first few hundred microseconds, not by the PSU. A current-limited PSU therefore does not stretch the clearing time as long as the bulk capacitor is charged and its ESR stays below ~1.5 Ohm (aged electrolytic). +5V_BUCK stays below ~10-11 V, so LMR51610 FB <= 11 x 13/81 = 1.8 V (< 5.5 V abs max).
+Not closed by the model: real 0466.500 clearing I2t and arc time at 24-29 V (Littelfuse gives nominal melting I2t only), SMBJ6.0A-Q pulse-power curve (Bourns data sheet not reachable from here), L1 saturation shape, double fault "bulk capacitor open + small PSU" (then the PSU limit alone must open F2: 0.8 A = 160 % of rating -> no guaranteed opening time; TVS sees ~6 W continuous).
+
+## 2. IR-PWR-04: 3V3 clamp response budget (LT3086 shorted IN-OUT)
+
+Start 3.559 V (after charge sharing, A13 corrected - A13 used 3.541 V by mistake); C3 min effective 245 uF; charge to 3.6 V = 10.0 uC.
+| eFuse current model | time from 3.559 V to 3.6 V |
+|---|---|
+| ILIM max 0.91 A (TI table, 7.5 k), no overshoot | **11.0 us** |
+| 1.8 A (fast-trip upper, Fig. 7-19) for 1.5 us, then 0.91 A | **9.6 us** |
+| 1.8 A for 5 us [ASSUMED: VIN-VOUT ~1.5 V < 2 V, delay not specified], then 0.91 A | **6.1 us** |
+
+Result: the analog clamp (TLV431 + AO3401A shunt, <= 3.4 A through 1 Ohm) must be conducting > 1.8 A within **~6 us** of the fault in the worst bounded case, ~11 us without overshoot. A13 quoted 17 us - corrected. The TPS3700 OV path (tPHL 18 us at 10 mV overdrive) is too slow to be the primary limiter; it is the latching second line. Clamp response is still **OPEN**: needs a transient simulation with vendor models or a bench test (not authorised).
+
+## 3. IR-PWR-05: L1 selection (LMR51610, 5 V, 400 kHz)
+
+- L = 22 uH (-20 %), f = 340 kHz, VIN 32.0 V: ripple 0.73 A p-p, peak at 0.91 A load 1.28 A.
+- L = 33 uH (-20 %), f = 340 kHz, VIN 32.0 V: ripple 0.49 A p-p, peak at 0.91 A load 1.15 A.
+- TI Table 8-1 (400 kHz, 5 V, 1 A): **33 uH**, COUT 22 uF/25 V; design example picked 1.5 A RMS / 2.5 A saturation. Isat must exceed the HS peak current limit, **1.95 A max**.
+- Present FNR6045S220MT (22 uH, Isat 2 A): inductance below the TI value and Isat only 2.6 % above 1.95 A -> replace.
+- Candidates (listing data, data sheets to verify Isat definition and temperature): **FNR8040S330MT C168133** (Changjiang, 33 uH, 126 mOhm, 2.4 A / 2 A listing) - same family as today; Sumida CDRH8D43NP-330NC C140607 (Isat 2.2 A, +-30 %); Sunlord SWPA8040S330MT C83467 (Isat 2.05 A - margin too thin). Footprint grows 6 x 6 -> 8 x 8 mm (layout impact in A15).
+
+## 4. IR-PWR-07 (new): TPS26624 UVLO/OVP pins if +5V_BUCK is not clamped
+
+- +5V_BUCK 5.25 V: UVLO pin 1.40 V, OVP pin 1.08 V (abs max 5 V, recommended 0-4 V)
+- +5V_BUCK 10.3 V: UVLO pin 2.74 V, OVP pin 2.12 V (abs max 5 V, recommended 0-4 V)
+- +5V_BUCK 24.0 V: UVLO pin 6.39 V, OVP pin 4.93 V (abs max 5 V, recommended 0-4 V)
+- +5V_BUCK 28.8 V: UVLO pin 7.66 V, OVP pin 5.92 V (abs max 5 V, recommended 0-4 V)
+- UVLO pin exceeds 5 V above 18.8 V on +5V_BUCK: only in the double fault "HS short + TVS open". OVP fires at 5.74-5.98 V within ~5 us and the eFuse blocks, but the UVLO pin itself is overstressed. Options for review: (a) accept as double fault, (b) add a low-leakage clamp on EF_UVLO, (c) re-scale with a separate UVLO divider. Not changed in A14 (needs focused review).
