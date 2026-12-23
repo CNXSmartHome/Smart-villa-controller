@@ -1,0 +1,8 @@
+| Net class | design current | outer 1 oz min width | inner 0.5 oz min width | basis |
+|---|---|---|---|---|
+| PWR_MAIN | 5.0 A | 1.85 mm | 9.45 mm | F1 4.5 A (JFC1206-1450FS) input path: 24V_IN, 24V_F, 24V_RAIL, 24V_OUT_SW(_X), RAIL_* switch nodes, their GND return |
+| OUT_CH | 2.0 A | 0.55 mm | 2.70 mm | TPS4H160B I_LIM max 2.0 A (R_CL 1.2k, ±20 %): OUT1-OUT6 |
+| RB_PWR | 1.5 A | 0.35 mm | 1.80 mm | TPS26600 I_OL ~1.2 A: 24V_RB |
+| BUCK | 1.0 A | 0.20 mm | 1.05 mm | buck 5 V, L1 Isat 2 A: BUCK_SW, +5V_BUCK, 24V_BUCK (short loops, pour preferred) |
+| FIELD_SIG | 0.3 A | 0.05 mm | 0.20 mm | field-facing signals: RS-485 A/B (+ *_T), DI*_T, KEYCARD_T, WATER*_T, IR*, 24V_FIELD*, 24V_IR |
+| Default | 0.3 A | 0.05 mm | 0.20 mm | logic / 3V3 signals |
