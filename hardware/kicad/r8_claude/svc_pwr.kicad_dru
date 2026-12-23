@@ -1,0 +1,26 @@
+(version 1)
+# A16-06 Rev B (reviewed): rules ADDED only; board minimums and Default unchanged.
+(rule "PWR_MAIN_min_width"
+  (condition "A.NetClass == 'PWR_MAIN'")
+  (constraint track_width (min 1.85mm)))
+(rule "OUT_CH_min_width"
+  (condition "A.NetClass == 'OUT_CH'")
+  (constraint track_width (min 0.55mm)))
+(rule "RB_PWR_min_width"
+  (condition "A.NetClass == 'RB_PWR'")
+  (constraint track_width (min 0.35mm)))
+(rule "BUCK_min_width"
+  (condition "A.NetClass == 'BUCK'")
+  (constraint track_width (min 0.5mm)))
+(rule "FIELD_PWR_min_width"
+  (condition "A.NetClass == 'FIELD_PWR'")
+  (constraint track_width (min 0.3mm)))
+(rule "FIELD_SIG_min_width"
+  (condition "A.NetClass == 'FIELD_SIG'")
+  (constraint track_width (min 0.3mm)))
+(rule "SAFETY_min_width"
+  (condition "A.NetClass == 'SAFETY'")
+  (constraint track_width (min 0.2mm)))
+(rule "SAFETY_vs_switching"
+  (condition "A.NetClass == 'SAFETY' && (B.NetClass == 'BUCK' || B.NetClass == 'OUT_CH' || B.NetClass == 'PWR_MAIN' || B.NetClass == 'FIELD_PWR' || B.NetClass == 'FIELD_SIG')")
+  (constraint clearance (min 0.6mm)))
