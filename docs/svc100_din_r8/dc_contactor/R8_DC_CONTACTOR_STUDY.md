@@ -228,3 +228,15 @@ Rule for the installer guide: choose the profile from the devices actually conne
 3. Fault switching: turn-off by SFL / inhibit while carrying the worst current (n × 2.0 A if every TPS4H160B channel sits in current limit), and turn-on into a shorted output.
 
 **G. Status.** PWR-1 option (a) = **Candidate**. SD-6 / O3 = **OPEN** until qualification. No hardware revision; F1, copper and connector unchanged. **RD-A16 is closed as an architecture study**; open items continue under EVT qualification (T-C1…T-C6, F1 curve, Q5/Q7 SOA, E5 pick-up decision).
+
+### 10.8 Final architecture disposition RD-A16.1 (ACCEPT, engineering GO only) — CLOSED as architecture study
+1. **E5 = Option C:** SVC input at J1 — nominal 24 V DC, **normal operating range 21.6–26.4 V**. Contactor guaranteed pick-up stays **≤ 0.85 U_N (20.4 V) at the coil terminals** over the claimed temperature range (≤ 0.80 U_N is **not** required, to keep multi-brand sourcing).
+2. **Voltage-drop budget** (normal operation, input 21.6 V, coil must see ≥ 20.4 V → total ≤ 1.2 V):
+   ΔV = I_shared · R_shared + I_ch · (R_ON,TPS4H160B,hot + R_trace,branch + R_connector + R_wire,out+return)
+   - R_shared = J1 contact + F1 + reverse-polarity element + Q5/Q7 (hot) + shared copper; I_shared = sum of every load on that path in the case checked.
+   - Allocation proposal: shared ≤ 0.3 V, board branch ≤ 0.3 V, installer wiring loop ≤ 0.6 V → at the 0.25 A plateau a wiring loop of ≤ 2.4 Ω (≈ 98 m loop of 0.75 mm², 24.5 mΩ/m) [datasheet R values to fill: OPEN].
+   - Cases: plateau (one channel), plateau with simultaneous pull-in (stagger lost), spike (≤ 1 ms capacitive; checked only for shared-rail dip vs the UV trip, not for pick-up).
+3. **20.4 V and below** = brownout / abnormal-operation tests (T-C6), not guaranteed pick-up.
+4. Hardware UVLO and the protection circuits are **not** changed (focused review needed for any change).
+5. PSU profiles (§10.7 B) = **candidates**; approval needs the worst-case voltage at the coil, PSU temperature derating and transient capability.
+6. **Status:** RD-A16 CLOSED (architecture study). OPEN under EVT qualification: register entries, T-C1…T-C6, PWR-1 option (a), SD-6/O3, F1 curve, Q5/Q7 SOA, R values of the drop budget. Prototype-5 Standard, no new hardware revision.
